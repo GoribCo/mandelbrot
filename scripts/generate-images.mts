@@ -1,7 +1,7 @@
 /**
  * Draws every still picture on the site with the same formulas as the explorer.
- * Run `npm run images` after changing a formula or a palette. To redraw only some
- * of them, name them: `npm run images -- julia tricorn-west-horn`.
+ * Run `pnpm images` after changing a formula or a palette. To redraw only some
+ * of them, name them: `pnpm images julia tricorn-west-horn`.
  */
 import { mkdirSync, writeFileSync } from "node:fs";
 import { availableParallelism } from "node:os";

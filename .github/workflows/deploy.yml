@@ -21,21 +21,24 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      # Uses the pnpm version named in package.json.
+      - uses: pnpm/action-setup@v6
+
       - uses: actions/setup-node@v7
         with:
           node-version: 24
-          cache: npm
+          cache: pnpm
 
       # base_path is "/<repo>", or empty for <user>.github.io and custom domains.
       - id: pages
         uses: actions/configure-pages@v6
 
-      - run: npm ci
-      - run: npm run typecheck
-      - run: npm run lint
-      - run: npm test
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm lint
+      - run: pnpm test
 
-      - run: npm run build && npm run check:out
+      - run: pnpm build && pnpm check:out
         env:
           NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
 

@@ -1,6 +1,6 @@
 /**
  * Serves out/ the way GitHub Pages does: under the base path, with 404.html for
- * anything missing. Usage: NEXT_PUBLIC_BASE_PATH=/mandelbrot npm run preview
+ * anything missing. Usage: NEXT_PUBLIC_BASE_PATH=/mandelbrot pnpm preview
  */
 import { createReadStream, statSync } from "node:fs";
 import { createServer } from "node:http";
