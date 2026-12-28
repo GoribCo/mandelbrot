@@ -5,12 +5,14 @@ import type { ExplorerText } from "@/i18n";
 import { toNumber } from "@/lib/fixed";
 import type { FractalKind, FractalParams } from "@/lib/formulas";
 import type { TourId } from "@/config/tours";
+import { hasPath } from "@/lib/pointPath";
 import { PALETTES, isOwnPalette, ownPaletteId } from "@/lib/palettes";
 import { readPreference } from "@/lib/preferences";
 import {
-  DEEP_MAX_ZOOM, MIN_ZOOM,
+  DEEP_FROM, DEEP_MAX_ZOOM, MIN_ZOOM,
   homeView, infoFor, iterationRange, iterationsFor, maxZoomFor, serialiseView, zoomAt, type ViewState,
 } from "@/lib/view";
+import type { Probing } from "./Explorer";
 import { formatCentre, formatZoom } from "./format";
 import { canMakeVideo } from "./makeVideo";
 import { OwnColours, startingColours } from "./OwnColours";
@@ -21,7 +23,7 @@ import styles from "./Explorer.module.css";
 type Change = (next: ViewState | ((current: ViewState) => ViewState)) => void;
 
 export function Controls({
-  text, numbers, view, drawing, onChange, onReset, onSurprise, onPicture, onVideo, onFull, onTour, preview, onPreview, takeThumbnail,
+  text, numbers, view, drawing, onChange, onReset, onSurprise, onPicture, onVideo, onFull, onTour, probing, onProbing, takeThumbnail,
 }: {
   text: ExplorerText;
   /** The locale to write numbers in. */
@@ -35,8 +37,8 @@ export function Controls({
   onVideo: () => void;
   onFull: () => void;
   onTour: (id: TourId) => void;
-  preview: boolean;
-  onPreview: (on: boolean) => void;
+  probing: Probing | null;
+  onProbing: (next: Probing | null) => void;
   takeThumbnail: () => string;
 }) {
   const info = infoFor(view.kind);
@@ -65,7 +67,7 @@ export function Controls({
         <span>{text.fractal}</span>
         <select
           value={view.kind}
-          onChange={(event) => onChange(homeView(event.target.value as FractalKind, view.paletteId))}
+          onChange={(event) => onChange({ ...homeView(event.target.value as FractalKind, view.paletteId), relief: view.relief })}
         >
           {text.fractals.map(({ slug, name }) => <option key={slug} value={slug}>{name}</option>)}
         </select>
@@ -148,6 +150,14 @@ export function Controls({
           </label>
           {own && <OwnColours text={text} paletteId={view.paletteId} onChange={(paletteId) => onChange((current) => ({ ...current, paletteId }))} />}
         </fieldset>
+        <label className={styles.check}>
+          <input type="checkbox" checked={view.relief}
+            onChange={(event) => {
+              const relief = event.target.checked;
+              onChange((current) => ({ ...current, relief }));
+            }} />
+          <b>{text.relief}</b>
+        </label>
 
         <details className={styles.more}>
           <summary>{text.tours}</summary>
@@ -168,14 +178,27 @@ export function Controls({
           <p className={styles.note}>{view.zoom >= DEEP_MAX_ZOOM ? text.deepestExact : text.deepest}</p>
         )}
 
-        {view.kind === "mandelbrot" && (
+        {(view.kind === "mandelbrot" || hasPath(view.kind)) && (
           <div className={styles.iterations}>
-            <label className={styles.check}>
-              <input type="checkbox" checked={preview} onChange={(event) => onPreview(event.target.checked)} />
-              <b>{text.preview}</b>
-            </label>
-            <p className={styles.note}>{text.previewNote}</p>
-            <button type="button" className={styles.wide} onClick={() => onChange(juliaOf(toNumber(view.x), toNumber(view.y), view.paletteId))}>{text.julia}</button>
+            {hasPath(view.kind) && (
+              <>
+                <label className={styles.check}>
+                  <input type="checkbox" checked={probing === "path"} onChange={(event) => onProbing(event.target.checked ? "path" : null)} />
+                  <b>{text.path}</b>
+                </label>
+                <p className={styles.note}>{view.zoom < DEEP_FROM ? text.pathNote : text.pathDeep}</p>
+              </>
+            )}
+            {view.kind === "mandelbrot" && (
+              <>
+                <label className={styles.check}>
+                  <input type="checkbox" checked={probing === "julia"} onChange={(event) => onProbing(event.target.checked ? "julia" : null)} />
+                  <b>{text.preview}</b>
+                </label>
+                <p className={styles.note}>{text.previewNote}</p>
+                <button type="button" className={styles.wide} onClick={() => onChange(juliaOf(toNumber(view.x), toNumber(view.y), view))}>{text.julia}</button>
+              </>
+            )}
           </div>
         )}
 
@@ -206,10 +229,10 @@ export function Controls({
 }
 
 /** The Julia set whose constant is a point of the Mandelbrot set. */
-export function juliaOf(x: number, y: number, paletteId: string): ViewState {
+export function juliaOf(x: number, y: number, { paletteId, relief }: Pick<ViewState, "paletteId" | "relief">): ViewState {
   const home = homeView("julia", paletteId);
   const constant = (value: number) => Number(Math.max(-2, Math.min(2, value)).toFixed(6));
-  return { ...home, params: { ...home.params, juliaRe: constant(x), juliaIm: constant(y) } };
+  return { ...home, relief, params: { ...home.params, juliaRe: constant(x), juliaIm: constant(y) } };
 }
 
 /** The address bar lags slightly behind the view, so build the link afresh. */

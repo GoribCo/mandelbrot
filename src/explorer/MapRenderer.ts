@@ -215,8 +215,8 @@ export class MapRenderer {
   private colour(job: Job, values: Float32Array, roots: Uint8Array): ImageData {
     const { width } = this.canvas;
     const image = new ImageData(width, values.length / width);
-    const palette = findPalette((this.view ?? job.view).paletteId);
-    colourise(values, roots, width, palette, job.view.kind === "newton", image.data);
+    const { paletteId, relief } = this.view ?? job.view;
+    colourise(values, roots, width, findPalette(paletteId), job.view.kind === "newton", image.data, relief);
     return image;
   }
 

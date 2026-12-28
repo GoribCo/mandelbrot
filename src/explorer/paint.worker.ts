@@ -7,6 +7,7 @@ export interface PaintJob extends RenderRequest {
   /** For a place too deep for ordinary numbers. */
   exact?: DeepRequest;
   paletteId: string;
+  relief: boolean;
   /** Each pixel averages this many samples across and down. */
   samples: number;
 }
@@ -36,7 +37,7 @@ scope.onmessage = ({ data }) => {
     rowEnd: Math.min(height * samples, rowEnd * samples + 1),
   });
   const fine = new Uint8Array(values.length * 4);
-  colourise(values, roots, wide, findPalette(data.paletteId), data.kind === "newton", fine);
+  colourise(values, roots, wide, findPalette(data.paletteId), data.kind === "newton", fine, data.relief);
   const pixels = new Uint8ClampedArray(width * (rowEnd - rowStart) * 4);
   const count = samples * samples;
   for (let row = 0, o = 0; row < rowEnd - rowStart; row++) {

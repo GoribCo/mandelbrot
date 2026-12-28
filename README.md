@@ -68,6 +68,9 @@ People can mix colours of their own in the explorer. The id of such a set spells
 - **Deep zoom:** past 1e10, `src/lib/deep.ts` draws the Mandelbrot set and Julia sets. It works out one orbit exactly (`src/lib/fixed.ts`) and follows each pixel's difference from it. A view's centre is therefore a `Fixed`, not a number.
 - **Save picture:** `src/explorer/paintPicture.ts` draws the view again at the chosen size, in workers.
 - **Save video:** `src/lib/zoomPath.ts` plans the zoom from the whole fractal to the view, `src/explorer/makeVideo.ts` draws a picture for each step and encodes the frames with WebCodecs, and `src/lib/mp4.ts` packs them. Browsers without WebCodecs do not show the button.
+- **3D relief:** `colourise` in `src/lib/palettes.ts` lights each pixel by the direction of its slope. `r=1` in the address turns it on, and pictures and videos follow it.
+- **Path of a point:** `src/lib/pointPath.ts` has the rule of each fractal once more, for one point. Its tests compare every rule with the chart's.
+- **Place of the day:** the home page picks one of the places in `src/config/fractals.ts` by the visitor's date (`src/lib/dailyPlace.ts`). New places join in by themselves.
 - **My places:** kept in the browser's storage under `fractal-charts-places`, with small pictures.
 
 ## Adding a fractal

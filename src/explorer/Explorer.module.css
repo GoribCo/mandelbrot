@@ -115,6 +115,26 @@
 .preview { position: absolute; right: 0.75rem; top: 0.75rem; width: min(17rem, 42%); margin: 0; padding: 0.4rem; display: grid; gap: 0.3rem; }
 .preview canvas { width: 100%; aspect-ratio: 4 / 3; }
 .preview figcaption { font-size: 0.9375rem; line-height: 1.3; font-variant-numeric: tabular-nums lining-nums; }
+.pathOnChart { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.pathOnChart *, .pathPlot * { fill: none; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.pathOnChart .pathEdge, .pathPlot .pathEdge { stroke: #fff; stroke-width: 4px; stroke-opacity: 0.75; }
+.pathOnChart .pathLine, .pathPlot .pathLine { stroke: #a3195f; stroke-width: 1.75px; }
+.pathOnChart .pathDots, .pathPlot .pathDots { stroke: #a3195f; stroke-width: 6px; }
+.pathOnChart .loopLine, .pathPlot .loopLine { stroke: #14313d; stroke-width: 2.5px; }
+.pathOnChart .loopDots, .pathPlot .loopDots { stroke: #14313d; stroke-width: 11px; }
+.pathOnChart .pathStart, .pathPlot .pathStart { fill: #fff; stroke: #a3195f; stroke-width: 2.5px; }
+.explorer [data-long="true"] .pathEdge { stroke: none; }
+.explorer [data-long="true"] .pathLine { stroke-width: 1px; stroke-opacity: 0.45; }
+.explorer [data-long="true"] .pathDots { stroke-width: 5px; }
+.pathPanel { pointer-events: none; width: auto; max-width: min(17rem, 60%); }
+.pathPanel figcaption { display: grid; }
+.pathPlot { width: 100%; background: #dff0f1; overflow: hidden; }
+.pathPlot .pathAxes { stroke: #14313d; stroke-opacity: 0.35; stroke-width: 1px; }
+/* A held point goes its way once more, so that the order of the steps can be seen. */
+@media (prefers-reduced-motion: no-preference) {
+  .pathLine[data-playing="true"] { stroke-dasharray: 1; animation: follow 4s ease-out; }
+}
+@keyframes follow { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 .preview button, .tour button, .leave, .actions > * {
   font: 500 1rem/1.2 var(--font-sans);
   min-height: 2.6rem;

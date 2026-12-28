@@ -22,11 +22,13 @@ type Props = Omit<ComponentProps<typeof Image>, "src" | "ref"> & {
 
 /**
  * Use `Picture`, which fills in the file. In other colours, the browser draws the picture itself
- * once it comes into view. Until then, and if that fails, the last one stays.
+ * once it comes into view. Until then, and if that fails, the last one stays. It also draws a picture
+ * whose file cannot be had, as happens offline.
  */
 export function RecolouredImage({ name, src, own, alt, ...props }: Props) {
   const chosen = useColours();
-  const colours = chosen === own ? "" : chosen;
+  const [missing, setMissing] = useState(false);
+  const colours = missing ? chosen || own : chosen === own ? "" : chosen;
   const image = useRef<HTMLImageElement>(null);
   const [drawn, setDrawn] = useState("");
 
@@ -57,7 +59,8 @@ export function RecolouredImage({ name, src, own, alt, ...props }: Props) {
 
   useEffect(() => () => URL.revokeObjectURL(drawn), [drawn]);
 
-  return <Image {...props} ref={image} alt={alt} src={(colours && drawn) || src} />;
+  return <Image {...props} ref={image} alt={alt} src={(colours && drawn) || src}
+    onError={() => setMissing(true)} />;
 }
 
 /** A link to a spot in the explorer, which opens in the chosen colours like the picture beside it. */

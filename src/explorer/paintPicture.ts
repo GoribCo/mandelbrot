@@ -37,6 +37,7 @@ export class Painter {
           pixelSize, width, height, rowStart,
           rowEnd: Math.min(height, rowStart + STRIP_ROWS),
           paletteId: view.paletteId,
+          relief: view.relief,
           samples,
         } satisfies PaintJob);
       };

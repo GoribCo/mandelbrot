@@ -14,6 +14,8 @@ export interface ViewState {
   /** null picks a limit from the zoom. */
   iterations: number | null;
   paletteId: string;
+  /** Lit from the side, like a model of the land. */
+  relief: boolean;
   params: FractalParams;
 }
 
@@ -23,7 +25,7 @@ export const MAX_ZOOM = 1e12;
 /** For the fractals that have an exact way to draw them. Exact positions have digits up to here. */
 export const DEEP_MAX_ZOOM = 1e100;
 /** From here on, those are drawn the exact way. */
-const DEEP_FROM = 1e10;
+export const DEEP_FROM = 1e10;
 export const MIN_ITERATIONS = 20;
 const MAX_ITERATIONS = 5000;
 /** How far from the origin the centre may go, for most fractals. */
@@ -45,7 +47,7 @@ export function infoFor(kind: FractalKind): FractalInfo {
 
 export function homeView(kind: FractalKind, paletteId = DEFAULT_PALETTE.id): ViewState {
   const { home, params } = infoFor(kind);
-  return { kind, x: fixed(home.x), y: fixed(home.y), zoom: 1, iterations: null, paletteId, params };
+  return { kind, x: fixed(home.x), y: fixed(home.y), zoom: 1, iterations: null, paletteId, relief: false, params };
 }
 
 export function autoIterations(kind: FractalKind, zoom: number): number {
@@ -152,6 +154,7 @@ export function serialiseView(view: ViewState, pinColours = false): string {
   if (info.sequences) query.set("s", view.params.sequence);
   if (view.iterations !== null) query.set("i", String(view.iterations));
   if (pinColours || view.paletteId !== DEFAULT_PALETTE.id) query.set("p", view.paletteId);
+  if (view.relief) query.set("r", "1");
   return query.toString();
 }
 
@@ -176,6 +179,7 @@ export function parseView(query: { get(name: string): string | null }, defaultPa
     y: position("y", home.y, reach),
     zoom,
     iterations: Number.isNaN(iterations) ? null : Math.round(iterations),
+    relief: query.get("r") === "1",
     params: {
       juliaRe: number("cr", home.params.juliaRe, -2, 2),
       juliaIm: number("ci", home.params.juliaIm, -2, 2),

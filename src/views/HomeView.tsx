@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { DailyPlace } from "@/components/DailyPlace";
 import { HeroChart } from "@/components/HeroChart";
 import { JsonLd } from "@/components/JsonLd";
 import { Picture } from "@/components/Picture";
@@ -8,8 +9,10 @@ import { Legend, SpotLink } from "@/components/Recoloured";
 import { SiteFooter } from "@/components/SiteFooter";
 import { absoluteUrl } from "@/config/site";
 import { UI, fill, fractalsIn } from "@/i18n";
-import { localPath, type Lang } from "@/i18n/languages";
+import { languageInfo, localPath, type Lang } from "@/i18n/languages";
+import { IMAGES } from "@/images";
 import { pageMetadata } from "@/lib/metadata";
+import { DEFAULT_PALETTE } from "@/lib/palettes";
 import { explorerHref } from "@/lib/view";
 import styles from "./home.module.css";
 
@@ -19,7 +22,7 @@ export function homeMetadata(lang: Lang): Metadata {
 }
 
 export function HomeView({ lang }: { lang: Lang }) {
-  const { home, fractal: words, questions } = UI[lang];
+  const { home, fractal: words, questions, controls } = UI[lang];
   const fractals = fractalsIn(lang);
   /** One place from each fractal, drawn in colours of its own unless others are chosen. */
   const sights = fractals.flatMap((fractal) => {
@@ -45,6 +48,21 @@ export function HomeView({ lang }: { lang: Lang }) {
         </div>
         <HeroChart lang={lang} />
       </section>
+
+      <DailyPlace
+        numbers={languageInfo(lang).numbers}
+        text={{
+          title: home.daily, open: home.dailyOpen, message: home.dailyMessage,
+          share: controls.share, copy: controls.copy, copied: controls.copied, alt: words.placeAlt,
+        }}
+        choices={fractals.flatMap(({ slug, full, places }) => places.map((place) => ({
+          picture: `${slug}-${place.id}`,
+          src: IMAGES[`${slug}-${place.id}`].src,
+          paletteId: place.paletteId ?? DEFAULT_PALETTE.id,
+          name: place.name, note: place.note, fractal: full,
+          href: localPath(lang, explorerHref(slug, place)),
+        })))}
+      />
 
       <section className={styles.legend} aria-labelledby="legend">
         <h2 id="legend">{home.legend}</h2>

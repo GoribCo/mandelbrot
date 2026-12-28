@@ -7,13 +7,15 @@ import { FRACTALS } from "@/config/fractals";
 import { findTour, tourView } from "@/config/tours";
 import { planFlight } from "@/lib/flight";
 import { fixed, toNumber, type Fixed } from "@/lib/fixed";
-import { homeView, infoFor, parseView, pixelSizeFor, serialiseView, shift, zoomAt, type ViewState } from "@/lib/view";
+import { followPoint, hasPath } from "@/lib/pointPath";
+import { DEEP_FROM, homeView, infoFor, iterationsFor, parseView, pixelSizeFor, serialiseView, shift, zoomAt, type ViewState } from "@/lib/view";
 import type { ExplorerText } from "@/i18n";
 import { onPreferenceChange, readPreference } from "@/lib/preferences";
 import { DEFAULT_PALETTE } from "@/lib/palettes";
 import { Controls } from "./Controls";
 import { JuliaPreview } from "./JuliaPreview";
 import { MapRenderer, type RenderStatus } from "./MapRenderer";
+import { PathOnChart, PathPanel } from "./PathOfPoint";
 import { PictureDialog } from "./PictureDialog";
 import { VideoDialog } from "./VideoDialog";
 import { TourPanel, type TourStop } from "./Tour";
@@ -23,8 +25,12 @@ const URL_DELAY_MS = 250;
 const TOAST_MS = 5000;
 /** In full screen, the button to leave fades after this long. */
 const QUIET_MS = 2500;
+/** Closer in than this, most paths lead out of the chart, so they get a drawing of their own. */
+const PATH_ON_CHART = 3;
 /** A press that moves less than this is a click. */
 const CLICK_PIXELS = 5;
+
+export type Probing = "julia" | "path";
 
 interface Point {
   x: number;
@@ -69,8 +75,9 @@ export function Explorer({ text, numbers }: { text: ExplorerText; numbers: strin
   const [video, setVideo] = useState(false);
   const [full, setFull] = useState(false);
   const [quiet, setQuiet] = useState(false);
-  const [preview, setPreview] = useState(false);
-  /** The point whose Julia set shows, or null for the centre. */
+  /** What to show of a point of the chart. */
+  const [probing, setProbing] = useState<Probing | null>(null);
+  /** The point itself, or null for the centre. */
   const [probe, setProbe] = useState<{ x: Fixed; y: Fixed; held: boolean } | null>(null);
   const frameRef = useRef<HTMLDivElement>(null);
   const flight = useRef(0);
@@ -118,7 +125,7 @@ export function Explorer({ text, numbers }: { text: ExplorerText; numbers: strin
   function goTo(next: TourStop) {
     setToast("");
     setTour(next);
-    flyTo(tourView(next.id, next.stop, view.paletteId));
+    flyTo({ ...tourView(next.id, next.stop, view.paletteId), relief: view.relief });
   }
 
   function surprise() {
@@ -127,7 +134,7 @@ export function Explorer({ text, numbers }: { text: ExplorerText; numbers: strin
     const { slug, place, f, i } = places[Math.floor(Math.random() * places.length)];
     const home = homeView(slug, place.paletteId ?? view.paletteId);
     setTour(null);
-    move({ ...home, x: fixed(place.x), y: fixed(place.y), zoom: place.zoom, params: { ...home.params, ...place.params } });
+    move({ ...home, relief: view.relief, x: fixed(place.x), y: fixed(place.y), zoom: place.zoom, params: { ...home.params, ...place.params } });
     setToast(`${text.fractals[f].places[i]}, ${text.fractals[f].name}`);
   }
 
@@ -271,9 +278,9 @@ export function Explorer({ text, numbers }: { text: ExplorerText; numbers: strin
     };
   }
 
-  /** With the Julia preview on, a click holds the point, or lets go of it. */
+  /** While a point is followed, a click holds the point, or lets go of it. */
   function onClick(event: React.MouseEvent<HTMLCanvasElement>) {
-    if (!previewing) return;
+    if (!previewing && !pathing) return;
     if (Math.hypot(event.clientX - pressed.current.x, event.clientY - pressed.current.y) > CLICK_PIXELS) return;
     const touch = (event.nativeEvent as PointerEvent).pointerType === "touch";
     setProbe({ ...pointAt(event), held: touch || !probe?.held });
@@ -282,7 +289,7 @@ export function Explorer({ text, numbers }: { text: ExplorerText; numbers: strin
   function onPointerMove(event: React.PointerEvent<HTMLCanvasElement>) {
     const before = pointers.current.get(event.pointerId);
     if (!before) {
-      if (previewing && !probe?.held && event.pointerType === "mouse") setProbe({ ...pointAt(event), held: false });
+      if ((previewing || pathing) && !probe?.held && event.pointerType === "mouse") setProbe({ ...pointAt(event), held: false });
       return;
     }
     const now = { x: event.clientX, y: event.clientY };
@@ -331,10 +338,17 @@ export function Explorer({ text, numbers }: { text: ExplorerText; numbers: strin
     move(action);
   }
 
-  const previewing = preview && view.kind === "mandelbrot";
+  const previewing = probing === "julia" && view.kind === "mandelbrot";
+  const pathing = probing === "path" && hasPath(view.kind) && view.zoom < DEEP_FROM;
   const { x: probeX, y: probeY } = probe ?? view;
   const pixel = pixelSizeFor(view, size.width, size.height);
   const area = { x: view.x, y: view.y, width: size.width * pixel, height: size.height * pixel };
+  const pointX = toNumber(probeX);
+  const pointY = toNumber(probeY);
+  const path = pathing ? followPoint(view.kind, pointX, pointY, view.params, iterationsFor(view)) : null;
+  /** A held point starts its drawing afresh, which plays its path. */
+  const pathKey = probe?.held ? `${pointX} ${pointY}` : "";
+  const pathOnChart = view.zoom <= PATH_ON_CHART;
 
   return (
     <div ref={frameRef} className={styles.explorer} data-full={full} data-quiet={quiet}>
@@ -370,13 +384,20 @@ export function Explorer({ text, numbers }: { text: ExplorerText; numbers: strin
               {text.failed}
             </p>
           )}
-          {previewing && (
+          {path && pathOnChart && (
+            <PathOnChart key={pathKey} path={path} playing={probe?.held ?? false} place={([x, y]) => [
+              (x - toNumber(view.x)) / pixel + size.width / 2,
+              (toNumber(view.y) - y) / pixel + size.height / 2,
+            ]} />
+          )}
+          {(previewing || pathing) && (
             <>
               <i className={styles.probe} style={{
                 left: `${50 + (toNumber(probeX - area.x) / area.width) * 100}%`,
                 top: `${50 - (toNumber(probeY - area.y) / area.height) * 100}%`,
               }} />
-              <JuliaPreview text={text} x={toNumber(probeX)} y={toNumber(probeY)} paletteId={view.paletteId} onOpen={move} />
+              {previewing && <JuliaPreview text={text} x={pointX} y={pointY} paletteId={view.paletteId} relief={view.relief} onOpen={move} />}
+              {path && <PathPanel key={pathKey} text={text} x={pointX} y={pointY} path={path} plot={!pathOnChart} playing={probe?.held ?? false} />}
             </>
           )}
           <p className={styles.toast} role="status">{toast && <b>{toast}</b>}</p>
@@ -393,9 +414,9 @@ export function Explorer({ text, numbers }: { text: ExplorerText; numbers: strin
         }}
         onFull={enterFull}
         onTour={(id) => goTo({ id, stop: 0 })}
-        preview={preview}
-        onPreview={(on) => {
-          setPreview(on);
+        probing={probing}
+        onProbing={(next) => {
+          setProbing(next);
           setProbe(null);
         }}
         takeThumbnail={takeThumbnail} />

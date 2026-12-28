@@ -133,9 +133,24 @@ function cyclesAt(value: number, glow: boolean): number {
   return near + Math.max(0, Math.sqrt(value) - 10) * CYCLES;
 }
 
+/** Steepness of every slope in relief. Only the direction of a slope counts, so that all zooms look alike. */
+const TILT = 0.55;
+/** The light comes from the upper left, as is usual on maps. */
+const LIGHT = 0.5;
+const LIGHT_UP = Math.SQRT1_2;
+
+/** How bright a slope is next to flat ground, from its rise to the right and downwards. */
+function lightOn(right: number, down: number): number {
+  const rise = Math.sqrt(right * right + down * down);
+  if (!(rise > 0)) return 1;
+  const light = ((TILT * LIGHT * (right + down)) / rise + LIGHT_UP) / Math.sqrt(1 + TILT * TILT) / LIGHT_UP;
+  // Where neighbours have little to do with each other, there is no slope to speak of.
+  return 1 + (light - 1) / (1 + rise * rise);
+}
+
 /**
  * Colours rows of `values` into `out` (RGBA). `values` and `roots` hold exactly
- * `width` × `rows` entries.
+ * `width` × `rows` entries. In relief, higher values are higher ground, lit from the side.
  */
 export function colourise(
   values: Float32Array,
@@ -144,6 +159,7 @@ export function colourise(
   palette: Palette,
   isNewton: boolean,
   out: Uint8ClampedArray | Uint8Array,
+  relief = false,
 ): void {
   const table = colourTable(palette);
   const inside = hexToRgb(palette.inside);
@@ -187,6 +203,27 @@ export function colourise(
           r += (contour[0] - r) * strength;
           g += (contour[1] - g) * strength;
           b += (contour[2] - b) * strength;
+        }
+      }
+      if (relief) {
+        /** The rise towards one neighbour, or from the opposite one if that is missing or on land. */
+        const slope = (hasNext: boolean, next: number, hasLast: boolean, last: number) =>
+          hasNext && values[next] !== INSIDE ? values[next] - value
+            : hasLast && values[last] !== INSIDE ? value - values[last] : 0;
+        const column = i % width;
+        const light = lightOn(
+          slope(column + 1 < width, i + 1, column > 0, i - 1),
+          slope(i + width < values.length, i + width, i >= width, i - width),
+        );
+        if (light < 1) {
+          r *= light;
+          g *= light;
+          b *= light;
+        } else {
+          const glare = Math.min(1, (light - 1) * 1.4);
+          r += (255 - r) * glare;
+          g += (255 - g) * glare;
+          b += (255 - b) * glare;
         }
       }
     }
