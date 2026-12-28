@@ -11,6 +11,8 @@ export interface Palette {
   inside: string;
   /** Contour lines, or null for none. */
   contour: string | null;
+  /** Spends the whole first cycle on the way in to the coast, for a dark sea and a single glow. */
+  glow?: boolean;
   /** One colour for each Newton root. */
   roots: readonly string[];
 }
@@ -47,6 +49,15 @@ export const PALETTES: readonly Palette[] = [
     inside: "#0b0a1e",
     contour: null,
     roots: ["#d8466a", "#2387c4", "#e8b93f", "#4cb78f", "#7b3aa3", "#f0833f", "#23378f", "#9cc750"],
+  },
+  {
+    id: "twilight",
+    name: "Twilight",
+    stops: ["#2f1436", "#491564", "#5c3299", "#6276ba", "#93b3c6", "#e2d9e2", "#cba48c", "#b55d53", "#8d2b50", "#531746"],
+    inside: "#000000",
+    contour: null,
+    glow: true,
+    roots: ["#5c3299", "#6f93c0", "#b55d53", "#cba48c", "#8d2b50", "#7d6bb8", "#a9bccb", "#c98a94"],
   },
   {
     id: "graphite",
@@ -93,6 +104,15 @@ function colourTable(palette: Palette): Uint8Array {
 /** Colour cycles per square root of the escape value. */
 const CYCLES = 0.13;
 
+/** How many colour cycles an escape value is from the start. */
+function cyclesAt(value: number, glow: boolean): number {
+  if (!glow) return Math.sqrt(value) * CYCLES;
+  // Even steps for each doubling, up to 100. Past that this would leave deep zooms
+  // almost one colour, so carry on at the usual pace.
+  const near = Math.max(0, 0.15 * Math.log2(Math.max(1, Math.min(100, value))) - 0.17);
+  return near + Math.max(0, Math.sqrt(value) - 10) * CYCLES;
+}
+
 /**
  * Colours rows of `values` into `out` (RGBA). `values` and `roots` hold exactly
  * `width` × `rows` entries.
@@ -108,6 +128,7 @@ export function colourise(
   const table = colourTable(palette);
   const inside = hexToRgb(palette.inside);
   const rootColours = palette.roots.map(hexToRgb);
+  const glow = palette.glow ?? false;
   const contour = palette.contour ? hexToRgb(palette.contour) : null;
 
   for (let i = 0, o = 0; i < values.length; i++, o += 4) {
@@ -126,7 +147,7 @@ export function colourise(
         g = base[1] * light;
         b = base[2] * light;
       } else {
-        const t = Math.sqrt(value) * CYCLES;
+        const t = cyclesAt(value, glow);
         const index = Math.floor((t - Math.floor(t)) * TABLE_SIZE) * 3;
         r = table[index];
         g = table[index + 1];
