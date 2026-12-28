@@ -202,6 +202,7 @@ export function Explorer({ text, numbers }: { text: ExplorerText; numbers: strin
     rendererRef.current = renderer;
     const observer = new ResizeObserver(() => {
       const { width, height } = canvas.getBoundingClientRect();
+      if (width < 1 || height < 1) return;
       const density = Math.min(2, window.devicePixelRatio || 1);
       setSize({ width, height });
       renderer.resize(Math.round(width * density), Math.round(height * density));
@@ -215,6 +216,7 @@ export function Explorer({ text, numbers }: { text: ExplorerText; numbers: strin
       const factor = Math.exp(Math.max(-1, Math.min(1, -event.deltaY * lines * speed)));
       const at = { x: event.clientX, y: event.clientY };
       const box = canvas.getBoundingClientRect();
+      if (!box.width || !box.height) return;
       cancelAnimationFrame(flight.current);
       setView((current) => zoomAround(current, factor, at, box));
     };
@@ -303,6 +305,7 @@ export function Explorer({ text, numbers }: { text: ExplorerText; numbers: strin
 
   function onKeyDown(event: React.KeyboardEvent<HTMLCanvasElement>) {
     if (event.ctrlKey || event.metaKey || event.altKey) return;
+    if (!event.currentTarget.clientWidth || !event.currentTarget.clientHeight) return;
     if (event.key.toLowerCase() === "f") {
       event.preventDefault();
       return full ? leaveFull() : void enterFull();

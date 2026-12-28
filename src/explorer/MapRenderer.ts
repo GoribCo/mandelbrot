@@ -59,6 +59,8 @@ export class MapRenderer {
   }
 
   resize(width: number, height: number): void {
+    // Hidden, or squeezed out by an open keyboard. A canvas without a size cannot be copied, so keep the last one.
+    if (width < 1 || height < 1) return;
     if (this.canvas.width === width && this.canvas.height === height) return;
     this.canvas.width = width;
     this.canvas.height = height;

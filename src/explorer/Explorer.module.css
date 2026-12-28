@@ -127,6 +127,8 @@
 .preview button:hover, .tour button:hover:not(:disabled), .leave:hover, .actions > *:hover:not(:disabled) { background: var(--land); }
 .tour { padding: 0.8rem 0.5rem 0.4rem 1.9rem; display: grid; gap: 0.6rem; align-content: start; }
 .tour > p { max-width: 44rem; }
+/* Long words in large text scroll, so that the chart keeps most of the room. */
+.stage > .tour { max-height: 38dvh; overflow-y: auto; }
 .tourTitle { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; line-height: 1.3; }
 .tourTitle span { color: var(--ink-soft); }
 .tour > div, .actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
@@ -232,7 +234,8 @@
 @media (width < 64rem) and (height < 30rem) and (orientation: landscape) {
   .explorer { height: 100dvh; }
   .stage:has(.tour) { grid-template: minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 17rem); }
-  .tour { overflow-y: auto; font-size: 1.0625rem; line-height: 1.4; }
+  .stage > .tour { max-height: none; }
+  .tour { font-size: 1.0625rem; line-height: 1.4; }
   .settings[data-open="true"] {
     position: absolute;
     z-index: 3;
