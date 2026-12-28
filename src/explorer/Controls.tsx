@@ -12,6 +12,7 @@ import {
   homeView, infoFor, iterationRange, iterationsFor, maxZoomFor, serialiseView, zoomAt, type ViewState,
 } from "@/lib/view";
 import { formatCentre, formatZoom } from "./format";
+import { canMakeVideo } from "./makeVideo";
 import { OwnColours, startingColours } from "./OwnColours";
 import { SavedPlaces } from "./SavedPlaces";
 import { TourList } from "./Tour";
@@ -20,7 +21,7 @@ import styles from "./Explorer.module.css";
 type Change = (next: ViewState | ((current: ViewState) => ViewState)) => void;
 
 export function Controls({
-  text, numbers, view, drawing, onChange, onReset, onSurprise, onPicture, onFull, onTour, preview, onPreview, takeThumbnail,
+  text, numbers, view, drawing, onChange, onReset, onSurprise, onPicture, onVideo, onFull, onTour, preview, onPreview, takeThumbnail,
 }: {
   text: ExplorerText;
   /** The locale to write numbers in. */
@@ -31,6 +32,7 @@ export function Controls({
   onReset: () => void;
   onSurprise: () => void;
   onPicture: () => void;
+  onVideo: () => void;
   onFull: () => void;
   onTour: (id: TourId) => void;
   preview: boolean;
@@ -86,6 +88,7 @@ export function Controls({
           <button type="button" onClick={onReset}>{text.showAll}</button>
           <button type="button" onClick={close(onFull)}>{text.full}</button>
           <button type="button" onClick={close(onPicture)}>{text.save}</button>
+          {canMakeVideo() && <button type="button" onClick={close(onVideo)}>{text.saveVideo}</button>}
           <CopyLink text={text} view={view} />
           <ShareLink text={text} view={view} />
         </div>

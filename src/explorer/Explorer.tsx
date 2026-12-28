@@ -15,6 +15,7 @@ import { Controls } from "./Controls";
 import { JuliaPreview } from "./JuliaPreview";
 import { MapRenderer, type RenderStatus } from "./MapRenderer";
 import { PictureDialog } from "./PictureDialog";
+import { VideoDialog } from "./VideoDialog";
 import { TourPanel, type TourStop } from "./Tour";
 import styles from "./Explorer.module.css";
 
@@ -65,6 +66,7 @@ export function Explorer({ text, numbers }: { text: ExplorerText; numbers: strin
   const [tour, setTour] = useState(start.tour);
   const [toast, setToast] = useState("");
   const [picture, setPicture] = useState(false);
+  const [video, setVideo] = useState(false);
   const [full, setFull] = useState(false);
   const [quiet, setQuiet] = useState(false);
   const [preview, setPreview] = useState(false);
@@ -385,6 +387,10 @@ export function Explorer({ text, numbers }: { text: ExplorerText; numbers: strin
       <Controls text={text} numbers={numbers} view={view} drawing={status === "drawing"} onChange={move} onReset={() => move(resetPlace)}
         onSurprise={surprise}
         onPicture={() => setPicture(true)}
+        onVideo={() => {
+          cancelAnimationFrame(flight.current);
+          setVideo(true);
+        }}
         onFull={enterFull}
         onTour={(id) => goTo({ id, stop: 0 })}
         preview={preview}
@@ -394,6 +400,7 @@ export function Explorer({ text, numbers }: { text: ExplorerText; numbers: strin
         }}
         takeThumbnail={takeThumbnail} />
       {picture && <PictureDialog text={text} view={view} shown={size} onClose={() => setPicture(false)} />}
+      {video && <VideoDialog text={text} view={view} shown={size} onClose={() => setVideo(false)} />}
     </div>
   );
 }

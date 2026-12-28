@@ -67,6 +67,7 @@ People can mix colours of their own in the explorer. The id of such a set spells
 - **Tours:** the stops are in `src/config/tours.ts` and their words in `src/i18n/`. `/explorer/?tour=coast` starts one.
 - **Deep zoom:** past 1e10, `src/lib/deep.ts` draws the Mandelbrot set and Julia sets. It works out one orbit exactly (`src/lib/fixed.ts`) and follows each pixel's difference from it. A view's centre is therefore a `Fixed`, not a number.
 - **Save picture:** `src/explorer/paintPicture.ts` draws the view again at the chosen size, in workers.
+- **Save video:** `src/lib/zoomPath.ts` plans the zoom from the whole fractal to the view, `src/explorer/makeVideo.ts` draws a picture for each step and encodes the frames with WebCodecs, and `src/lib/mp4.ts` packs them. Browsers without WebCodecs do not show the button.
 - **My places:** kept in the browser's storage under `fractal-charts-places`, with small pictures.
 
 ## Adding a fractal
