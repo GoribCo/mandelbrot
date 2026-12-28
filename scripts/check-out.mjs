@@ -72,7 +72,10 @@ for (const [, url] of guide.matchAll(/\]\((https:[^)]+)\)/g))
 const manifest = JSON.parse(readFileSync("out/manifest.webmanifest", "utf8"));
 for (const path of [manifest.start_url, ...manifest.icons.map(({ src }) => src)])
   if (!resolves(path)) problems.push(`manifest.webmanifest: ${path} does not resolve`);
-if (!existsSync("out/sw.js")) problems.push("sw.js is missing");
+const offline = JSON.parse(readFileSync("out/sw.js", "utf8").match(/^const FILES = (\[.*\]);$/m)?.[1] ?? "[]");
+for (const path of offline) if (!resolves(`${base}/${path}`)) problems.push(`sw.js: ${path} does not resolve`);
+for (const page of pages) if (!offline.includes(page.replace("index.html", ""))) problems.push(`sw.js does not save ${page}`);
+if (!offline.some((path) => path.endsWith(".js"))) problems.push("sw.js saves no scripts");
 
 for (const file of files.filter((f) => f.endsWith(".js"))) {
   if (/ParseError|katex-display/.test(readFileSync(join("out", file), "utf8"))) problems.push(`${file}: contains KaTeX`);

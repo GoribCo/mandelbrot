@@ -64,6 +64,7 @@ img { display: block; max-width: 100%; height: auto; }
 }
 .site-header a { color: var(--ink); text-decoration: none; }
 .site-header a:hover { text-decoration: underline; }
+.site-header > div { display: flex; align-items: center; gap: 1.5rem; }
 .site-name { font-weight: 800; font-size: 1.375rem; padding: 0.4rem 0; }
 
 .site-footer {

@@ -37,7 +37,11 @@ Crawlers read `robots.txt` only at the root of a domain, so the one under `/mand
 
 Below 64rem (phones, and tablets held upright) the site works like an app: tabs along the bottom, a sheet with the nine fractals, and an explorer that fills the screen. On a phone held sideways the tabs move to the left edge. From 64rem up there is a normal header, and the explorer's controls sit beside the chart. From 112rem the content is centred and everything is slightly larger.
 
-It can be installed from the browser menu. `src/app/manifest.ts` describes the app, and `public/sw.js` keeps visited pages for reading offline.
+## Installing and offline use
+
+An "Install app" button appears in the header where the browser allows it, and explains the Share menu on iPhones and iPads. `src/app/manifest.ts` describes the app.
+
+The first visit saves every page and the explorer, so they work offline. Pictures are saved once seen. `public/sw.js` does this, and `scripts/write-offline-list.mjs` gives it the list of files after each build. A new version takes over when all of the site's tabs are closed; online, pages are always the newest.
 
 ## Adding a fractal
 

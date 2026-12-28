@@ -3,6 +3,7 @@ import { Alegreya_Sans } from "next/font/google";
 import Image from "next/image";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
+import { InstallButton } from "@/components/InstallButton";
 import { OfflineSupport } from "@/components/OfflineSupport";
 import { TabBar, TopNav } from "@/components/SiteNav";
 import { FRACTALS } from "@/config/fractals";
@@ -39,7 +40,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a className="skip" href="#main">Skip to content</a>
         <header className="site-header">
           <Link href="/" className="site-name">{SITE_NAME}</Link>
-          <TopNav />
+          <div>
+            <TopNav />
+            <InstallButton />
+          </div>
         </header>
         <main id="main">{children}</main>
         <TabBar>
