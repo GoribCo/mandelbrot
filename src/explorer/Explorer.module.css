@@ -109,7 +109,7 @@
 
 /* Over the chart. */
 .toast { position: absolute; left: 0.75rem; top: 0.75rem; margin: 0; pointer-events: none; }
-.toast b, .preview, .leave { background: var(--paper); color: var(--ink); border-radius: 2px; }
+.toast b, .preview, .leave, .flow { background: var(--paper); color: var(--ink); border-radius: 2px; }
 .toast b { display: block; padding: 0.3rem 0.7rem; font-style: italic; }
 .probe { position: absolute; width: 0.9rem; height: 0.9rem; margin: -0.45rem; border: 2px solid var(--fill); border-radius: 50%; background: #fff; pointer-events: none; }
 .preview { position: absolute; right: 0.75rem; top: 0.75rem; width: min(17rem, 42%); margin: 0; padding: 0.4rem; display: grid; gap: 0.3rem; }
@@ -123,11 +123,13 @@
 .pathOnChart .loopLine, .pathPlot .loopLine { stroke: #14313d; stroke-width: 2.5px; }
 .pathOnChart .loopDots, .pathPlot .loopDots { stroke: #14313d; stroke-width: 11px; }
 .pathOnChart .pathStart, .pathPlot .pathStart { fill: #fff; stroke: #a3195f; stroke-width: 2.5px; }
+.pathOnChart .pathHeard, .pathPlot .pathHeard { fill: #fff; stroke: #14313d; stroke-width: 4px; }
 .explorer [data-long="true"] .pathEdge { stroke: none; }
 .explorer [data-long="true"] .pathLine { stroke-width: 1px; stroke-opacity: 0.45; }
 .explorer [data-long="true"] .pathDots { stroke-width: 5px; }
 .pathPanel { pointer-events: none; width: auto; max-width: min(17rem, 60%); }
 .pathPanel figcaption { display: grid; }
+.pathPanel button { pointer-events: auto; }
 .pathPlot { width: 100%; background: #dff0f1; overflow: hidden; }
 .pathPlot .pathAxes { stroke: #14313d; stroke-opacity: 0.35; stroke-width: 1px; }
 /* A held point goes its way once more, so that the order of the steps can be seen. */
@@ -135,7 +137,7 @@
   .pathLine[data-playing="true"] { stroke-dasharray: 1; animation: follow 4s ease-out; }
 }
 @keyframes follow { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-.preview button, .tour button, .leave, .actions > *, .frameTools > * {
+.preview button, .tour button, .leave, .flow, .actions > *, .frameTools > * {
   font: 500 1rem/1.2 var(--font-sans);
   min-height: 2.6rem;
   padding: 0.35rem 0.8rem;
@@ -146,7 +148,7 @@
   cursor: pointer;
   touch-action: manipulation;
 }
-.preview button:hover, .tour button:hover:not(:disabled), .leave:hover, .actions > *:hover:not(:disabled), .frameTools > *:hover { background: var(--land); }
+.preview button:hover, .tour button:hover:not(:disabled), .leave:hover, .flow:hover, .actions > *:hover:not(:disabled), .frameTools > *:hover { background: var(--land); }
 .tour { padding: 0.8rem 0.5rem 0.4rem 1.9rem; display: grid; gap: 0.6rem; align-content: start; }
 .tour > p { max-width: 44rem; }
 /* Long words in large text scroll, so that the chart keeps most of the room. */
@@ -166,7 +168,9 @@
 .explorer[data-full="true"] .chart > :last-child { position: absolute; inset: 0; }
 .explorer[data-full="true"] .toast { top: calc(4rem + env(safe-area-inset-top)); }
 .explorer[data-full="true"] .tour { padding: 0.8rem 1.25rem calc(1rem + env(safe-area-inset-bottom)); }
-.explorer[data-quiet="true"] .leave:not(:focus-visible) { opacity: 0; }
+.flow { position: absolute; left: 0.75rem; bottom: 0.75rem; transition: opacity 0.3s; }
+.explorer[data-full="true"] .flow { bottom: calc(0.75rem + env(safe-area-inset-bottom)); }
+.explorer[data-quiet="true"] :is(.leave, .flow):not(:focus-visible) { opacity: 0; }
 .explorer[data-quiet="true"] .canvas { cursor: none; }
 
 .dialog { width: min(34rem, 100vw - 1.5rem); max-height: calc(100dvh - 1.5rem); padding: 0; border: 1px solid var(--ink); border-radius: 3px; background: var(--paper); color: var(--ink); overscroll-behavior: contain; }

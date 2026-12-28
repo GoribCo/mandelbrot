@@ -1,0 +1,74 @@
+.intro { padding: 1.25rem var(--gutter) 1.25rem; }
+.intro h1 { font-size: clamp(2rem, 4vw, 3rem); }
+.intro p { margin-top: 0.5rem; max-width: 44rem; }
+.about { padding: 4rem var(--gutter) 0; display: grid; grid-template-columns: minmax(12rem, 1fr) 3fr; gap: 1rem 3rem; }
+.about > div { display: grid; gap: 1rem; max-width: 40rem; }
+.waiting { min-height: 80dvh; padding: 0 var(--gutter); }
+
+.workshop { padding: 0 var(--gutter); display: grid; grid-template-columns: minmax(0, 1fr) 21rem; gap: 2.5rem; align-items: start; justify-content: center; }
+.stage { position: sticky; top: 1rem; display: grid; gap: 0.75rem; justify-self: center; width: min(100%, max(20rem, 100dvh - 16.5rem)); }
+.stage canvas { display: block; width: 100%; aspect-ratio: 1; border: 1px solid var(--line); }
+.settings { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+.buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.buttons > *, .presets button, .choice select {
+  font: 500 1.0625rem/1.25 var(--font-sans);
+  min-height: 2.75rem;
+  padding: 0.35rem 0.9rem;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--ink);
+  border-radius: 3px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.buttons > *:hover:not(:disabled), .presets button:hover { background: var(--land); }
+.buttons button:disabled { opacity: 0.45; cursor: default; }
+.buttons .main, .buttons .main:hover { background: var(--fill); border-color: var(--fill); color: #fff; font-weight: 700; }
+.presets { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.presets b { flex: 0 0 100%; }
+.presets button { padding-inline: 0.7rem; }
+.slider, .choice { display: grid; gap: 0.3rem; }
+.slider span { display: flex; justify-content: space-between; gap: 1rem; font-weight: 700; }
+.slider output { font-weight: 400; font-variant-numeric: tabular-nums lining-nums; }
+.slider input { width: 100%; height: 1.75rem; margin: 0; accent-color: var(--magenta); }
+.choice span, .editor b, .dresses legend { font-weight: 700; }
+.choice select { width: 100%; }
+.check { display: flex; align-items: center; gap: 0.6rem; min-height: 2.4rem; cursor: pointer; }
+.check input { width: 1.05rem; height: 1.05rem; margin: 0; accent-color: var(--magenta); }
+.dresses { display: flex; flex-wrap: wrap; gap: 0.5rem; border: 0; margin: 0; padding: 0; }
+.dresses legend { padding: 0 0 0.4rem; }
+.dresses label { position: relative; cursor: pointer; }
+.dresses i { display: block; width: 2.75rem; height: 2.75rem; border: 1px solid var(--ink); }
+.dresses input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.dresses input:checked + i { outline: 3px solid var(--magenta); outline-offset: 2px; }
+.dresses input:focus-visible + i { outline: 3px dashed var(--magenta); outline-offset: 2px; }
+
+.editor { display: grid; gap: 0.5rem; }
+.editor svg { display: block; width: 100%; max-width: 21rem; background: var(--surface); border: 1px solid var(--ink); touch-action: none; cursor: crosshair; user-select: none; -webkit-user-select: none; }
+.editor p { font-size: 0.9375rem; line-height: 1.35; color: var(--ink-soft); }
+.straight { stroke: var(--line); stroke-width: 0.8; stroke-dasharray: 2 2; }
+.drawn, .stroke { fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+.stroke { stroke: var(--magenta); }
+.end { fill: var(--ink); }
+.corner { fill: var(--surface); stroke: var(--magenta); stroke-width: 1.6; cursor: grab; }
+.corner[data-chosen="true"] { fill: var(--magenta); }
+.corner:focus { outline: none; }
+.corner:focus-visible { stroke-width: 3; stroke: var(--ink); }
+
+@media (width < 64rem) {
+  /* The picture stays in view while the settings below it change. */
+  .workshop { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  .stage { z-index: 1; top: var(--header); width: 100%; padding-block: 0.5rem; background: var(--paper); border-bottom: 1px solid var(--shoal); }
+  .stage canvas { width: min(100%, 31dvh); justify-self: center; }
+  .editor svg { max-width: min(100%, 34dvh); justify-self: center; }
+  .stage .buttons { justify-content: center; }
+  .settings { max-width: 34rem; width: 100%; justify-self: center; }
+  .about { grid-template-columns: minmax(0, 1fr); padding-top: 3rem; }
+}
+/* A phone on its side has no height to spare, so the picture goes beside the settings again. */
+@media (width < 64rem) and (height < 30rem) and (orientation: landscape) {
+  .workshop { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .stage { top: 0; border: 0; }
+  .stage canvas { width: min(100%, 100dvh - 5rem); }
+  .editor svg { max-width: min(100%, 85dvh); }
+}

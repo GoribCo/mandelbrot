@@ -11,7 +11,7 @@ import { TOUR_IDS } from "@/config/tours";
 import { UI, explorerText, fractalsIn } from "@/i18n";
 import { languageInfo, localPath, type Lang } from "@/i18n/languages";
 import { pageMetadata } from "@/lib/metadata";
-import { breadcrumbSchema, explorerSchema } from "@/lib/schema";
+import { appSchema, breadcrumbSchema } from "@/lib/schema";
 import { explorerHref } from "@/lib/view";
 
 export function explorerMetadata(lang: Lang): Metadata {
@@ -29,7 +29,7 @@ export function ExplorerView({ lang }: { lang: Lang }) {
   );
   return (
     <>
-      <JsonLd data={explorerSchema(lang, explorer.appName, explorer.description)} />
+      <JsonLd data={appSchema({ lang, name: explorer.appName, description: explorer.description, path: "/explorer/", image: "explorer.png" })} />
       <JsonLd data={breadcrumbSchema(lang, nav.home, [[nav.explorer, "/explorer/"]])} />
       {/* The view comes from the address bar and saved preferences, so it can only be read in the browser. */}
       <Suspense fallback={waiting}>

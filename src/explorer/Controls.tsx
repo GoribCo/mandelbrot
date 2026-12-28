@@ -6,13 +6,13 @@ import { toNumber } from "@/lib/fixed";
 import type { FractalKind, FractalParams } from "@/lib/formulas";
 import type { TourId } from "@/config/tours";
 import { hasPath } from "@/lib/pointPath";
-import { PALETTES, isOwnPalette, ownPaletteId } from "@/lib/palettes";
+import { PALETTES, isOwnPalette, ownPaletteId, stillPaletteId } from "@/lib/palettes";
 import { readPreference } from "@/lib/preferences";
 import {
   DEEP_FROM, DEEP_MAX_ZOOM, MIN_ZOOM,
   homeView, infoFor, iterationRange, iterationsFor, maxZoomFor, serialiseView, zoomAt, type ViewState,
 } from "@/lib/view";
-import type { Probing } from "./Explorer";
+import type { ColourFlow, Probing } from "./Explorer";
 import { formatCentre, formatZoom } from "./format";
 import { canMakeVideo } from "./makeVideo";
 import { OwnColours, startingColours } from "./OwnColours";
@@ -23,7 +23,7 @@ import styles from "./Explorer.module.css";
 type Change = (next: ViewState | ((current: ViewState) => ViewState)) => void;
 
 export function Controls({
-  text, numbers, view, drawing, onChange, onReset, onSurprise, onPicture, onVideo, onEmbed, onFull, onTour, probing, onProbing, takeThumbnail,
+  text, numbers, view, drawing, onChange, onReset, onSurprise, onPicture, onVideo, onEmbed, onFull, onTour, flow, onFlow, probing, onProbing, takeThumbnail,
 }: {
   text: ExplorerText;
   /** The locale to write numbers in. */
@@ -38,6 +38,8 @@ export function Controls({
   onEmbed: () => void;
   onFull: () => void;
   onTour: (id: TourId) => void;
+  flow: ColourFlow;
+  onFlow: (next: ColourFlow) => void;
   probing: Probing | null;
   onProbing: (next: Probing | null) => void;
   takeThumbnail: () => string;
@@ -50,7 +52,8 @@ export function Controls({
     setOpen(false);
     action();
   };
-  const own = isOwnPalette(view.paletteId);
+  const paletteId = stillPaletteId(view.paletteId);
+  const own = isOwnPalette(paletteId);
   const setParams = (params: Partial<FractalParams>) =>
     onChange((current) => ({ ...current, params: { ...current.params, ...params } }));
 
@@ -131,7 +134,7 @@ export function Controls({
           <legend>{text.colours}</legend>
           {PALETTES.map(({ id, stops, inside }) => (
             <label key={id}>
-              <input type="radio" name="palette" value={id} checked={view.paletteId === id}
+              <input type="radio" name="palette" value={id} checked={paletteId === id}
                 onChange={() => onChange((current) => ({ ...current, paletteId: id }))} />
               <span
                 className={styles.swatch}
@@ -144,13 +147,13 @@ export function Controls({
             <input type="radio" name="palette" checked={own}
               onChange={() => {
                 const saved = readPreference("own");
-                const paletteId = isOwnPalette(saved) ? saved : ownPaletteId(...startingColours(view.paletteId));
-                onChange((current) => ({ ...current, paletteId }));
+                const next = isOwnPalette(saved) ? saved : ownPaletteId(...startingColours(paletteId));
+                onChange((current) => ({ ...current, paletteId: next }));
               }} />
             <span className={`${styles.swatch} ${styles.mixed}`} />
             <span>{text.palettes.own}</span>
           </label>
-          {own && <OwnColours text={text} paletteId={view.paletteId} onChange={(paletteId) => onChange((current) => ({ ...current, paletteId }))} />}
+          {own && <OwnColours text={text} paletteId={paletteId} onChange={(next) => onChange((current) => ({ ...current, paletteId: next }))} />}
         </fieldset>
         <label className={styles.check}>
           <input type="checkbox" checked={view.relief}
@@ -160,6 +163,13 @@ export function Controls({
             }} />
           <b>{text.relief}</b>
         </label>
+        <div className={styles.iterations}>
+          <label className={styles.check}>
+            <input type="checkbox" checked={flow !== "off"} onChange={(event) => onFlow(event.target.checked ? "moving" : "off")} />
+            <b>{text.flow}</b>
+          </label>
+          {flow !== "off" && <p className={styles.note}>{text.flowNote}</p>}
+        </div>
 
         <details className={styles.more}>
           <summary>{text.tours}</summary>
@@ -189,6 +199,7 @@ export function Controls({
                   <b>{text.path}</b>
                 </label>
                 <p className={styles.note}>{view.zoom < DEEP_FROM ? text.pathNote : text.pathDeep}</p>
+                {probing === "path" && view.zoom < DEEP_FROM && <p className={styles.note}>{text.soundNote}</p>}
               </>
             )}
             {view.kind === "mandelbrot" && (

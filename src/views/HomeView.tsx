@@ -8,14 +8,21 @@ import { Questions } from "@/components/Questions";
 import { Legend, SpotLink } from "@/components/Recoloured";
 import { SiteFooter } from "@/components/SiteFooter";
 import { PLACES, placePath } from "@/config/places";
-import { absoluteUrl } from "@/config/site";
+import { PLANT_PATH, SNOWFLAKE_PATH, absoluteUrl } from "@/config/site";
 import { UI, fill, fractalsIn } from "@/i18n";
 import { languageInfo, localPath, type Lang } from "@/i18n/languages";
 import { IMAGES } from "@/images";
+import { plantSvg, snowflakeSvg } from "@/lib/designSvg";
 import { pageMetadata } from "@/lib/metadata";
 import { DEFAULT_PALETTE } from "@/lib/palettes";
+import { PLANTS } from "@/lib/plant";
+import { LINES } from "@/lib/snowflake";
 import { explorerHref } from "@/lib/view";
 import styles from "./home.module.css";
+
+/** Small enough to be part of the page. */
+const SNOWFLAKE = snowflakeSvg({ base: "hexagon", line: LINES.koch, inwards: false, steps: 3, colours: "night" }, 480, 300);
+const PLANT = plantSvg({ ...PLANTS.tree, steps: 7, colours: "chart" }, 480, 300);
 
 export function homeMetadata(lang: Lang): Metadata {
   const { title, description, imageAlt } = UI[lang].home;
@@ -23,7 +30,7 @@ export function homeMetadata(lang: Lang): Metadata {
 }
 
 export function HomeView({ lang }: { lang: Lang }) {
-  const { home, fractal: words, questions, controls } = UI[lang];
+  const { home, fractal: words, questions, controls, makers } = UI[lang];
   const fractals = fractalsIn(lang);
   /** One place from each fractal, drawn in colours of its own unless others are chosen. */
   const sights = fractals.flatMap((fractal) => {
@@ -105,6 +112,22 @@ export function HomeView({ lang }: { lang: Lang }) {
           ))}
         </ul>
         <p className={styles.all}><Link href={localPath(lang, "/gallery/")}>{fill(home.gallery, { count: String(PLACES.length) })}</Link></p>
+      </section>
+      <section className={styles.make} aria-labelledby="make">
+        <h2 id="make">{makers.home.title}</h2>
+        <p>{makers.home.note}</p>
+        <ul>
+          {[
+            { path: SNOWFLAKE_PATH, text: makers.snowflake, svg: SNOWFLAKE },
+            { path: PLANT_PATH, text: makers.plant, svg: PLANT },
+          ].map(({ path, text, svg }) => (
+            <li key={path}>
+              <div aria-hidden="true" dangerouslySetInnerHTML={{ __html: svg }} />
+              <h3><Link href={localPath(lang, path)}>{text.heading}</Link></h3>
+              <p>{text.intro}</p>
+            </li>
+          ))}
+        </ul>
       </section>
       <section className={styles.uses}>
         <div>

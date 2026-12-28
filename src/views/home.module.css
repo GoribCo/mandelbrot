@@ -44,6 +44,14 @@
   .intro { left: calc(var(--gutter) + 3.25rem); top: 3rem; gap: 0.8rem; font-size: 1.0625rem; }
   .intro h1 { font-size: 2.35rem; }
 }
+.make { padding: 5.5rem var(--gutter) 0; }
+.make > p { margin-top: 0.5rem; }
+.make ul { list-style: none; margin: 1.75rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr)); gap: 2.5rem 2rem; }
+.make li { position: relative; }
+.make svg { display: block; width: 100%; height: auto; filter: brightness(var(--chart-light)); }
+.make h3 { margin: 0.9rem 0 0.25rem; }
+.make h3 a::after { content: ""; position: absolute; inset: 0; }
+.make li p { max-width: 34rem; }
 .uses { padding: 5rem var(--gutter) 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr)); gap: 2.5rem 3rem; }
 .uses p { margin-top: 0.6rem; max-width: 34rem; }
 .sights { padding: 5.5rem var(--gutter) 0; }

@@ -3,7 +3,7 @@ import { PLACES, placePath } from "@/config/places";
 import { FRACTAL_QUESTIONS, SITE_QUESTIONS, type Question } from "@/config/questions";
 import { SHEETS, sheetPath } from "@/config/sheets";
 import { SHEET_TEXTS } from "@/i18n/sheets";
-import { MAKER, SITE_DESCRIPTION, SITE_NAME, absoluteUrl } from "@/config/site";
+import { MAKER, SITE_DESCRIPTION, SITE_NAME, PLANT_PATH, SNOWFLAKE_PATH, absoluteUrl } from "@/config/site";
 import { LANGUAGES, localPath } from "@/i18n/languages";
 
 export const dynamic = "force-static";
@@ -28,6 +28,8 @@ export function GET() {
     `- [Gallery](${absoluteUrl("/gallery/")}): ${PLACES.length} places worth seeing, each with a page of its own.`,
     `- [Explorer](${absoluteUrl("/explorer/")}): pan, zoom and recolour any of the fractals. The address keeps the view, so a link opens the same spot.`,
     `- [How it works](${absoluteUrl("/how-it-works/")}): orbits, escape, smooth colouring, Newton's method and the limits of zooming.`,
+    `- [Draw your own snowflake](${absoluteUrl(SNOWFLAKE_PATH)}): draw a line and watch it grow into a fractal like the Koch snowflake.`,
+    `- [Grow a fractal plant](${absoluteUrl(PLANT_PATH)}): make trees and ferns from one repeated rule.`,
     "",
     "## Classroom",
     "",

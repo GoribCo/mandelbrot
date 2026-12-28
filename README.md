@@ -44,6 +44,14 @@ After each build, `scripts/make-share-pictures.mts` makes the 1200 × 630 pictur
 
 `/classroom/` lists worksheets to print. `src/config/sheets.ts` holds what does not depend on the language, such as the tables with their answers, and `src/i18n/*-sheets.ts` the words. Each sheet must fit on one page for pupils and one for the answers, on both A4 and US Letter, so print it after a change. The code on a sheet leads to the live site.
 
+## Making a snowflake or a plant
+
+`/draw-a-snowflake/` and `/grow-a-plant/` draw on a canvas in the browser (`src/makers`). The shapes come from plain modules, `src/lib/snowflake.ts` and `src/lib/plant.ts`, which the build also uses for the pictures on the home page and for shared links. The address holds every setting, so keep old addresses working.
+
+## Moving colours and sound
+
+In the explorer, "Moving colours" shifts the colour cycle of a finished chart without working it out again (`prepareFlow` and `paintFlow` in `src/lib/palettes.ts`). Held colours get an id such as `ember.250`, a quarter of a cycle on, so links and saved pictures keep them. "Hear it" plays the path of a point: `src/lib/pointSound.ts` turns the steps into notes.
+
 ## Charts on other websites
 
 "Embed" in the explorer gives the HTML for an `<iframe>`. It shows `/embed/<language>/`, a page with only the chart, which takes the same address settings as the explorer. Websites that use it depend on that address and those settings, so keep them working.

@@ -1,4 +1,4 @@
-import { colourise, findPalette } from "@/lib/palettes";
+import { colourise, findPalette, paintFlow, prepareFlow, type Palette } from "@/lib/palettes";
 import { toNumber } from "@/lib/fixed";
 import { iterationsFor, pixelSizeFor, placeFor, type ViewState } from "@/lib/view";
 import type { WorkerJob, WorkerResult } from "./fractal.worker";
@@ -20,6 +20,20 @@ interface Job {
 const BAND_ROWS = 16;
 /** While the view keeps moving, a picture gets this long before a newer one replaces it. */
 const RESTART_MS = 120;
+/** Moving colours take this long to go round once: slow enough to never flicker. */
+const COLOUR_CYCLE_MS = 24_000;
+const FRAME_MS = 30;
+
+/** A finished picture taken apart for moving its colours. */
+interface Moving {
+  job: Job;
+  paletteId: string;
+  relief: boolean;
+  places: Uint16Array;
+  veil: HTMLCanvasElement | null;
+  image: ImageData;
+  pixels: Uint32Array;
+}
 
 /**
  * Draws a view on a canvas with a pool of workers. When the view moves, the old
@@ -34,6 +48,10 @@ export class MapRenderer {
   private job: Job | null = null;
   private lastId = 0;
   private timer: ReturnType<typeof setTimeout> | undefined;
+  /** How far the colours have moved since they were set off, in cycles. */
+  private moved = 0;
+  private frame = 0;
+  private moving: Moving | null = null;
 
   constructor(
     private readonly canvas: HTMLCanvasElement,
@@ -55,8 +73,65 @@ export class MapRenderer {
 
   dispose(): void {
     clearTimeout(this.timer);
+    cancelAnimationFrame(this.frame);
     for (const worker of this.workers) worker.terminate();
     this.job = null;
+  }
+
+  /** Lets the colours flow towards the coast. They wait while a new picture is drawn. */
+  moveColours(): void {
+    cancelAnimationFrame(this.frame);
+    let last = performance.now();
+    const step = (now: number) => {
+      this.frame = requestAnimationFrame(step);
+      const passed = now - last;
+      if (passed < FRAME_MS) return;
+      last = now;
+      const { job } = this;
+      if (!job || job.unfinished > 0 || job.view !== this.view) return;
+      this.moved += Math.min(100, passed) / COLOUR_CYCLE_MS;
+      this.paintMoved(job);
+    };
+    this.frame = requestAnimationFrame(step);
+  }
+
+  /** Stops them, and tells how far they are from where the colours of the view belong. */
+  holdColours(): number {
+    cancelAnimationFrame(this.frame);
+    const shift = this.palette().shift ?? 0;
+    this.moved = 0;
+    this.moving = null;
+    return shift;
+  }
+
+  /** The colours of the view, moved by as much as they have flowed. */
+  private palette(job?: Job): Palette {
+    const palette = findPalette((this.view ?? job?.view)?.paletteId ?? null);
+    const shift = (palette.shift ?? 0) + this.moved;
+    return { ...palette, shift: shift - Math.floor(shift) };
+  }
+
+  private paintMoved(job: Job): void {
+    const { paletteId, relief } = job.view;
+    const isNewton = job.view.kind === "newton";
+    const palette = this.palette();
+    if (this.moving?.job !== job || this.moving.paletteId !== paletteId || this.moving.relief !== relief) {
+      const { width, height } = this.canvas;
+      const { places, veil } = prepareFlow(job.values, job.roots, width, palette, isNewton, relief);
+      const image = new ImageData(width, height);
+      let cover: HTMLCanvasElement | null = null;
+      if (veil) {
+        cover = document.createElement("canvas");
+        cover.width = width;
+        cover.height = height;
+        cover.getContext("2d")?.putImageData(new ImageData(veil, width, height), 0, 0);
+      }
+      this.moving = { job, paletteId, relief, places, veil: cover, image, pixels: new Uint32Array(image.data.buffer) };
+    }
+    const { places, veil, image, pixels } = this.moving;
+    paintFlow(places, palette, isNewton, palette.shift ?? 0, pixels);
+    this.context.putImageData(image, 0, 0);
+    if (veil) this.context.drawImage(veil, 0, 0);
   }
 
   resize(width: number, height: number): void {
@@ -215,8 +290,8 @@ export class MapRenderer {
   private colour(job: Job, values: Float32Array, roots: Uint8Array): ImageData {
     const { width } = this.canvas;
     const image = new ImageData(width, values.length / width);
-    const { paletteId, relief } = this.view ?? job.view;
-    colourise(values, roots, width, findPalette(paletteId), job.view.kind === "newton", image.data, relief);
+    const { relief } = this.view ?? job.view;
+    colourise(values, roots, width, this.palette(job), job.view.kind === "newton", image.data, relief);
     return image;
   }
 

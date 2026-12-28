@@ -87,15 +87,16 @@ export function worksheetSchema(sheet: {
   };
 }
 
-export function explorerSchema(lang: Lang, name: string, description: string) {
-  const url = absoluteUrl(localPath(lang, "/explorer/"));
+/** A page that does something, such as the explorer. */
+export function appSchema({ lang, name, description, path, image }: { lang: Lang; name: string; description: string; path: string; image: string }) {
+  const url = absoluteUrl(localPath(lang, path));
   return {
     "@type": "WebApplication",
     "@id": `${url}#app`,
     name,
     url,
     description,
-    image: absoluteUrl("/og/explorer.png"),
+    image: absoluteUrl(`/og/${image}`),
     applicationCategory: "EducationalApplication",
     operatingSystem: "Any",
     inLanguage: lang,

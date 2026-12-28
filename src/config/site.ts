@@ -12,6 +12,10 @@ export const MAKER = {
   copyright: "© 2026 GoribCo",
 };
 
+/** The pages for making a fractal. */
+export const SNOWFLAKE_PATH = "/draw-a-snowflake/";
+export const PLANT_PATH = "/grow-a-plant/";
+
 export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 /** Full address of a page or public file, including the base path. */

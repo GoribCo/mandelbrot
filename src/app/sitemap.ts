@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { FRACTALS } from "@/config/fractals";
 import { PLACES, placePath } from "@/config/places";
 import { SHEETS, sheetPath } from "@/config/sheets";
-import { absoluteUrl } from "@/config/site";
+import { PLANT_PATH, SNOWFLAKE_PATH, absoluteUrl } from "@/config/site";
 import { LANGUAGES, localPath } from "@/i18n/languages";
 import { IMAGES } from "@/images";
 import { pageLanguages } from "@/lib/metadata";
@@ -18,6 +18,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/gallery/" },
     { path: "/explorer/" },
     { path: "/how-it-works/" },
+    { path: SNOWFLAKE_PATH },
+    { path: PLANT_PATH },
     { path: "/classroom/" },
     ...SHEETS.map(({ id }) => ({ path: sheetPath(id) })),
     ...FRACTALS.map(({ slug, places }) => ({

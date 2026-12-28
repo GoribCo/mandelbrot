@@ -15,6 +15,8 @@ export interface Palette {
   glow?: boolean;
   /** One colour for each Newton root. */
   roots: readonly string[];
+  /** How far the colours have moved towards the coast, in cycles from 0 to 1. */
+  shift?: number;
 }
 
 export const PALETTES: readonly Palette[] = [
@@ -84,7 +86,26 @@ export function ownPaletteId(stops: readonly string[], inside: string): string {
   return ["my", ...stops, inside].map((part) => part.replace("#", "").toLowerCase()).join("-");
 }
 
+/** Colours held in the middle of moving have the distance in their id, in thousandths of a cycle: ember.250 */
+const MOVED_ID = /^(.+)\.(\d{1,3})$/;
+
+/** The id without any distance moved. */
+export function stillPaletteId(id: string): string {
+  return id.match(MOVED_ID)?.[1] ?? id;
+}
+
+export function movedPaletteId(id: string, shift: number): string {
+  const thousandths = Math.round((shift - Math.floor(shift)) * 1000) % 1000;
+  return thousandths ? `${stillPaletteId(id)}.${thousandths}` : stillPaletteId(id);
+}
+
 export function findPalette(id: string | null): Palette {
+  const moved = id?.match(MOVED_ID);
+  if (moved) {
+    const still = findPalette(moved[1]);
+    const shift = Number(moved[2]) / 1000;
+    return still.id === moved[1] && shift ? { ...still, id: movedPaletteId(still.id, shift), shift } : still;
+  }
   if (id && isOwnPalette(id)) {
     const colours = id.split("-").slice(1).map((hex) => `#${hex}`);
     const stops = colours.slice(0, -1);
@@ -101,10 +122,12 @@ function hexToRgb(hex: string): Rgb {
 const TABLE_SIZE = 1024;
 const tables = new Map<string, Uint8Array>();
 
-function colourTable(palette: Palette): Uint8Array {
-  const cached = tables.get(palette.id);
+/** A cycle that goes evenly from colour to colour and back to the first. */
+function colourTable(colours: readonly string[]): Uint8Array {
+  const key = colours.join();
+  const cached = tables.get(key);
   if (cached) return cached;
-  const stops = palette.stops.map(hexToRgb);
+  const stops = colours.map(hexToRgb);
   const table = new Uint8Array(TABLE_SIZE * 3);
   for (let i = 0; i < TABLE_SIZE; i++) {
     const position = (i / TABLE_SIZE) * stops.length;
@@ -117,7 +140,7 @@ function colourTable(palette: Palette): Uint8Array {
   }
   // Choosing a colour by dragging passes through hundreds of them.
   if (tables.size > 50) tables.clear();
-  tables.set(palette.id, table);
+  tables.set(key, table);
   return table;
 }
 
@@ -132,6 +155,9 @@ function cyclesAt(value: number, glow: boolean): number {
   const near = Math.max(0, 0.15 * Math.log2(Math.max(1, Math.min(100, value))) - 0.17);
   return near + Math.max(0, Math.sqrt(value) - 10) * CYCLES;
 }
+
+/** Where in a table a number of cycles falls. */
+const tableIndex = (cycles: number) => Math.floor((cycles - Math.floor(cycles)) * TABLE_SIZE);
 
 /** Steepness of every slope in relief. Only the direction of a slope counts, so that all zooms look alike. */
 const TILT = 0.55;
@@ -163,9 +189,15 @@ export function colourise(
   relief = false,
   reach = 1,
 ): void {
-  const table = colourTable(palette);
+  const table = colourTable(palette.stops);
   const inside = hexToRgb(palette.inside);
-  const rootColours = palette.roots.map(hexToRgb);
+  const shift = palette.shift ?? 0;
+  const rootColours = palette.roots.map((colour, root): Rgb => {
+    if (!shift) return hexToRgb(colour);
+    const at = tableIndex(root / palette.roots.length - shift) * 3;
+    const cycle = colourTable(palette.roots);
+    return [cycle[at], cycle[at + 1], cycle[at + 2]];
+  });
   const glow = palette.glow ?? false;
   const contour = palette.contour ? hexToRgb(palette.contour) : null;
   /** Finer than the lines, for crisp slopes, but not by so much that the values' rounding shows. */
@@ -187,8 +219,7 @@ export function colourise(
         g = base[1] * light;
         b = base[2] * light;
       } else {
-        const t = cyclesAt(value, glow);
-        const index = Math.floor((t - Math.floor(t)) * TABLE_SIZE) * 3;
+        const index = tableIndex(cyclesAt(value, glow) - shift) * 3;
         r = table[index];
         g = table[index + 1];
         b = table[index + 2];
@@ -236,4 +267,60 @@ export function colourise(
     out[o + 2] = b;
     out[o + 3] = 255;
   }
+}
+
+/**
+ * A picture taken apart, so that its colours can move without working out every pixel anew.
+ * What does not move, such as contour lines and the light of the relief, lies over it as a veil.
+ */
+export interface Flow {
+  /** Each pixel's place in the colour cycle. */
+  places: Uint16Array;
+  /** RGBA, or null if the picture has none. */
+  veil: Uint8ClampedArray<ArrayBuffer> | null;
+}
+
+/** The place in the cycle that stands for land. */
+const LAND = TABLE_SIZE;
+
+export function prepareFlow(values: Float32Array, roots: Uint8Array, width: number, palette: Palette, isNewton: boolean, relief: boolean): Flow {
+  const glow = palette.glow ?? false;
+  const places = new Uint16Array(values.length);
+  for (let i = 0; i < values.length; i++) {
+    places[i] = values[i] === INSIDE ? LAND
+      : tableIndex(isNewton ? (roots[i] % palette.roots.length) / palette.roots.length : cyclesAt(values[i], glow));
+  }
+  if (!palette.contour && !relief && !isNewton) return { places, veil: null };
+  // Everything but the moving colours turns a colour c into k·c + v. Black gives v, and white gives k.
+  const plain = (colour: string) => {
+    const out = new Uint8ClampedArray(values.length * 4);
+    colourise(values, roots, width, { ...palette, stops: [colour], inside: colour, roots: [colour], shift: 0 }, isNewton, out, relief);
+    return out;
+  };
+  const veil = plain("#000000");
+  const white = plain("#ffffff");
+  for (let i = 0; i < veil.length; i += 4) {
+    const cover = 255 - (white[i] - veil[i]);
+    const scale = cover > 0 ? 255 / cover : 0;
+    veil[i] *= scale;
+    veil[i + 1] *= scale;
+    veil[i + 2] *= scale;
+    veil[i + 3] = cover;
+  }
+  return { places, veil };
+}
+
+/** Fills `out`, one number for each pixel, with the colours moved by `shift` cycles. The veil goes over it. */
+export function paintFlow(places: Uint16Array, palette: Palette, isNewton: boolean, shift: number, out: Uint32Array): void {
+  const table = colourTable(isNewton ? palette.roots : palette.stops);
+  const start = tableIndex(-shift);
+  const colours = new Uint32Array(TABLE_SIZE + 1);
+  // Red comes first in memory, which is the lowest byte on every device browsers run on.
+  const pack = (r: number, g: number, b: number) => ((255 << 24) | (b << 16) | (g << 8) | r) >>> 0;
+  for (let i = 0; i < TABLE_SIZE; i++) {
+    const at = ((i + start) % TABLE_SIZE) * 3;
+    colours[i] = pack(table[at], table[at + 1], table[at + 2]);
+  }
+  colours[LAND] = pack(...hexToRgb(palette.inside));
+  for (let i = 0; i < places.length; i++) out[i] = colours[places[i]];
 }

@@ -12,7 +12,7 @@ import { DEEP_FROM, homeView, infoFor, iterationsFor, parseView, pixelSizeFor, s
 import type { ExplorerText } from "@/i18n";
 import type { Lang } from "@/i18n/languages";
 import { onPreferenceChange, readPreference } from "@/lib/preferences";
-import { DEFAULT_PALETTE } from "@/lib/palettes";
+import { DEFAULT_PALETTE, movedPaletteId, stillPaletteId } from "@/lib/palettes";
 import { Controls } from "./Controls";
 import { EmbedDialog } from "./EmbedDialog";
 import { JuliaPreview } from "./JuliaPreview";
@@ -22,6 +22,7 @@ import { PathOnChart, PathPanel } from "./PathOfPoint";
 import { PictureDialog } from "./PictureDialog";
 import { VideoDialog } from "./VideoDialog";
 import { TourPanel, type TourStop } from "./Tour";
+import { usePointSound } from "./usePointSound";
 import styles from "./Explorer.module.css";
 
 const URL_DELAY_MS = 250;
@@ -34,6 +35,8 @@ const PATH_ON_CHART = 3;
 const CLICK_PIXELS = 5;
 
 export type Probing = "julia" | "path";
+/** Whether the colours move. Once held, they stay where they are. */
+export type ColourFlow = "off" | "moving" | "held";
 
 /** The colours chosen in the site's settings, for addresses that name none. */
 const preferredColours = () => readPreference("colours") || DEFAULT_PALETTE.id;
@@ -57,6 +60,9 @@ export function Explorer({ lang, text, numbers }: { lang: Lang; text: ExplorerTe
   const [embed, setEmbed] = useState(false);
   const [full, setFull] = useState(false);
   const [quiet, setQuiet] = useState(false);
+  const [chosenFlow, setFlow] = useState<ColourFlow>("off");
+  /** A link or a saved place can come with colours that were held. */
+  const flow = chosenFlow === "off" && view.paletteId !== stillPaletteId(view.paletteId) ? "held" : chosenFlow;
   /** What to show of a point of the chart. */
   const [probing, setProbing] = useState<Probing | null>(null);
   /** The point itself, or null for the centre. */
@@ -71,6 +77,8 @@ export function Explorer({ lang, text, numbers }: { lang: Lang; text: ExplorerTe
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const rendererRef = useRef<MapRenderer | null>(null);
   const pointers = usePointers();
+  const pathing = probing === "path" && hasPath(view.kind) && view.zoom < DEEP_FROM;
+  const sound = usePointSound(pathing);
 
   // A link on this page changed the address. Ignore changes this component made.
   if (query !== seenQuery) {
@@ -118,6 +126,20 @@ export function Explorer({ lang, text, numbers }: { lang: Lang; text: ExplorerTe
     setTour(null);
     move({ ...home, relief: view.relief, x: fixed(place.x), y: fixed(place.y), zoom: place.zoom, params: { ...home.params, ...place.params } });
     setToast(`${text.fractals[f].places[i]}, ${text.fractals[f].name}`);
+  }
+
+  function setColourFlow(next: ColourFlow) {
+    const renderer = rendererRef.current;
+    if (!renderer || next === flow) return;
+    setFlow(next);
+    if (next === "moving") return renderer.moveColours();
+    const shift = renderer.holdColours();
+    setView((current) => ({ ...current, paletteId: next === "held" ? movedPaletteId(current.paletteId, shift) : stillPaletteId(current.paletteId) }));
+  }
+
+  /** Holds moving colours, so that what is saved looks like what was seen. */
+  function holdColours() {
+    if (flow === "moving") setColourFlow("held");
   }
 
   async function enterFull() {
@@ -254,7 +276,12 @@ export function Explorer({ lang, text, numbers }: { lang: Lang; text: ExplorerTe
     if (!previewing && !pathing) return;
     if (Math.hypot(event.clientX - pressed.current.x, event.clientY - pressed.current.y) > CLICK_PIXELS) return;
     const touch = (event.nativeEvent as PointerEvent).pointerType === "touch";
-    setProbe({ ...pointAt(event), held: touch || !probe?.held });
+    const point = pointAt(event);
+    const held = touch || !probe?.held;
+    setProbe({ ...point, held });
+    if (!pathing || !sound.on) return;
+    if (held) sound.play(followPoint(view.kind, toNumber(point.x), toNumber(point.y), view.params, iterationsFor(view)));
+    else sound.stop();
   }
 
   function onPointerMove(event: React.PointerEvent<HTMLCanvasElement>) {
@@ -282,7 +309,6 @@ export function Explorer({ lang, text, numbers }: { lang: Lang; text: ExplorerTe
   }
 
   const previewing = probing === "julia" && view.kind === "mandelbrot";
-  const pathing = probing === "path" && hasPath(view.kind) && view.zoom < DEEP_FROM;
   const { x: probeX, y: probeY } = probe ?? view;
   const pixel = pixelSizeFor(view, size.width, size.height);
   const area = { x: view.x, y: view.y, width: size.width * pixel, height: size.height * pixel };
@@ -328,7 +354,7 @@ export function Explorer({ lang, text, numbers }: { lang: Lang; text: ExplorerTe
             </p>
           )}
           {path && pathOnChart && (
-            <PathOnChart key={pathKey} path={path} playing={probe?.held ?? false} place={([x, y]) => [
+            <PathOnChart key={pathKey} path={path} playing={probe?.held ?? false} sounding={sound.point} place={([x, y]) => [
               (x - toNumber(view.x)) / pixel + size.width / 2,
               (toNumber(view.y) - y) / pixel + size.height / 2,
             ]} />
@@ -340,22 +366,37 @@ export function Explorer({ lang, text, numbers }: { lang: Lang; text: ExplorerTe
                 top: `${50 - (toNumber(probeY - area.y) / area.height) * 100}%`,
               }} />
               {previewing && <JuliaPreview text={text} x={pointX} y={pointY} paletteId={view.paletteId} relief={view.relief} onOpen={move} />}
-              {path && <PathPanel key={pathKey} text={text} x={pointX} y={pointY} path={path} plot={!pathOnChart} playing={probe?.held ?? false} />}
+              {path && <PathPanel key={pathKey} text={text} x={pointX} y={pointY} path={path} plot={!pathOnChart} playing={probe?.held ?? false}
+                sounding={sound.point} soundOn={sound.on} onSound={() => sound.toggle(path)} />}
             </>
           )}
           <p className={styles.toast} role="status">{toast && <b>{toast}</b>}</p>
+          {flow !== "off" && (
+            <button type="button" className={styles.flow} onClick={() => setColourFlow(flow === "moving" ? "held" : "moving")}>
+              {flow === "moving" ? text.flowHold : text.flowGo}
+            </button>
+          )}
           {full && <button type="button" className={styles.leave} onClick={leaveFull}>{text.exitFull}</button>}
         </ChartFrame>
         {tour && <TourPanel text={text} at={tour} onGo={(stop) => goTo({ ...tour, stop })} onEnd={() => setTour(null)} />}
       </div>
       <Controls text={text} numbers={numbers} view={view} drawing={status === "drawing"} onChange={move} onReset={() => move(resetPlace)}
         onSurprise={surprise}
-        onPicture={() => setPicture(true)}
+        flow={flow}
+        onFlow={setColourFlow}
+        onPicture={() => {
+          holdColours();
+          setPicture(true);
+        }}
         onVideo={() => {
+          holdColours();
           cancelAnimationFrame(flight.current);
           setVideo(true);
         }}
-        onEmbed={() => setEmbed(true)}
+        onEmbed={() => {
+          holdColours();
+          setEmbed(true);
+        }}
         onFull={enterFull}
         onTour={(id) => goTo({ id, stop: 0 })}
         probing={probing}
