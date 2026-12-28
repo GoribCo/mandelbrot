@@ -3,7 +3,7 @@ import type { Ui } from "./types.ts";
 export const de: Ui = {
   description: "Kostenlose Karten von 24 Fraktalen, von der Mandelbrot-Menge bis zur Koch-Schneeflocke, mit Formeln, Bildern und einem Explorer mit extrem tiefem Zoom.",
   skip: "Zum Inhalt springen",
-  nav: { label: "Hauptmenü", home: "Start", fractals: "Fraktale", explorer: "Explorer", how: "So geht’s" },
+  nav: { label: "Hauptmenü", home: "Start", fractals: "Fraktale", gallery: "Galerie", explorer: "Explorer", how: "So geht’s" },
   footer: {
     drawn: "Jedes Bild hier ist aus seiner Formel gezeichnet. Der Explorer läuft auf deinem eigenen Gerät.",
     makers: "macht kostenlose Websites, Spiele und Entwicklertools.",
@@ -43,10 +43,26 @@ export const de: Ui = {
     list: "Die 24 Fraktale",
     sights: "Noch mehr Küsten",
     sightsNote: "Jedes Bild öffnet genau diese Stelle im Explorer.",
+    gallery: "Alle {count} Orte in der Galerie ansehen",
     daily: "Ort des Tages",
     dailyOpen: "Diesen Ort öffnen",
     dailyMessage: "Ort des Tages: {place}, {name}",
     questions: "Häufige Fragen",
+  },
+  gallery: {
+    title: "Galerie mit {count} Fraktal-Orten",
+    description: "Bilder von {count} Orten in 24 Fraktalen, von der Mandelbrot-Menge bis zur Schneeflocke. Öffne einen davon und zoome weiter.",
+    imageAlt: "Zwölf Fraktalbilder nebeneinander.",
+    intro: "{count} sehenswerte Orte. Wähle einen aus, erfahre, was er zeigt, und zoome dann weiter.",
+    filter: "Fraktal",
+    all: "Alle Fraktale",
+  },
+  place: {
+    title: "{place}: {name}",
+    see: "Ein Ort mit Bild und Position ({name}).",
+    about: "Mehr erfahren: {name}",
+    more: "Weitere Orte: {name}",
+    all: "Die ganze Galerie ansehen",
   },
   fractal: {
     pictures: "Formel und Bilder",

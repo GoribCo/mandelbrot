@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { FRACTALS } from "@/config/fractals";
+import { PLACES, placePath } from "@/config/places";
 import { absoluteUrl } from "@/config/site";
 import { LANGUAGES, localPath } from "@/i18n/languages";
 import { IMAGES } from "@/images";
@@ -13,12 +14,14 @@ const imageUrl = (name: string) => new URL(IMAGES[name].src, absoluteUrl("/")).h
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages: { path: string; images?: string[] }[] = [
     { path: "/", images: ["hero"] },
+    { path: "/gallery/" },
     { path: "/explorer/" },
     { path: "/how-it-works/" },
     ...FRACTALS.map(({ slug, places }) => ({
       path: `/fractals/${slug}/`,
       images: [slug, ...places.map(({ id }) => `${slug}-${id}`)],
     })),
+    ...PLACES.map(({ slug, id }) => ({ path: placePath(slug, id), images: [`${slug}-${id}`] })),
   ];
   return LANGUAGES.flatMap(({ code }) =>
     pages.map(({ path, images }) => ({

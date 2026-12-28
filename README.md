@@ -34,6 +34,12 @@ The build writes `sitemap.xml`, `robots.txt` and `llms.txt`, plus the titles, de
 
 Crawlers read `robots.txt` only at the root of a domain, so the one under `/mandelbrot/` has no effect. Submit `https://goribco.github.io/mandelbrot/sitemap.xml` in Google Search Console and Bing Webmaster Tools instead.
 
+## Gallery and places
+
+`/gallery/` shows every place, and `/fractals/<fractal>/<place>/` is a page for each one. Both come from `src/config/fractals.ts`. Links that people have shared depend on the `id` of a place, so do not change one after it is published.
+
+After each build, `scripts/make-share-pictures.mts` makes the 1200 × 630 pictures that chats and social sites show beside a link to a place. They exist only in `out/og/places/`, not in the repository, so the development server does not have them.
+
 ## Screen sizes
 
 Below 64rem (phones, and tablets held upright) the site works like an app: tabs along the bottom, a sheet with the 24 fractals, and an explorer that fills the screen. On a phone held sideways the tabs move to the left edge. From 64rem up there is a normal header, and the explorer's controls sit beside the chart. From 112rem the content is centred and everything is slightly larger.
@@ -42,7 +48,7 @@ Below 64rem (phones, and tablets held upright) the site works like an app: tabs 
 
 An "Install app" button appears in the header where the browser allows it, and explains the Share menu on iPhones and iPads. `src/lib/manifest.ts` describes the app.
 
-The first visit saves every page in that language and the explorer, so they work offline. Pictures are saved once seen. `public/sw.js` does this and saves only the languages a visitor opens, and `scripts/write-offline-list.mjs` gives it the list of files after each build. A new version takes over when all of the site's tabs are closed; online, pages are always the newest.
+The first visit saves the pages in that language and the explorer, so they work offline. Pictures and the pages of places are saved once seen. Offline, a place that has not been seen opens its fractal's page instead. `public/sw.js` does this and saves only the languages a visitor opens, and `scripts/write-offline-list.mjs` gives it the list of files after each build. A new version takes over when all of the site's tabs are closed; online, pages are always the newest.
 
 ## Languages
 

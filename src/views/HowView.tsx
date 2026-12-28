@@ -17,7 +17,7 @@ const ORBITS = [[-0.4, 0.55], [-0.12, 0.75], [0.35, 0.5]] as const;
 
 export function howMetadata(lang: Lang): Metadata {
   const { title, description, imageAlt } = UI[lang].how;
-  return pageMetadata({ lang, title, description, imageAlt, path: PATH, image: "how-it-works" });
+  return pageMetadata({ lang, title, description, imageAlt, path: PATH, image: "how-it-works.png" });
 }
 
 export function HowView({ lang }: { lang: Lang }) {
@@ -26,7 +26,7 @@ export function HowView({ lang }: { lang: Lang }) {
   const rich = (text: string) => <p key={text}><RichText lang={lang}>{text}</RichText></p>;
   return (
     <>
-      <JsonLd data={articleSchema({ lang, title, description, path: PATH, image: "how-it-works", about: subjects.map((name) => ({ name })) })} />
+      <JsonLd data={articleSchema({ lang, title, description, path: PATH, image: "how-it-works.png", about: subjects.map((name) => ({ name })) })} />
       <JsonLd data={breadcrumbSchema(lang, nav.home, [[nav.how, PATH]])} />
       <article className={styles.article}>
         <header>

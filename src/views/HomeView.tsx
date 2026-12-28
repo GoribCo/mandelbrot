@@ -7,6 +7,7 @@ import { Picture } from "@/components/Picture";
 import { Questions } from "@/components/Questions";
 import { Legend, SpotLink } from "@/components/Recoloured";
 import { SiteFooter } from "@/components/SiteFooter";
+import { PLACES, placePath } from "@/config/places";
 import { absoluteUrl } from "@/config/site";
 import { UI, fill, fractalsIn } from "@/i18n";
 import { languageInfo, localPath, type Lang } from "@/i18n/languages";
@@ -18,7 +19,7 @@ import styles from "./home.module.css";
 
 export function homeMetadata(lang: Lang): Metadata {
   const { title, description, imageAlt } = UI[lang].home;
-  return pageMetadata({ lang, title, description, imageAlt, path: "/", image: "home" });
+  return pageMetadata({ lang, title, description, imageAlt, path: "/", image: "home.png" });
 }
 
 export function HomeView({ lang }: { lang: Lang }) {
@@ -61,6 +62,7 @@ export function HomeView({ lang }: { lang: Lang }) {
           paletteId: place.paletteId ?? DEFAULT_PALETTE.id,
           name: place.name, note: place.note, fractal: full,
           href: localPath(lang, explorerHref(slug, place)),
+          page: localPath(lang, placePath(slug, place.id)),
         })))}
       />
 
@@ -102,6 +104,7 @@ export function HomeView({ lang }: { lang: Lang }) {
             </li>
           ))}
         </ul>
+        <p className={styles.all}><Link href={localPath(lang, "/gallery/")}>{fill(home.gallery, { count: String(PLACES.length) })}</Link></p>
       </section>
       <Questions title={home.questions} questions={questions} />
       <SiteFooter lang={lang} />

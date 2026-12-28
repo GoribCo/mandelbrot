@@ -18,12 +18,12 @@ export function pageMetadata({
   title: string;
   description: string;
   path: string;
-  /** File name in public/og, without the extension. */
+  /** File name in public/og, or made by scripts/make-share-pictures.mts. */
   image: string;
   imageAlt: string;
 }): Metadata {
   const url = absoluteUrl(localPath(lang, path));
-  const picture = { url: absoluteUrl(`/og/${image}.png`), width: 1200, height: 630, alt: imageAlt };
+  const picture = { url: absoluteUrl(`/og/${image}`), width: 1200, height: 630, alt: imageAlt };
   return {
     title: { absolute: path === "/" ? title : `${title} | ${SITE_NAME}` },
     description,

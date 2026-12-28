@@ -16,7 +16,7 @@ import { explorerHref } from "@/lib/view";
 
 export function explorerMetadata(lang: Lang): Metadata {
   const { title, description, imageAlt } = UI[lang].explorer;
-  return pageMetadata({ lang, title, description, imageAlt, path: "/explorer/", image: "explorer" });
+  return pageMetadata({ lang, title, description, imageAlt, path: "/explorer/", image: "explorer.png" });
 }
 
 export function ExplorerView({ lang }: { lang: Lang }) {

@@ -96,7 +96,9 @@ for (const lang of LANGS) {
 const groups = JSON.parse(readFileSync("out/sw.js", "utf8").match(/^const FILES = (\{.*\});$/m)?.[1] ?? "{}");
 const offline = Object.values(groups).flat();
 for (const path of offline) if (!resolves(`${base}/${path}`)) problems.push(`sw.js: ${path} does not resolve`);
-for (const page of pages) if (!groups[langOf(page)]?.includes(page.replace("index.html", ""))) problems.push(`sw.js does not save ${page}`);
+/** These are saved when seen. */
+const isPlace = (page) => /(^|\/)fractals\/[^/]+\/(?!__)[^/]+\//.test(page);
+for (const page of pages) if (!isPlace(page) && !groups[langOf(page)]?.includes(page.replace("index.html", ""))) problems.push(`sw.js does not save ${page}`);
 if (!offline.some((path) => path.endsWith(".js"))) problems.push("sw.js saves no scripts");
 
 for (const file of files.filter((f) => f.endsWith(".js"))) {

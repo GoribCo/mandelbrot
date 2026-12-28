@@ -7,19 +7,6 @@
 .words h3 { margin-top: 0.6rem; }
 .date { font-style: italic; }
 .actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.8rem; }
-.actions button {
-  font: inherit;
-  font-weight: 700;
-  min-height: 2.9rem;
-  padding: 0.4rem 1.1rem;
-  color: var(--ink);
-  background: var(--surface);
-  border: 1px solid var(--ink);
-  border-radius: 3px;
-  cursor: pointer;
-  touch-action: manipulation;
-}
-.actions button:hover { background: var(--land); }
 @media (max-width: 52rem) {
   .daily { grid-template-columns: minmax(0, 1fr); padding-top: 3rem; }
   .words { align-content: start; }

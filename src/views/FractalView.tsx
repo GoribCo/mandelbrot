@@ -5,9 +5,9 @@ import { ChartFrame } from "@/components/ChartFrame";
 import { JsonLd } from "@/components/JsonLd";
 import { Picture } from "@/components/Picture";
 import { Questions } from "@/components/Questions";
-import { SpotLink } from "@/components/Recoloured";
 import { SiteFooter } from "@/components/SiteFooter";
 import { Tex } from "@/components/Tex";
+import { placePath } from "@/config/places";
 import { UI, fill, fractalIn, type LocalFractal } from "@/i18n";
 import { localPath, type Lang } from "@/i18n/languages";
 import { IMAGES } from "@/images";
@@ -29,7 +29,7 @@ function describe(lang: Lang, { slug, full, english, summary }: LocalFractal) {
     title: titles.find((title) => [...title].length <= TITLE_LENGTH) ?? titles[titles.length - 1],
     description: `${summary} ${words.see}`,
     path: `/fractals/${slug}/`,
-    image: slug,
+    image: `${slug}.png`,
   };
 }
 
@@ -84,7 +84,7 @@ export function FractalView({ lang, slug }: { lang: Lang; slug: string }) {
           {places.map((place) => (
             <li key={place.id}>
               <Picture name={`${slug}-${place.id}`} paletteId={place.paletteId} alt={fill(words.placeAlt, { place: place.name, name })} />
-              <h3><SpotLink href={localPath(lang, explorerHref(fractal.slug, place))}>{place.name}</SpotLink></h3>
+              <h3><Link href={localPath(lang, placePath(slug, place.id))} prefetch={false}>{place.name}</Link></h3>
               <p>{place.note}</p>
             </li>
           ))}

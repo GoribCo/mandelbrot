@@ -12,6 +12,7 @@ import styles from "./SiteNav.module.css";
 function useSection() {
   const { path } = splitPath(usePathname());
   if (path.startsWith("/fractals")) return "fractals";
+  if (path.startsWith("/gallery")) return "gallery";
   if (path.startsWith("/explorer")) return "explorer";
   if (path.startsWith("/how-it-works")) return "how";
   return path === "/" ? "home" : null;
@@ -26,6 +27,7 @@ export function TopNav({ lang, text }: { lang: Lang; text: Text }) {
   return (
     <nav aria-label={text.label} className={styles.top}>
       <Link href={localPath(lang, "/#fractals")} aria-current={section === "fractals" ? "true" : undefined}>{text.fractals}</Link>
+      <Link href={localPath(lang, "/gallery/")} aria-current={current("gallery")}>{text.gallery}</Link>
       <Link href={localPath(lang, "/explorer/")} aria-current={current("explorer")}>{text.explorer}</Link>
       <Link href={localPath(lang, "/how-it-works/")} aria-current={current("how")}>{text.how}</Link>
     </nav>
@@ -48,6 +50,10 @@ export function TabBar({ lang, text, settings, children }: { lang: Lang; text: T
           <Icon><path d="M4 4h6.500v6.500H4zM13.500 4H20v6.500h-6.500zM4 13.500h6.500V20H4zM13.500 13.500H20V20h-6.500z" /></Icon>
           {text.fractals}
         </button>
+        <Link href={localPath(lang, "/gallery/")} aria-current={current("gallery")}>
+          <Icon><path d="M3.500 5h17v14h-17zM3.500 16l5-5 4 4 3-3 5 4.500" /><circle cx="15.500" cy="8.700" r="1.300" /></Icon>
+          {text.gallery}
+        </Link>
         <Link href={localPath(lang, "/explorer/")} aria-current={current("explorer")}>
           <Icon><circle cx="12" cy="12" r="8.500" /><path d="m15.800 8.200-2.300 5.300-5.300 2.300 2.300-5.300z" /></Icon>
           {text.explorer}

@@ -48,7 +48,7 @@ describe.each(OTHER_LANGS)("%s", (lang) => {
       const letters = lang === "bn" ? /[\u0980-\u09ff]/ : /[\u0900-\u097f]/;
       const wrong = lang === "bn" ? /[\u0900-\u0963\u0966-\u097f]/ : /[\u0980-\u09ff]/;
       for (const [path, value] of [...texts(UI[lang]), ...texts(FRACTAL_TEXTS[lang])]) {
-        if (path !== ".fractal.placeAlt") expect(value, path).toMatch(letters);
+        if (![".fractal.placeAlt", ".place.title"].includes(path)) expect(value, path).toMatch(letters);
         expect(value, path).not.toMatch(wrong);
       }
     });

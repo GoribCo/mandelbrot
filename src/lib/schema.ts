@@ -24,7 +24,7 @@ export function articleSchema(article: {
   title: string;
   description: string;
   path: string;
-  /** File name in public/og, without the extension. */
+  /** File name in public/og. */
   image: string;
   about: readonly { name: string; alternateName?: string; description?: string }[];
 }) {
@@ -36,12 +36,29 @@ export function articleSchema(article: {
     description: article.description,
     url,
     mainEntityOfPage: url,
-    image: absoluteUrl(`/og/${article.image}.png`),
+    image: absoluteUrl(`/og/${article.image}`),
     about: article.about.map((subject) => ({ "@type": "DefinedTerm", ...subject })),
     author: { "@id": MAKER_ID },
     publisher: { "@id": MAKER_ID },
     isPartOf: { "@id": SITE_ID },
     inLanguage: article.lang,
+    isAccessibleForFree: true,
+  };
+}
+
+/** A picture with a page of its own. */
+export function pictureSchema(page: { lang: Lang; title: string; description: string; path: string; image: string }) {
+  const url = absoluteUrl(localPath(page.lang, page.path));
+  return {
+    "@type": "ImageObject",
+    "@id": `${url}#picture`,
+    name: page.title,
+    description: page.description,
+    contentUrl: absoluteUrl(`/og/${page.image}`),
+    mainEntityOfPage: url,
+    creator: { "@id": MAKER_ID },
+    isPartOf: { "@id": SITE_ID },
+    inLanguage: page.lang,
     isAccessibleForFree: true,
   };
 }

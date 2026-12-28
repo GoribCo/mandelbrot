@@ -8,7 +8,7 @@ import { SITE_DESCRIPTION } from "../config/site.ts";
 export const en = {
   description: SITE_DESCRIPTION,
   skip: "Skip to content",
-  nav: { label: "Main", home: "Home", fractals: "Fractals", explorer: "Explorer", how: "How it works" },
+  nav: { label: "Main", home: "Home", fractals: "Fractals", gallery: "Gallery", explorer: "Explorer", how: "How it works" },
   footer: {
     drawn: "Every picture here is drawn from its formula. The explorer runs on your own device.",
     makers: "makers of free websites, games and developer tools.",
@@ -49,10 +49,26 @@ export const en = {
     list: "The 24 fractals",
     sights: "More coasts to visit",
     sightsNote: "Each picture opens that exact spot in the explorer.",
+    gallery: "See all {count} places in the gallery",
     daily: "Place of the day",
     dailyOpen: "Open this place",
     dailyMessage: "Place of the day: {place}, {name}",
     questions: "Common questions",
+  },
+  gallery: {
+    title: "Gallery of {count} fractal places",
+    description: "Pictures of {count} places in 24 fractals, from Seahorse Valley in the Mandelbrot set to the tip of a snowflake. Open any of them and zoom on.",
+    imageAlt: "Twelve fractal pictures side by side.",
+    intro: "{count} places worth seeing. Pick one to find out what it is, then open it and zoom on.",
+    filter: "Fractal",
+    all: "All fractals",
+  },
+  place: {
+    title: "{place}: {name}",
+    see: "A place in the {name}, with its picture and position.",
+    about: "More about the {name}",
+    more: "More places in the {name}",
+    all: "See the whole gallery",
   },
   fractal: {
     pictures: "formula and pictures",

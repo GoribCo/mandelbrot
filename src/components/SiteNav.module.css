@@ -72,6 +72,9 @@
   @starting-style { .sheet:popover-open { translate: 0 100%; } }
 }
 
+/* Five names in a row, some of them long, on the smallest phones. */
+@media (width < 22.5rem) { .tabs a, .tabs button { font-size: 0.75rem; } }
+
 /* A phone on its side has little height to spare, so the tabs move to the left edge. */
 @media (width < 64rem) and (height < 30rem) and (orientation: landscape) {
   .tabs {

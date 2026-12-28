@@ -11,6 +11,10 @@ const inScope = (path) => new URL(path, self.registration.scope).href;
 /** Files whose names change with their contents, so a saved copy is never out of date. */
 const isFixed = (url) => url.includes("/_next/static/");
 
+/** A place has a page of its own. There are hundreds, so they are saved when seen. */
+const placeIn = (url) => url.match(/^(.*\/fractals\/[^/]+\/)(?!__)[^/]+\//);
+const SEEN = `${PAGES}seen`;
+
 const pause = (ms) => new Promise((done) => setTimeout(done, ms));
 
 /** English pages have no language folder. */
@@ -93,9 +97,17 @@ self.addEventListener("fetch", (event) => {
           const copy = response.clone();
           event.waitUntil(caches.open(PICTURES).then((cache) => cache.put(key, copy)));
         }
+        if (response.ok && !response.redirected && placeIn(key)) {
+          const copy = response.clone();
+          event.waitUntil(caches.open(SEEN).then((cache) => cache.put(key, copy)));
+        }
         return response;
       } catch {
-        return (await savedCopy(request, key)) ?? Response.error();
+        const saved = await savedCopy(request, key);
+        if (saved) return saved;
+        // Offline, the fractal's page stands in for one of its places that has not been seen.
+        const place = request.mode === "navigate" && placeIn(key);
+        return place ? Response.redirect(place[1]) : Response.error();
       }
     })(),
   );

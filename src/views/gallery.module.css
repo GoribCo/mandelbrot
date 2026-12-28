@@ -1,0 +1,27 @@
+.top { padding: 1.5rem var(--gutter) 0; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1.25rem 3rem; }
+.top > div { max-width: 38rem; }
+.top p { margin-top: 0.6rem; }
+.top label { display: grid; gap: 0.3rem; min-width: min(20rem, 100%); }
+.top label span { font-weight: 700; }
+.top select {
+  width: 100%;
+  min-height: 2.9rem;
+  padding: 0.4rem 0.7rem;
+  font: inherit;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--ink);
+  border-radius: 3px;
+}
+.group { padding: 3rem var(--gutter) 0; }
+.group h2 a { color: var(--ink); text-decoration: none; }
+.group h2 a:hover { text-decoration: underline; }
+.group ul { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+.group li a { display: grid; gap: 0.5rem; font-weight: 700; font-style: italic; line-height: 1.25; text-decoration: none; }
+.group li a:hover span { text-decoration: underline; }
+.group img { width: 100%; }
+@media (max-width: 52rem) {
+  .top label { width: 100%; }
+  .group { padding-top: 2.25rem; }
+  .group ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 0.75rem; }
+}

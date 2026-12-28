@@ -1,7 +1,7 @@
 /**
  * Runs after `next build`. Tells out/sw.js which files to save on the first visit: every
  * page, script, style and font the site needs. They are grouped by language, so that visitors
- * save only the ones they read. Pictures are left out, as they are saved when seen.
+ * save only the ones they read. Pictures and the pages of places are left out, as they are saved when seen.
  */
 import { createHash } from "node:crypto";
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
@@ -40,6 +40,9 @@ function groupOf(file) {
   return /^(_next\/|icon\.svg$|favicon\.ico$)/.test(file) ? "shared" : "en";
 }
 
+/** Files of a place's own page. There are hundreds. */
+const isPlace = (file) => /(^|\/)fractals\/[^/]+\/(?!__)[^/]+\//.test(file);
+
 const files = [
   ...pages,
   ...all.filter(
@@ -49,7 +52,7 @@ const files = [
       // What the router loads instead of a whole page when a link is followed.
       (/(^|\/)(index|__next\..+)\.txt$/.test(file) && !/^(404|_not-found)\//.test(file)),
   ),
-].sort();
+].filter((file) => !isPlace(file)).sort();
 
 const hash = createHash("sha256");
 const groups = Object.fromEntries(["shared", "en", ...others].map((group) => [group, { files: [], size: 0 }]));
