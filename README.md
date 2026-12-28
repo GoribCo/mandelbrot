@@ -67,6 +67,7 @@ People can mix colours of their own in the explorer. The id of such a set spells
 - **Tours:** the stops are in `src/config/tours.ts` and their words in `src/i18n/`. `/explorer/?tour=coast` starts one.
 - **Deep zoom:** past 1e10, `src/lib/deep.ts` draws the Mandelbrot set and Julia sets. It works out one orbit exactly (`src/lib/fixed.ts`) and follows each pixel's difference from it. A view's centre is therefore a `Fixed`, not a number.
 - **Save picture:** `src/explorer/paintPicture.ts` draws the view again at the chosen size, in workers.
+- **Posters:** `src/explorer/makePoster.ts` draws A3 and A2 at 300 dots an inch, and `src/lib/png.ts` writes the file strip by strip, as some phones allow no canvas that large.
 - **Save video:** `src/lib/zoomPath.ts` plans the zoom from the whole fractal to the view, `src/explorer/makeVideo.ts` draws a picture for each step and encodes the frames with WebCodecs, and `src/lib/mp4.ts` packs them. Browsers without WebCodecs do not show the button.
 - **3D relief:** `colourise` in `src/lib/palettes.ts` lights each pixel by the direction of its slope. `r=1` in the address turns it on, and pictures and videos follow it.
 - **Path of a point:** `src/lib/pointPath.ts` has the rule of each fractal once more, for one point. Its tests compare every rule with the chart's.

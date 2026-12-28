@@ -151,6 +151,7 @@ function lightOn(right: number, down: number): number {
 /**
  * Colours rows of `values` into `out` (RGBA). `values` and `roots` hold exactly
  * `width` × `rows` entries. In relief, higher values are higher ground, lit from the side.
+ * Contour lines are `reach` entries wide.
  */
 export function colourise(
   values: Float32Array,
@@ -160,12 +161,15 @@ export function colourise(
   isNewton: boolean,
   out: Uint8ClampedArray | Uint8Array,
   relief = false,
+  reach = 1,
 ): void {
   const table = colourTable(palette);
   const inside = hexToRgb(palette.inside);
   const rootColours = palette.roots.map(hexToRgb);
   const glow = palette.glow ?? false;
   const contour = palette.contour ? hexToRgb(palette.contour) : null;
+  /** Finer than the lines, for crisp slopes, but not by so much that the values' rounding shows. */
+  const near = Math.max(1, Math.round(reach / 3));
 
   for (let i = 0, o = 0; i < values.length; i++, o += 4) {
     const value = values[i];
@@ -190,8 +194,8 @@ export function colourise(
         b = table[index + 2];
       }
       if (contour) {
-        const right = (i + 1) % width === 0 ? value : values[i + 1];
-        const below = i + width < values.length ? values[i + width] : value;
+        const right = (i % width) + reach < width ? values[i + reach] : value;
+        const below = i + reach * width < values.length ? values[i + reach * width] : value;
         const step = Math.floor(value);
         const crosses =
           (right !== INSIDE && Math.floor(right) !== step) ||
@@ -212,8 +216,8 @@ export function colourise(
             : hasLast && values[last] !== INSIDE ? value - values[last] : 0;
         const column = i % width;
         const light = lightOn(
-          slope(column + 1 < width, i + 1, column > 0, i - 1),
-          slope(i + width < values.length, i + width, i >= width, i - width),
+          slope(column + near < width, i + near, column >= near, i - near),
+          slope(i + near * width < values.length, i + near * width, i >= near * width, i - near * width),
         );
         if (light < 1) {
           r *= light;

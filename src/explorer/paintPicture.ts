@@ -16,29 +16,52 @@ export class Painter {
   }
 
   /** Fills the canvas. Each of its pixels averages `samples` × `samples` points. */
-  paint(view: ViewState, canvas: HTMLCanvasElement, pixelSize: number, samples: number, onProgress?: (share: number) => void): Promise<void> {
+  async paint(view: ViewState, canvas: HTMLCanvasElement, pixelSize: number, samples: number, onProgress?: (share: number) => void): Promise<void> {
+    const { width, height } = canvas;
+    const context = canvas.getContext("2d", { alpha: false });
+    if (!context) throw new Error("This browser cannot draw a picture of this size.");
+    const strips = Math.ceil(height / STRIP_ROWS);
+    let done = 0;
+    await this.paintStrips({
+      view, width, height, pixelSize, samples, reach: 1, stripRows: STRIP_ROWS,
+      onStrip(rowStart, pixels) {
+        context.putImageData(new ImageData(pixels, width), 0, rowStart);
+        onProgress?.(++done / strips);
+      },
+    });
+  }
+
+  /** Hands over each strip when it is done, in any order. A worker goes on once `onStrip` has. */
+  paintStrips({ view, width, height, pixelSize, samples, reach, stripRows, onStrip }: {
+    view: ViewState;
+    width: number;
+    height: number;
+    pixelSize: number;
+    samples: number;
+    /** Width of contour lines, in samples. */
+    reach: number;
+    stripRows: number;
+    onStrip: (rowStart: number, pixels: Uint8ClampedArray<ArrayBuffer>) => void | Promise<void>;
+  }): Promise<void> {
     return new Promise((resolve, reject) => {
       if (this.stopped) throw new Error("Stopped.");
-      const { width, height } = canvas;
-      const context = canvas.getContext("2d", { alpha: false });
-      if (!context) throw new Error("This browser cannot draw a picture of this size.");
       this.cancel = reject;
-      const strips = Math.ceil(height / STRIP_ROWS);
+      const strips = Math.ceil(height / stripRows);
       let next = 0;
       let done = 0;
       const feed = (worker: Worker) => {
         if (next >= strips) return;
-        const rowStart = next++ * STRIP_ROWS;
+        const rowStart = next++ * stripRows;
         worker.postMessage({
           kind: view.kind,
           params: view.params,
           maxIterations: iterationsFor(view),
           ...placeFor(view),
           pixelSize, width, height, rowStart,
-          rowEnd: Math.min(height, rowStart + STRIP_ROWS),
+          rowEnd: Math.min(height, rowStart + stripRows),
           paletteId: view.paletteId,
           relief: view.relief,
-          samples,
+          samples, reach,
         } satisfies PaintJob);
       };
       for (const worker of this.workers) {
@@ -46,12 +69,14 @@ export class Painter {
           this.stop();
           reject(new Error("The picture could not be drawn."));
         };
-        worker.onmessage = ({ data: { rowStart, pixels } }: MessageEvent<PaintResult>) => {
-          context.putImageData(new ImageData(pixels, width), 0, rowStart);
-          done++;
-          onProgress?.(done / strips);
-          if (done === strips) resolve();
-          else feed(worker);
+        worker.onmessage = async ({ data: { rowStart, pixels } }: MessageEvent<PaintResult>) => {
+          try {
+            await onStrip(rowStart, pixels);
+          } catch (error) {
+            return reject(error);
+          }
+          if (++done === strips) resolve();
+          else if (!this.stopped) feed(worker);
         };
         feed(worker);
       }
@@ -64,6 +89,12 @@ export class Painter {
     for (const worker of this.workers) worker.terminate();
     this.cancel?.(reason);
   }
+}
+
+/** Size of a pixel in a picture that holds everything on a chart of `shown` pixels, with more around it if the shape differs. */
+export function pixelSizeToShow(view: ViewState, { width, height }: { width: number; height: number }, shown: { width: number; height: number }): number {
+  const seen = pixelSizeFor(view, shown.width, shown.height);
+  return Math.max((seen * shown.width) / width, (seen * shown.height) / height);
 }
 
 /**
@@ -80,12 +111,10 @@ export async function paintPicture(
   const canvas = document.createElement("canvas");
   canvas.width = width;
   canvas.height = height;
-  const seen = pixelSizeFor(view, shown.width, shown.height);
-  const pixelSize = Math.max((seen * shown.width) / width, (seen * shown.height) / height);
   const painter = new Painter();
   signal.addEventListener("abort", () => painter.stop(signal.reason));
   try {
-    await painter.paint(view, canvas, pixelSize, 2, onProgress);
+    await painter.paint(view, canvas, pixelSizeToShow(view, canvas, shown), 2, onProgress);
   } finally {
     painter.stop();
   }
@@ -105,8 +134,7 @@ export function withLabel(picture: HTMLCanvasElement, label: string): HTMLCanvas
 }
 
 /** Writes the site's name in the corner. */
-export function drawLabel(context: CanvasRenderingContext2D, label: string): void {
-  const { width, height } = context.canvas;
+export function drawLabel(context: CanvasRenderingContext2D, label: string, { width, height } = context.canvas as { width: number; height: number }): void {
   const size = Math.round(Math.min(width, height) * 0.024);
   context.font = `800 ${size}px ${getComputedStyle(document.body).fontFamily}`;
   context.textBaseline = "middle";

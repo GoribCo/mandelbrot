@@ -10,6 +10,8 @@ export interface PaintJob extends RenderRequest {
   relief: boolean;
   /** Each pixel averages this many samples across and down. */
   samples: number;
+  /** Width of contour lines, in samples. */
+  reach: number;
 }
 
 export interface PaintResult {
@@ -25,7 +27,7 @@ const scope = self as unknown as {
 
 /** Colours the strip here as well, so that the page never holds all the samples of a large picture. */
 scope.onmessage = ({ data }) => {
-  const { samples, width, height, rowStart, rowEnd } = data;
+  const { samples, reach, width, height, rowStart, rowEnd } = data;
   const wide = width * samples;
   const { values, roots } = renderBand({
     ...data,
@@ -33,11 +35,11 @@ scope.onmessage = ({ data }) => {
     height: height * samples,
     pixelSize: data.pixelSize / samples,
     rowStart: rowStart * samples,
-    // One more row, so that contour lines join up with the next strip.
-    rowEnd: Math.min(height * samples, rowEnd * samples + 1),
+    // Some rows more, so that contour lines join up with the next strip.
+    rowEnd: Math.min(height * samples, rowEnd * samples + reach),
   });
   const fine = new Uint8Array(values.length * 4);
-  colourise(values, roots, wide, findPalette(data.paletteId), data.kind === "newton", fine, data.relief);
+  colourise(values, roots, wide, findPalette(data.paletteId), data.kind === "newton", fine, data.relief, reach);
   const pixels = new Uint8ClampedArray(width * (rowEnd - rowStart) * 4);
   const count = samples * samples;
   for (let row = 0, o = 0; row < rowEnd - rowStart; row++) {
