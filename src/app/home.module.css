@@ -54,6 +54,9 @@
 .sights li:first-child { grid-area: span 2 / span 2; }
 .sights a { position: relative; display: block; height: 100%; }
 .sights img { width: 100%; height: 100%; object-fit: cover; }
+/* Twelve pictures, the first of them large, leave one gap in the last row. */
+.sights li:last-child { grid-column: span 2; }
+.sights li:last-child img { aspect-ratio: 8 / 3; }
 .sights span {
   position: absolute;
   left: 0.6rem;
@@ -73,7 +76,7 @@
   .fractals, .sights { padding-top: 4rem; }
 }
 @media (max-width: 40rem) {
-  /* A compact list, so all nine are a short scroll away. */
+  /* A compact list, so all twelve are a short scroll away. */
   .fractals ul { grid-template-columns: minmax(0, 1fr); gap: 1.1rem; margin-top: 1.25rem; }
   .fractals li { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 1rem; align-items: center; }
   .fractals h3 { margin: 0 0 0.15rem; }

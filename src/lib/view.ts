@@ -37,6 +37,8 @@ export function homeView(kind: FractalKind, paletteId = DEFAULT_PALETTE.id): Vie
 
 export function autoIterations(kind: FractalKind, zoom: number): number {
   if (kind === "newton") return 80;
+  // An average over this many steps, so more of them only makes it steadier.
+  if (kind === "lyapunov") return 600;
   // Many Julia sets have no interior, and a low limit would show false land in them.
   const base = kind === "julia" ? 1000 : 250;
   return Math.round(base + 90 * Math.max(0, Math.log2(zoom)));
@@ -99,6 +101,7 @@ export function serialiseView(view: ViewState): string {
     query.set("pp", String(view.params.phoenixP));
   }
   if (info.power) query.set("n", String(view.params.power));
+  if (info.sequences) query.set("s", view.params.sequence);
   if (view.iterations !== null) query.set("i", String(view.iterations));
   if (view.paletteId !== DEFAULT_PALETTE.id) query.set("p", view.paletteId);
   return query.toString();
@@ -113,7 +116,7 @@ export function parseView(query: { get(name: string): string | null }): ViewStat
   };
   const kind = (findFractal(query.get("f")) ?? FRACTALS[0]).slug;
   const home = homeView(kind, findPalette(query.get("p")).id);
-  const { power } = infoFor(kind);
+  const { power, sequences } = infoFor(kind);
   const iterations = number("i", NaN, MIN_ITERATIONS, MAX_ITERATIONS);
   return {
     ...home,
@@ -129,6 +132,7 @@ export function parseView(query: { get(name: string): string | null }): ViewStat
       power: power
         ? Math.round(number("n", home.params.power, power.min, power.max))
         : home.params.power,
+      sequence: sequences?.find((sequence) => sequence === query.get("s")) ?? home.params.sequence,
     },
   };
 }

@@ -22,6 +22,12 @@ describe("view links", () => {
     const changed = { ...view, params: { ...view.params, phoenixC: 0.1, phoenixP: 0.6 } };
     expect(read(serialiseView(changed))).toEqual(changed);
   });
+  it("keeps the order of a Lyapunov fractal, and refuses one it does not offer", () => {
+    const view = homeView("lyapunov");
+    const changed = { ...view, params: { ...view.params, sequence: "AABAB" } };
+    expect(read(serialiseView(changed))).toEqual(changed);
+    expect(read("f=lyapunov&s=XYZ").params.sequence).toBe("AB");
+  });
   it("lands within a pixel at the deepest zoom", () => {
     const view = { ...homeView("mandelbrot"), x: -0.74364388703715102, y: 0.13182590420533012, zoom: MAX_ZOOM };
     const back = read(serialiseView(view));

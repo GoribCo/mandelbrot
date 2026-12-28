@@ -161,6 +161,7 @@ export function Explorer() {
         range={range}
         columns={Math.max(3, size.width / 130)}
         rows={Math.max(3, size.height / 110)}
+        realAxes={infoFor(view.kind).realAxes}
         className={styles.chart}
       >
         <canvas

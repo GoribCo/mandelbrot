@@ -28,6 +28,10 @@ export interface FractalInfo {
   params: FractalParams;
   /** What `params.power` means here, if it can be changed. */
   power?: { label: string; min: number; max: number };
+  /** The orders of A and B on offer, if the formula takes one. The first is the default. */
+  sequences?: readonly string[];
+  /** The vertical axis is a second ordinary number, not an imaginary one. */
+  realAxes?: boolean;
   places: readonly Place[];
 }
 
@@ -37,6 +41,7 @@ const BASE_PARAMS: FractalParams = {
   phoenixC: 0.5667,
   phoenixP: -0.5,
   power: 3,
+  sequence: "AB",
 };
 
 export const FRACTALS: readonly FractalInfo[] = [
@@ -238,6 +243,75 @@ export const FRACTALS: readonly FractalInfo[] = [
       { id: "four-roots", name: "Four roots", note: "Two seams cross at the centre, one on each diagonal.", x: 0, y: 0, zoom: 1, params: { power: 4 } },
       { id: "fan", name: "The fan", note: "With five roots, a bead on a seam opens into a fan of all five colours.", x: 0.53, y: 0.38, zoom: 6, params: { power: 5 } },
       { id: "clover", name: "Clover", note: "With four roots, leaves of every colour meet at a single point.", x: 0.62, y: 0.62, zoom: 6, params: { power: 4 }, paletteId: "spectrum" },
+    ],
+  },
+  {
+    slug: "nova",
+    name: "Nova",
+    summary: "Newton's method, nudged off course at every step until islands appear.",
+    body: [
+      "Nova takes Newton's method for the equation zⁿ = 1 and adds a constant c after every step. Each pixel is a different c, and every orbit starts from 1, which is already a root.",
+      "With no nudge, nothing moves. With a small one, the orbit settles close by. In some places it never settles at all, and those points are the land: a thin arc of it, a scatter of islands, and many small copies of the Mandelbrot set.",
+      "Paul Derbyshire devised the formula and named it in the mid-1990s.",
+    ],
+    formula: String.raw`\begin{aligned} &z_{k+1} = z_k - \frac{z_k^{\,n} - 1}{n\, z_k^{\,n-1}} + c \\ &z_0 = 1 \end{aligned}`,
+    formulaNote: "Water is where z settles on one value, and its colour shows how many steps that took.",
+    home: { x: -0.35, y: 0, width: 2.4, height: 1.8 },
+    params: BASE_PARAMS,
+    power: { label: "Power", min: 3, max: 8 },
+    places: [
+      { id: "north-tip", name: "North tip", note: "Where the long arc of land ends, curling over at its point.", x: 0.27, y: 0.53, zoom: 14 },
+      { id: "bubbles", name: "Bubbles", note: "Round pools packed against the largest island on the northern arc.", x: -0.28, y: 0.36, zoom: 25 },
+      { id: "west-gate", name: "West gate", note: "The left end of the main island, facing a field of broken shapes.", x: -0.565, y: 0, zoom: 30 },
+      { id: "west-chain", name: "Western chain", note: "Small islands strung along the axis, each inside its own ripples.", x: -0.75, y: 0, zoom: 10 },
+      { id: "fourth-power", name: "Fourth power", note: "With a power of 4, forked chains run out from the northern arc.", x: -0.3, y: 0.35, zoom: 4, params: { power: 4 }, paletteId: "night" },
+      { id: "comet", name: "The comet", note: "A bright head on the axis, with a tail of fragments behind it.", x: -0.63, y: 0, zoom: 40, paletteId: "ember" },
+    ],
+  },
+  {
+    slug: "magnet",
+    name: "Magnet",
+    summary: "A formula from the physics of magnets, full of round pools and hidden Mandelbrot sets.",
+    body: [
+      "Heat a magnet far enough and it stops being one. That change can be studied with simplified models, and one of them leads to this formula. The physicists Derrida, De Seze and Itzykson showed in 1983 that repeating it draws a Julia set.",
+      "This is the map version, where each pixel is a different c and every orbit starts from zero. An orbit can run away, or it can settle on 1. In the model those two endings stand for a magnet and for a material too hot to be one.",
+      "Both endings are drawn as water. Land is where the orbit does neither, and its coast looks strikingly like that of the Mandelbrot set.",
+    ],
+    formula: String.raw`\begin{aligned} &z_{n+1} = \left( \frac{z_n^2 + c - 1}{2 z_n + c - 2} \right)^{2} \\ &z_0 = 0 \end{aligned}`,
+    formulaNote: "This is the type 1 Magnet. A second, longer formula is called type 2.",
+    home: { x: 1.2, y: 0, width: 5, height: 4.4 },
+    params: BASE_PARAMS,
+    places: [
+      { id: "headland", name: "The headland", note: "A round bud on the main island, much like those of the Mandelbrot set.", x: 1.62, y: 1, zoom: 12 },
+      { id: "narrows", name: "The narrows", note: "Two pools touch at a single point on the axis.", x: 1.7, y: 0, zoom: 14 },
+      { id: "east-gate", name: "East gate", note: "The thin wall between the largest pool and the open water outside.", x: 2.95, y: 0, zoom: 20 },
+      { id: "pools", name: "Four pools", note: "Smooth pools crowd together, with smaller ones in every gap.", x: 2.6, y: 1.1, zoom: 12 },
+      { id: "dark-moon", name: "Dark moon", note: "The round bud on top of the main island, ringed by smaller ones.", x: 0.45, y: 1.25, zoom: 10, paletteId: "night" },
+      { id: "lagoon", name: "The lagoon", note: "Pools between the main island and the great eastern one, with specks of land among them.", x: 1.9, y: 0.75, zoom: 10, paletteId: "twilight" },
+    ],
+  },
+  {
+    slug: "lyapunov",
+    name: "Lyapunov",
+    summary: "A map of order and chaos in a simple model of a growing population.",
+    body: [
+      "Start with a rule for a population that grows, then runs short of food. How it behaves depends on its growth rate. A Lyapunov fractal switches between two rates, A and B, in a fixed order. A runs across the chart and B runs up it.",
+      "Some pairs of rates settle into a steady pattern. Those are the water, and the curves running through it are where the pattern settles fastest. Other pairs never settle, and a tiny difference at the start grows until nothing can be predicted. That chaos is the land.",
+      "Mario Markus and Benno Hess published the idea in 1989. It is named after Aleksandr Lyapunov, whose exponent measures how quickly small differences grow or fade.",
+    ],
+    formula: String.raw`\begin{aligned} &x_{n+1} = r_n x_n (1 - x_n) \\ &\lambda = \lim_{N \to \infty} \frac{1}{N} \sum_{n=1}^{N} \ln \lvert r_n (1 - 2 x_n) \rvert \end{aligned}`,
+    formulaNote: "r takes the values A and B in turn. Water is where λ is below zero. Both axes are ordinary numbers.",
+    home: { x: 2.8, y: 3.1, width: 2.4, height: 1.8 },
+    params: BASE_PARAMS,
+    sequences: ["AB", "AAB", "AABB", "AABAB", "BBBBBBAAAAAA"],
+    realAxes: true,
+    places: [
+      { id: "swallows", name: "Swallows", note: "Small winged patches of order, repeating as they shrink into chaos.", x: 3.2, y: 3.75, zoom: 6 },
+      { id: "pairs", name: "In pairs", note: "With the order AABB, wide basins meet at a crossing.", x: 3.1, y: 3.4, zoom: 2, params: { sequence: "AABB" } },
+      { id: "sails", name: "Sails", note: "Tall smooth shapes lean together, for the order AABAB.", x: 3.3, y: 3.4, zoom: 5, params: { sequence: "AABAB" } },
+      { id: "crossing-bands", name: "Crossing bands", note: "Bands of order cut straight across the chaos and pass over each other.", x: 3.55, y: 3.05, zoom: 8, params: { sequence: "AABAB" } },
+      { id: "night-bloom", name: "Night bloom", note: "Curves fan out from one point, for six Bs followed by six As.", x: 3.6, y: 3.25, zoom: 8, params: { sequence: "BBBBBBAAAAAA" }, paletteId: "night" },
+      { id: "forge", name: "The forge", note: "Glowing curves cross and part again, for the order AAB.", x: 3.45, y: 3.5, zoom: 8, params: { sequence: "AAB" }, paletteId: "ember" },
     ],
   },
 ];

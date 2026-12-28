@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
 import {
   INSIDE, buffalo, burningShip, celtic, mandelbrot, multibrot, newton, orbit, phoenix, quadratic,
-  renderRows, tricorn,
+  lyapunov, lyapunovExponent, magnet, nova, renderRows, tricorn,
 } from "./formulas.ts";
 
-const params = { juliaRe: -0.8, juliaIm: 0.156, phoenixC: 0.5667, phoenixP: -0.5, power: 3 };
+const params = { juliaRe: -0.8, juliaIm: 0.156, phoenixC: 0.5667, phoenixP: -0.5, power: 3, sequence: "AB" };
 
 describe("mandelbrot", () => {
   it.each([[0, 0], [-1, 0], [-2, 0], [0.25, 0], [0, 1], [-0.1226, 0.7449], [-1.7549, 0]])(
@@ -112,6 +112,74 @@ describe("newton", () => {
     }
   });
   it("never settles from zero", () => expect(newton(0, 0, 3, 80).value).toBe(INSIDE));
+});
+
+describe("nova", () => {
+  it("settles at once when nothing is added, as it starts on a root", () => expect(nova(0, 0, 3, 200)).toBe(0));
+  it("settles only where one step leaves z in place", () => {
+    // z - (z³ - 1) / 3z² + c = z has to hold at the end, so check it from the definition.
+    for (const [cx, cy] of [[0.5, 0], [0.3, 0.4], [1, -1]]) {
+      expect(nova(cx, cy, 3, 500)).toBeGreaterThan(0);
+      let [x, y] = [1, 0];
+      for (let n = 0; n < 500; n++) {
+        const [sx, sy] = [x * x - y * y, 2 * x * y];
+        const m = sx * sx + sy * sy;
+        [x, y] = [(2 * x + sx / m) / 3 + cx, (2 * y - sy / m) / 3 + cy];
+      }
+      const [sx, sy] = [x * x - y * y, 2 * x * y];
+      const m = sx * sx + sy * sy;
+      expect((sx / m - x) / 3 + cx).toBeCloseTo(0, 9);
+      expect((-sy / m - y) / 3 + cy).toBeCloseTo(0, 9);
+    }
+  });
+  it("is symmetric about the real axis", () => expect(nova(-0.4, 0.3, 3, 300)).toBeCloseTo(nova(-0.4, -0.3, 3, 300), 9));
+  it("varies smoothly where the step count changes", () => {
+    let last = nova(0.5, 0.5, 3, 500);
+    for (let x = 0.5; x < 1.5; x += 0.0005) {
+      const value = nova(x, 0.5, 3, 500);
+      expect(Math.abs(value - last)).toBeLessThan(0.1);
+      last = value;
+    }
+  });
+});
+
+describe("magnet", () => {
+  it("keeps c = 1 inside, where 0 is a fixed point", () => expect(magnet(1, 0, 500)).toBe(INSIDE));
+  it("counts both escaping and settling on 1 as water", () => {
+    expect(magnet(6, 0, 500)).toBeGreaterThanOrEqual(0); // settles on 1
+    expect(magnet(2.95, 0, 500)).toBeGreaterThanOrEqual(0); // escapes
+  });
+  it("agrees with the plain formula", () => {
+    for (let cx = -1; cx < 4; cx += 0.31)
+      for (let cy = 0.05; cy < 2.5; cy += 0.29) {
+        let [x, y] = [0, 0];
+        let stays = true;
+        for (let n = 0; n < 300 && stays; n++) {
+          const [tx, ty, bx, by] = [x * x - y * y + cx - 1, 2 * x * y + cy, 2 * x + cx - 2, 2 * y + cy];
+          const m = bx * bx + by * by;
+          const [qx, qy] = [(tx * bx + ty * by) / m, (ty * bx - tx * by) / m];
+          [x, y] = [qx * qx - qy * qy, 2 * qx * qy];
+          stays = x * x + y * y <= 65536 && Math.hypot(x - 1, y) >= 1e-4;
+        }
+        expect(magnet(cx, cy, 300) === INSIDE).toBe(stays);
+      }
+  });
+});
+
+describe("lyapunov", () => {
+  it("matches the known exponents of the logistic map", () => {
+    // At r = 4 it is ln 2. Where the value settles on 1 - 1/r, it is ln |2 - r|.
+    expect(lyapunovExponent(3.9999999, 3.9999999, "AB", 200000)).toBeCloseTo(Math.log(2), 1);
+    expect(lyapunovExponent(2.5, 2.5, "AB", 1600)).toBeCloseTo(Math.log(0.5), 6);
+    expect(lyapunovExponent(2.9, 2.9, "AAB", 1600)).toBeCloseTo(Math.log(0.9), 6);
+  });
+  it("counts chaos as inside, and settled values as outside", () => {
+    expect(lyapunov(3.99, 3.99, "AB", 1600)).toBe(INSIDE);
+    expect(lyapunov(2.5, 2.8, "AB", 1600)).toBeGreaterThan(0);
+  });
+  it("treats runaway growth as chaos", () => expect(lyapunov(4.5, 4.5, "AB", 600)).toBe(INSIDE));
+  it("applies the rates in the order given", () =>
+    expect(lyapunovExponent(2.4, 3.3, "AAB", 1600)).not.toBeCloseTo(lyapunovExponent(2.4, 3.3, "AB", 1600), 3));
 });
 
 describe("renderRows", () => {

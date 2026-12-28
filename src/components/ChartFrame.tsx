@@ -14,12 +14,15 @@ export function ChartFrame({
   range,
   columns = 6,
   rows = 5,
+  realAxes = false,
   className = "",
   children,
 }: {
   range: ChartRange;
   columns?: number;
   rows?: number;
+  /** Leaves the i off the numbers up the side. */
+  realAxes?: boolean;
   className?: string;
   children: ReactNode;
 }) {
@@ -41,7 +44,7 @@ export function ChartFrame({
       <div className={styles.labelsLeft} aria-hidden="true">
         {up.ticks.map(({ position, label }) => (
           <span key={position} style={{ bottom: `${position}%` }}>
-            {label === "0" ? "0" : `${label}i`}
+            {label === "0" || realAxes ? label : `${label}i`}
           </span>
         ))}
       </div>

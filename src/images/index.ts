@@ -63,7 +63,28 @@ import image59 from "./generated/newton-five-roots.webp";
 import image60 from "./generated/newton-four-roots.webp";
 import image61 from "./generated/newton-fan.webp";
 import image62 from "./generated/newton-clover.webp";
-import image63 from "./generated/hero.webp";
+import image63 from "./generated/nova.webp";
+import image64 from "./generated/nova-north-tip.webp";
+import image65 from "./generated/nova-bubbles.webp";
+import image66 from "./generated/nova-west-gate.webp";
+import image67 from "./generated/nova-west-chain.webp";
+import image68 from "./generated/nova-fourth-power.webp";
+import image69 from "./generated/nova-comet.webp";
+import image70 from "./generated/magnet.webp";
+import image71 from "./generated/magnet-headland.webp";
+import image72 from "./generated/magnet-narrows.webp";
+import image73 from "./generated/magnet-east-gate.webp";
+import image74 from "./generated/magnet-pools.webp";
+import image75 from "./generated/magnet-dark-moon.webp";
+import image76 from "./generated/magnet-lagoon.webp";
+import image77 from "./generated/lyapunov.webp";
+import image78 from "./generated/lyapunov-swallows.webp";
+import image79 from "./generated/lyapunov-pairs.webp";
+import image80 from "./generated/lyapunov-sails.webp";
+import image81 from "./generated/lyapunov-crossing-bands.webp";
+import image82 from "./generated/lyapunov-night-bloom.webp";
+import image83 from "./generated/lyapunov-forge.webp";
+import image84 from "./generated/hero.webp";
 
 export const IMAGES: Record<string, StaticImageData> = {
   "mandelbrot": image0,
@@ -129,5 +150,26 @@ export const IMAGES: Record<string, StaticImageData> = {
   "newton-four-roots": image60,
   "newton-fan": image61,
   "newton-clover": image62,
-  "hero": image63,
+  "nova": image63,
+  "nova-north-tip": image64,
+  "nova-bubbles": image65,
+  "nova-west-gate": image66,
+  "nova-west-chain": image67,
+  "nova-fourth-power": image68,
+  "nova-comet": image69,
+  "magnet": image70,
+  "magnet-headland": image71,
+  "magnet-narrows": image72,
+  "magnet-east-gate": image73,
+  "magnet-pools": image74,
+  "magnet-dark-moon": image75,
+  "magnet-lagoon": image76,
+  "lyapunov": image77,
+  "lyapunov-swallows": image78,
+  "lyapunov-pairs": image79,
+  "lyapunov-sails": image80,
+  "lyapunov-crossing-bands": image81,
+  "lyapunov-night-bloom": image82,
+  "lyapunov-forge": image83,
+  "hero": image84,
 };

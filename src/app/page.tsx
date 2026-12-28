@@ -15,7 +15,7 @@ import styles from "./home.module.css";
 export const metadata = pageMetadata({
   title: `${SITE_NAME}: explore the Mandelbrot set and more`,
   description:
-    "Chart the Mandelbrot set, Julia sets, the Burning Ship and six more fractals. Read how each works, then zoom in up to a trillion times.",
+    "Chart the Mandelbrot set, Julia sets, the Burning Ship and nine more fractals. Read how each works, then zoom in up to a trillion times.",
   path: "/",
   image: "home",
   imageAlt: "The Mandelbrot set drawn as a sea chart, with buff land and blue contoured water.",
@@ -33,7 +33,7 @@ export default function Home() {
       <JsonLd
         data={{
           "@type": "ItemList",
-          name: "The nine fractals",
+          name: "The twelve fractals",
           itemListElement: FRACTALS.map((fractal, i) => ({
             "@type": "ListItem", position: i + 1, name: fullName(fractal), url: absoluteUrl(`/fractals/${fractal.slug}/`),
           })),
@@ -41,7 +41,7 @@ export default function Home() {
       />
       <section className={styles.hero}>
         <div className={styles.intro}>
-          <h1>Nine coastlines that never end</h1>
+          <h1>Twelve coastlines that never end</h1>
           <p>
             These shapes come from short formulas, repeated. Zoom in anywhere along the shore and there is more shore.
           </p>
@@ -69,7 +69,7 @@ export default function Home() {
       </section>
 
       <section id="fractals" className={styles.fractals} aria-labelledby="fractals-title">
-        <h2 id="fractals-title">The nine fractals</h2>
+        <h2 id="fractals-title">The twelve fractals</h2>
         <ul>
           {FRACTALS.map(({ slug, name, summary }) => (
             <li key={slug}>

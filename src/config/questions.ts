@@ -25,7 +25,7 @@ export const SITE_QUESTIONS: readonly Question[] = [
   {
     question: "Which fractals can I explore?",
     answer:
-      "There are nine: the Mandelbrot set, Julia sets, the Burning Ship, Celtic, Buffalo, Tricorn, Multibrot sets, Phoenix and the Newton fractal.",
+      "There are twelve: the Mandelbrot set, Julia sets, the Burning Ship, Celtic, Buffalo, Tricorn, Multibrot sets, Phoenix, the Newton fractal, Nova, Magnet and Lyapunov.",
   },
 ];
 
@@ -136,6 +136,42 @@ export const FRACTAL_QUESTIONS: Record<FractalKind, readonly Question[]> = {
       question: "Why does a simple method for finding roots make a fractal?",
       answer:
         "Near a border between two roots, a tiny change in the starting guess can send Newton's method to any of the roots. With three or more roots, every border point touches all the colours at once, which forces endlessly nested detail.",
+    },
+  ],
+  nova: [
+    {
+      question: "What is the difference between the Nova and Newton fractals?",
+      answer:
+        "The Newton fractal runs Newton's method from a different starting point at each pixel. The Nova fractal adds a constant c after every step. In the version shown here, each pixel is a different c and every orbit starts from 1.",
+    },
+    {
+      question: "Who invented the Nova fractal?",
+      answer:
+        "Paul Derbyshire devised the Nova fractal and gave it its name in the mid-1990s. Fractal programs such as Ultra Fractal include it.",
+    },
+  ],
+  magnet: [
+    {
+      question: "Why is it called the Magnet fractal?",
+      answer:
+        "The Magnet fractal's formula comes from physics models of how magnets lose their magnetism when heated. The value c stands for the number of directions each tiny magnet in the model can point, though the fractal lets it be any complex number.",
+    },
+    {
+      question: "Does the Magnet fractal contain the Mandelbrot set?",
+      answer:
+        "It contains shapes that look like it. Small, slightly bent copies of the Mandelbrot set are scattered between the round pools of the Magnet fractal, and its main island has similar buds.",
+    },
+  ],
+  lyapunov: [
+    {
+      question: "What does a Lyapunov fractal show?",
+      answer:
+        "A Lyapunov fractal shows where a simple population model settles down and where it turns chaotic. The model switches between two growth rates, A and B, and each point on the picture is a different pair of rates.",
+    },
+    {
+      question: "Who discovered the Lyapunov fractal?",
+      answer:
+        "Mario Markus, a physicist at the Max Planck Institute of Molecular Physiology, discovered Lyapunov fractals in the late 1980s and published them with Benno Hess in 1989. A 1991 article in Scientific American probably made them popular.",
     },
   ],
 };

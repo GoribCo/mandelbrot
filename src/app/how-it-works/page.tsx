@@ -80,6 +80,16 @@ export default function HowItWorks() {
         </section>
 
         <section>
+          <h2>Three more kinds of water</h2>
+          <p>
+            Three charts use land and water in their own way. In <Link href="/fractals/nova/">Nova</Link>, water is where the orbit settles down and land is where it never does. In <Link href="/fractals/magnet/">Magnet</Link>, water is where it either escapes or settles on 1.
+          </p>
+          <p>
+            The <Link href="/fractals/lyapunov/">Lyapunov fractal</Link> has no complex numbers at all. It measures whether small differences fade or grow. Water is order, and land is chaos.
+          </p>
+        </section>
+
+        <section>
           <h2>Where the zoom ends</h2>
           <p>
             The coast has no end, but the numbers do. Your browser stores each coordinate with about 16 significant digits. At a zoom of a trillion, neighbouring pixels differ only in the last few of them. Any deeper and they would round to the same number, so the explorer stops there.

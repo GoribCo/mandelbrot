@@ -92,6 +92,15 @@ export function Controls({
             onChange={(power) => setParams({ power })} />
         )}
 
+        {info.sequences && (
+          <label className={styles.field}>
+            <span>Order of A and B</span>
+            <select value={view.params.sequence} onChange={(event) => setParams({ sequence: event.target.value })}>
+              {info.sequences.map((sequence) => <option key={sequence}>{sequence}</option>)}
+            </select>
+          </label>
+        )}
+
         <fieldset className={styles.palettes}>
           <legend>Colours</legend>
           {PALETTES.map(({ id, name, stops, inside }) => (
@@ -111,7 +120,7 @@ export function Controls({
           <dt>Centre</dt>
           <dd>
             {formatCentre(view.x, view.zoom)}<br />
-            {formatCentre(view.y, view.zoom, "i")}
+            {formatCentre(view.y, view.zoom, info.realAxes ? "" : "i")}
           </dd>
           <dt>Zoom</dt>
           <dd>{formatZoom(view.zoom)}×</dd>
@@ -151,7 +160,7 @@ export function Controls({
             <span>Set it from the zoom</span>
           </label>
           <p className={styles.note}>
-            A higher limit sharpens the coast in deep zooms, and takes longer to draw.
+            A higher limit sharpens the coast{info.sequences ? "" : " in deep zooms"}, and takes longer to draw.
           </p>
         </div>
 

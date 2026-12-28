@@ -72,7 +72,7 @@ export default async function FractalPage({ params }: Props) {
           </div>
           <Link href={explorerHref(fractal.slug)} className="button">Explore this fractal</Link>
         </div>
-        <ChartFrame range={range} columns={6} rows={5} className={styles.chart}>
+        <ChartFrame range={range} columns={6} rows={5} realAxes={fractal.realAxes} className={styles.chart}>
           <Image src={picture} alt={`${name}, whole view.`} loading="eager" fetchPriority="high" />
         </ChartFrame>
         <div className={styles.body}>
