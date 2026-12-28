@@ -84,7 +84,91 @@ import image80 from "./generated/lyapunov-sails.webp";
 import image81 from "./generated/lyapunov-crossing-bands.webp";
 import image82 from "./generated/lyapunov-night-bloom.webp";
 import image83 from "./generated/lyapunov-forge.webp";
-import image84 from "./generated/hero.webp";
+import image84 from "./generated/spider.webp";
+import image85 from "./generated/spider-hub.webp";
+import image86 from "./generated/spider-legs.webp";
+import image87 from "./generated/spider-west-notch.webp";
+import image88 from "./generated/spider-west-ribs.webp";
+import image89 from "./generated/spider-south-bay.webp";
+import image90 from "./generated/spider-ridge.webp";
+import image91 from "./generated/lambda.webp";
+import image92 from "./generated/lambda-east-bud.webp";
+import image93 from "./generated/lambda-strait.webp";
+import image94 from "./generated/lambda-north-bud.webp";
+import image95 from "./generated/lambda-west-bud.webp";
+import image96 from "./generated/lambda-cove.webp";
+import image97 from "./generated/lambda-reef.webp";
+import image98 from "./generated/perpendicular-ship.webp";
+import image99 from "./generated/perpendicular-ship-torn-coast.webp";
+import image100 from "./generated/perpendicular-ship-west-fleet.webp";
+import image101 from "./generated/perpendicular-ship-tail.webp";
+import image102 from "./generated/perpendicular-ship-arch.webp";
+import image103 from "./generated/perpendicular-ship-tall-ship.webp";
+import image104 from "./generated/perpendicular-ship-smoulder.webp";
+import image105 from "./generated/magnet-2.webp";
+import image106 from "./generated/magnet-2-north-pools.webp";
+import image107 from "./generated/magnet-2-split-isle.webp";
+import image108 from "./generated/magnet-2-east-face.webp";
+import image109 from "./generated/magnet-2-arches.webp";
+import image110 from "./generated/magnet-2-summit.webp";
+import image111 from "./generated/magnet-2-moon.webp";
+import image112 from "./generated/sine-julia.webp";
+import image113 from "./generated/sine-julia-whirlpool.webp";
+import image114 from "./generated/sine-julia-spray.webp";
+import image115 from "./generated/sine-julia-ice-shelf.webp";
+import image116 from "./generated/sine-julia-beads.webp";
+import image117 from "./generated/sine-julia-rose.webp";
+import image118 from "./generated/sine-julia-dragons.webp";
+import image119 from "./generated/collatz.webp";
+import image120 from "./generated/collatz-heartland.webp";
+import image121 from "./generated/collatz-minus-two.webp";
+import image122 from "./generated/collatz-plus-two.webp";
+import image123 from "./generated/collatz-west-shore.webp";
+import image124 from "./generated/collatz-four-leaf.webp";
+import image125 from "./generated/collatz-sparks.webp";
+import image126 from "./generated/power-tower.webp";
+import image127 from "./generated/power-tower-east-fan.webp";
+import image128 from "./generated/power-tower-west-land.webp";
+import image129 from "./generated/power-tower-palm.webp";
+import image130 from "./generated/power-tower-heart.webp";
+import image131 from "./generated/power-tower-masks.webp";
+import image132 from "./generated/power-tower-feathers.webp";
+import image133 from "./generated/biomorph.webp";
+import image134 from "./generated/biomorph-starfish.webp";
+import image135 from "./generated/biomorph-amoeba.webp";
+import image136 from "./generated/biomorph-rosette.webp";
+import image137 from "./generated/biomorph-trilobite.webp";
+import image138 from "./generated/biomorph-cell.webp";
+import image139 from "./generated/biomorph-fronds.webp";
+import image140 from "./generated/mcmullen.webp";
+import image141 from "./generated/mcmullen-sieve.webp";
+import image142 from "./generated/mcmullen-coins.webp";
+import image143 from "./generated/mcmullen-spindles.webp";
+import image144 from "./generated/mcmullen-dust-rings.webp";
+import image145 from "./generated/mcmullen-bat.webp";
+import image146 from "./generated/mcmullen-orbits.webp";
+import image147 from "./generated/apollonian-gasket.webp";
+import image148 from "./generated/apollonian-gasket-centre.webp";
+import image149 from "./generated/apollonian-gasket-south-gap.webp";
+import image150 from "./generated/apollonian-gasket-four.webp";
+import image151 from "./generated/apollonian-gasket-eight.webp";
+import image152 from "./generated/apollonian-gasket-bubbles.webp";
+import image153 from "./generated/apollonian-gasket-five.webp";
+import image154 from "./generated/sierpinski-carpet.webp";
+import image155 from "./generated/sierpinski-carpet-corner.webp";
+import image156 from "./generated/sierpinski-carpet-small-corner.webp";
+import image157 from "./generated/sierpinski-carpet-window.webp";
+import image158 from "./generated/sierpinski-carpet-quilt.webp";
+import image159 from "./generated/sierpinski-carpet-frame.webp";
+import image160 from "./generated/sierpinski-carpet-lights.webp";
+import image161 from "./generated/koch-snowflake.webp";
+import image162 from "./generated/koch-snowflake-peak.webp";
+import image163 from "./generated/koch-snowflake-shoulder.webp";
+import image164 from "./generated/koch-snowflake-inlet.webp";
+import image165 from "./generated/koch-snowflake-headland.webp";
+import image166 from "./generated/koch-snowflake-bay.webp";
+import image167 from "./generated/koch-snowflake-tip.webp";
+import image168 from "./generated/hero.webp";
 
 export const IMAGES: Record<string, StaticImageData> = {
   "mandelbrot": image0,
@@ -171,5 +255,89 @@ export const IMAGES: Record<string, StaticImageData> = {
   "lyapunov-crossing-bands": image81,
   "lyapunov-night-bloom": image82,
   "lyapunov-forge": image83,
-  "hero": image84,
+  "spider": image84,
+  "spider-hub": image85,
+  "spider-legs": image86,
+  "spider-west-notch": image87,
+  "spider-west-ribs": image88,
+  "spider-south-bay": image89,
+  "spider-ridge": image90,
+  "lambda": image91,
+  "lambda-east-bud": image92,
+  "lambda-strait": image93,
+  "lambda-north-bud": image94,
+  "lambda-west-bud": image95,
+  "lambda-cove": image96,
+  "lambda-reef": image97,
+  "perpendicular-ship": image98,
+  "perpendicular-ship-torn-coast": image99,
+  "perpendicular-ship-west-fleet": image100,
+  "perpendicular-ship-tail": image101,
+  "perpendicular-ship-arch": image102,
+  "perpendicular-ship-tall-ship": image103,
+  "perpendicular-ship-smoulder": image104,
+  "magnet-2": image105,
+  "magnet-2-north-pools": image106,
+  "magnet-2-split-isle": image107,
+  "magnet-2-east-face": image108,
+  "magnet-2-arches": image109,
+  "magnet-2-summit": image110,
+  "magnet-2-moon": image111,
+  "sine-julia": image112,
+  "sine-julia-whirlpool": image113,
+  "sine-julia-spray": image114,
+  "sine-julia-ice-shelf": image115,
+  "sine-julia-beads": image116,
+  "sine-julia-rose": image117,
+  "sine-julia-dragons": image118,
+  "collatz": image119,
+  "collatz-heartland": image120,
+  "collatz-minus-two": image121,
+  "collatz-plus-two": image122,
+  "collatz-west-shore": image123,
+  "collatz-four-leaf": image124,
+  "collatz-sparks": image125,
+  "power-tower": image126,
+  "power-tower-east-fan": image127,
+  "power-tower-west-land": image128,
+  "power-tower-palm": image129,
+  "power-tower-heart": image130,
+  "power-tower-masks": image131,
+  "power-tower-feathers": image132,
+  "biomorph": image133,
+  "biomorph-starfish": image134,
+  "biomorph-amoeba": image135,
+  "biomorph-rosette": image136,
+  "biomorph-trilobite": image137,
+  "biomorph-cell": image138,
+  "biomorph-fronds": image139,
+  "mcmullen": image140,
+  "mcmullen-sieve": image141,
+  "mcmullen-coins": image142,
+  "mcmullen-spindles": image143,
+  "mcmullen-dust-rings": image144,
+  "mcmullen-bat": image145,
+  "mcmullen-orbits": image146,
+  "apollonian-gasket": image147,
+  "apollonian-gasket-centre": image148,
+  "apollonian-gasket-south-gap": image149,
+  "apollonian-gasket-four": image150,
+  "apollonian-gasket-eight": image151,
+  "apollonian-gasket-bubbles": image152,
+  "apollonian-gasket-five": image153,
+  "sierpinski-carpet": image154,
+  "sierpinski-carpet-corner": image155,
+  "sierpinski-carpet-small-corner": image156,
+  "sierpinski-carpet-window": image157,
+  "sierpinski-carpet-quilt": image158,
+  "sierpinski-carpet-frame": image159,
+  "sierpinski-carpet-lights": image160,
+  "koch-snowflake": image161,
+  "koch-snowflake-peak": image162,
+  "koch-snowflake-shoulder": image163,
+  "koch-snowflake-inlet": image164,
+  "koch-snowflake-headland": image165,
+  "koch-snowflake-bay": image166,
+  "koch-snowflake-tip": image167,
+  "hero": image168,
 };

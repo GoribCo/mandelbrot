@@ -17,16 +17,28 @@ export type FractalKind =
   | "newton"
   | "nova"
   | "magnet"
-  | "lyapunov";
+  | "lyapunov"
+  | "spider"
+  | "lambda"
+  | "perpendicular-ship"
+  | "magnet-2"
+  | "sine-julia"
+  | "collatz"
+  | "power-tower"
+  | "biomorph"
+  | "mcmullen"
+  | "apollonian-gasket"
+  | "sierpinski-carpet"
+  | "koch-snowflake";
 
 export interface FractalParams {
-  /** The constant c of a Julia set. */
+  /** The constant of a Julia set, or of another fractal that has one for the whole picture. */
   juliaRe: number;
   juliaIm: number;
   /** The constant c of a Phoenix set, and how much of the step before last it adds. */
   phoenixC: number;
   phoenixP: number;
-  /** The exponent of a Multibrot set, or the degree of z^n - 1 for Newton and Nova. */
+  /** The exponent of a Multibrot set, or the degree of z^n - 1 for Newton and Nova. For a gasket, how many circles stand in the ring. */
   power: number;
   /** The order in which a Lyapunov fractal applies its two growth rates, in letters A and B. */
   sequence: string;
@@ -42,6 +54,44 @@ const LOG_BAILOUT = Math.log(BAILOUT_SQUARED) / 2;
 /** How close to a root Newton's method must get before it counts as settled. */
 const NEWTON_EPSILON = 1e-4;
 const LOG_NEWTON_EPSILON = Math.log(NEWTON_EPSILON);
+
+/** For formulas that grow like e^z: they have escaped once the exponent passes this. */
+const WAVE_LIMIT = 40;
+const TOWER_LIMIT = 600;
+const BIOMORPH_LIMIT = 10;
+const KOCH_LIMIT = 2;
+/** Contour lines between the middle of a circle or a hole and its edge. */
+const RINGS = 3;
+const LOG_3 = Math.log(3);
+const HALF_ROOT_3 = Math.sqrt(3) / 2;
+
+/** A whole escape step made continuous, where each step makes the next exponent about e^exponent. */
+function smoothExponential(step: number, exponent: number, limit: number): number {
+  const top = Math.log(limit);
+  const part = Math.log(Math.log(exponent) / top) / Math.log(limit / top);
+  return step + 1 - Math.min(1, part);
+}
+
+/** The value inside a circle or a hole: `depth` levels down, and `part` of the way from its middle to its edge. */
+function shade(depth: number, part: number): number {
+  return RINGS * (depth + 0.98 * part);
+}
+
+/** Says when an orbit comes back to an earlier value, or as near as makes no difference. */
+function repeatCheck(): (step: number, x: number, y: number) => boolean {
+  let savedX = NaN;
+  let savedY = NaN;
+  let nextSave = 16;
+  return (step, x, y) => {
+    if (Math.abs(x - savedX) + Math.abs(y - savedY) < 1e-14) return true;
+    if (step === nextSave) {
+      savedX = x;
+      savedY = y;
+      nextSave *= 2;
+    }
+    return false;
+  };
+}
 
 /** How short a step of Nova must be to count as settled. */
 const NOVA_EPSILON = 1e-5;
@@ -361,6 +411,269 @@ export function lyapunov(a: number, b: number, sequence: string, steps: number):
   return exponent < 0 ? (LYAPUNOV_DEPTH * (1 - Math.exp(exponent * 1.2))) ** 2 : INSIDE;
 }
 
+/** Magnet, type 2: z -> ((z³ + 3(c-1)z + (c-1)(c-2)) / (3z² + 3(c-2)z + (c-1)(c-2) + 1))². Ends like type 1. */
+export function magnet2(cx: number, cy: number, maxIterations: number): number {
+  const kx = (cx - 1) * (cx - 2) - cy * cy;
+  const ky = cy * (2 * cx - 3);
+  let zx = 0;
+  let zy = 0;
+  const repeats = repeatCheck();
+  for (let n = 0; n < maxIterations; n++) {
+    const sx = zx * zx - zy * zy;
+    const sy = 2 * zx * zy;
+    const topX = sx * zx - sy * zy + 3 * ((cx - 1) * zx - cy * zy) + kx;
+    const topY = sx * zy + sy * zx + 3 * ((cx - 1) * zy + cy * zx) + ky;
+    const lowX = 3 * sx + 3 * ((cx - 2) * zx - cy * zy) + kx + 1;
+    const lowY = 3 * sy + 3 * ((cx - 2) * zy + cy * zx) + ky;
+    const low = lowX * lowX + lowY * lowY;
+    if (low === 0) return n;
+    const x = (topX * lowX + topY * lowY) / low;
+    const y = (topY * lowX - topX * lowY) / low;
+    zx = x * x - y * y;
+    zy = 2 * x * y;
+    const m = zx * zx + zy * zy;
+    if (m > BAILOUT_SQUARED) return smooth(n, m, 2);
+    const gap = Math.hypot(zx - 1, zy);
+    if (gap < MAGNET_EPSILON) {
+      // Each step cubes the gap here, near enough.
+      return Math.max(0, n + 1 - Math.log(Math.log(Math.max(gap, 1e-16)) / LOG_MAGNET_EPSILON) / LOG_3);
+    }
+    if (repeats(n, zx, zy)) return INSIDE;
+  }
+  return INSIDE;
+}
+
+/** Spider: z -> z² + c, then c -> c/2 + z. Both start from the pixel's c. */
+export function spider(cx: number, cy: number, maxIterations: number): number {
+  let kx = cx;
+  let ky = cy;
+  let zx = 0;
+  let zy = 0;
+  for (let n = 0; n < maxIterations; n++) {
+    const x = zx * zx - zy * zy + kx;
+    zy = 2 * zx * zy + ky;
+    zx = x;
+    kx = kx / 2 + zx;
+    ky = ky / 2 + zy;
+    const m = zx * zx + zy * zy;
+    if (m > BAILOUT_SQUARED) return smooth(n, m, 2);
+  }
+  return INSIDE;
+}
+
+/** Lambda: z -> l z (1 - z) from 1/2, the only point where the formula turns back. */
+export function lambda(lx: number, ly: number, maxIterations: number): number {
+  let zx = 0.5;
+  let zy = 0;
+  const repeats = repeatCheck();
+  for (let n = 0; n < maxIterations; n++) {
+    const x = zx - zx * zx + zy * zy;
+    const y = zy - 2 * zx * zy;
+    zx = lx * x - ly * y;
+    zy = lx * y + ly * x;
+    const m = zx * zx + zy * zy;
+    if (m > BAILOUT_SQUARED) return smooth(n, m, 2);
+    if (repeats(n, zx, zy)) return INSIDE;
+  }
+  return INSIDE;
+}
+
+/** Perpendicular Burning Ship: the Mandelbrot rule with only the imaginary part made positive. */
+export function perpendicularShip(cx: number, cy: number, maxIterations: number): number {
+  let zx = 0;
+  let zy = 0;
+  const repeats = repeatCheck();
+  for (let n = 0; n < maxIterations; n++) {
+    const x = zx * zx - zy * zy + cx;
+    zy = 2 * zx * Math.abs(zy) + cy;
+    zx = x;
+    const m = zx * zx + zy * zy;
+    if (m > BAILOUT_SQUARED) return smooth(n, m, 2);
+    if (repeats(n, zx, zy)) return INSIDE;
+  }
+  return INSIDE;
+}
+
+/** z -> c sin z, starting from z. Escapes up or down, where the sine grows without limit. */
+export function sineJulia(zx: number, zy: number, cx: number, cy: number, maxIterations: number): number {
+  const repeats = repeatCheck();
+  for (let n = 0; n < maxIterations; n++) {
+    const height = Math.abs(zy);
+    if (height > WAVE_LIMIT) return smoothExponential(n, height, WAVE_LIMIT);
+    const x = Math.sin(zx) * Math.cosh(zy);
+    const y = Math.cos(zx) * Math.sinh(zy);
+    zx = cx * x - cy * y;
+    zy = cx * y + cy * x;
+    if (repeats(n, zx, zy)) return INSIDE;
+  }
+  return INSIDE;
+}
+
+/** The Collatz rule carried over to every complex number: z -> (2 + 7z - (2 + 5z) cos(pi z)) / 4. */
+export function collatz(zx: number, zy: number, maxIterations: number): number {
+  const repeats = repeatCheck();
+  for (let n = 0; n < maxIterations; n++) {
+    const height = Math.PI * Math.abs(zy);
+    if (height > WAVE_LIMIT) return smoothExponential(n, height, WAVE_LIMIT);
+    if (Math.abs(zx) > 1e12) return n;
+    const cosX = Math.cos(Math.PI * zx) * Math.cosh(Math.PI * zy);
+    const cosY = -Math.sin(Math.PI * zx) * Math.sinh(Math.PI * zy);
+    const kx = 2 + 5 * zx;
+    const ky = 5 * zy;
+    const x = (2 + 7 * zx - (kx * cosX - ky * cosY)) / 4;
+    zy = (7 * zy - (kx * cosY + ky * cosX)) / 4;
+    zx = x;
+    if (repeats(n, zx, zy)) return INSIDE;
+  }
+  return INSIDE;
+}
+
+/** Power tower: c, c^c, c^(c^c) and so on, using the main value of the logarithm. */
+export function powerTower(cx: number, cy: number, maxIterations: number): number {
+  const logX = Math.log(Math.hypot(cx, cy));
+  const logY = Math.atan2(cy, cx);
+  if (logX === -Infinity) return INSIDE;
+  let zx = 1;
+  let zy = 0;
+  const repeats = repeatCheck();
+  for (let n = 0; n < maxIterations; n++) {
+    const wx = zx * logX - zy * logY;
+    const wy = zx * logY + zy * logX;
+    if (wx > TOWER_LIMIT) return smoothExponential(n, wx, TOWER_LIMIT);
+    const size = Math.exp(wx);
+    zx = size * Math.cos(wy);
+    zy = size * Math.sin(wy);
+    if (repeats(n, zx, zy)) return INSIDE;
+  }
+  return INSIDE;
+}
+
+/**
+ * Biomorph: z -> z^power + c until z is far away. Points that leave close to an axis,
+ * with either part still small, are the creature and count as inside.
+ */
+export function biomorph(zx: number, zy: number, cx: number, cy: number, power: number, maxIterations: number): number {
+  for (let n = 0; n < maxIterations; n++) {
+    const m = zx * zx + zy * zy;
+    if (m > BIOMORPH_LIMIT ** 2) {
+      if (Math.abs(zx) < BIOMORPH_LIMIT || Math.abs(zy) < BIOMORPH_LIMIT) return INSIDE;
+      return Math.max(0, n + 1 - Math.log(Math.log(m) / 2 / Math.log(BIOMORPH_LIMIT)) / Math.log(power));
+    }
+    let px = zx;
+    let py = zy;
+    for (let k = 1; k < power; k++) {
+      const x = px * zx - py * zy;
+      py = px * zy + py * zx;
+      px = x;
+    }
+    zx = px + cx;
+    zy = py + cy;
+  }
+  return INSIDE;
+}
+
+/** McMullen: z -> z^power + l / z^power, starting from z. Points near zero are thrown outwards. */
+export function mcmullen(zx: number, zy: number, lx: number, ly: number, power: number, maxIterations: number): number {
+  const repeats = repeatCheck();
+  for (let n = 0; n < maxIterations; n++) {
+    let px = zx;
+    let py = zy;
+    for (let k = 1; k < power; k++) {
+      const x = px * zx - py * zy;
+      py = px * zy + py * zx;
+      px = x;
+    }
+    const m = px * px + py * py;
+    if (m === 0) return n;
+    zx = px + (lx * px + ly * py) / m;
+    zy = py + (ly * px - lx * py) / m;
+    const size = zx * zx + zy * zy;
+    if (size > BAILOUT_SQUARED) return smooth(n, Math.min(size, 1e300), power);
+    if (repeats(n, zx, zy)) return INSIDE;
+  }
+  return INSIDE;
+}
+
+/**
+ * A gasket: a ring of equal circles inside a circle of radius 1, one more in the middle,
+ * and ever smaller ones in the gaps. Each gap has three sides, and one circle crosses all
+ * three at right angles. Turning the gap inside out through that circle lands on the rest
+ * of the picture, so the number of turns needed to land in a first circle is the depth.
+ */
+export function gasket(x: number, y: number, count: number, maxLevels: number): number {
+  const half = Math.PI / count;
+  const ring = Math.sin(half) / (1 + Math.sin(half));
+  const middle = 1 - 2 * ring;
+  const outerCentre = 1 / Math.cos(half);
+  const outerSquared = Math.tan(half) ** 2;
+  for (let n = 0; n <= maxLevels; n++) {
+    const size = Math.hypot(x, y);
+    if (size >= 1) return shade(n, 1 / size);
+    if (size <= middle) return shade(n, size / middle);
+    // The first circle stands at the top.
+    const turn = (Math.atan2(y, x) - Math.PI / 2) / (2 * half);
+    const circle = Math.PI / 2 + Math.round(turn) * 2 * half;
+    const away = Math.hypot(x - (1 - ring) * Math.cos(circle), y - (1 - ring) * Math.sin(circle));
+    if (away <= ring) return shade(n, away / ring);
+    const gap = Math.PI / 2 + (Math.floor(turn) + 0.5) * 2 * half;
+    let scale = 1;
+    let dx = x - outerCentre * Math.cos(gap);
+    let dy = y - outerCentre * Math.sin(gap);
+    if (dx * dx + dy * dy > outerSquared) {
+      scale = middle;
+      dx = x - middle * outerCentre * Math.cos(gap);
+      dy = y - middle * outerCentre * Math.sin(gap);
+    }
+    const factor = (outerSquared * scale * scale) / (dx * dx + dy * dy);
+    x = scale * outerCentre * Math.cos(gap) + dx * factor;
+    y = scale * outerCentre * Math.sin(gap) + dy * factor;
+  }
+  return INSIDE;
+}
+
+/** Sierpinski carpet on the square from -1 to 1. The value is the size order of the hole a point is in. */
+export function carpet(x: number, y: number, maxLevels: number): number {
+  const reach = Math.max(Math.abs(x), Math.abs(y));
+  if (reach > 1) return shade(0, 1 / reach);
+  let u = Math.abs(x);
+  let v = Math.abs(y);
+  for (let n = 1; n <= maxLevels; n++) {
+    // u and v are distances from the middle of a square of half-width 1.
+    if (u < 1 / 3 && v < 1 / 3) return shade(n, 3 * Math.max(u, v));
+    u = Math.abs(u < 1 / 3 ? 3 * u : 3 * u - 2);
+    v = Math.abs(v < 1 / 3 ? 3 * v : 3 * v - 2);
+  }
+  return INSIDE;
+}
+
+/** Koch snowflake, from a triangle with corners 1 from the centre. The value grows by 1 each time the coast is 3 times nearer. */
+export function koch(x: number, y: number, maxLevels: number): number {
+  // Turn the point to the lower side of the triangle, then measure along and out from that side.
+  const third = (2 * Math.PI) / 3;
+  const angle = Math.round((Math.atan2(y, x) + Math.PI / 2) / third) * -third;
+  const side = Math.sqrt(3);
+  let u = Math.abs((x * Math.cos(angle) - y * Math.sin(angle)) / side);
+  let v = -(x * Math.sin(angle) + y * Math.cos(angle) + 0.5) / side;
+  for (let n = 0; n <= maxLevels; n++) {
+    // u runs from 0 in the middle of a side of length 1 to 1/2 at its end.
+    if (v <= 0) return INSIDE;
+    const far = Math.hypot(u, v);
+    if (far > KOCH_LIMIT) return Math.max(0, n + 1 - Math.log(far / KOCH_LIMIT) / LOG_3);
+    // Fold the bump's slope onto the flat third beside it. The fold passes through their shared corner.
+    const du = u - 1 / 6;
+    const over = v * 0.5 - du * HALF_ROOT_3;
+    let fu = du;
+    let fv = v;
+    if (over > 0) {
+      fu += 2 * over * HALF_ROOT_3;
+      fv -= over;
+    }
+    u = Math.abs(3 * (fu - 1 / 6));
+    v = 3 * fv;
+  }
+  return INSIDE;
+}
+
 /** The escape value of one point, for every fractal except Newton. */
 export function escapeValue(
   kind: Exclude<FractalKind, "newton">,
@@ -392,6 +705,30 @@ export function escapeValue(
       return magnet(x, y, maxIterations);
     case "lyapunov":
       return lyapunov(x, y, params.sequence, maxIterations);
+    case "spider":
+      return spider(x, y, maxIterations);
+    case "lambda":
+      return lambda(x, y, maxIterations);
+    case "perpendicular-ship":
+      return perpendicularShip(x, y, maxIterations);
+    case "magnet-2":
+      return magnet2(x, y, maxIterations);
+    case "sine-julia":
+      return sineJulia(x, y, params.juliaRe, params.juliaIm, maxIterations);
+    case "collatz":
+      return collatz(x, y, maxIterations);
+    case "power-tower":
+      return powerTower(x, y, maxIterations);
+    case "biomorph":
+      return biomorph(x, y, params.juliaRe, params.juliaIm, params.power, maxIterations);
+    case "mcmullen":
+      return mcmullen(x, y, params.juliaRe, params.juliaIm, params.power, maxIterations);
+    case "apollonian-gasket":
+      return gasket(x, y, params.power, maxIterations);
+    case "sierpinski-carpet":
+      return carpet(x, y, maxIterations);
+    case "koch-snowflake":
+      return koch(x, y, maxIterations);
   }
 }
 

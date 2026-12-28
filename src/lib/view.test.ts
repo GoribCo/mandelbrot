@@ -28,6 +28,16 @@ describe("view links", () => {
     expect(read(serialiseView(changed))).toEqual(changed);
     expect(read("f=lyapunov&s=XYZ").params.sequence).toBe("AB");
   });
+  it("keeps the constant of every fractal that has one", () => {
+    const view = homeView("mcmullen");
+    const changed = { ...view, params: { ...view.params, juliaRe: 0.14, juliaIm: -0.3, power: 5 } };
+    expect(read(serialiseView(changed))).toEqual(changed);
+  });
+  it("keeps the number of levels within its own range", () => {
+    expect(read("f=sierpinski-carpet&i=2").iterations).toBe(2);
+    expect(read("f=sierpinski-carpet&i=900").iterations).toBe(40);
+    expect(read("f=mandelbrot&i=2").iterations).toBe(20);
+  });
   it("lands within a pixel at the deepest zoom", () => {
     const view = { ...homeView("mandelbrot"), x: -0.74364388703715102, y: 0.13182590420533012, zoom: MAX_ZOOM };
     const back = read(serialiseView(view));

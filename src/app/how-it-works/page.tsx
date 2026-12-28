@@ -80,12 +80,15 @@ export default function HowItWorks() {
         </section>
 
         <section>
-          <h2>Three more kinds of water</h2>
+          <h2>Other kinds of land and water</h2>
           <p>
-            Three charts use land and water in their own way. In <Link href="/fractals/nova/">Nova</Link>, water is where the orbit settles down and land is where it never does. In <Link href="/fractals/magnet/">Magnet</Link>, water is where it either escapes or settles on 1.
+            Some charts use land and water in their own way. In <Link href="/fractals/nova/">Nova</Link>, water is where the orbit settles down and land is where it never does. In both <Link href="/fractals/magnet/">Magnet</Link> fractals, water is where it either escapes or settles on 1.
           </p>
           <p>
             The <Link href="/fractals/lyapunov/">Lyapunov fractal</Link> has no complex numbers at all. It measures whether small differences fade or grow. Water is order, and land is chaos.
+          </p>
+          <p>
+            Three shapes come from cutting and filling, not from orbits. In the <Link href="/fractals/apollonian-gasket/">Apollonian gasket</Link> and the <Link href="/fractals/sierpinski-carpet/">Sierpinski carpet</Link>, the shade shows how many rounds passed before a circle or a hole appeared. Around the <Link href="/fractals/koch-snowflake/">Koch snowflake</Link>, it shows how near the coast is.
           </p>
         </section>
 

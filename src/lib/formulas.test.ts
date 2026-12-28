@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
   INSIDE, buffalo, burningShip, celtic, mandelbrot, multibrot, newton, orbit, phoenix, quadratic,
-  lyapunov, lyapunovExponent, magnet, nova, renderRows, tricorn,
+  biomorph, carpet, collatz, gasket, koch, lambda, lyapunov, lyapunovExponent, magnet, magnet2, mcmullen, nova,
+  perpendicularShip, powerTower, sineJulia, spider, renderRows, tricorn,
 } from "./formulas.ts";
 
 const params = { juliaRe: -0.8, juliaIm: 0.156, phoenixC: 0.5667, phoenixP: -0.5, power: 3, sequence: "AB" };
@@ -180,6 +181,148 @@ describe("lyapunov", () => {
   it("treats runaway growth as chaos", () => expect(lyapunov(4.5, 4.5, "AB", 600)).toBe(INSIDE));
   it("applies the rates in the order given", () =>
     expect(lyapunovExponent(2.4, 3.3, "AAB", 1600)).not.toBeCloseTo(lyapunovExponent(2.4, 3.3, "AB", 1600), 3));
+});
+
+describe("spider, lambda and perpendicular ship", () => {
+  it("follows the spider's two rules", () => {
+    for (let cx = -2.4; cx < 1; cx += 0.17)
+      for (let cy = -1.5; cy < 1.5; cy += 0.19) {
+        let [x, y, kx, ky, stays] = [0, 0, cx, cy, true];
+        for (let n = 0; n < 200 && stays; n++) {
+          [x, y] = [x * x - y * y + kx, 2 * x * y + ky];
+          [kx, ky] = [kx / 2 + x, ky / 2 + y];
+          stays = x * x + y * y <= 65536;
+        }
+        expect(spider(cx, cy, 200) === INSIDE).toBe(stays);
+      }
+  });
+  it("matches lambda to Mandelbrot at c = l/2 - l²/4", () => {
+    for (let lx = -1.9; lx < 4; lx += 0.23)
+      for (let ly = 0.03; ly < 1.8; ly += 0.21) {
+        const [cx, cy] = [lx / 2 - (lx * lx - ly * ly) / 4, ly / 2 - (lx * ly) / 2];
+        expect(lambda(lx, ly, 600) === INSIDE).toBe(mandelbrot(cx, cy, 600) === INSIDE);
+      }
+  });
+  it("folds only the imaginary part for the perpendicular ship", () => {
+    for (let cx = -2; cx < 1; cx += 0.13)
+      for (let cy = -1.5; cy < 1.5; cy += 0.17) {
+        let [x, y, stays] = [0, 0, true];
+        for (let n = 0; n < 300 && stays; n++) {
+          [x, y] = [x * x - y * y + cx, 2 * x * Math.abs(y) + cy];
+          stays = x * x + y * y <= 65536;
+        }
+        expect(perpendicularShip(cx, cy, 300) === INSIDE).toBe(stays);
+      }
+  });
+});
+
+describe("magnet type 2", () => {
+  it("gives the plain formula's first step", () => {
+    // From 0 the first value is (k / (k + 1))² with k = (c - 1)(c - 2). c = 1.5 gives k = -1/4, so 1/9.
+    let z = 0;
+    const [c, k] = [1.5, -0.25];
+    const step = () => ((z ** 3 + 3 * (c - 1) * z + k) / (3 * z * z + 3 * (c - 2) * z + k + 1)) ** 2;
+    z = step();
+    expect(z).toBeCloseTo(1 / 9, 12);
+    for (let n = 0; n < 400; n++) z = step();
+    expect(magnet2(1.5, 0, 400) === INSIDE).toBe(Math.abs(z - 1) > 1e-4 && Math.abs(z) < 256);
+  });
+  it("keeps c = 1 and c = 2 inside, where 0 is a fixed point", () => {
+    expect(magnet2(1, 0, 300)).toBe(INSIDE);
+    expect(magnet2(2, 0, 300)).toBe(INSIDE);
+  });
+  it("is symmetric about the real axis", () => expect(magnet2(1.9, 0.9, 300)).toBeCloseTo(magnet2(1.9, -0.9, 300), 6));
+});
+
+describe("sine, collatz and power tower", () => {
+  it("repeats the sine pattern every 2 pi", () => {
+    for (const [x, y] of [[0.4, 1.1], [1.3, 0.8], [-0.9, 2]])
+      expect(sineJulia(x + 2 * Math.PI, y, 1, 0.3, 40)).toBeCloseTo(sineJulia(x, y, 1, 0.3, 40), 4);
+  });
+  it("draws everything to 0 when the sine's constant is small", () => expect(sineJulia(0.5, 0.2, 0.5, 0, 300)).toBe(INSIDE));
+  it("keeps whole numbers inside for collatz, as they all reach the loop 4, 2, 1", () => {
+    for (const n of [1, 2, 3, 6, 7, 12]) expect(collatz(n, 0, 300)).toBe(INSIDE);
+  });
+  it("lets collatz escape up and down", () => expect(collatz(0.3, 2, 300)).toBeGreaterThanOrEqual(0));
+  it("knows where a real power tower settles", () => {
+    expect(powerTower(Math.SQRT2, 0, 2000)).toBe(INSIDE);
+    expect(powerTower(1.44, 0, 2000)).toBe(INSIDE);
+    expect(powerTower(1.5, 0, 2000)).toBeGreaterThan(0);
+  });
+});
+
+describe("biomorph and mcmullen", () => {
+  it("keeps the ordinary Julia set inside a biomorph", () => expect(biomorph(0, 0, 0.1, 0, 3, 300)).toBe(INSIDE));
+  it("adds points that leave along an axis, and leaves out those on a diagonal", () => {
+    expect(biomorph(3, 0, 0, 0, 3, 300)).toBe(INSIDE);
+    const eighth = 2 * Math.SQRT1_2;
+    expect(biomorph(eighth, eighth, 0, 0, 5, 300)).toBeGreaterThanOrEqual(0);
+  });
+  it("throws points near zero out of a mcmullen set", () => {
+    expect(mcmullen(0, 0, 0.01, 0, 3, 300)).toBe(0);
+    expect(mcmullen(0.05, 0.02, 0.01, 0, 3, 300)).toBeGreaterThanOrEqual(0);
+  });
+  it("gives a mcmullen set 2d-fold symmetry", () => {
+    const turn = Math.PI / 3;
+    const [x, y] = [0.8, 0.21];
+    expect(mcmullen(x * Math.cos(turn) - y * Math.sin(turn), x * Math.sin(turn) + y * Math.cos(turn), -0.05, 0, 3, 300))
+      .toBeCloseTo(mcmullen(x, y, -0.05, 0, 3, 300), 5);
+  });
+});
+
+describe("shapes built in levels", () => {
+  /** How many rounds passed before the circle or hole at a point. The shade has three rings in each. */
+  const round = (value: number) => Math.floor(value / 3);
+
+  it("puts the gasket's next circle where Descartes' theorem says", () => {
+    const k = 1 / (2 * Math.sqrt(3) - 3);
+    const next = -1 + 2 * k + 2 * Math.sqrt(k * k - 2 * k);
+    const [radius, distance] = [1 / next, 1 - 1 / next];
+    // The gap at the bottom, between the outer circle and two of the first three.
+    for (let i = 0; i < 24; i++) {
+      const angle = 0.1 + (i * Math.PI) / 12;
+      const at = (scale: number) =>
+        round(gasket(scale * radius * Math.cos(angle), -distance + scale * radius * Math.sin(angle), 3, 300));
+      expect(at(0.5)).toBe(1);
+      expect(at(0.999)).toBe(1);
+      expect(at(1.001)).not.toBe(1);
+    }
+  });
+  it("starts the gasket with its ring, its middle and the outside", () => {
+    for (const count of [3, 5, 8])
+      for (const [x, y] of [[0, 0], [0, 0.7], [2, 0]]) expect(round(gasket(x, y, count, 60))).toBe(0);
+  });
+  it("counts the carpet's holes by size", () => {
+    expect(round(carpet(0, 0, 9))).toBe(1);
+    expect(round(carpet(2 / 3, 2 / 3, 9))).toBe(2);
+    expect(round(carpet(8 / 9, -2 / 3 - 2 / 9, 9))).toBe(3);
+    expect(carpet(1 / 3 + 1e-9, 1, 9)).toBe(INSIDE);
+  });
+  it("leaves 8/9 of the carpet after each round", () => {
+    const size = 243;
+    for (const levels of [1, 2, 3]) {
+      let land = 0;
+      for (let i = 0; i < size; i++)
+        for (let j = 0; j < size; j++)
+          if (carpet((2 * i + 1) / size - 1, (2 * j + 1) / size - 1, levels) === INSIDE) land++;
+      expect(land / size ** 2).toBeCloseTo((8 / 9) ** levels, 9);
+    }
+  });
+  it("gives the snowflake 8/5 of its triangle's area", () => {
+    const size = 900;
+    let land = 0;
+    for (let i = 0; i < size; i++)
+      for (let j = 0; j < size; j++)
+        if (koch((2.4 * (i + 0.5)) / size - 1.2, (2.4 * (j + 0.5)) / size - 1.2, 14) === INSIDE) land++;
+    const triangle = (3 * Math.sqrt(3)) / 4;
+    expect(((land / size ** 2) * 2.4 ** 2) / triangle).toBeCloseTo(8 / 5, 2);
+  });
+  it("puts the snowflake's points and bays where they belong", () => {
+    expect(koch(0, 0.999, 40)).toBe(INSIDE);
+    expect(koch(0, 1.001, 40)).toBeGreaterThan(0);
+    expect(koch(1 / Math.sqrt(3) - 0.001, 0, 40)).toBe(INSIDE);
+    expect(koch(1 / Math.sqrt(3) + 0.001, 0, 40)).toBeGreaterThan(0);
+  });
 });
 
 describe("renderRows", () => {

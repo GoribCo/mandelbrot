@@ -19,7 +19,7 @@ export function GET() {
     "",
     "## Main pages",
     "",
-    `- [Home](${absoluteUrl("/")}): all twelve fractals, and how to read a chart.`,
+    `- [Home](${absoluteUrl("/")}): all 24 fractals, and how to read a chart.`,
     `- [Explorer](${absoluteUrl("/explorer/")}): pan, zoom and recolour any of the fractals. The address keeps the view, so a link opens the same spot.`,
     `- [How it works](${absoluteUrl("/how-it-works/")}): orbits, escape, smooth colouring, Newton's method and the limits of zooming.`,
     "",

@@ -25,7 +25,7 @@ export const SITE_QUESTIONS: readonly Question[] = [
   {
     question: "Which fractals can I explore?",
     answer:
-      "There are twelve: the Mandelbrot set, Julia sets, the Burning Ship, Celtic, Buffalo, Tricorn, Multibrot sets, Phoenix, the Newton fractal, Nova, Magnet and Lyapunov.",
+      "There are 24. They include the Mandelbrot set, Julia sets, the Burning Ship, the Tricorn, the Newton fractal, the Lyapunov fractal, the Collatz fractal, the Apollonian gasket, the Sierpinski carpet and the Koch snowflake.",
   },
 ];
 
@@ -172,6 +172,150 @@ export const FRACTAL_QUESTIONS: Record<FractalKind, readonly Question[]> = {
       question: "Who discovered the Lyapunov fractal?",
       answer:
         "Mario Markus, a physicist at the Max Planck Institute of Molecular Physiology, discovered Lyapunov fractals in the late 1980s and published them with Benno Hess in 1989. A 1991 article in Scientific American probably made them popular.",
+    },
+  ],
+  spider: [
+    {
+      question: "What is the formula for the Spider fractal?",
+      answer:
+        "The Spider fractal squares z and adds c, like the Mandelbrot set. It then replaces c with half of c plus the new z. Each pixel sets the first c, and z starts from zero.",
+    },
+    {
+      question: "Why is it called the Spider fractal?",
+      answer:
+        "The Spider fractal is named after how it looks. Curved legs spread out from one point, and smaller sets of legs grow along the edges of the larger ones.",
+    },
+  ],
+  lambda: [
+    {
+      question: "What is the Lambda fractal?",
+      answer:
+        "The Lambda fractal is a map of the formula λz(1 − z). Each pixel is a different λ, and it counts as inside if the values stay small when the formula is repeated from one half.",
+    },
+    {
+      question: "How is the Lambda fractal related to the Mandelbrot set?",
+      answer:
+        "They are two views of the same thing. Setting c = λ/2 − λ²/4 turns one formula into the other. Each c comes from two values of λ, so the Lambda fractal shows the Mandelbrot set's details twice.",
+    },
+  ],
+  "perpendicular-ship": [
+    {
+      question: "What is the formula for the Perpendicular Burning Ship?",
+      answer:
+        "The Perpendicular Burning Ship makes only the imaginary part of z positive, then squares z and adds c. It starts from zero, and each pixel is a different c.",
+    },
+    {
+      question: "How does it differ from the Burning Ship fractal?",
+      answer:
+        "The Burning Ship makes both the real and imaginary parts of z positive before squaring. The Perpendicular Burning Ship does it only for the imaginary part, which gives a rounded hull and a long tail.",
+    },
+  ],
+  "magnet-2": [
+    {
+      question: "What is the difference between Magnet type 1 and type 2?",
+      answer:
+        "Both formulas come from models of magnets. Type 1 squares a fraction built from z², and type 2 squares a longer one built from z³. Type 2 has more irregular pools and a longer chain of buds.",
+    },
+    {
+      question: "What do the colours mean in the Magnet type 2 fractal?",
+      answer:
+        "The water colours show how many steps a point took to run away or to settle on 1. Land marks points that do neither, however long the formula is repeated.",
+    },
+  ],
+  "sine-julia": [
+    {
+      question: "What is a sine Julia set?",
+      answer:
+        "A sine Julia set repeats the formula c sin z, where c is one fixed number and each pixel is a different starting z. It is a Julia set built on a wave instead of a square.",
+    },
+    {
+      question: "Why does the sine Julia set repeat sideways?",
+      answer:
+        "The sine of a number does not change when you add 2π to it. Starting points that are 2π apart give the same next value, so they behave the same way, and the picture repeats every 2π along the real axis.",
+    },
+  ],
+  collatz: [
+    {
+      question: "What is the Collatz fractal?",
+      answer:
+        "The Collatz fractal takes the halve-or-triple rule of the Collatz puzzle and extends it to complex numbers with one smooth formula. Each point is a starting number, and its colour shows how quickly the values run away.",
+    },
+    {
+      question: "Does the Collatz fractal solve the Collatz conjecture?",
+      answer:
+        "No. The Collatz conjecture says that every positive whole number reaches 1, and it is still unproved. The fractal shows how the numbers around the whole numbers behave, which is a different question.",
+    },
+  ],
+  "power-tower": [
+    {
+      question: "What is the power tower fractal?",
+      answer:
+        "The power tower fractal shows what happens when a complex number c is raised to its own power for ever. Points where the tower stays bounded are land, and points where it grows without limit are water. It is also called the tetration fractal.",
+    },
+    {
+      question: "Can an infinite power tower have a finite value?",
+      answer:
+        "Yes. For ordinary numbers from about 0.066 to 1.445, the tower settles on one value. The square root of 2 is a good example: its infinite power tower equals 2.",
+    },
+  ],
+  biomorph: [
+    {
+      question: "What is a biomorph?",
+      answer:
+        "A biomorph is a fractal that looks like a small living thing. It comes from a Julia set formula with an unusual final test: a point counts as part of the creature if either part of z is still small when z runs away.",
+    },
+    {
+      question: "Who discovered biomorphs?",
+      answer:
+        "Clifford Pickover described biomorphs in a 1986 paper in Computer Graphics Forum. He is said to have found them by accident, through a mistake in a program for drawing Julia sets.",
+    },
+  ],
+  mcmullen: [
+    {
+      question: "What is a McMullen set?",
+      answer:
+        "It is the Julia set of the formula z to the power d, plus λ divided by z to the power d. The division throws points near zero outwards, which fills the picture with holes. The formula is usually called a McMullen map.",
+    },
+    {
+      question: "Why are there so many holes in it?",
+      answer:
+        "Points near zero are thrown far away in one step, which makes the hole in the middle. Any point that reaches that hole later on also escapes, so there is a smaller copy of the hole around each of them.",
+    },
+  ],
+  "apollonian-gasket": [
+    {
+      question: "What is an Apollonian gasket?",
+      answer:
+        "An Apollonian gasket is a fractal made by filling the gaps between touching circles with smaller touching circles, for ever. It is named after the Greek mathematician Apollonius of Perga.",
+    },
+    {
+      question: "What is the dimension of the Apollonian gasket?",
+      answer:
+        "About 1.3057. That puts it between a line, which has dimension 1, and a filled area, which has dimension 2. The gasket itself has no area, because the circles cover everything else.",
+    },
+  ],
+  "sierpinski-carpet": [
+    {
+      question: "What is the area of the Sierpinski carpet?",
+      answer:
+        "Zero. Each round removes one ninth of what is left, so the area keeps shrinking by the same share and has no final amount except nothing. The carpet is still one connected piece.",
+    },
+    {
+      question: "What is the dimension of the Sierpinski carpet?",
+      answer:
+        "About 1.8928, which is log 8 divided by log 3. The carpet is made of eight copies of itself, each a third of the size, and that is what sets the number.",
+    },
+  ],
+  "koch-snowflake": [
+    {
+      question: "Is the perimeter of the Koch snowflake infinite?",
+      answer:
+        "Yes. Each round replaces every side with four sides a third as long, so the perimeter grows by a factor of 4/3 every time and never stops growing.",
+    },
+    {
+      question: "What is the area of the Koch snowflake?",
+      answer:
+        "It is 8/5 of the area of the triangle it starts from. The bumps added in each round cover less and less area, so the total settles on a finite number even though the edge is endless.",
     },
   ],
 };

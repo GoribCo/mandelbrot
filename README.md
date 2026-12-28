@@ -1,6 +1,6 @@
 # Fractal Charts
 
-Twelve fractals drawn like sea charts, with an explorer that zooms up to a trillion times.
+Twenty-four fractals drawn like sea charts, with an explorer that zooms up to a trillion times.
 Built with Next.js as a static export for GitHub Pages.
 
 | Command | What it does |
@@ -35,7 +35,7 @@ Crawlers read `robots.txt` only at the root of a domain, so the one under `/mand
 
 ## Screen sizes
 
-Below 64rem (phones, and tablets held upright) the site works like an app: tabs along the bottom, a sheet with the twelve fractals, and an explorer that fills the screen. On a phone held sideways the tabs move to the left edge. From 64rem up there is a normal header, and the explorer's controls sit beside the chart. From 112rem the content is centred and everything is slightly larger.
+Below 64rem (phones, and tablets held upright) the site works like an app: tabs along the bottom, a sheet with the 24 fractals, and an explorer that fills the screen. On a phone held sideways the tabs move to the left edge. From 64rem up there is a normal header, and the explorer's controls sit beside the chart. From 112rem the content is centred and everything is slightly larger.
 
 ## Installing and offline use
 

@@ -23,8 +23,10 @@ export function generateStaticParams() {
 
 /** Shared by the page's metadata and its structured data. */
 function describe(fractal: FractalInfo) {
+  const name = fullName(fractal);
   return {
-    title: `${fullName(fractal)}: formula and pictures`,
+    // Search results cut off long titles.
+    title: name.length > 30 ? `${name}: formula` : `${name}: formula and pictures`,
     description: `${fractal.summary} See the formula, places to visit and an interactive chart.`,
     path: `/fractals/${fractal.slug}/`,
     image: fractal.slug,

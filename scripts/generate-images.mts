@@ -7,7 +7,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { availableParallelism } from "node:os";
 import { Worker, isMainThread, parentPort } from "node:worker_threads";
 import sharp from "sharp";
-import { FRACTALS } from "../src/config/fractals.ts";
+import { FRACTALS, findFractal } from "../src/config/fractals.ts";
 import { HERO } from "../src/config/hero.ts";
 import { renderRows, type FractalKind, type FractalParams } from "../src/lib/formulas.ts";
 import { colourise, findPalette } from "../src/lib/palettes.ts";
@@ -39,7 +39,8 @@ async function draw(picture: Picture): Promise<void> {
     : pixelSizeFor({ kind, zoom }, width, height);
   const { values, roots } = renderRows({
     kind, params, pixelSize, width, height,
-    maxIterations: autoIterations(kind, zoom) * 2,
+    // Shapes built in levels stop at the smallest piece that shows. More would only add specks.
+    maxIterations: autoIterations(kind, zoom) * (findFractal(kind)?.levels ? 1 : 2),
     centerX: x, centerY: y, rowStart: 0, rowEnd: height,
   });
   const pixels = new Uint8Array(width * height * 4);

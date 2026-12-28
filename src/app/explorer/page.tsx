@@ -10,7 +10,7 @@ import { breadcrumbSchema, explorerSchema } from "@/lib/schema";
 import { explorerHref } from "@/lib/view";
 
 const DESCRIPTION =
-  "Zoom into the Mandelbrot set, Julia sets and ten more fractals in your browser. Change colours and settings, and share a link to any spot.";
+  "Zoom into the Mandelbrot set, Julia sets and 22 more fractals in your browser. Change colours and settings, and share a link to any spot.";
 
 export const metadata = pageMetadata({
   title: "Mandelbrot and Julia set explorer",
@@ -40,10 +40,10 @@ export default function ExplorerPage() {
         <h2 id="about">About the explorer</h2>
         <div>
           <p>
-            The explorer draws twelve fractals live in your browser, and zooms in up to a trillion times. Drag to move, scroll or pinch to zoom, and double-click to jump closer.
+            The explorer draws 24 fractals live in your browser, and zooms in up to a trillion times. Drag to move, scroll or pinch to zoom, and double-click to jump closer.
           </p>
           <p>
-            You can change the colours, the step limit, the constants of the Julia and Phoenix fractals, the power of the Multibrot, Newton and Nova fractals, and the order of the Lyapunov fractal. The address updates as you go, so copying it saves the exact spot and settings.
+            You can change the colours and the step limit. Many fractals also have settings of their own, such as the constant of a Julia set, the power of a Multibrot set or the number of circles in a gasket. The address updates as you go, so copying it saves the exact spot and settings.
           </p>
           <p>
             Start with one of these, or read <Link href="/how-it-works/">how it works</Link>:

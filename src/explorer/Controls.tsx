@@ -5,8 +5,8 @@ import { FRACTALS } from "@/config/fractals";
 import type { FractalKind, FractalParams } from "@/lib/formulas";
 import { PALETTES } from "@/lib/palettes";
 import {
-  MAX_ITERATIONS, MAX_ZOOM, MIN_ITERATIONS, MIN_ZOOM,
-  homeView, infoFor, iterationsFor, serialiseView, zoomAt, type ViewState,
+  MAX_ZOOM, MIN_ZOOM,
+  homeView, infoFor, iterationRange, iterationsFor, serialiseView, zoomAt, type ViewState,
 } from "@/lib/view";
 import styles from "./Explorer.module.css";
 
@@ -71,11 +71,11 @@ export function Controls({
           <CopyLink view={view} />
         </div>
 
-        {view.kind === "julia" && (
+        {info.constant && (
           <>
-            <Slider label="Constant c, real part" value={view.params.juliaRe} min={-2} max={2} step={0.001}
+            <Slider label={`Constant ${info.constant}, real part`} value={view.params.juliaRe} min={-2} max={2} step={0.001}
               onChange={(juliaRe) => setParams({ juliaRe })} />
-            <Slider label="Constant c, imaginary part" value={view.params.juliaIm} min={-2} max={2} step={0.001}
+            <Slider label={`Constant ${info.constant}, imaginary part`} value={view.params.juliaIm} min={-2} max={2} step={0.001}
               onChange={(juliaIm) => setParams({ juliaIm })} />
           </>
         )}
@@ -149,7 +149,7 @@ export function Controls({
         )}
 
         <div className={styles.iterations}>
-          <Slider label="Step limit" value={iterationsFor(view)} min={MIN_ITERATIONS} max={MAX_ITERATIONS} step={10}
+          <Slider label={info.levels ? "Levels of detail" : "Step limit"} value={iterationsFor(view)} {...iterationRange(view.kind)} step={info.levels ? 1 : 10}
             onChange={(iterations) => onChange((current) => ({ ...current, iterations }))} />
           <label className={styles.check}>
             <input type="checkbox" checked={view.iterations === null}
@@ -160,7 +160,9 @@ export function Controls({
             <span>Set it from the zoom</span>
           </label>
           <p className={styles.note}>
-            A higher limit sharpens the coast{info.sequences ? "" : " in deep zooms"}, and takes longer to draw.
+            {info.levels
+              ? "Each level adds smaller pieces. Lower it to see how the shape is built."
+              : `A higher limit sharpens the coast${info.sequences ? "" : " in deep zooms"}, and takes longer to draw.`}
           </p>
         </div>
 

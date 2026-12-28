@@ -19,7 +19,7 @@ export const MIN_ZOOM = 0.25;
 export const MAX_ZOOM = 1e12;
 export const MIN_ITERATIONS = 20;
 export const MAX_ITERATIONS = 5000;
-/** How far from the origin the centre may go. */
+/** How far from the origin the centre may go, for most fractals. */
 const REACH = 4;
 
 export function clamp(value: number, min: number, max: number): number {
@@ -36,12 +36,22 @@ export function homeView(kind: FractalKind, paletteId = DEFAULT_PALETTE.id): Vie
 }
 
 export function autoIterations(kind: FractalKind, zoom: number): number {
+  const { levels } = infoFor(kind);
+  if (levels) {
+    return clamp(Math.round(levels.start + levels.perDoubling * Math.log2(zoom)), 1, levels.max);
+  }
   if (kind === "newton") return 80;
   // An average over this many steps, so more of them only makes it steadier.
   if (kind === "lyapunov") return 600;
   // Many Julia sets have no interior, and a low limit would show false land in them.
-  const base = kind === "julia" ? 1000 : 250;
+  const base = kind === "julia" ? 1000 : kind === "sine-julia" ? 500 : 250;
   return Math.round(base + 90 * Math.max(0, Math.log2(zoom)));
+}
+
+/** The smallest and largest step limit, or number of levels, that can be set by hand. */
+export function iterationRange(kind: FractalKind): { min: number; max: number } {
+  const { levels } = infoFor(kind);
+  return levels ? { min: 1, max: levels.max } : { min: MIN_ITERATIONS, max: MAX_ITERATIONS };
 }
 
 export function iterationsFor(view: ViewState): number {
@@ -59,10 +69,11 @@ export function pixelSizeFor(
 }
 
 export function clampView(view: ViewState): ViewState {
+  const { reach = REACH } = infoFor(view.kind);
   return {
     ...view,
-    x: clamp(view.x, -REACH, REACH),
-    y: clamp(view.y, -REACH, REACH),
+    x: clamp(view.x, -reach, reach),
+    y: clamp(view.y, -reach, reach),
     zoom: clamp(view.zoom, MIN_ZOOM, MAX_ZOOM),
   };
 }
@@ -92,7 +103,7 @@ export function serialiseView(view: ViewState): string {
   query.set("x", coordinate(view.x, view.zoom));
   query.set("y", coordinate(view.y, view.zoom));
   query.set("z", String(Number(view.zoom.toPrecision(5))));
-  if (view.kind === "julia") {
+  if (info.constant) {
     query.set("cr", String(view.params.juliaRe));
     query.set("ci", String(view.params.juliaIm));
   }
@@ -116,12 +127,13 @@ export function parseView(query: { get(name: string): string | null }): ViewStat
   };
   const kind = (findFractal(query.get("f")) ?? FRACTALS[0]).slug;
   const home = homeView(kind, findPalette(query.get("p")).id);
-  const { power, sequences } = infoFor(kind);
-  const iterations = number("i", NaN, MIN_ITERATIONS, MAX_ITERATIONS);
+  const { power, sequences, reach = REACH } = infoFor(kind);
+  const range = iterationRange(kind);
+  const iterations = number("i", NaN, range.min, range.max);
   return {
     ...home,
-    x: number("x", home.x, -REACH, REACH),
-    y: number("y", home.y, -REACH, REACH),
+    x: number("x", home.x, -reach, reach),
+    y: number("y", home.y, -reach, reach),
     zoom: number("z", home.zoom, MIN_ZOOM, MAX_ZOOM),
     iterations: Number.isNaN(iterations) ? null : Math.round(iterations),
     params: {
