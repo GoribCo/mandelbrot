@@ -1,7 +1,16 @@
 /** Change this if the site moves to another account or a custom domain. */
 export const SITE_ORIGIN = "https://goribco.github.io";
 export const SITE_NAME = "Fractal Charts";
-export const COPYRIGHT = "© 2026 GoribCo";
+export const SITE_DESCRIPTION =
+  "Free charts of nine fractals, from the Mandelbrot set to the Phoenix, with formulas, pictures and an explorer that zooms up to a trillion times.";
+
+/** Who makes the site. */
+export const MAKER = {
+  name: "GoribCo",
+  url: "https://goribco.github.io/",
+  github: "https://github.com/GoribCo",
+  copyright: "© 2026 GoribCo",
+};
 
 export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 

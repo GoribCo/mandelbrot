@@ -19,6 +19,8 @@ export function pageMetadata({
     description,
     alternates: { canonical: url },
     openGraph: { title, description, url, siteName: SITE_NAME, type: "website", locale: "en", images: [picture] },
+    // Let search results show the full-size picture.
+    robots: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
     twitter: { card: "summary_large_image", title, description, images: [picture] },
   };
 }

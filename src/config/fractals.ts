@@ -213,6 +213,11 @@ export const FRACTALS: readonly FractalInfo[] = [
   },
 ];
 
+/** "Celtic" alone could be anything, so titles say "Celtic fractal". */
+export function fullName({ name }: Pick<FractalInfo, "name">): string {
+  return /\b(sets?|fractal)$/.test(name) ? name : `${name} fractal`;
+}
+
 export function findFractal(slug: string | null): FractalInfo | undefined {
   return FRACTALS.find((fractal) => fractal.slug === slug);
 }

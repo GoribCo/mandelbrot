@@ -1,15 +1,18 @@
 import Image from "next/image";
 import Link from "next/link";
+import { JsonLd } from "@/components/JsonLd";
 import { HeroChart } from "@/components/HeroChart";
+import { Questions } from "@/components/Questions";
 import { SiteFooter } from "@/components/SiteFooter";
-import { FRACTALS } from "@/config/fractals";
-import { SITE_NAME } from "@/config/site";
+import { FRACTALS, fullName } from "@/config/fractals";
+import { SITE_QUESTIONS } from "@/config/questions";
+import { SITE_NAME, absoluteUrl } from "@/config/site";
 import { IMAGES } from "@/images";
 import { pageMetadata } from "@/lib/metadata";
 import styles from "./home.module.css";
 
 export const metadata = pageMetadata({
-  title: `${SITE_NAME}: nine endless coastlines to explore`,
+  title: `${SITE_NAME}: explore the Mandelbrot set and more`,
   description:
     "Chart the Mandelbrot set, Julia sets, the Burning Ship and six more fractals. Read how each works, then zoom in up to a trillion times.",
   path: "/",
@@ -20,6 +23,15 @@ export const metadata = pageMetadata({
 export default function Home() {
   return (
     <>
+      <JsonLd
+        data={{
+          "@type": "ItemList",
+          name: "The nine fractals",
+          itemListElement: FRACTALS.map((fractal, i) => ({
+            "@type": "ListItem", position: i + 1, name: fullName(fractal), url: absoluteUrl(`/fractals/${fractal.slug}/`),
+          })),
+        }}
+      />
       <section className={styles.hero}>
         <div className={styles.intro}>
           <h1>Nine coastlines that never end</h1>
@@ -54,13 +66,14 @@ export default function Home() {
         <ul>
           {FRACTALS.map(({ slug, name, summary }) => (
             <li key={slug}>
-              <Image src={IMAGES[slug]} alt="" sizes="(max-width: 40rem) 100vw, 33vw" />
+              <Image src={IMAGES[slug]} alt={`${name}, whole view`} sizes="(max-width: 40rem) 100vw, 33vw" />
               <h3><Link href={`/fractals/${slug}/`}>{name}</Link></h3>
               <p>{summary}</p>
             </li>
           ))}
         </ul>
       </section>
+      <Questions title="Common questions" questions={SITE_QUESTIONS} />
       <SiteFooter />
     </>
   );

@@ -1,26 +1,34 @@
 import Link from "next/link";
+import { JsonLd } from "@/components/JsonLd";
 import { OrbitFigure } from "@/components/OrbitFigure";
 import { SiteFooter } from "@/components/SiteFooter";
 import { Tex } from "@/components/Tex";
 import { pageMetadata } from "@/lib/metadata";
+import { articleSchema, breadcrumbSchema } from "@/lib/schema";
 import { explorerHref } from "@/lib/view";
 import styles from "./how.module.css";
 
-export const metadata = pageMetadata({
-  title: "How it works",
+const PAGE = {
+  title: "How fractals work: orbits, escape and colour",
   description:
     "How repeating a short formula makes a fractal: orbits, escape, smooth colour, Newton's method, and why the zoom has a floor.",
   path: "/how-it-works/",
   image: "how-it-works",
+};
+
+export const metadata = pageMetadata({
+  ...PAGE,
   imageAlt: "Curling trunks in Elephant Valley, on the edge of the Mandelbrot set.",
 });
 
 export default function HowItWorks() {
   return (
     <>
+      <JsonLd data={articleSchema({ ...PAGE, about: [{ name: "Fractal" }, { name: "Mandelbrot set" }, { name: "Newton's method" }] })} />
+      <JsonLd data={breadcrumbSchema([["How it works", "/how-it-works/"]])} />
       <article className={styles.article}>
         <header>
-          <h1>How it works</h1>
+          <h1>How fractals work</h1>
           <p className={styles.lead}>
             A picture of a fractal is a survey. For every pixel, take its position as a number, repeat a formula, and write down what happens.
           </p>

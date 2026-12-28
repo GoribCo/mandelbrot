@@ -1,0 +1,45 @@
+import { FRACTALS, fullName } from "@/config/fractals";
+import { FRACTAL_QUESTIONS, SITE_QUESTIONS, type Question } from "@/config/questions";
+import { MAKER, SITE_DESCRIPTION, SITE_NAME, absoluteUrl } from "@/config/site";
+import { explorerHref } from "@/lib/view";
+
+export const dynamic = "force-static";
+
+const answers = (questions: readonly Question[]) =>
+  questions.flatMap(({ question, answer }) => [`- **${question}** ${answer}`]);
+
+/** llms.txt (llmstxt.org): a plain-text map of the site for AI tools. */
+export function GET() {
+  const lines = [
+    `# ${SITE_NAME}`,
+    "",
+    `> ${SITE_DESCRIPTION}`,
+    "",
+    `Made by [${MAKER.name}](${MAKER.url}).`,
+    "",
+    "## Main pages",
+    "",
+    `- [Home](${absoluteUrl("/")}): all nine fractals, and how to read a chart.`,
+    `- [Explorer](${absoluteUrl("/explorer/")}): pan, zoom and recolour any of the fractals. The address keeps the view, so a link opens the same spot.`,
+    `- [How it works](${absoluteUrl("/how-it-works/")}): orbits, escape, smooth colouring, Newton's method and the limits of zooming.`,
+    "",
+    "## Fractals",
+    "",
+    ...FRACTALS.flatMap((fractal) => [
+      `### [${fullName(fractal)}](${absoluteUrl(`/fractals/${fractal.slug}/`)})`,
+      "",
+      fractal.summary,
+      "",
+      `Formula (TeX): \`${fractal.formula}\``,
+      "",
+      ...answers(FRACTAL_QUESTIONS[fractal.slug]),
+      `- Places to visit: ${fractal.places.map((place) => `[${place.name}](${absoluteUrl(explorerHref(fractal.slug, place))})`).join(", ")}.`,
+      "",
+    ]),
+    "## Common questions",
+    "",
+    ...answers(SITE_QUESTIONS),
+    "",
+  ];
+  return new Response(lines.join("\n"), { headers: { "Content-Type": "text/plain; charset=utf-8" } });
+}

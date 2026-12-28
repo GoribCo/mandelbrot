@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import { FRACTALS } from "@/config/fractals";
-import { COPYRIGHT } from "@/config/site";
 import type { FractalKind, FractalParams } from "@/lib/formulas";
 import { PALETTES } from "@/lib/palettes";
 import {
@@ -146,7 +145,6 @@ export function Controls({
         Drag to move, scroll or pinch to zoom. With the chart selected, use the arrow keys, + and −, and 0 to show all.
       </p>
       <p className={styles.status}>{drawing ? "Drawing…" : ""}</p>
-      <p className={styles.note}>{COPYRIGHT}</p>
     </form>
   );
 }

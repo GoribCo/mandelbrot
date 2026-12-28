@@ -27,8 +27,15 @@ The workflow sets it from the repository's Pages settings. If the site moves to 
 
 In the repository's Settings, under Pages, set the source to GitHub Actions. Every push to `main` then deploys.
 
+## Search and AI tools
+
+The build writes `sitemap.xml`, `robots.txt` and `llms.txt`, plus the titles, descriptions and structured data of every page. The questions and answers are in `src/config/questions.ts`.
+
+Crawlers read `robots.txt` only at the root of a domain, so the one under `/mandelbrot/` has no effect. Submit `https://goribco.github.io/mandelbrot/sitemap.xml` in Google Search Console and Bing Webmaster Tools instead.
+
 ## Adding a fractal
 
 1. Add its formula to `src/lib/formulas.ts`, with tests.
 2. Describe it in `src/config/fractals.ts`.
-3. Run `pnpm images`.
+3. Add questions and answers for it in `src/config/questions.ts`.
+4. Run `pnpm images`.
