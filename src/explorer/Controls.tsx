@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { FRACTALS } from "@/config/fractals";
+import { COPYRIGHT } from "@/config/site";
 import type { FractalKind, FractalParams } from "@/lib/formulas";
 import { PALETTES } from "@/lib/palettes";
 import {
@@ -54,6 +55,14 @@ export function Controls({
             onChange={(juliaRe) => setParams({ juliaRe })} />
           <Slider label="Constant c, imaginary part" value={view.params.juliaIm} min={-2} max={2} step={0.001}
             onChange={(juliaIm) => setParams({ juliaIm })} />
+        </>
+      )}
+      {view.kind === "phoenix" && (
+        <>
+          <Slider label="Constant c" value={view.params.phoenixC} min={-2} max={2} step={0.0001}
+            onChange={(phoenixC) => setParams({ phoenixC })} />
+          <Slider label="Memory p" value={view.params.phoenixP} min={-1} max={1} step={0.001}
+            onChange={(phoenixP) => setParams({ phoenixP })} />
         </>
       )}
       {info.power && (
@@ -137,6 +146,7 @@ export function Controls({
         Drag to move, scroll or pinch to zoom. With the chart selected, use the arrow keys, + and −, and 0 to show all.
       </p>
       <p className={styles.status}>{drawing ? "Drawing…" : ""}</p>
+      <p className={styles.note}>{COPYRIGHT}</p>
     </form>
   );
 }

@@ -29,7 +29,13 @@ export interface FractalInfo {
   places: readonly Place[];
 }
 
-const BASE_PARAMS: FractalParams = { juliaRe: -0.8, juliaIm: 0.156, power: 3 };
+const BASE_PARAMS: FractalParams = {
+  juliaRe: -0.8,
+  juliaIm: 0.156,
+  phoenixC: 0.5667,
+  phoenixP: -0.5,
+  power: 3,
+};
 
 export const FRACTALS: readonly FractalInfo[] = [
   {
@@ -90,6 +96,44 @@ export const FRACTALS: readonly FractalInfo[] = [
     ],
   },
   {
+    slug: "celtic",
+    name: "Celtic",
+    summary: "Fold one half of the sum, and the heart sharpens to an arrowhead.",
+    body: [
+      "The Celtic set squares z just as the Mandelbrot set does, then takes the minus sign off the real part of the result. The imaginary part is left alone.",
+      "That single fold turns the round heart into a broad arrowhead with a sheer western cliff. Off the cliff lies a scatter of frost-like crosses, with small arrowheads hidden among them.",
+      "On the real axis the fold does nothing, because the square of a real number is never negative. So along that one line, the Celtic and Mandelbrot sets agree exactly.",
+    ],
+    formula: String.raw`z_{n+1} = |\operatorname{Re} z_n^2| + i\,\operatorname{Im} z_n^2 + c, \qquad z_0 = 0`,
+    formulaNote: "Only the real part of the square loses its sign.",
+    home: { x: -0.55, y: 0, width: 3.4, height: 3 },
+    params: BASE_PARAMS,
+    places: [
+      { id: "west-arrowhead", name: "West arrowhead", note: "A complete small copy on the real axis, with frost in its wake.", x: -1.768, y: 0, zoom: 65 },
+      { id: "frost-field", name: "Frost field", note: "Crosses packed so tightly that they blur into drifts.", x: -1.36, y: 0.15, zoom: 25 },
+      { id: "outer-crosses", name: "Outer crosses", note: "The last outpost to the west, where the crosses stand apart.", x: -1.8, y: 0.19, zoom: 12 },
+    ],
+  },
+  {
+    slug: "buffalo",
+    name: "Buffalo",
+    summary: "Fold both halves of the square, and a heavy, humped beast stands up.",
+    body: [
+      "The Buffalo goes one step further than the Celtic set. After squaring z, it takes the minus sign off both the real part and the imaginary part.",
+      "What is left is a bulky, lopsided landmass with a shattered ridge along its back. The flat shore to the west grows tall, branching towers, much like the masts of the Burning Ship.",
+      "Like the Burning Ship, it is drawn here upside down from its strict definition, so that it stands on its feet.",
+    ],
+    formula: String.raw`z_{n+1} = |\operatorname{Re} z_n^2| + i\,|\operatorname{Im} z_n^2| + \bar{c}, \qquad z_0 = 0`,
+    formulaNote: "The bar over c turns the picture the right way up.",
+    home: { x: -0.4, y: 0.65, width: 3.6, height: 2.9 },
+    params: BASE_PARAMS,
+    places: [
+      { id: "calf", name: "The calf", note: "A small copy of the whole beast, standing under latticed towers.", x: -1.765, y: 0.02, zoom: 38 },
+      { id: "pine-forest", name: "Pine forest", note: "Branching towers of every height along the western shore.", x: -1.62, y: 0.06, zoom: 24 },
+      { id: "ridge", name: "Shattered ridge", note: "The broken edge along the top of the hump.", x: -0.1, y: 1.2, zoom: 4 },
+    ],
+  },
+  {
     slug: "tricorn",
     name: "Tricorn",
     summary: "A mirror flip at every step gives the set three corners.",
@@ -126,6 +170,25 @@ export const FRACTALS: readonly FractalInfo[] = [
       { id: "cube-cleft", name: "Cubic cleft", note: "The gap between the two lobes of the cubic set, lined like Elephant Valley.", x: 0.43, y: 0, zoom: 14, params: { power: 3 } },
       { id: "quartic", name: "Fourth power", note: "Three lobes, each with its own valleys.", x: 0, y: 0, zoom: 1, params: { power: 4 } },
       { id: "sextic", name: "Sixth power", note: "Five lobes, already close to a ring.", x: 0, y: 0, zoom: 1, params: { power: 6 } },
+    ],
+  },
+  {
+    slug: "phoenix",
+    name: "Phoenix",
+    summary: "Give the formula a memory, and it grows feathers.",
+    body: [
+      "Every other fractal here looks only at the current value of z. The Phoenix also adds in a share of the value before it, set by a second constant, p.",
+      "It is a kind of Julia set: both constants are fixed for the whole picture, and each pixel is a different starting value. With p at zero, it is exactly an ordinary Julia set.",
+      "Shigehiro Ushiki described it in 1988. The first view uses his constants, c = 0.5667 and p = −0.5, which give two crested birds facing each other.",
+    ],
+    formula: String.raw`z_{n+1} = z_n^2 + c + p\,z_{n-1}, \qquad z_{-1} = 0`,
+    formulaNote: "The plane is turned on its side here, so that the birds stand upright.",
+    home: { x: 0, y: 0, width: 3.2, height: 2.7 },
+    params: BASE_PARAMS,
+    places: [
+      { id: "crest", name: "The crest", note: "Curling plumes on the head of the right-hand bird.", x: 0.42, y: 0.58, zoom: 12 },
+      { id: "shells", name: "Twin shells", note: "With c = 0.1 and p = 0.6, the feathers wind up into beaded spirals.", x: 0, y: 0, zoom: 1.05, params: { phoenixC: 0.1, phoenixP: 0.6 } },
+      { id: "crown", name: "The crown", note: "With c = −0.4 and p = 0.5, the pieces join into one crowned figure.", x: 0, y: 0, zoom: 0.8, params: { phoenixC: -0.4, phoenixP: 0.5 } },
     ],
   },
   {

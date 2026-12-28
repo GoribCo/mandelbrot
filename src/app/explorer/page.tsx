@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/metadata";
 export const metadata = pageMetadata({
   title: "Explorer",
   description:
-    "Pan and zoom through six fractals in your browser, change their colours and settings, and share a link to any spot you find.",
+    "Pan and zoom through nine fractals in your browser, change their colours and settings, and share a link to any spot you find.",
   path: "/explorer/",
   image: "explorer",
   imageAlt: "Curling spirals in Seahorse Valley, on the edge of the Mandelbrot set.",

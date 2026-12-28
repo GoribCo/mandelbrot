@@ -94,6 +94,10 @@ export function serialiseView(view: ViewState): string {
     query.set("cr", String(view.params.juliaRe));
     query.set("ci", String(view.params.juliaIm));
   }
+  if (view.kind === "phoenix") {
+    query.set("pc", String(view.params.phoenixC));
+    query.set("pp", String(view.params.phoenixP));
+  }
   if (info.power) query.set("n", String(view.params.power));
   if (view.iterations !== null) query.set("i", String(view.iterations));
   if (view.paletteId !== DEFAULT_PALETTE.id) query.set("p", view.paletteId);
@@ -120,6 +124,8 @@ export function parseView(query: { get(name: string): string | null }): ViewStat
     params: {
       juliaRe: number("cr", home.params.juliaRe, -2, 2),
       juliaIm: number("ci", home.params.juliaIm, -2, 2),
+      phoenixC: number("pc", home.params.phoenixC, -2, 2),
+      phoenixP: number("pp", home.params.phoenixP, -1, 1),
       power: power
         ? Math.round(number("n", home.params.power, power.min, power.max))
         : home.params.power,

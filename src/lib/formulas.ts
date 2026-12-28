@@ -9,14 +9,20 @@ export type FractalKind =
   | "mandelbrot"
   | "julia"
   | "burning-ship"
+  | "celtic"
+  | "buffalo"
   | "tricorn"
   | "multibrot"
+  | "phoenix"
   | "newton";
 
 export interface FractalParams {
   /** The constant c of a Julia set. */
   juliaRe: number;
   juliaIm: number;
+  /** The constant c of a Phoenix set, and how much of the step before last it adds. */
+  phoenixC: number;
+  phoenixP: number;
   /** The exponent of a Multibrot set, or the degree of z^n - 1 for Newton. */
   power: number;
 }
@@ -86,6 +92,62 @@ export function burningShip(cx: number, cy: number, maxIterations: number): numb
     const x = zx * zx - zy * zy + cx;
     zy = -2 * Math.abs(zx * zy) + cy;
     zx = x;
+    const m = zx * zx + zy * zy;
+    if (m > BAILOUT_SQUARED) return smooth(n, m, 2);
+  }
+  return INSIDE;
+}
+
+/** z -> |Re z²| + i Im z² + c */
+export function celtic(cx: number, cy: number, maxIterations: number): number {
+  let zx = 0;
+  let zy = 0;
+  for (let n = 0; n < maxIterations; n++) {
+    const x = Math.abs(zx * zx - zy * zy) + cx;
+    zy = 2 * zx * zy + cy;
+    zx = x;
+    const m = zx * zx + zy * zy;
+    if (m > BAILOUT_SQUARED) return smooth(n, m, 2);
+  }
+  return INSIDE;
+}
+
+/** z -> |Re z²| + i|Im z²| + c, mirrored top to bottom like the Burning Ship. */
+export function buffalo(cx: number, cy: number, maxIterations: number): number {
+  let zx = 0;
+  let zy = 0;
+  for (let n = 0; n < maxIterations; n++) {
+    const x = Math.abs(zx * zx - zy * zy) + cx;
+    zy = -2 * Math.abs(zx * zy) + cy;
+    zx = x;
+    const m = zx * zx + zy * zy;
+    if (m > BAILOUT_SQUARED) return smooth(n, m, 2);
+  }
+  return INSIDE;
+}
+
+/**
+ * z -> z² + c + p · (the value before z), for real c and p. The start is the pixel
+ * with its two parts swapped, which stands the figure upright.
+ */
+export function phoenix(
+  x: number,
+  y: number,
+  c: number,
+  p: number,
+  maxIterations: number,
+): number {
+  let zx = y;
+  let zy = x;
+  let previousX = 0;
+  let previousY = 0;
+  for (let n = 0; n < maxIterations; n++) {
+    const nextX = zx * zx - zy * zy + c + p * previousX;
+    const nextY = 2 * zx * zy + p * previousY;
+    previousX = zx;
+    previousY = zy;
+    zx = nextX;
+    zy = nextY;
     const m = zx * zx + zy * zy;
     if (m > BAILOUT_SQUARED) return smooth(n, m, 2);
   }
@@ -187,6 +249,12 @@ export function escapeValue(
       return quadratic(x, y, params.juliaRe, params.juliaIm, maxIterations);
     case "burning-ship":
       return burningShip(x, y, maxIterations);
+    case "celtic":
+      return celtic(x, y, maxIterations);
+    case "buffalo":
+      return buffalo(x, y, maxIterations);
+    case "phoenix":
+      return phoenix(x, y, params.phoenixC, params.phoenixP, maxIterations);
     case "tricorn":
       return tricorn(x, y, maxIterations);
     case "multibrot":

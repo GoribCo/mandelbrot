@@ -1,6 +1,6 @@
 # Fractal Charts
 
-Six fractals drawn like sea charts, with an explorer that zooms up to a trillion times.
+Nine fractals drawn like sea charts, with an explorer that zooms up to a trillion times.
 Built with Next.js as a static export for GitHub Pages.
 
 | Command | What it does |

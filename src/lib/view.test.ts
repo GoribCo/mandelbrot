@@ -13,9 +13,14 @@ describe("view links", () => {
   it("keeps all settings", () => {
     const view = {
       ...homeView("julia", "ember"), x: 0.123, y: -0.4, zoom: 250, iterations: 900,
-      params: { juliaRe: 0.285, juliaIm: 0.01, power: 3 },
+      params: { ...homeView("julia").params, juliaRe: 0.285, juliaIm: 0.01 },
     };
     expect(read(serialiseView(view))).toEqual(view);
+  });
+  it("keeps the phoenix constants", () => {
+    const view = homeView("phoenix");
+    const changed = { ...view, params: { ...view.params, phoenixC: 0.1, phoenixP: 0.6 } };
+    expect(read(serialiseView(changed))).toEqual(changed);
   });
   it("lands within a pixel at the deepest zoom", () => {
     const view = { ...homeView("mandelbrot"), x: -0.74364388703715102, y: 0.13182590420533012, zoom: MAX_ZOOM };

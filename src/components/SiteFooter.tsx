@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { FRACTALS } from "@/config/fractals";
+import { COPYRIGHT } from "@/config/site";
 
 export function SiteFooter() {
   return (
@@ -8,6 +9,7 @@ export function SiteFooter() {
         {FRACTALS.map(({ slug, name }) => <Link key={slug} href={`/fractals/${slug}/`}>{name}</Link>)}
       </nav>
       <p>Every picture here is drawn from its formula. The explorer runs on your own device.</p>
+      <p>{COPYRIGHT}</p>
     </footer>
   );
 }

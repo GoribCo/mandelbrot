@@ -1,9 +1,10 @@
 import { describe, expect, it } from "vitest";
 import {
-  INSIDE, burningShip, mandelbrot, multibrot, newton, orbit, quadratic, renderRows, tricorn,
+  INSIDE, buffalo, burningShip, celtic, mandelbrot, multibrot, newton, orbit, phoenix, quadratic,
+  renderRows, tricorn,
 } from "./formulas.ts";
 
-const params = { juliaRe: -0.8, juliaIm: 0.156, power: 3 };
+const params = { juliaRe: -0.8, juliaIm: 0.156, phoenixC: 0.5667, phoenixP: -0.5, power: 3 };
 
 describe("mandelbrot", () => {
   it.each([[0, 0], [-1, 0], [-2, 0], [0.25, 0], [0, 1], [-0.1226, 0.7449], [-1.7549, 0]])(
@@ -63,6 +64,44 @@ describe("the other escape-time sets", () => {
       for (let y = -1; y < 2; y += 0.17)
         expect(burningShip(x, y, 300) === INSIDE).toBe(strict(x, -y));
   });
+});
+
+describe("celtic, buffalo and phoenix", () => {
+  /** Whether an orbit stays bounded, straight from the definition. */
+  const stays = (step: (x: number, y: number) => [number, number]) => {
+    let [x, y] = [0, 0];
+    for (let n = 0; n < 300; n++) {
+      [x, y] = step(x, y);
+      if (x * x + y * y > 65536) return false;
+    }
+    return true;
+  };
+  const grid: Array<[number, number]> = [];
+  for (let x = -2; x < 1; x += 0.13) for (let y = -1.5; y < 1.5; y += 0.17) grid.push([x, y]);
+
+  it("folds the real part for celtic", () => {
+    for (const [cx, cy] of grid)
+      expect(celtic(cx, cy, 300) === INSIDE)
+        .toBe(stays((x, y) => [Math.abs(x * x - y * y) + cx, 2 * x * y + cy]));
+  });
+  it("makes celtic symmetric about the real axis", () =>
+    expect(celtic(-0.9, 0.7, 300)).toBe(celtic(-0.9, -0.7, 300)));
+  it("folds both parts for buffalo, upside down", () => {
+    for (const [cx, cy] of grid)
+      expect(buffalo(cx, cy, 300) === INSIDE)
+        .toBe(stays((x, y) => [Math.abs(x * x - y * y) + cx, Math.abs(2 * x * y) - cy]));
+  });
+  it("turns phoenix into a Julia set when nothing is remembered", () => {
+    for (const [x, y] of grid)
+      expect(phoenix(x, y, -0.8, 0, 300)).toBe(quadratic(y, x, -0.8, 0, 300));
+  });
+  it("adds the step before last for phoenix", () => {
+    // From 2: 4 + 1 = 5, then 25 + 1 + 3 * 2 = 32, then 1024 + 1 + 3 * 5 = 1040, which escapes.
+    expect(phoenix(0, 2, 1, 3, 2)).toBe(INSIDE);
+    expect(phoenix(0, 2, 1, 3, 3)).toBeCloseTo(3 - Math.log2(Math.log(1040) / Math.log(256)), 9);
+  });
+  it("makes phoenix symmetric left to right", () =>
+    expect(phoenix(0.4, 0.9, 0.5667, -0.5, 300)).toBe(phoenix(-0.4, 0.9, 0.5667, -0.5, 300)));
 });
 
 describe("newton", () => {
