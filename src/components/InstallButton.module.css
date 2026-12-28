@@ -5,12 +5,12 @@
   border-radius: 3px;
   background: var(--land);
   color: var(--ink);
-  font: 700 1rem/1.2 var(--font-sans), "Gill Sans", sans-serif;
+  font: 700 1rem/1.2 var(--font-sans);
   white-space: nowrap;
   cursor: pointer;
   touch-action: manipulation;
 }
-.button:hover { background: #fff; }
+.button:hover { background: var(--surface); }
 .help {
   position: fixed;
   inset: calc(var(--header) + 0.5rem) var(--gutter) auto auto;
@@ -22,6 +22,6 @@
   background: var(--paper);
   color: var(--ink);
 }
-.help::backdrop { background: rgb(20 49 61 / 0.5); }
+.help::backdrop { background: rgb(12 28 37 / 0.6); }
 .help ol { margin: 0 0 0.75rem; padding-left: 1.4rem; display: grid; gap: 0.4rem; font-weight: 700; }
 .help svg { width: 1.4rem; height: 1.4rem; margin: 0 0.15rem -0.3rem; fill: none; stroke: var(--magenta); stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }

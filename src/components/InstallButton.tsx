@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import type { Ui } from "@/i18n/types";
 import styles from "./InstallButton.module.css";
 
 /** Chrome, Edge and Android browsers send this when the site can be installed. */
@@ -37,7 +38,7 @@ function readWay(): "prompt" | "share" | null {
   return apple && !installed ? "share" : null;
 }
 
-export function InstallButton() {
+export function InstallButton({ text }: { text: Ui["install"] }) {
   const way = useSyncExternalStore(subscribe, readWay, () => null);
   if (way === "prompt") {
     return (
@@ -50,24 +51,24 @@ export function InstallButton() {
           setOffer(null);
         }}
       >
-        Install app
+        {text.button}
       </button>
     );
   }
   if (way === "share") {
     return (
       <>
-        <button type="button" className={styles.button} popoverTarget="install-help">Install app</button>
-        <div id="install-help" popover="auto" role="dialog" aria-label="Install app" className={styles.help}>
+        <button type="button" className={styles.button} popoverTarget="install-help">{text.button}</button>
+        <div id="install-help" popover="auto" role="dialog" aria-label={text.button} className={styles.help}>
           <ol>
             <li>
-              Tap Share{" "}
+              {text.before}{" "}
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.500M8 7l4-4 4 4M8 10.500H5.500V21h13V10.500H16" /></svg>
-              {" "}in your browser.
+              {" "}{text.after}
             </li>
-            <li>Choose “Add to Home Screen”.</li>
+            <li>{text.add}</li>
           </ol>
-          <p>Fractal Charts then opens like any other app, even offline.</p>
+          <p>{text.result}</p>
         </div>
       </>
     );

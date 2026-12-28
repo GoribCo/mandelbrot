@@ -1,6 +1,7 @@
 import { FRACTALS, fullName } from "@/config/fractals";
 import { FRACTAL_QUESTIONS, SITE_QUESTIONS, type Question } from "@/config/questions";
 import { MAKER, SITE_DESCRIPTION, SITE_NAME, absoluteUrl } from "@/config/site";
+import { LANGUAGES, localPath } from "@/i18n/languages";
 import { explorerHref } from "@/lib/view";
 
 export const dynamic = "force-static";
@@ -16,6 +17,8 @@ export function GET() {
     `> ${SITE_DESCRIPTION}`,
     "",
     `Made by [${MAKER.name}](${MAKER.url}).`,
+    "",
+    `The site is in ${LANGUAGES.map(({ code, name }) => `[${name}](${absoluteUrl(localPath(code, "/"))})`).join(", ")}. Every page below has the same address in the other languages, with /bn, /de or /hi before its path.`,
     "",
     "## Main pages",
     "",

@@ -1,16 +1,18 @@
 import Link from "next/link";
-import { FRACTALS } from "@/config/fractals";
 import { MAKER } from "@/config/site";
+import { UI, fractalsIn } from "@/i18n";
+import { localPath, type Lang } from "@/i18n/languages";
 
-export function SiteFooter() {
+export function SiteFooter({ lang }: { lang: Lang }) {
+  const { footer, nav } = UI[lang];
   return (
     <footer className="site-footer">
-      <nav aria-label="Fractals">
-        {FRACTALS.map(({ slug, name }) => <Link key={slug} href={`/fractals/${slug}/`}>{name}</Link>)}
+      <nav aria-label={nav.fractals}>
+        {fractalsIn(lang).map(({ slug, name }) => <Link key={slug} href={localPath(lang, `/fractals/${slug}/`)}>{name}</Link>)}
       </nav>
-      <p>Every picture here is drawn from its formula. The explorer runs on your own device.</p>
+      <p>{footer.drawn}</p>
       <p>
-        <a href={MAKER.url}>{MAKER.copyright}</a>, makers of free websites, games and developer tools.
+        <a href={MAKER.url}>{MAKER.copyright}</a>, {footer.makers}
       </p>
     </footer>
   );

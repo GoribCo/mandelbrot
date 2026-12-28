@@ -2,6 +2,7 @@
 .top a { padding: 0.6rem 0; }
 .top a[aria-current] { font-weight: 700; text-decoration: underline; text-decoration-thickness: 3px; text-decoration-color: var(--magenta); }
 .tabs, .sheet { display: none; }
+.tabs .railOnly { display: none; }
 
 @media (width < 64rem) {
   .top { display: none; }
@@ -16,7 +17,7 @@
     background:
       linear-gradient(var(--ink), var(--ink)) 0 0 / 100% 1px no-repeat,
       linear-gradient(var(--ink), var(--ink)) 0 5px / 100% 1px no-repeat,
-      repeating-linear-gradient(90deg, var(--ink) 0 2.5rem, #fff 2.5rem 5rem) 0 0 / 100% 6px no-repeat,
+      repeating-linear-gradient(90deg, var(--ink) 0 2.5rem, var(--surface) 2.5rem 5rem) 0 0 / 100% 6px no-repeat,
       var(--paper);
   }
   .tabs a, .tabs button {
@@ -30,7 +31,7 @@
     border: 0;
     background: none;
     color: var(--ink);
-    font: 500 0.875rem/1.2 var(--font-sans), "Gill Sans", sans-serif;
+    font: 500 0.875rem/1.2 var(--font-sans);
     text-decoration: none;
     cursor: pointer;
     touch-action: manipulation;
@@ -57,7 +58,7 @@
     color: var(--ink);
     transition: translate 0.22s ease-out;
   }
-  .sheet::backdrop { background: rgb(20 49 61 / 0.5); }
+  .sheet::backdrop { background: rgb(12 28 37 / 0.6); }
   .sheet ul {
     list-style: none;
     margin: 0;
@@ -82,6 +83,7 @@
     background: var(--paper);
     border-right: 1px solid var(--ink);
   }
+  .tabs .railOnly { display: grid; border-radius: 0; }
   .sheet { inset: auto 0 0 var(--rail); max-height: 100dvh; }
   .sheet ul { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 }

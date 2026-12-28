@@ -8,7 +8,7 @@ export function OrbitFigure({ re, im, steps, caption }: { re: number; im: number
   const points = orbit(re, im, steps).map(([x, y]) => [x * SCALE, -y * SCALE] as const);
   return (
     <figure className={styles.figure}>
-      <svg viewBox="-215 -215 430 430" role="img" aria-label={`Orbit for c = ${re} + ${im}i. ${caption}`}>
+      <svg viewBox="-215 -215 430 430" role="img" aria-label={caption}>
         <rect x="-215" y="-215" width="430" height="430" className={styles.water} />
         <circle r={2 * SCALE} className={styles.limit} />
         <line x1="-215" x2="215" className={styles.axis} />

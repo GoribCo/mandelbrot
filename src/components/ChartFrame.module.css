@@ -4,12 +4,12 @@
   grid-template: 1.35rem var(--bar) minmax(0, 1fr) var(--bar) / 1.35rem var(--bar) minmax(0, 1fr) var(--bar);
   color: var(--ink);
 }
-.edge { position: relative; background: #fff; outline: 1px solid var(--ink); }
+.edge { position: relative; background: var(--surface); outline: 1px solid var(--ink); }
 .edge i { position: absolute; background: var(--ink); }
 .top i, .bottom i { top: 0; bottom: 0; }
 .left i, .right i { left: 0; right: 0; }
-.top { grid-area: 2 / 2 / 3 / 5; border-inline: var(--bar) solid #fff; }
-.bottom { grid-area: 4 / 2 / 5 / 5; border-inline: var(--bar) solid #fff; }
+.top { grid-area: 2 / 2 / 3 / 5; border-inline: var(--bar) solid var(--surface); }
+.bottom { grid-area: 4 / 2 / 5 / 5; border-inline: var(--bar) solid var(--surface); }
 .left { grid-area: 3 / 2; }
 .right { grid-area: 3 / 4; }
 .map { grid-area: 3 / 3; position: relative; overflow: hidden; }

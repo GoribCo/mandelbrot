@@ -4,6 +4,9 @@ import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ChartFrame } from "@/components/ChartFrame";
 import { clampView, homeView, infoFor, parseView, pixelSizeFor, serialiseView, zoomAt, type ViewState } from "@/lib/view";
+import type { ExplorerText } from "@/i18n";
+import { onPreferenceChange, readPreference } from "@/lib/preferences";
+import { DEFAULT_PALETTE } from "@/lib/palettes";
 import { Controls } from "./Controls";
 import { MapRenderer, type RenderStatus } from "./MapRenderer";
 import styles from "./Explorer.module.css";
@@ -32,10 +35,13 @@ function zoomAround(view: ViewState, factor: number, at: Point, box: DOMRect): V
   );
 }
 
-export function Explorer() {
+/** The colours chosen in the site's settings, for addresses that name none. */
+const preferredColours = () => readPreference("colours") || DEFAULT_PALETTE.id;
+
+export function Explorer({ text, numbers }: { text: ExplorerText; numbers: string }) {
   const searchParams = useSearchParams();
   const query = searchParams.toString();
-  const [view, setView] = useState(() => parseView(searchParams));
+  const [view, setView] = useState(() => parseView(searchParams, preferredColours()));
   const [seenQuery, setSeenQuery] = useState(query);
   const [writtenQuery, setWrittenQuery] = useState(query);
   const [size, setSize] = useState({ width: 4, height: 3 });
@@ -49,7 +55,7 @@ export function Explorer() {
     setSeenQuery(query);
     if (query !== writtenQuery) {
       setWrittenQuery(query);
-      setView(parseView(searchParams));
+      setView(parseView(searchParams, preferredColours()));
     }
   }
 
@@ -85,12 +91,22 @@ export function Explorer() {
   }, []);
 
   useEffect(() => {
+    let last = preferredColours();
+    return onPreferenceChange(() => {
+      const paletteId = preferredColours();
+      if (paletteId === last) return;
+      last = paletteId;
+      setView((current) => ({ ...current, paletteId }));
+    });
+  }, []);
+
+  useEffect(() => {
     rendererRef.current?.show(view);
   }, [view]);
 
   useEffect(() => {
     const timer = setTimeout(() => {
-      const next = serialiseView(view);
+      const next = serialiseView(view, true);
       setWrittenQuery(next);
       window.history.replaceState(null, "", `?${next}`);
     }, URL_DELAY_MS);
@@ -169,7 +185,7 @@ export function Explorer() {
           className={styles.canvas}
           tabIndex={0}
           role="application"
-          aria-label={`Chart of the ${infoFor(view.kind).name}`}
+          aria-label={text.chartOf.replace("{name}", text.fractals.find(({ slug }) => slug === view.kind)!.full)}
           aria-describedby="map-keys"
           onPointerDown={onPointerDown}
           onPointerMove={onPointerMove}
@@ -184,11 +200,11 @@ export function Explorer() {
         />
         {status === "failed" && (
           <p className={styles.failure} role="alert">
-            The chart could not be drawn. Reload the page to try again.
+            {text.failed}
           </p>
         )}
       </ChartFrame>
-      <Controls view={view} drawing={status === "drawing"} onChange={setView} onReset={() => setView(resetPlace)} />
+      <Controls text={text} numbers={numbers} view={view} drawing={status === "drawing"} onChange={setView} onReset={() => setView(resetPlace)} />
     </div>
   );
 }

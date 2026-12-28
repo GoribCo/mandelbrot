@@ -21,7 +21,7 @@
   position: absolute;
   inset: auto 1rem 1rem;
   padding: 0.75rem 1rem;
-  background: #fff;
+  background: var(--surface);
   border: 2px solid var(--magenta);
 }
 .about { padding: 3.5rem var(--gutter) 0; display: grid; grid-template-columns: minmax(12rem, 1fr) 3fr; gap: 1rem 3rem; }
@@ -38,7 +38,7 @@
   font: inherit;
   padding: 0.5rem 0.6rem;
   color: inherit;
-  background: #fff;
+  background: var(--surface);
   border: 1px solid var(--ink);
   border-radius: 3px;
 }
@@ -50,7 +50,7 @@
   min-height: 2.6rem;
   padding: 0.35rem 0.6rem;
   color: var(--ink);
-  background: #fff;
+  background: var(--surface);
   border: 1px solid var(--ink);
   border-radius: 3px;
   cursor: pointer;
@@ -109,7 +109,7 @@
   .zoom { grid-template-columns: 2.9rem 2.9rem; }
   .zoom b { display: block; font-size: 1.5rem; line-height: 1; }
   .toggle { display: block; min-width: 5.5rem; font-weight: 700; }
-  .toggle[aria-expanded="true"] { background: var(--magenta); border-color: var(--magenta); color: #fff; }
+  .toggle[aria-expanded="true"] { background: var(--fill); border-color: var(--fill); color: #fff; }
   /* The sheet takes its height from the chart, so the whole shape stays in view while its colours change. */
   .settings { display: none; }
   .settings[data-open="true"] {

@@ -1,0 +1,55 @@
+import { describe, expect, it } from "vitest";
+import { FRACTALS } from "../config/fractals.ts";
+import { FRACTAL_QUESTIONS } from "../config/questions.ts";
+import { FRACTAL_TEXTS, UI, fractalsIn } from "./index.ts";
+import { LANGUAGES, OTHER_LANGS, localPath, splitPath } from "./languages.ts";
+
+/** Every text inside a value, with the path that leads to it. */
+function texts(value: unknown, path = ""): [string, string][] {
+  if (typeof value === "string") return [[path, value]];
+  return Object.entries(value as object).flatMap(([key, inner]) => texts(inner, `${path}.${key}`));
+}
+const gaps = (text: string) => (text.match(/\{\w+\}|\]\([^)]+\)|\$[^$]+\$/g) ?? []).sort();
+
+describe("addresses", () => {
+  it("adds and removes the language", () => {
+    for (const { code } of LANGUAGES) {
+      for (const path of ["/", "/explorer/", "/fractals/julia/"]) expect(splitPath(localPath(code, path))).toEqual({ lang: code, path });
+    }
+    expect(splitPath("/bnx/")).toEqual({ lang: "en", path: "/bnx/" });
+  });
+});
+
+describe.each(OTHER_LANGS)("%s", (lang) => {
+  it("has the same interface texts, gaps, links and formulas as English", () => {
+    const own = new Map(texts(UI[lang]));
+    for (const [path, english] of texts(UI.en)) {
+      expect(own.get(path)?.trim(), path).toBeTruthy();
+      expect(gaps(own.get(path)!), path).toEqual(gaps(english));
+    }
+    expect(own.size).toBe(texts(UI.en).length);
+  });
+
+  it.each(FRACTALS.map((fractal) => [fractal.slug, fractal] as const))("translates all of %s", (slug, fractal) => {
+    const text = FRACTAL_TEXTS[lang][slug];
+    expect(Object.keys(text.places)).toEqual(fractal.places.map(({ id }) => id));
+    expect(text.body).toHaveLength(fractal.body.length);
+    expect(text.questions).toHaveLength(FRACTAL_QUESTIONS[slug].length);
+    expect(Boolean(text.power)).toBe(Boolean(fractal.power));
+    for (const [path, value] of texts(text)) expect(value.trim(), path).toBeTruthy();
+    // Shapes and numbers must not depend on the language.
+    const local = fractalsIn(lang).find((other) => other.slug === slug)!;
+    expect(local.places.map(({ x, y, zoom }) => [x, y, zoom])).toEqual(fractal.places.map(({ x, y, zoom }) => [x, y, zoom]));
+  });
+
+  if (lang === "bn" || lang === "hi") {
+    it("is written in its own script", () => {
+      const letters = lang === "bn" ? /[\u0980-\u09ff]/ : /[\u0900-\u097f]/;
+      const wrong = lang === "bn" ? /[\u0900-\u0963\u0966-\u097f]/ : /[\u0980-\u09ff]/;
+      for (const [path, value] of [...texts(UI[lang]), ...texts(FRACTAL_TEXTS[lang])]) {
+        if (path !== ".fractal.placeAlt") expect(value, path).toMatch(letters);
+        expect(value, path).not.toMatch(wrong);
+      }
+    });
+  }
+});

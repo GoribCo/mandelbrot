@@ -1,0 +1,51 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { Suspense } from "react";
+import { JsonLd } from "@/components/JsonLd";
+import { RichText } from "@/components/RichText";
+import { SiteFooter } from "@/components/SiteFooter";
+import { Explorer } from "@/explorer/Explorer";
+import styles from "@/explorer/Explorer.module.css";
+import { UI, explorerText, fractalsIn } from "@/i18n";
+import { languageInfo, localPath, type Lang } from "@/i18n/languages";
+import { pageMetadata } from "@/lib/metadata";
+import { breadcrumbSchema, explorerSchema } from "@/lib/schema";
+import { explorerHref } from "@/lib/view";
+
+export function explorerMetadata(lang: Lang): Metadata {
+  const { title, description, imageAlt } = UI[lang].explorer;
+  return pageMetadata({ lang, title, description, imageAlt, path: "/explorer/", image: "explorer" });
+}
+
+export function ExplorerView({ lang }: { lang: Lang }) {
+  const { explorer, controls, nav } = UI[lang];
+  // The view comes from the address bar, so it can only be read in the browser.
+  return (
+    <>
+      <JsonLd data={explorerSchema(lang, explorer.appName, explorer.description)} />
+      <JsonLd data={breadcrumbSchema(lang, nav.home, [[nav.explorer, "/explorer/"]])} />
+      <Suspense
+        fallback={
+          <div className={`${styles.explorer} ${styles.waiting}`}>
+            <h1 className={styles.title}>{controls.title}</h1>
+            <noscript><p>{explorer.noScript}</p></noscript>
+          </div>
+        }
+      >
+        <Explorer text={explorerText(lang)} numbers={languageInfo(lang).numbers} />
+      </Suspense>
+      <section className={styles.about} aria-labelledby="about">
+        <h2 id="about">{explorer.about}</h2>
+        <div>
+          {explorer.aboutText.map((text) => <p key={text}><RichText lang={lang}>{text}</RichText></p>)}
+          <ul>
+            {fractalsIn(lang).map(({ slug, full }) => (
+              <li key={slug}><Link href={localPath(lang, explorerHref(slug))}>{full}</Link></li>
+            ))}
+          </ul>
+        </div>
+      </section>
+      <SiteFooter lang={lang} />
+    </>
+  );
+}

@@ -1,0 +1,74 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.5rem;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--ink);
+  border-radius: 3px;
+  background: var(--surface);
+  color: var(--ink);
+  font: 700 1rem/1.2 var(--font-sans);
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.button:hover { background: var(--land); }
+.button svg { flex: none; width: 1.4rem; height: 1.4rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.short { display: none; }
+@media (width < 40rem) {
+  .name { display: none; }
+  .short { display: inline; }
+}
+@media (width < 22rem) { .short { display: none; } }
+
+.menu {
+  position: fixed;
+  inset: calc(var(--header) + 0.35rem) var(--gutter) auto auto;
+  width: min(22rem, 100vw - 2rem);
+  max-height: calc(100dvh - var(--header) - var(--tabs) - 0.9rem);
+  margin: 0;
+  padding: 1.1rem 1.2rem 1.25rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--ink);
+  border-radius: 3px;
+  background: var(--paper);
+  color: var(--ink);
+}
+.menu:popover-open { display: grid; gap: 1.1rem; }
+.menu::backdrop { background: rgb(12 28 37 / 0.35); }
+.label { margin: 0 0 0.4rem; padding: 0; font-weight: 700; }
+.languages { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem; }
+.choices { min-width: 0; margin: 0; padding: 0; border: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.4rem; }
+.colours { grid-template-columns: 1fr 1fr; }
+.languages a, .choices label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.6rem;
+  padding: 0.2rem 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 1.0625rem;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.languages a:hover, .choices label:hover { border-color: var(--ink); }
+.languages a[aria-current], .choices label:has(:checked) { background: var(--fill); border-color: var(--fill); color: #fff; font-weight: 700; }
+/* The radio button covers its label, unseen, so that it keeps its keyboard use and its place. */
+.choices input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.choices label:has(:focus-visible) { outline: 3px solid var(--magenta); outline-offset: 2px; }
+.colours label { justify-content: start; }
+.colours span { display: flex; align-items: center; gap: 0.5rem; text-align: left; }
+.colours i { flex: none; width: 2.2rem; height: 1.1rem; border: 1px solid var(--ink); }
+
+@media (width < 64rem) and (height < 30rem) and (orientation: landscape) {
+  .menu { inset: 0.5rem auto auto calc(var(--rail) + 0.5rem); max-height: calc(100dvh - 1rem); }
+}

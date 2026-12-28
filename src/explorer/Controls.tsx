@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { FRACTALS } from "@/config/fractals";
+import type { ExplorerText } from "@/i18n";
 import type { FractalKind, FractalParams } from "@/lib/formulas";
 import { PALETTES } from "@/lib/palettes";
 import {
@@ -12,9 +12,9 @@ import styles from "./Explorer.module.css";
 
 type Change = (next: ViewState | ((current: ViewState) => ViewState)) => void;
 
-function formatZoom(zoom: number): string {
-  if (zoom < 1e6) return zoom.toLocaleString("en", { maximumFractionDigits: zoom < 10 ? 2 : 0 });
-  return zoom.toLocaleString("en", { notation: "compact", compactDisplay: "long", maximumFractionDigits: 1 });
+function formatZoom(zoom: number, numbers: string): string {
+  if (zoom < 1e6) return zoom.toLocaleString(numbers, { maximumFractionDigits: zoom < 10 ? 2 : 0 });
+  return zoom.toLocaleString(numbers, { notation: "compact", compactDisplay: "long", maximumFractionDigits: 1 });
 }
 
 function formatCentre(value: number, zoom: number, suffix = ""): string {
@@ -23,8 +23,11 @@ function formatCentre(value: number, zoom: number, suffix = ""): string {
 }
 
 export function Controls({
-  view, drawing, onChange, onReset,
+  text, numbers, view, drawing, onChange, onReset,
 }: {
+  text: ExplorerText;
+  /** The locale to write numbers in. */
+  numbers: string;
   view: ViewState;
   drawing: boolean;
   onChange: Change;
@@ -44,57 +47,57 @@ export function Controls({
         if (event.key === "Escape") setOpen(false);
       }}
     >
-      <h1 className={styles.title}>Explorer</h1>
+      <h1 className={styles.title}>{text.title}</h1>
 
       <label className={`${styles.field} ${styles.fractal}`}>
-        <span>Fractal</span>
+        <span>{text.fractal}</span>
         <select
           value={view.kind}
           onChange={(event) => onChange(homeView(event.target.value as FractalKind, view.paletteId))}
         >
-          {FRACTALS.map(({ slug, name }) => <option key={slug} value={slug}>{name}</option>)}
+          {text.fractals.map(({ slug, name }) => <option key={slug} value={slug}>{name}</option>)}
         </select>
       </label>
 
       <div className={styles.zoom}>
         <button type="button" disabled={view.zoom <= MIN_ZOOM}
-          onClick={() => onChange((current) => zoomAt(current, 0.5, 0, 0))}><b aria-hidden="true">−</b><span>Zoom out</span></button>
+          onClick={() => onChange((current) => zoomAt(current, 0.5, 0, 0))}><b aria-hidden="true">−</b><span>{text.zoomOut}</span></button>
         <button type="button" disabled={view.zoom >= MAX_ZOOM}
-          onClick={() => onChange((current) => zoomAt(current, 2, 0, 0))}><b aria-hidden="true">+</b><span>Zoom in</span></button>
+          onClick={() => onChange((current) => zoomAt(current, 2, 0, 0))}><b aria-hidden="true">+</b><span>{text.zoomIn}</span></button>
       </div>
       <button type="button" className={styles.toggle} aria-expanded={open} aria-controls="settings"
-        onClick={() => setOpen(!open)}>{open ? "Done" : "Settings"}</button>
+        onClick={() => setOpen(!open)}>{open ? text.done : text.settings}</button>
 
       <div id="settings" className={styles.settings} data-open={open}>
         <div className={styles.buttons}>
-          <button type="button" onClick={onReset}>Show all</button>
-          <CopyLink view={view} />
+          <button type="button" onClick={onReset}>{text.showAll}</button>
+          <CopyLink text={text} view={view} />
         </div>
 
         {info.constant && (
           <>
-            <Slider label={`Constant ${info.constant}, real part`} value={view.params.juliaRe} min={-2} max={2} step={0.001}
+            <Slider label={text.realPart.replace("{name}", info.constant)} value={view.params.juliaRe} min={-2} max={2} step={0.001}
               onChange={(juliaRe) => setParams({ juliaRe })} />
-            <Slider label={`Constant ${info.constant}, imaginary part`} value={view.params.juliaIm} min={-2} max={2} step={0.001}
+            <Slider label={text.imaginaryPart.replace("{name}", info.constant)} value={view.params.juliaIm} min={-2} max={2} step={0.001}
               onChange={(juliaIm) => setParams({ juliaIm })} />
           </>
         )}
         {view.kind === "phoenix" && (
           <>
-            <Slider label="Constant c" value={view.params.phoenixC} min={-2} max={2} step={0.0001}
+            <Slider label={text.constant.replace("{name}", "c")} value={view.params.phoenixC} min={-2} max={2} step={0.0001}
               onChange={(phoenixC) => setParams({ phoenixC })} />
-            <Slider label="Memory p" value={view.params.phoenixP} min={-1} max={1} step={0.001}
+            <Slider label={text.memory.replace("{name}", "p")} value={view.params.phoenixP} min={-1} max={1} step={0.001}
               onChange={(phoenixP) => setParams({ phoenixP })} />
           </>
         )}
         {info.power && (
-          <Slider label={info.power.label} value={view.params.power} min={info.power.min} max={info.power.max} step={1}
+          <Slider label={text.fractals.find(({ slug }) => slug === view.kind)?.power ?? info.power.label} value={view.params.power} min={info.power.min} max={info.power.max} step={1}
             onChange={(power) => setParams({ power })} />
         )}
 
         {info.sequences && (
           <label className={styles.field}>
-            <span>Order of A and B</span>
+            <span>{text.order}</span>
             <select value={view.params.sequence} onChange={(event) => setParams({ sequence: event.target.value })}>
               {info.sequences.map((sequence) => <option key={sequence}>{sequence}</option>)}
             </select>
@@ -102,8 +105,8 @@ export function Controls({
         )}
 
         <fieldset className={styles.palettes}>
-          <legend>Colours</legend>
-          {PALETTES.map(({ id, name, stops, inside }) => (
+          <legend>{text.colours}</legend>
+          {PALETTES.map(({ id, stops, inside }) => (
             <label key={id}>
               <input type="radio" name="palette" value={id} checked={view.paletteId === id}
                 onChange={() => onChange((current) => ({ ...current, paletteId: id }))} />
@@ -111,22 +114,22 @@ export function Controls({
                 className={styles.swatch}
                 style={{ background: `linear-gradient(90deg, ${stops.join(", ")} 78%, ${inside} 78%)` }}
               />
-              <span>{name}</span>
+              <span>{text.palettes[id]}</span>
             </label>
           ))}
         </fieldset>
 
         <dl className={styles.position}>
-          <dt>Centre</dt>
+          <dt>{text.centre}</dt>
           <dd>
             {formatCentre(view.x, view.zoom)}<br />
             {formatCentre(view.y, view.zoom, info.realAxes ? "" : "i")}
           </dd>
-          <dt>Zoom</dt>
-          <dd>{formatZoom(view.zoom)}×</dd>
+          <dt>{text.zoom}</dt>
+          <dd>{formatZoom(view.zoom, numbers)}×</dd>
         </dl>
         {view.zoom >= MAX_ZOOM && (
-          <p className={styles.note}>This is the deepest zoom. Past here, ordinary numbers run out of digits.</p>
+          <p className={styles.note}>{text.deepest}</p>
         )}
 
         {view.kind === "mandelbrot" && (
@@ -144,12 +147,12 @@ export function Controls({
               })
             }
           >
-            Show the Julia set for this centre
+            {text.julia}
           </button>
         )}
 
         <div className={styles.iterations}>
-          <Slider label={info.levels ? "Levels of detail" : "Step limit"} value={iterationsFor(view)} {...iterationRange(view.kind)} step={info.levels ? 1 : 10}
+          <Slider label={info.levels ? text.levels : text.steps} value={iterationsFor(view)} {...iterationRange(view.kind)} step={info.levels ? 1 : 10}
             onChange={(iterations) => onChange((current) => ({ ...current, iterations }))} />
           <label className={styles.check}>
             <input type="checkbox" checked={view.iterations === null}
@@ -157,21 +160,19 @@ export function Controls({
                 const iterations = event.target.checked ? null : iterationsFor(view);
                 onChange((current) => ({ ...current, iterations }));
               }} />
-            <span>Set it from the zoom</span>
+            <span>{text.auto}</span>
           </label>
           <p className={styles.note}>
-            {info.levels
-              ? "Each level adds smaller pieces. Lower it to see how the shape is built."
-              : `A higher limit sharpens the coast${info.sequences ? "" : " in deep zooms"}, and takes longer to draw.`}
+            {info.levels ? text.levelsNote : info.sequences ? text.averageNote : text.stepsNote}
           </p>
         </div>
 
         <p id="map-keys" className={styles.note}>
-          Drag to move, scroll or pinch to zoom. With the chart selected, use the arrow keys, + and −, and 0 to show all.
+          {text.keys}
         </p>
-        <a href="#about" className={styles.aboutLink} onClick={() => setOpen(false)}>About the explorer</a>
+        <a href="#about" className={styles.aboutLink} onClick={() => setOpen(false)}>{text.about}</a>
       </div>
-      <p className={styles.status}>{drawing ? "Drawing…" : ""}</p>
+      <p className={styles.status}>{drawing ? text.drawing : ""}</p>
     </form>
   );
 }
@@ -198,7 +199,7 @@ function Slider({
   );
 }
 
-function CopyLink({ view }: { view: ViewState }) {
+function CopyLink({ text, view }: { text: ExplorerText; view: ViewState }) {
   const [result, setResult] = useState<"copied" | "failed" | null>(null);
 
   useEffect(() => {
@@ -209,7 +210,7 @@ function CopyLink({ view }: { view: ViewState }) {
 
   async function copy() {
     // The address bar lags slightly behind the view, so build the link afresh.
-    const url = `${window.location.origin}${window.location.pathname}?${serialiseView(view)}`;
+    const url = `${window.location.origin}${window.location.pathname}?${serialiseView(view, true)}`;
     try {
       await navigator.clipboard.writeText(url);
       setResult("copied");
@@ -220,7 +221,7 @@ function CopyLink({ view }: { view: ViewState }) {
 
   return (
     <button type="button" onClick={copy} aria-live="polite">
-      {result === "copied" ? "Link copied" : result === "failed" ? "Copy failed" : "Copy link"}
+      {result === "copied" ? text.copied : result === "failed" ? text.copyFailed : text.copy}
     </button>
   );
 }

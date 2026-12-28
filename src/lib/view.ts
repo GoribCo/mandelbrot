@@ -96,7 +96,8 @@ function coordinate(value: number, zoom: number): string {
   return String(Number(value.toFixed(decimals)));
 }
 
-export function serialiseView(view: ViewState): string {
+/** `pinColours` names the default colours too, for links that must look the same to people who prefer others. */
+export function serialiseView(view: ViewState, pinColours = false): string {
   const info = infoFor(view.kind);
   const query = new URLSearchParams();
   query.set("f", view.kind);
@@ -114,19 +115,19 @@ export function serialiseView(view: ViewState): string {
   if (info.power) query.set("n", String(view.params.power));
   if (info.sequences) query.set("s", view.params.sequence);
   if (view.iterations !== null) query.set("i", String(view.iterations));
-  if (view.paletteId !== DEFAULT_PALETTE.id) query.set("p", view.paletteId);
+  if (pinColours || view.paletteId !== DEFAULT_PALETTE.id) query.set("p", view.paletteId);
   return query.toString();
 }
 
 /** Reads a view from the address bar. Anything missing or invalid gets its default. */
-export function parseView(query: { get(name: string): string | null }): ViewState {
+export function parseView(query: { get(name: string): string | null }, defaultPalette: string = DEFAULT_PALETTE.id): ViewState {
   const number = (name: string, fallback: number, min: number, max: number) => {
     const text = query.get(name);
     const value = text === null || text.trim() === "" ? NaN : Number(text);
     return Number.isFinite(value) ? clamp(value, min, max) : fallback;
   };
   const kind = (findFractal(query.get("f")) ?? FRACTALS[0]).slug;
-  const home = homeView(kind, findPalette(query.get("p")).id);
+  const home = homeView(kind, findPalette(query.get("p") ?? defaultPalette).id);
   const { power, sequences, reach = REACH } = infoFor(kind);
   const range = iterationRange(kind);
   const iterations = number("i", NaN, range.min, range.max);

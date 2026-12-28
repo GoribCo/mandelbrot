@@ -1,6 +1,7 @@
 # Fractal Charts
 
 Twenty-four fractals drawn like sea charts, with an explorer that zooms up to a trillion times.
+In English, Bangla, German and Hindi.
 Built with Next.js as a static export for GitHub Pages.
 
 | Command | What it does |
@@ -39,13 +40,28 @@ Below 64rem (phones, and tablets held upright) the site works like an app: tabs 
 
 ## Installing and offline use
 
-An "Install app" button appears in the header where the browser allows it, and explains the Share menu on iPhones and iPads. `src/app/manifest.ts` describes the app.
+An "Install app" button appears in the header where the browser allows it, and explains the Share menu on iPhones and iPads. `src/lib/manifest.ts` describes the app.
 
-The first visit saves every page and the explorer, so they work offline. Pictures are saved once seen. `public/sw.js` does this, and `scripts/write-offline-list.mjs` gives it the list of files after each build. A new version takes over when all of the site's tabs are closed; online, pages are always the newest.
+The first visit saves every page in that language and the explorer, so they work offline. Pictures are saved once seen. `public/sw.js` does this and saves only the languages a visitor opens, and `scripts/write-offline-list.mjs` gives it the list of files after each build. A new version takes over when all of the site's tabs are closed; online, pages are always the newest.
+
+## Languages
+
+English pages have no prefix. The others are under `/bn/`, `/de/` and `/hi/`, each with its own titles, descriptions and manifest, and every page points search engines to its translations. The pages themselves are in `src/views/`; `src/app/(en)` and `src/app/[lang]` only choose the language.
+
+- `src/i18n/en.ts` holds the text of the pages and controls. `bn.ts`, `de.ts` and `hi.ts` translate it.
+- The English text about each fractal is in `src/config/`. The `*-fractals.ts` files in `src/i18n/` translate it.
+- `pnpm typecheck` and `pnpm test` fail if a translation is missing, or if a link, gap or formula in it differs from the English.
+
+To add a language, add it to `src/i18n/languages.ts` and `src/i18n/index.ts`, write its two files, and add it to `LANGS` in `scripts/check-out.mjs`. If it needs another alphabet, add the font in `src/views/SiteLayout.tsx` and a letter to `SCRIPTS` in `scripts/write-offline-list.mjs`.
+
+## Display settings
+
+The button at the top right sets the language, theme, text size and the explorer's colours. They are kept in the browser's storage under `fractal-charts-`. A theme of "Device" follows the system.
 
 ## Adding a fractal
 
 1. Add its formula to `src/lib/formulas.ts`, with tests.
 2. Describe it in `src/config/fractals.ts`.
 3. Add questions and answers for it in `src/config/questions.ts`.
-4. Run `pnpm images`.
+4. Translate both in `src/i18n/bn-fractals.ts`, `de-fractals.ts` and `hi-fractals.ts`.
+5. Run `pnpm images`.
