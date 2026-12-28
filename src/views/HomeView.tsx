@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { HeroChart } from "@/components/HeroChart";
 import { JsonLd } from "@/components/JsonLd";
+import { Picture } from "@/components/Picture";
 import { Questions } from "@/components/Questions";
+import { Legend, SpotLink } from "@/components/Recoloured";
 import { SiteFooter } from "@/components/SiteFooter";
 import { absoluteUrl } from "@/config/site";
 import { UI, fill, fractalsIn } from "@/i18n";
 import { localPath, type Lang } from "@/i18n/languages";
-import { IMAGES } from "@/images";
 import { pageMetadata } from "@/lib/metadata";
 import { explorerHref } from "@/lib/view";
 import styles from "./home.module.css";
@@ -21,7 +21,7 @@ export function homeMetadata(lang: Lang): Metadata {
 export function HomeView({ lang }: { lang: Lang }) {
   const { home, fractal: words, questions } = UI[lang];
   const fractals = fractalsIn(lang);
-  /** One place from each fractal, drawn in the explorer's other colours. */
+  /** One place from each fractal, drawn in colours of its own unless others are chosen. */
   const sights = fractals.flatMap((fractal) => {
     const place = fractal.places.findLast(({ paletteId }) => paletteId);
     return place ? [{ fractal, place }] : [];
@@ -48,20 +48,13 @@ export function HomeView({ lang }: { lang: Lang }) {
 
       <section className={styles.legend} aria-labelledby="legend">
         <h2 id="legend">{home.legend}</h2>
-        <dl>
-          <div>
-            <dt><i className={styles.land} />{home.land}</dt>
-            <dd>{home.landNote}</dd>
-          </div>
-          <div>
-            <dt><i className={styles.water} />{home.water}</dt>
-            <dd>{home.waterNote}</dd>
-          </div>
-          <div>
-            <dt><i className={styles.contour} />{home.contour}</dt>
-            <dd>{home.contourNote}</dd>
-          </div>
-        </dl>
+        <Legend
+          entries={{
+            land: { name: home.land, note: home.landNote },
+            water: { name: home.water, note: home.waterNote },
+            contour: { name: home.contour, note: home.contourNote },
+          }}
+        />
       </section>
 
       <section id="fractals" className={styles.fractals} aria-labelledby="fractals-title">
@@ -69,7 +62,7 @@ export function HomeView({ lang }: { lang: Lang }) {
         <ul>
           {fractals.map(({ slug, name, summary }) => (
             <li key={slug}>
-              <Image src={IMAGES[slug]} alt={fill(words.whole, { name })} sizes="(max-width: 40rem) 100vw, 33vw" />
+              <Picture name={slug} alt={fill(words.whole, { name })} sizes="(max-width: 40rem) 100vw, 33vw" />
               <div>
                 <h3><Link href={localPath(lang, `/fractals/${slug}/`)}>{name}</Link></h3>
                 <p>{summary}</p>
@@ -84,10 +77,10 @@ export function HomeView({ lang }: { lang: Lang }) {
         <ul>
           {sights.map(({ fractal, place }) => (
             <li key={fractal.slug}>
-              <Link href={localPath(lang, explorerHref(fractal.slug, place))}>
-                <Image src={IMAGES[`${fractal.slug}-${place.id}`]} alt={fill(words.placeAlt, { place: place.name, name: fractal.full })} />
+              <SpotLink href={localPath(lang, explorerHref(fractal.slug, place))}>
+                <Picture name={`${fractal.slug}-${place.id}`} paletteId={place.paletteId} alt={fill(words.placeAlt, { place: place.name, name: fractal.full })} />
                 <span>{place.name}</span>
-              </Link>
+              </SpotLink>
             </li>
           ))}
         </ul>

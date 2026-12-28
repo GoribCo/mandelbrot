@@ -1,9 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Alegreya_Sans, Anek_Bangla, Anek_Devanagari } from "next/font/google";
-import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { EarlyScript } from "@/components/EarlyScript";
+import { Picture } from "@/components/Picture";
 import { InstallButton } from "@/components/InstallButton";
 import { JsonLd } from "@/components/JsonLd";
 import { OfflineSupport } from "@/components/OfflineSupport";
@@ -12,7 +12,6 @@ import { TabBar, TopNav } from "@/components/SiteNav";
 import { BASE_PATH, MAKER, SITE_NAME, SITE_ORIGIN } from "@/config/site";
 import { UI, fractalsIn } from "@/i18n";
 import { localPath, type Lang } from "@/i18n/languages";
-import { IMAGES } from "@/images";
 import { siteSchema } from "@/lib/schema";
 import "@/app/globals.css";
 
@@ -77,7 +76,7 @@ export function SiteLayout({ lang, children }: { lang: Lang; children: ReactNode
           <ul>
             {fractalsIn(lang).map(({ slug, name }) => (
               <li key={slug}>
-                <Link href={localPath(lang, `/fractals/${slug}/`)}><Image src={IMAGES[slug]} alt="" sizes="33vw" />{name}</Link>
+                <Link href={localPath(lang, `/fractals/${slug}/`)}><Picture name={slug} alt="" sizes="33vw" />{name}</Link>
               </li>
             ))}
           </ul>

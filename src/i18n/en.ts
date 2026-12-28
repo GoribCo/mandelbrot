@@ -25,7 +25,7 @@ export const en = {
     language: "Language",
     theme: "Theme", device: "Device", light: "Light", dark: "Dark",
     size: "Text size", small: "Small", normal: "Normal", large: "Large",
-    colours: "Explorer colours",
+    colours: "Colours",
   },
   palettes: { chart: "Chart", night: "Night watch", ember: "Ember", spectrum: "Spectrum", twilight: "Twilight", graphite: "Graphite" } as Record<string, string>,
   /** Words inside formulas. */
@@ -47,7 +47,7 @@ export const en = {
     contour: "Contour",
     contourNote: "A line where the count goes up by one step. Close lines mean a small move changes a lot.",
     list: "The 24 fractals",
-    sights: "The same coasts in other colours",
+    sights: "More coasts to visit",
     sightsNote: "Each picture opens that exact spot in the explorer.",
     questions: "Common questions",
   },

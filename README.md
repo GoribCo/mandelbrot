@@ -56,7 +56,9 @@ To add a language, add it to `src/i18n/languages.ts` and `src/i18n/index.ts`, wr
 
 ## Display settings
 
-The button at the top right sets the language, theme, text size and the explorer's colours. They are kept in the browser's storage under `fractal-charts-`. A theme of "Device" follows the system.
+The button at the top right sets the language, theme, text size and the colours of the pictures and the explorer. They are kept in the browser's storage under `fractal-charts-`. A theme of "Device" follows the system.
+
+Each picture in `src/images/generated/` has a copy in every other set of colours in `public/pictures/`. The browser loads only the chosen one. `pnpm images` draws them all.
 
 ## Adding a fractal
 

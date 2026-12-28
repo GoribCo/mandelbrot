@@ -10,7 +10,11 @@
   justify-items: start;
 }
 /* The words lie on the chart itself here, which stays light in the dark theme. */
-@media (min-width: 52.01rem) { .intro { color: #14313d; } }
+@media (min-width: 52.01rem) {
+  .intro { color: #14313d; }
+  /* Other colours are too strong to read on, so the words get paper of their own. */
+  :global([data-colours]:not([data-colours=""])) .intro { margin: -0.75rem; padding: 0.75rem; background: var(--paper); color: var(--ink); border-radius: 2px; }
+}
 .legend {
   padding: 4.5rem var(--gutter) 0;
   display: grid;
@@ -21,11 +25,6 @@
 .legend dt { font-weight: 700; font-size: 1.25rem; display: grid; gap: 0.5rem; }
 .legend dt i { height: 1.75rem; border: 1px solid var(--ink); }
 .legend dd { margin: 0.2rem 0 0; }
-.land { background: #f2d68a; }
-.water { background: linear-gradient(90deg, #dff0f1, #b5dbe5, #7fbdd2, #4796b3); }
-.contour {
-  background: repeating-linear-gradient(100deg, #1d5a73 0 1.5px, #b5dbe5 1.5px 1.1rem);
-}
 .fractals { padding: 5.5rem var(--gutter) 0; scroll-margin-top: -2rem; }
 .fractals ul {
   list-style: none;
@@ -93,6 +92,6 @@
 /* A phone on its side: words beside the chart. */
 @media (width < 64rem) and (height < 30rem) and (orientation: landscape) {
   .hero { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 1.5rem; align-items: center; min-height: 100dvh; }
-  .intro { position: static; width: auto; padding: 0; color: var(--ink); }
+  .hero .intro { position: static; width: auto; margin: 0; padding: 0; background: none; color: var(--ink); }
   .intro h1 { font-size: 2.1rem; }
 }

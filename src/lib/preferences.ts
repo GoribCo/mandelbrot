@@ -25,7 +25,7 @@ export function savePreference(name: Preference, value: string): void {
   } catch {
     // As above.
   }
-  if (name === "theme" || name === "size") document.documentElement.setAttribute(`data-${name}`, value);
+  if (name !== "lang") document.documentElement.setAttribute(`data-${name}`, value);
   if (name === "theme") colourBrowser(value);
   listeners.forEach((listener) => listener());
 }

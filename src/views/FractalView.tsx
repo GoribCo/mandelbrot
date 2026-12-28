@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChartFrame } from "@/components/ChartFrame";
 import { JsonLd } from "@/components/JsonLd";
+import { Picture } from "@/components/Picture";
 import { Questions } from "@/components/Questions";
+import { SpotLink } from "@/components/Recoloured";
 import { SiteFooter } from "@/components/SiteFooter";
 import { Tex } from "@/components/Tex";
 import { UI, fill, fractalIn, type LocalFractal } from "@/i18n";
@@ -70,7 +71,7 @@ export function FractalView({ lang, slug }: { lang: Lang; slug: string }) {
           <Link href={localPath(lang, explorerHref(fractal.slug))} className="button">{words.explore}</Link>
         </div>
         <ChartFrame range={range} columns={6} rows={5} realAxes={fractal.realAxes} className={styles.chart}>
-          <Image src={picture} alt={fill(words.whole, { name })} loading="eager" fetchPriority="high" />
+          <Picture name={slug} alt={fill(words.whole, { name })} loading="eager" fetchPriority="high" />
         </ChartFrame>
         <div className={styles.body}>
           {body.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
@@ -82,8 +83,8 @@ export function FractalView({ lang, slug }: { lang: Lang; slug: string }) {
         <ul>
           {places.map((place) => (
             <li key={place.id}>
-              <Image src={IMAGES[`${slug}-${place.id}`]} alt={fill(words.placeAlt, { place: place.name, name })} />
-              <h3><Link href={localPath(lang, explorerHref(fractal.slug, place))}>{place.name}</Link></h3>
+              <Picture name={`${slug}-${place.id}`} paletteId={place.paletteId} alt={fill(words.placeAlt, { place: place.name, name })} />
+              <h3><SpotLink href={localPath(lang, explorerHref(fractal.slug, place))}>{place.name}</SpotLink></h3>
               <p>{place.note}</p>
             </li>
           ))}

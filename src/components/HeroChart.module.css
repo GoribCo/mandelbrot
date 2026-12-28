@@ -1,4 +1,6 @@
 .sea { position: relative; overflow: hidden; background: #b5dbe5; }
+/* Shows while the picture loads. Only the usual colours are pale blue. */
+:global([data-colours]:not([data-colours=""])) .sea { background: var(--surface); }
 .leaders { position: absolute; inset: 0; width: 100%; height: 100%; }
 .leaders line { stroke: var(--magenta); stroke-width: 1.5; }
 .leaders circle { fill: var(--paper); stroke: var(--magenta); stroke-width: 2; }

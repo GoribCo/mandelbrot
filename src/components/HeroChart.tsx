@@ -1,11 +1,10 @@
-import Image from "next/image";
 import Link from "next/link";
 import { HERO } from "@/config/hero";
 import { UI, fractalIn } from "@/i18n";
 import { localPath, type Lang } from "@/i18n/languages";
-import { IMAGES } from "@/images";
 import { explorerHref } from "@/lib/view";
 import { ChartFrame, type ChartRange } from "./ChartFrame";
+import { Picture } from "./Picture";
 import styles from "./HeroChart.module.css";
 
 const top = HERO.y + HERO.height / 2;
@@ -42,8 +41,8 @@ function Chart({ range, className, names, alt }: { range: ChartRange; className:
   return (
     <ChartFrame range={range} columns={width > 4 ? 9 : 5} rows={5} className={className}>
       <div className={styles.sea} style={{ aspectRatio: width / height }}>
-        <Image
-          src={IMAGES.hero}
+        <Picture
+          name="hero"
           alt={alt}
           loading="eager"
           fetchPriority="high"

@@ -89,7 +89,7 @@ self.addEventListener("fetch", (event) => {
       if (saved) return saved;
       try {
         const response = await fetch(request);
-        if (response.ok && /\.(webp|woff2)$/.test(key) && isFixed(key)) {
+        if (response.ok && /\.(webp|woff2)$/.test(key)) {
           const copy = response.clone();
           event.waitUntil(caches.open(PICTURES).then((cache) => cache.put(key, copy)));
         }

@@ -2,6 +2,9 @@
  * Draws every still picture on the site with the same formulas as the explorer.
  * Run `pnpm images` after changing a formula or a palette. To redraw only some
  * of them, name them: `pnpm images julia tricorn-west-horn`.
+ *
+ * `public/pictures` holds each picture again in the other colours, for people who choose them in
+ * the settings. src/components/Recoloured.tsx picks the file.
  */
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { availableParallelism } from "node:os";
@@ -10,7 +13,7 @@ import sharp from "sharp";
 import { FRACTALS, findFractal } from "../src/config/fractals.ts";
 import { HERO } from "../src/config/hero.ts";
 import { renderRows, type FractalKind, type FractalParams } from "../src/lib/formulas.ts";
-import { colourise, findPalette } from "../src/lib/palettes.ts";
+import { DEFAULT_PALETTE, PALETTES, colourise, findPalette, type Palette } from "../src/lib/palettes.ts";
 import { autoIterations, homeView, pixelSizeFor } from "../src/lib/view.ts";
 
 interface Picture {
@@ -43,16 +46,25 @@ async function draw(picture: Picture): Promise<void> {
     maxIterations: autoIterations(kind, zoom) * (findFractal(kind)?.levels ? 1 : 2),
     centerX: x, centerY: y, rowStart: 0, rowEnd: height,
   });
-  const pixels = new Uint8Array(width * height * 4);
-  colourise(values, roots, width, findPalette(picture.paletteId ?? null), kind === "newton", pixels);
-  const image = sharp(pixels, { raw: { width, height, channels: 4 } })
-    .resize(picture.width, picture.height)
-    .removeAlpha();
-  await (picture.file.endsWith(".png")
-    ? image.png({ palette: true, quality: 90 })
-    : image.webp({ quality: 82 })
-  ).toFile(picture.file);
+  const save = async (palette: Palette, file: string, quality: number) => {
+    const pixels = new Uint8Array(width * height * 4);
+    colourise(values, roots, width, palette, kind === "newton", pixels);
+    const image = sharp(pixels, { raw: { width, height, channels: 4 } })
+      .resize(picture.width, picture.height)
+      .removeAlpha();
+    await (file.endsWith(".png") ? image.png({ palette: true, quality: 90 }) : image.webp({ quality })).toFile(file);
+  };
+  const own = findPalette(picture.paletteId ?? null);
+  await save(own, picture.file, 82);
+  const name = pageName(picture);
+  if (!name) return; // Pictures for link previews have one set of colours.
+  for (const palette of PALETTES) {
+    if (palette !== own && palette !== DEFAULT_PALETTE) await save(palette, `public/pictures/${palette.id}/${name}.webp`, 75);
+  }
 }
+
+/** The name of a picture shown on a page. */
+const pageName = ({ file }: Picture) => file.match(/^src\/images\/generated\/(.+)\.webp$/)?.[1];
 
 function listPictures(): Picture[] {
   const pictures: Picture[] = [];
@@ -85,9 +97,7 @@ function listPictures(): Picture[] {
 
 /** Static imports, so that Next.js adds the base path and the sizes itself. */
 function writeIndex(pictures: Picture[]): void {
-  const names = pictures
-    .map(({ file }) => file.match(/^src\/images\/generated\/(.+)\.webp$/)?.[1])
-    .filter((name) => name !== undefined);
+  const names = pictures.map(pageName).filter((name) => name !== undefined);
   writeFileSync(
     "src/images/index.ts",
     [
@@ -124,6 +134,7 @@ if (isMainThread) {
   writeIndex(listPictures());
   mkdirSync("src/images/generated", { recursive: true });
   mkdirSync("public/og", { recursive: true });
+  for (const { id } of PALETTES) if (id !== DEFAULT_PALETTE.id) mkdirSync(`public/pictures/${id}`, { recursive: true });
   const wanted = process.argv.slice(2);
   const queue = listPictures().filter(
     ({ file }) => wanted.length === 0 || wanted.some((name) => file.includes(name)),
