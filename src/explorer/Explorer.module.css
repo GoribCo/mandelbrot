@@ -174,7 +174,9 @@
 .dialog > div { display: grid; gap: 1rem; padding: 1.2rem 1.3rem 1.4rem; }
 .picture { justify-self: center; max-width: 100%; width: 100%; max-height: 45dvh; display: grid; place-items: center; background: var(--surface); outline: 1px solid var(--line); }
 .picture img, .picture canvas, .picture video { width: 100%; height: 100%; max-height: 45dvh; object-fit: contain; filter: none; }
-.picture label { display: grid; gap: 0.5rem; padding: 1rem; text-align: center; }
+.picture > * { grid-area: 1 / 1; }
+/* Over the draft. */
+.picture label { align-self: end; display: grid; gap: 0.5rem; padding: 0.7rem 1rem; text-align: center; background: var(--surface); }
 .picture p { padding: 1rem; }
 .dialog p { margin: 0; }
 .making { display: grid; gap: 0.5rem; }

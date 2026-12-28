@@ -36,19 +36,30 @@ function sizeOf(id: SizeId, shown: Size, sideways: boolean, turns: number): Size
   return turns % 2 ? { width: height, height: width } : { width, height };
 }
 
+/** The draft shown while the picture is drawn is this many times smaller. */
+const DRAFT = 6;
+
+/** The last choices, for the next time the window opens. */
+const last: { sizeId: SizeId; turns: number } = { sizeId: "view", turns: 0 };
+
+/** Pictures of one size differ only in this, so it keeps their files apart. */
+const turnName = (turns: number) => (turns ? `-rotated-${turns * 90}` : "");
+
 /** Draws the view afresh as a picture to keep. What it shows is the finished file, so nothing is a surprise. */
 export function PictureDialog({ text, view, shown, onClose }: { text: ExplorerText; view: ViewState; shown: Size; onClose: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const sizes = useRef<HTMLSelectElement>(null);
-  const [sizeId, setSizeId] = useState<SizeId>("view");
+  const [sizeId, setSizeId] = useState<SizeId>(last.sizeId);
   const [label, setLabel] = useState(true);
   const [progress, setProgress] = useState(0);
   const [failed, setFailed] = useState(false);
+  const [draft, setDraft] = useState<{ sizeId: SizeId; turns: number; url: string } | null>(null);
   const [painted, setPainted] = useState<{ sizeId: SizeId; turns: number; canvas: HTMLCanvasElement } | null>(null);
   const [file, setFile] = useState<{ file: File; url: string; canvas: HTMLCanvasElement; label: boolean } | null>(null);
-  const [sideways, setSideways] = useState(shown.width > shown.height);
   /** Quarter turns clockwise. */
-  const [turns, setTurns] = useState(0);
+  const [turns, setTurns] = useState(last.turns);
+  /** The paper lies like the picture, unless told otherwise. */
+  const [sideways, setSideways] = useState((shown.width > shown.height) !== (turns % 2 === 1));
   /** What closing by accident would lose. */
   const [work, setWork] = useState<"none" | "making" | "done">("none");
   /** The chart can be resized behind the dialog. The picture keeps the size it started with. */
@@ -56,29 +67,39 @@ export function PictureDialog({ text, view, shown, onClose }: { text: ExplorerTe
 
   useEffect(() => dialog.current?.showModal(), []);
 
+  useEffect(() => {
+    Object.assign(last, { sizeId, turns });
+  }, [sizeId, turns]);
+
   const isPoster = sizeId in POSTERS;
   useEffect(() => {
     if (isPoster) return;
     const abort = new AbortController();
-    paintPicture(first.view, sizeOf(sizeId, first.shown, false, turns), first.shown, setProgress, abort.signal, turns).then(
-      (canvas) => setPainted({ sizeId, turns, canvas }),
-      () => {
-        if (!abort.signal.aborted) setFailed(true);
-      },
-    );
+    const size = sizeOf(sizeId, first.shown, false, turns);
+    async function paint() {
+      const small = await paintPicture(first.view, { width: Math.round(size.width / DRAFT), height: Math.round(size.height / DRAFT) },
+        first.shown, () => {}, abort.signal, turns);
+      if (abort.signal.aborted) return;
+      setDraft({ sizeId, turns, url: small.toDataURL("image/jpeg") });
+      const canvas = await paintPicture(first.view, size, first.shown, setProgress, abort.signal, turns);
+      if (!abort.signal.aborted) setPainted({ sizeId, turns, canvas });
+    }
+    paint().catch(() => {
+      if (!abort.signal.aborted) setFailed(true);
+    });
     return () => abort.abort();
   }, [first, sizeId, turns, isPoster]);
 
   useEffect(() => {
     if (!painted) return;
-    const { canvas } = painted;
+    const { canvas, turns } = painted;
     let url = "";
     let current = true;
     (label ? withLabel(canvas, SITE_NAME) : canvas).toBlob((blob) => {
       if (!current) return;
       if (!blob) return setFailed(true);
       url = URL.createObjectURL(blob);
-      const name = `${first.view.kind}-${canvas.width}x${canvas.height}.jpg`;
+      const name = `${first.view.kind}-${canvas.width}x${canvas.height}${turnName(turns)}.jpg`;
       setFile({ file: new File([blob], name, { type: "image/jpeg" }), url, canvas, label });
     }, "image/jpeg", 0.93);
     return () => {
@@ -157,6 +178,10 @@ export function PictureDialog({ text, view, shown, onClose }: { text: ExplorerTe
         ) : (
           <>
             <div className={styles.picture} style={{ aspectRatio: `${width} / ${height}` }}>
+              {!ready && !failed && draft?.sizeId === sizeId && draft.turns === turns && (
+                // eslint-disable-next-line @next/next/no-img-element -- as below
+                <img src={draft.url} alt="" />
+              )}
               {/* eslint-disable-next-line @next/next/no-img-element -- made in the browser, so there is no file to optimise */}
               {ready && <img src={ready.url} alt="" />}
               {!ready && !failed && <label>{text.pictureDrawing}<progress value={progress} /></label>}

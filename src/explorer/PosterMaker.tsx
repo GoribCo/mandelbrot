@@ -96,7 +96,7 @@ export function PosterMaker({ text, view, shown, size, turns, label, onWork, onC
         },
       });
       show(preview, sample.current);
-      const name = `${view.kind}-poster-${size.width}x${size.height}.png`;
+      const name = `${view.kind}-poster-${size.width}x${size.height}${turns ? `-rotated-${turns * 90}` : ""}.png`;
       setState({ step: "done", url: URL.createObjectURL(file), file: new File([file], name, { type: "image/png" }) });
       onWork("done");
     } catch {
