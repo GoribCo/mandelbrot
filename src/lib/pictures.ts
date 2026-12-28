@@ -1,0 +1,44 @@
+/** The pictures shown on the pages. Shared by the script that draws the files and the browser, which draws other colours. No React, no DOM. */
+import { FRACTALS } from "../config/fractals.ts";
+import { HERO } from "../config/hero.ts";
+import type { FractalKind, FractalParams } from "./formulas.ts";
+import { homeView, pixelSizeFor } from "./view.ts";
+
+export interface PagePicture {
+  name: string;
+  kind: FractalKind;
+  params: FractalParams;
+  x: number;
+  y: number;
+  zoom: number;
+  /** The usual colours, if missing. */
+  paletteId?: string;
+  /** Size of the file in pixels. */
+  width: number;
+  height: number;
+}
+
+export const PAGE_PICTURES: readonly PagePicture[] = [
+  ...FRACTALS.flatMap(({ slug, places }): PagePicture[] => {
+    const { kind, params, x, y, zoom } = homeView(slug);
+    return [
+      { name: slug, kind, params, x, y, zoom, width: 1200, height: 900 },
+      ...places.map((place) => ({
+        name: `${slug}-${place.id}`,
+        kind, x: place.x, y: place.y, zoom: place.zoom,
+        params: { ...params, ...place.params },
+        paletteId: place.paletteId,
+        width: 800, height: 600,
+      })),
+    ];
+  }),
+  {
+    name: "hero", kind: "mandelbrot", params: homeView("mandelbrot").params, x: HERO.x, y: HERO.y, zoom: 1,
+    width: HERO.pixels, height: Math.round((HERO.pixels * HERO.height) / HERO.width),
+  },
+];
+
+/** Size of one pixel on the plane when the picture is drawn at a size. */
+export function picturePixelSize(picture: PagePicture, width: number, height: number): number {
+  return picture.name === "hero" ? HERO.width / width : pixelSizeFor(picture, width, height);
+}

@@ -64,7 +64,6 @@ a { color: var(--magenta); text-underline-offset: 0.18em; text-decoration-thickn
 a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 3px solid var(--magenta); outline-offset: 3px; }
 img { display: block; max-width: 100%; height: auto; filter: brightness(var(--chart-light)); }
-[data-recolour] [data-picture] { visibility: hidden; }
 
 /* Bangla and Hindi letters have marks above and below, and no italics. */
 body:is(:lang(bn), :lang(hi)) {

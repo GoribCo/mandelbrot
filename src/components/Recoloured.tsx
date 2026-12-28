@@ -2,8 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState, type ComponentProps, type ReactNode } from "react";
-import { BASE_PATH } from "@/config/site";
+import { useEffect, useRef, useState, type ComponentProps, type ReactNode } from "react";
 import { DEFAULT_PALETTE, PALETTES, findPalette } from "@/lib/palettes";
 import { usePreference } from "@/lib/preferences";
 
@@ -13,7 +12,7 @@ function useColours(): string {
   return PALETTES.some(({ id }) => id === chosen) && chosen !== DEFAULT_PALETTE.id ? chosen : "";
 }
 
-type Props = Omit<ComponentProps<typeof Image>, "src" | "onError"> & {
+type Props = Omit<ComponentProps<typeof Image>, "src" | "ref"> & {
   /** File name, without the ending. */
   name: string;
   src: string;
@@ -21,23 +20,44 @@ type Props = Omit<ComponentProps<typeof Image>, "src" | "onError"> & {
   own: string;
 };
 
-/** Use `Picture`, which fills in the file. */
+/**
+ * Use `Picture`, which fills in the file. In other colours, the browser draws the picture itself
+ * once it comes into view. Until then, and if that fails, the last one stays.
+ */
 export function RecolouredImage({ name, src, own, alt, ...props }: Props) {
-  const colours = useColours();
-  /** Offline, only the pictures seen before are there. The first one is the likeliest. */
-  const [missing, setMissing] = useState("");
-  // EarlyScript hides the pictures until they have the chosen colours.
-  useEffect(() => document.documentElement.removeAttribute("data-recolour"), []);
-  const other = colours && colours !== own && colours !== missing;
-  return (
-    <Image
-      {...props}
-      alt={alt}
-      src={other ? `${BASE_PATH}/pictures/${colours}/${name}.webp` : src}
-      data-picture=""
-      onError={() => other && setMissing(colours)}
-    />
-  );
+  const chosen = useColours();
+  const colours = chosen === own ? "" : chosen;
+  const image = useRef<HTMLImageElement>(null);
+  const [drawn, setDrawn] = useState("");
+
+  useEffect(() => {
+    if (!colours || !image.current) return;
+    let current: AbortController | undefined;
+    const observer = new IntersectionObserver(async (entries) => {
+      const { isIntersecting, target } = entries[entries.length - 1];
+      current?.abort();
+      if (!isIntersecting) return;
+      const { signal } = (current = new AbortController());
+      try {
+        const { drawPicture } = await import("@/explorer/drawPicture");
+        const url = await drawPicture(name, colours, target.clientWidth, signal);
+        if (!url) return;
+        observer.disconnect();
+        setDrawn(url);
+      } catch {
+        // The picture stays as it is.
+      }
+    }, { rootMargin: "200px" });
+    observer.observe(image.current);
+    return () => {
+      observer.disconnect();
+      current?.abort();
+    };
+  }, [name, colours]);
+
+  useEffect(() => () => URL.revokeObjectURL(drawn), [drawn]);
+
+  return <Image {...props} ref={image} alt={alt} src={(colours && drawn) || src} />;
 }
 
 /** A link to a spot in the explorer, which opens in the chosen colours like the picture beside it. */

@@ -58,7 +58,7 @@ To add a language, add it to `src/i18n/languages.ts` and `src/i18n/index.ts`, wr
 
 The button at the top right sets the language, theme, text size and the colours of the pictures and the explorer. They are kept in the browser's storage under `fractal-charts-`. A theme of "Device" follows the system.
 
-Each picture in `src/images/generated/` has a copy in every other set of colours in `public/pictures/`. The browser loads only the chosen one. `pnpm images` draws them all.
+The pictures on the pages are files in their usual colours. If somebody chooses other colours, their browser draws the pictures they look at again (`src/explorer/drawPicture.ts`).
 
 ## Adding a fractal
 
