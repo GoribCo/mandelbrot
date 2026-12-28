@@ -60,6 +60,8 @@
   cursor: pointer;
 }
 .buttons button { overflow-wrap: anywhere; hyphens: auto; }
+.buttons button:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.besideList { margin-top: -0.6rem; }
 .buttons button:hover, .zoom button:hover:not(:disabled), .toggle:hover, .wide:hover { background: var(--land); }
 .zoom button:disabled { opacity: 0.45; cursor: default; }
 .position {
@@ -157,7 +159,7 @@
 .picture progress { width: 100%; accent-color: var(--fill); }
 .actions a { display: inline-flex; align-items: center; text-decoration: none; }
 
-.zoom b, .toggle, .aboutLink { display: none; }
+.zoom b, .toggle, .aboutLink, .inSheet { display: none; }
 .settings { display: grid; gap: 1.1rem; }
 
 /* Phones and tablets: the chart fills the screen, with one row of controls and the rest in a sheet. */
@@ -212,7 +214,9 @@
   .palettes { grid-template-columns: repeat(auto-fill, minmax(min(9.6rem, 100%), 1fr)); column-gap: 0.75rem; }
   .palettes legend { grid-column: 1 / -1; }
   .palettes label { grid-template-columns: auto 1.75rem minmax(0, 1fr); gap: 0.4rem; }
-  .aboutLink { display: block; }
+  .aboutLink, .inSheet { display: block; }
+  .inSheet { grid-column: 1 / -1; }
+  .besideList { display: none; }
   .tour { padding: 0.7rem 0.5rem 0.2rem; }
   /* The open sheet needs the room. */
   .stage:has(+ .controls .settings[data-open="true"]) .tour { display: none; }

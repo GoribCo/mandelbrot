@@ -67,6 +67,8 @@ export function Controls({
           {text.fractals.map(({ slug, name }) => <option key={slug} value={slug}>{name}</option>)}
         </select>
       </label>
+      {/* Like the list above, this goes to another fractal. Small screens have it at the top of the sheet. */}
+      <button type="button" className={`${styles.wide} ${styles.besideList}`} onClick={onSurprise}>{text.surprise}</button>
 
       <div className={styles.zoom}>
         <button type="button" disabled={view.zoom <= MIN_ZOOM}
@@ -78,11 +80,11 @@ export function Controls({
         onClick={() => setOpen(!open)}>{open ? text.done : text.settings}</button>
 
       <div id="settings" className={styles.settings} data-open={open}>
+        <button type="button" className={`${styles.wide} ${styles.inSheet}`} onClick={close(onSurprise)}>{text.surprise}</button>
         <div className={styles.buttons}>
           <button type="button" onClick={onReset}>{text.showAll}</button>
-          <button type="button" onClick={close(onSurprise)}>{text.surprise}</button>
-          <button type="button" onClick={close(onPicture)}>{text.save}</button>
           <button type="button" onClick={close(onFull)}>{text.full}</button>
+          <button type="button" onClick={close(onPicture)}>{text.save}</button>
           <CopyLink text={text} view={view} />
           <ShareLink text={text} view={view} />
         </div>
