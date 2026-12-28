@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { deepPicture } from "./deep.ts";
+import { deepPicture, renderBand } from "./deep.ts";
 import { fixed, formatFixed, multiply, parseFixed, toNumber, type Fixed } from "./fixed.ts";
 import { INSIDE, mandelbrot, smooth } from "./formulas.ts";
 
@@ -47,6 +47,25 @@ function compare(x: Fixed, y: Fixed, size: number, steps: number, constant?: { x
     }
   return seen.size;
 }
+
+describe("turned pictures", () => {
+  const [width, height] = [6, 4];
+  const picture = { kind: "mandelbrot" as const, params: { juliaRe: 0, juliaIm: 0, phoenixC: 0, phoenixP: 0, power: 2, sequence: "AB" }, maxIterations: 300, centerX: -0.7463, centerY: 0.1102, pixelSize: 0.002, rowStart: 0 };
+  const exact = { x: fixed(-0.7463), y: fixed(0.1102) };
+
+  it.each([["ordinary", undefined], ["exact", exact]])("move every pixel clockwise, the %s way", (_, place) => {
+    const draw = (turns: number, w: number, h: number) => [...renderBand({ ...picture, exact: place, turns, width: w, height: h, rowEnd: h }).values];
+    let before = draw(0, width, height);
+    let [w, h] = [width, height];
+    for (const turns of [1, 2, 3, 4]) {
+      const after = draw(turns, h, w);
+      // The top left corner goes to the top right.
+      before.forEach((value, i) => expect(after[(i % w) * h + h - 1 - Math.floor(i / w)]).toBeCloseTo(value, 2));
+      before = after;
+      [w, h] = [h, w];
+    }
+  });
+});
 
 describe("deep pictures", () => {
   // The tip of a branch, where c = i: the same shape at every depth.

@@ -746,6 +746,13 @@ export interface RenderRequest {
   /** The rows to compute: rowStart up to, not including, rowEnd. */
   rowStart: number;
   rowEnd: number;
+  /** Quarter turns clockwise about the centre. The width and height are those after turning. */
+  turns?: number;
+}
+
+/** What a distance to the right, and one upwards, in a turned picture are on the plane: [cos, sin], exactly. */
+export function turnOf(turns = 0): [number, number] {
+  return ([[1, 0], [0, 1], [-1, 0], [0, -1]] as const)[((turns % 4) + 4) % 4] as [number, number];
 }
 
 export interface RenderedRows {
@@ -759,11 +766,14 @@ export function renderRows(request: RenderRequest): RenderedRows {
   const rows = request.rowEnd - request.rowStart;
   const values = new Float32Array(width * rows);
   const roots = new Uint8Array(width * rows);
+  const [cos, sin] = turnOf(request.turns);
   let i = 0;
   for (let row = request.rowStart; row < request.rowEnd; row++) {
-    const y = centerY - (row + 0.5 - height / 2) * pixelSize;
+    const up = -(row + 0.5 - height / 2) * pixelSize;
     for (let col = 0; col < width; col++, i++) {
-      const x = centerX + (col + 0.5 - width / 2) * pixelSize;
+      const right = (col + 0.5 - width / 2) * pixelSize;
+      const x = centerX + right * cos - up * sin;
+      const y = centerY + right * sin + up * cos;
       if (kind === "newton") {
         const result = newton(x, y, params.power, maxIterations);
         values[i] = result.value;

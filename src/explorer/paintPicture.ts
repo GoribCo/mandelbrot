@@ -16,14 +16,14 @@ export class Painter {
   }
 
   /** Fills the canvas. Each of its pixels averages `samples` × `samples` points. */
-  async paint(view: ViewState, canvas: HTMLCanvasElement, pixelSize: number, samples: number, onProgress?: (share: number) => void): Promise<void> {
+  async paint(view: ViewState, canvas: HTMLCanvasElement, pixelSize: number, samples: number, onProgress?: (share: number) => void, turns = 0): Promise<void> {
     const { width, height } = canvas;
     const context = canvas.getContext("2d", { alpha: false });
     if (!context) throw new Error("This browser cannot draw a picture of this size.");
     const strips = Math.ceil(height / STRIP_ROWS);
     let done = 0;
     await this.paintStrips({
-      view, width, height, pixelSize, samples, reach: 1, stripRows: STRIP_ROWS,
+      view, width, height, pixelSize, samples, reach: 1, stripRows: STRIP_ROWS, turns,
       onStrip(rowStart, pixels) {
         context.putImageData(new ImageData(pixels, width), 0, rowStart);
         onProgress?.(++done / strips);
@@ -32,7 +32,7 @@ export class Painter {
   }
 
   /** Hands over each strip when it is done, in any order. A worker goes on once `onStrip` has. */
-  paintStrips({ view, width, height, pixelSize, samples, reach, stripRows, onStrip }: {
+  paintStrips({ view, width, height, pixelSize, samples, reach, stripRows, turns, onStrip }: {
     view: ViewState;
     width: number;
     height: number;
@@ -41,6 +41,8 @@ export class Painter {
     /** Width of contour lines, in samples. */
     reach: number;
     stripRows: number;
+    /** Quarter turns clockwise. */
+    turns: number;
     onStrip: (rowStart: number, pixels: Uint8ClampedArray<ArrayBuffer>) => void | Promise<void>;
   }): Promise<void> {
     return new Promise((resolve, reject) => {
@@ -61,7 +63,7 @@ export class Painter {
           rowEnd: Math.min(height, rowStart + stripRows),
           paletteId: view.paletteId,
           relief: view.relief,
-          samples, reach,
+          samples, reach, turns,
         } satisfies PaintJob);
       };
       for (const worker of this.workers) {
@@ -92,7 +94,8 @@ export class Painter {
 }
 
 /** Size of a pixel in a picture that holds everything on a chart of `shown` pixels, with more around it if the shape differs. */
-export function pixelSizeToShow(view: ViewState, { width, height }: { width: number; height: number }, shown: { width: number; height: number }): number {
+export function pixelSizeToShow(view: ViewState, size: { width: number; height: number }, shown: { width: number; height: number }, turns: number): number {
+  const [width, height] = turns % 2 ? [size.height, size.width] : [size.width, size.height];
   const seen = pixelSizeFor(view, shown.width, shown.height);
   return Math.max((seen * shown.width) / width, (seen * shown.height) / height);
 }
@@ -107,6 +110,8 @@ export async function paintPicture(
   shown: { width: number; height: number },
   onProgress: (share: number) => void,
   signal: AbortSignal,
+  /** Quarter turns clockwise. */
+  turns = 0,
 ): Promise<HTMLCanvasElement> {
   const canvas = document.createElement("canvas");
   canvas.width = width;
@@ -114,7 +119,7 @@ export async function paintPicture(
   const painter = new Painter();
   signal.addEventListener("abort", () => painter.stop(signal.reason));
   try {
-    await painter.paint(view, canvas, pixelSizeToShow(view, canvas, shown), 2, onProgress);
+    await painter.paint(view, canvas, pixelSizeToShow(view, canvas, shown, turns), 2, onProgress, turns);
   } finally {
     painter.stop();
   }

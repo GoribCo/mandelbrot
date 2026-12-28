@@ -148,6 +148,7 @@ export const en = {
     picture: "Save as picture",
     pictureSize: "Size",
     sizes: { view: "What you see", phone: "Phone wallpaper", desktop: "Desktop wallpaper", square: "Square, for posts", a3: "Poster A3, 30 × 42 cm", a2: "Poster A2, 42 × 59 cm" },
+    pictureTurn: "Rotate",
     pictureLabel: "Add a small “Fractal Charts” label",
     pictureDrawing: "Drawing the picture…",
     pictureSave: "Save",

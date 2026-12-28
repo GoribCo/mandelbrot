@@ -142,6 +142,7 @@ export const de: Ui = {
     picture: "Als Bild speichern",
     pictureSize: "Größe",
     sizes: { view: "Wie zu sehen", phone: "Handy-Hintergrund", desktop: "Desktop-Hintergrund", square: "Quadrat, für Beiträge", a3: "Poster A3, 30 × 42 cm", a2: "Poster A2, 42 × 59 cm" },
+    pictureTurn: "Drehen",
     pictureLabel: "Kleinen Schriftzug „Fractal Charts“ einfügen",
     pictureDrawing: "Bild wird gezeichnet…",
     pictureSave: "Speichern",

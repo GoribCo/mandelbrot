@@ -27,12 +27,13 @@ const SIZES: Record<Exclude<SizeId, "view" | "a3" | "a2">, Size> = {
   square: { width: 2160, height: 2160 },
 };
 
-function sizeOf(id: SizeId, shown: Size, sideways: boolean): Size {
+function sizeOf(id: SizeId, shown: Size, sideways: boolean, turns: number): Size {
   const poster = POSTERS[id];
   if (poster) return sideways ? { width: poster.height, height: poster.width } : poster;
   if (id in SIZES) return SIZES[id as keyof typeof SIZES];
   const scale = 2400 / Math.max(shown.width, shown.height);
-  return { width: Math.round(shown.width * scale), height: Math.round(shown.height * scale) };
+  const [width, height] = [Math.round(shown.width * scale), Math.round(shown.height * scale)];
+  return turns % 2 ? { width: height, height: width } : { width, height };
 }
 
 /** Draws the view afresh as a picture to keep. What it shows is the finished file, so nothing is a surprise. */
@@ -43,9 +44,11 @@ export function PictureDialog({ text, view, shown, onClose }: { text: ExplorerTe
   const [label, setLabel] = useState(true);
   const [progress, setProgress] = useState(0);
   const [failed, setFailed] = useState(false);
-  const [painted, setPainted] = useState<{ sizeId: SizeId; canvas: HTMLCanvasElement } | null>(null);
+  const [painted, setPainted] = useState<{ sizeId: SizeId; turns: number; canvas: HTMLCanvasElement } | null>(null);
   const [file, setFile] = useState<{ file: File; url: string; canvas: HTMLCanvasElement; label: boolean } | null>(null);
   const [sideways, setSideways] = useState(shown.width > shown.height);
+  /** Quarter turns clockwise. */
+  const [turns, setTurns] = useState(0);
   /** What closing by accident would lose. */
   const [work, setWork] = useState<"none" | "making" | "done">("none");
   /** The chart can be resized behind the dialog. The picture keeps the size it started with. */
@@ -57,14 +60,14 @@ export function PictureDialog({ text, view, shown, onClose }: { text: ExplorerTe
   useEffect(() => {
     if (isPoster) return;
     const abort = new AbortController();
-    paintPicture(first.view, sizeOf(sizeId, first.shown, false), first.shown, setProgress, abort.signal).then(
-      (canvas) => setPainted({ sizeId, canvas }),
+    paintPicture(first.view, sizeOf(sizeId, first.shown, false, turns), first.shown, setProgress, abort.signal, turns).then(
+      (canvas) => setPainted({ sizeId, turns, canvas }),
       () => {
         if (!abort.signal.aborted) setFailed(true);
       },
     );
     return () => abort.abort();
-  }, [first, sizeId, isPoster]);
+  }, [first, sizeId, turns, isPoster]);
 
   useEffect(() => {
     if (!painted) return;
@@ -84,13 +87,23 @@ export function PictureDialog({ text, view, shown, onClose }: { text: ExplorerTe
     };
   }, [painted, label, first]);
 
-  const ready = file && painted?.sizeId === sizeId && file.canvas === painted.canvas && file.label === label ? file : null;
+  const ready = file && painted?.sizeId === sizeId && painted.turns === turns && file.canvas === painted.canvas && file.label === label ? file : null;
   const canShare = ready && typeof navigator.canShare === "function" && navigator.canShare({ files: [ready.file] });
-  const size = sizeOf(sizeId, first.shown, sideways);
+  const size = sizeOf(sizeId, first.shown, sideways, turns);
   const { width, height } = size;
 
   const choices = (
     <>
+      <div className={styles.actions}>
+        <button type="button" onClick={() => {
+          setProgress(0);
+          setFailed(false);
+          setWork("none");
+          setTurns((turns + 1) % 4);
+          // The paper turns with the picture.
+          setSideways(!sideways);
+        }}>{text.pictureTurn}</button>
+      </div>
       <label className={styles.field}>
         <span>{text.pictureSize}<output>{width} × {height}</output></span>
         <select ref={sizes} value={sizeId} onChange={(event) => {
@@ -137,7 +150,7 @@ export function PictureDialog({ text, view, shown, onClose }: { text: ExplorerTe
       <div>
         <h2 id="picture-title">{text.picture}</h2>
         {isPoster ? (
-          <PosterMaker text={text} view={first.view} shown={first.shown} size={size} label={label}
+          <PosterMaker text={text} view={first.view} shown={first.shown} size={size} turns={turns} label={label}
             onWork={setWork} onClose={() => dialog.current?.close()}>
             {choices}
           </PosterMaker>

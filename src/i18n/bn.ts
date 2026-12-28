@@ -142,6 +142,7 @@ export const bn: Ui = {
     picture: "ছবি হিসেবে সেভ করুন",
     pictureSize: "মাপ",
     sizes: { view: "যা দেখছেন", phone: "ফোনের ওয়ালপেপার", desktop: "ডেস্কটপের ওয়ালপেপার", square: "চারকোনা, পোস্টের জন্য", a3: "পোস্টার A3, ৩০ × ৪২ সেমি", a2: "পোস্টার A2, ৪২ × ৫৯ সেমি" },
+    pictureTurn: "ঘোরান",
     pictureLabel: "ছোট করে “Fractal Charts” লেখা যোগ করুন",
     pictureDrawing: "ছবি আঁকা হচ্ছে…",
     pictureSave: "সেভ করুন",

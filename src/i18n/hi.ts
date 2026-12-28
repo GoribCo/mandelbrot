@@ -142,6 +142,7 @@ export const hi: Ui = {
     picture: "तस्वीर के रूप में सहेजें",
     pictureSize: "आकार",
     sizes: { view: "जो दिख रहा है", phone: "फ़ोन का वॉलपेपर", desktop: "डेस्कटॉप का वॉलपेपर", square: "चौकोर, पोस्ट के लिए", a3: "पोस्टर A3, 30 × 42 सेमी", a2: "पोस्टर A2, 42 × 59 सेमी" },
+    pictureTurn: "घुमाएँ",
     pictureLabel: "छोटा-सा “Fractal Charts” नाम जोड़ें",
     pictureDrawing: "तस्वीर बन रही है…",
     pictureSave: "सहेजें",

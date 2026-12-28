@@ -3,7 +3,7 @@
  * worked out exactly. Every pixel then follows only its tiny difference from that orbit, for
  * which ordinary numbers are enough. No React, no DOM.
  */
-import { BAILOUT_SQUARED, INSIDE, renderRows, smooth, type RenderedRows, type RenderRequest } from "./formulas.ts";
+import { BAILOUT_SQUARED, INSIDE, renderRows, smooth, turnOf, type RenderedRows, type RenderRequest } from "./formulas.ts";
 import { multiply, toNumber, type Fixed } from "./fixed.ts";
 
 /** An exact orbit, rounded for use, that grows when more steps are needed. */
@@ -236,10 +236,14 @@ export function renderBand(request: RenderRequest & { exact?: DeepRequest }): Re
   if (!exact) return renderRows(request);
   const value = deepPicture(exact, Math.hypot(width, height) * pixelSize, request.maxIterations);
   const values = new Float32Array(width * (rowEnd - rowStart));
+  const [cos, sin] = turnOf(request.turns);
   let i = 0;
   for (let row = rowStart; row < rowEnd; row++) {
-    const y = -(row + 0.5 - height / 2) * pixelSize;
-    for (let col = 0; col < width; col++) values[i++] = value((col + 0.5 - width / 2) * pixelSize, y);
+    const up = -(row + 0.5 - height / 2) * pixelSize;
+    for (let col = 0; col < width; col++) {
+      const right = (col + 0.5 - width / 2) * pixelSize;
+      values[i++] = value(right * cos - up * sin, right * sin + up * cos);
+    }
   }
   return { values, roots: new Uint8Array(values.length) };
 }
