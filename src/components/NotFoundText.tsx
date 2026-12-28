@@ -1,6 +1,6 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import { BASE_PATH, SITE_NAME } from "@/config/site";
 import { localPath, splitPath, type Lang } from "@/i18n/languages";
 import type { Ui } from "@/i18n/types";
@@ -13,6 +13,9 @@ export function NotFoundText({ texts }: { texts: Record<Lang, Ui["notFound"]> })
     () => "en" as const,
   );
   const text = texts[lang];
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
   // Plain links: this page is outside the site's layouts.
   const home = `${BASE_PATH}${localPath(lang, "/")}`;
   return (

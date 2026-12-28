@@ -11,6 +11,8 @@ const inScope = (path) => new URL(path, self.registration.scope).href;
 /** Files whose names change with their contents, so a saved copy is never out of date. */
 const isFixed = (url) => url.includes("/_next/static/");
 
+const pause = (ms) => new Promise((done) => setTimeout(done, ms));
+
 /** English pages have no language folder. */
 function languageOf(url) {
   const folder = new URL(url).pathname.slice(new URL(self.registration.scope).pathname.length).split("/")[0];
@@ -63,8 +65,8 @@ const forWorker = (response) =>
   new Response(response.body, { status: response.status, statusText: response.statusText, headers: response.headers });
 
 async function savedCopy({ destination }, key) {
-  for (const name of [`${PAGES}shared`, PAGES + languageOf(key), PICTURES]) {
-    if (!(await caches.has(name))) continue;
+  // Fonts are saved with their language, but nothing in their address says which, so look everywhere.
+  for (const name of (await caches.keys()).filter((name) => name.startsWith(PAGES) || name === PICTURES)) {
     const found = await (await caches.open(name)).match(key);
     if (found) return destination === "worker" ? forWorker(found) : found;
   }
@@ -78,7 +80,8 @@ self.addEventListener("fetch", (event) => {
   const key = url.origin + url.pathname;
 
   // The language may be new, or another site on this origin may have cleared the storage, so check on every page view.
-  if (request.mode === "navigate") event.waitUntil(savePages([request.url]).catch(() => {}));
+  // The page itself comes first.
+  if (request.mode === "navigate") event.waitUntil(pause(4000).then(() => savePages([request.url])).catch(() => {}));
 
   event.respondWith(
     (async () => {
