@@ -3,7 +3,7 @@
 import { useSyncExternalStore } from "react";
 
 /** Choices kept in this browser. Other GoribCo sites share the storage, hence the prefix. */
-export type Preference = "lang" | "theme" | "size" | "colours";
+export type Preference = "lang" | "theme" | "size" | "colours" | "own";
 const PREFIX = "fractal-charts-";
 export const THEME_COLOURS = { light: "#f7fbfa", dark: "#0c1c25" } as const;
 
@@ -25,7 +25,7 @@ export function savePreference(name: Preference, value: string): void {
   } catch {
     // As above.
   }
-  if (name !== "lang") document.documentElement.setAttribute(`data-${name}`, value);
+  if (name !== "lang" && name !== "own") document.documentElement.setAttribute(`data-${name}`, value);
   if (name === "theme") colourBrowser(value);
   listeners.forEach((listener) => listener());
 }

@@ -3,27 +3,23 @@
 import { useEffect, useState } from "react";
 import type { ExplorerText } from "@/i18n";
 import type { FractalKind, FractalParams } from "@/lib/formulas";
-import { PALETTES } from "@/lib/palettes";
+import type { TourId } from "@/config/tours";
+import { PALETTES, isOwnPalette, ownPaletteId } from "@/lib/palettes";
+import { readPreference } from "@/lib/preferences";
 import {
   MAX_ZOOM, MIN_ZOOM,
   homeView, infoFor, iterationRange, iterationsFor, serialiseView, zoomAt, type ViewState,
 } from "@/lib/view";
+import { formatCentre, formatZoom } from "./format";
+import { OwnColours, startingColours } from "./OwnColours";
+import { SavedPlaces } from "./SavedPlaces";
+import { TourList } from "./Tour";
 import styles from "./Explorer.module.css";
 
 type Change = (next: ViewState | ((current: ViewState) => ViewState)) => void;
 
-function formatZoom(zoom: number, numbers: string): string {
-  if (zoom < 1e6) return zoom.toLocaleString(numbers, { maximumFractionDigits: zoom < 10 ? 2 : 0 });
-  return zoom.toLocaleString(numbers, { notation: "compact", compactDisplay: "long", maximumFractionDigits: 1 });
-}
-
-function formatCentre(value: number, zoom: number, suffix = ""): string {
-  const decimals = Math.min(17, Math.max(3, Math.ceil(Math.log10(zoom)) + 3));
-  return `${value.toFixed(decimals).replace("-", "−")}${suffix}`;
-}
-
 export function Controls({
-  text, numbers, view, drawing, onChange, onReset,
+  text, numbers, view, drawing, onChange, onReset, onSurprise, onPicture, onFull, onTour, preview, onPreview, takeThumbnail,
 }: {
   text: ExplorerText;
   /** The locale to write numbers in. */
@@ -32,10 +28,23 @@ export function Controls({
   drawing: boolean;
   onChange: Change;
   onReset: () => void;
+  onSurprise: () => void;
+  onPicture: () => void;
+  onFull: () => void;
+  onTour: (id: TourId) => void;
+  preview: boolean;
+  onPreview: (on: boolean) => void;
+  takeThumbnail: () => string;
 }) {
   const info = infoFor(view.kind);
   /** Phones and tablets keep everything but the basics in a sheet. */
   const [open, setOpen] = useState(false);
+  /** Runs something that happens on the chart, so uncover it. */
+  const close = (action: () => void) => () => {
+    setOpen(false);
+    action();
+  };
+  const own = isOwnPalette(view.paletteId);
   const setParams = (params: Partial<FractalParams>) =>
     onChange((current) => ({ ...current, params: { ...current.params, ...params } }));
 
@@ -71,7 +80,11 @@ export function Controls({
       <div id="settings" className={styles.settings} data-open={open}>
         <div className={styles.buttons}>
           <button type="button" onClick={onReset}>{text.showAll}</button>
+          <button type="button" onClick={close(onSurprise)}>{text.surprise}</button>
+          <button type="button" onClick={close(onPicture)}>{text.save}</button>
+          <button type="button" onClick={close(onFull)}>{text.full}</button>
           <CopyLink text={text} view={view} />
+          <ShareLink text={text} view={view} />
         </div>
 
         {info.constant && (
@@ -117,7 +130,24 @@ export function Controls({
               <span>{text.palettes[id]}</span>
             </label>
           ))}
+          <label>
+            <input type="radio" name="palette" checked={own}
+              onChange={() => {
+                const saved = readPreference("own");
+                const paletteId = isOwnPalette(saved) ? saved : ownPaletteId(...startingColours(view.paletteId));
+                onChange((current) => ({ ...current, paletteId }));
+              }} />
+            <span className={`${styles.swatch} ${styles.mixed}`} />
+            <span>{text.palettes.own}</span>
+          </label>
+          {own && <OwnColours text={text} paletteId={view.paletteId} onChange={(paletteId) => onChange((current) => ({ ...current, paletteId }))} />}
         </fieldset>
+
+        <details className={styles.more}>
+          <summary>{text.tours}</summary>
+          <TourList text={text} onStart={(id) => close(() => onTour(id))()} />
+        </details>
+        <SavedPlaces text={text} numbers={numbers} view={view} takeThumbnail={takeThumbnail} onOpen={(next) => close(() => onChange(next))()} />
 
         <dl className={styles.position}>
           <dt>{text.centre}</dt>
@@ -133,22 +163,14 @@ export function Controls({
         )}
 
         {view.kind === "mandelbrot" && (
-          <button
-            type="button"
-            className={styles.wide}
-            onClick={() =>
-              onChange({
-                ...homeView("julia", view.paletteId),
-                params: {
-                  ...view.params,
-                  juliaRe: Number(Math.max(-2, Math.min(2, view.x)).toFixed(6)),
-                  juliaIm: Number(Math.max(-2, Math.min(2, view.y)).toFixed(6)),
-                },
-              })
-            }
-          >
-            {text.julia}
-          </button>
+          <div className={styles.iterations}>
+            <label className={styles.check}>
+              <input type="checkbox" checked={preview} onChange={(event) => onPreview(event.target.checked)} />
+              <b>{text.preview}</b>
+            </label>
+            <p className={styles.note}>{text.previewNote}</p>
+            <button type="button" className={styles.wide} onClick={() => onChange(juliaOf(view))}>{text.julia}</button>
+          </div>
         )}
 
         <div className={styles.iterations}>
@@ -175,6 +197,31 @@ export function Controls({
       <p className={styles.status}>{drawing ? text.drawing : ""}</p>
     </form>
   );
+}
+
+/** The Julia set whose constant is a point of the Mandelbrot set. */
+export function juliaOf({ x, y, paletteId }: Pick<ViewState, "x" | "y" | "paletteId">): ViewState {
+  const home = homeView("julia", paletteId);
+  const constant = (value: number) => Number(Math.max(-2, Math.min(2, value)).toFixed(6));
+  return { ...home, params: { ...home.params, juliaRe: constant(x), juliaIm: constant(y) } };
+}
+
+/** The address bar lags slightly behind the view, so build the link afresh. */
+function linkTo(view: ViewState): string {
+  return `${window.location.origin}${window.location.pathname}?${serialiseView(view, true)}`;
+}
+
+/** Opens the device's own share menu. Browsers without one have the copy button. */
+function ShareLink({ text, view }: { text: ExplorerText; view: ViewState }) {
+  if (typeof navigator === "undefined" || !navigator.share) return null;
+  const share = async () => {
+    try {
+      await navigator.share({ title: text.fractals.find(({ slug }) => slug === view.kind)!.full, url: linkTo(view) });
+    } catch {
+      // Closed without sharing.
+    }
+  };
+  return <button type="button" onClick={share}>{text.share}</button>;
 }
 
 function Slider({
@@ -209,10 +256,8 @@ function CopyLink({ text, view }: { text: ExplorerText; view: ViewState }) {
   }, [result]);
 
   async function copy() {
-    // The address bar lags slightly behind the view, so build the link afresh.
-    const url = `${window.location.origin}${window.location.pathname}?${serialiseView(view, true)}`;
     try {
-      await navigator.clipboard.writeText(url);
+      await navigator.clipboard.writeText(linkTo(view));
       setResult("copied");
     } catch {
       setResult("failed");

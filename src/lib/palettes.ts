@@ -71,7 +71,25 @@ export const PALETTES: readonly Palette[] = [
 
 export const DEFAULT_PALETTE = PALETTES[0];
 
+/** People's own colours have an id that spells them out, so links carry them: my-<colours>-<land>. */
+const OWN_ID = /^my(-[0-9a-f]{6}){3,9}$/;
+export const MIN_STOPS = 2;
+export const MAX_STOPS = 8;
+
+export function isOwnPalette(id: string): boolean {
+  return OWN_ID.test(id);
+}
+
+export function ownPaletteId(stops: readonly string[], inside: string): string {
+  return ["my", ...stops, inside].map((part) => part.replace("#", "").toLowerCase()).join("-");
+}
+
 export function findPalette(id: string | null): Palette {
+  if (id && isOwnPalette(id)) {
+    const colours = id.split("-").slice(1).map((hex) => `#${hex}`);
+    const stops = colours.slice(0, -1);
+    return { id, name: "Your own", stops, inside: colours[colours.length - 1], contour: null, roots: stops };
+  }
   return PALETTES.find((palette) => palette.id === id) ?? DEFAULT_PALETTE;
 }
 
@@ -97,6 +115,8 @@ function colourTable(palette: Palette): Uint8Array {
       table[i * 3 + channel] = from[channel] + (to[channel] - from[channel]) * (position - index);
     }
   }
+  // Choosing a colour by dragging passes through hundreds of them.
+  if (tables.size > 50) tables.clear();
   tables.set(palette.id, table);
   return table;
 }

@@ -3,13 +3,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState, type ComponentProps, type ReactNode } from "react";
-import { DEFAULT_PALETTE, PALETTES, findPalette } from "@/lib/palettes";
+import { DEFAULT_PALETTE, findPalette } from "@/lib/palettes";
 import { usePreference } from "@/lib/preferences";
 
 /** The colours chosen in the settings, or "" to leave each picture in its own. */
 function useColours(): string {
   const chosen = usePreference("colours");
-  return PALETTES.some(({ id }) => id === chosen) && chosen !== DEFAULT_PALETTE.id ? chosen : "";
+  return findPalette(chosen).id === chosen && chosen !== DEFAULT_PALETTE.id ? chosen : "";
 }
 
 type Props = Omit<ComponentProps<typeof Image>, "src" | "ref"> & {

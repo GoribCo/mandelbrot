@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { FRACTALS } from "../config/fractals.ts";
 import { FRACTAL_QUESTIONS } from "../config/questions.ts";
+import { TOURS, TOUR_IDS, tourView } from "../config/tours.ts";
 import { FRACTAL_TEXTS, UI, fractalsIn } from "./index.ts";
 import { LANGUAGES, OTHER_LANGS, localPath, splitPath } from "./languages.ts";
 
@@ -51,5 +52,14 @@ describe.each(OTHER_LANGS)("%s", (lang) => {
         expect(value, path).not.toMatch(wrong);
       }
     });
+  }
+});
+
+it("has words for every stop of every tour", () => {
+  for (const { code } of LANGUAGES) {
+    for (const id of TOUR_IDS) {
+      expect(UI[code].tours[id].stops).toHaveLength(TOURS[id].length);
+      TOURS[id].forEach((_, stop) => expect(tourView(id, stop, "chart").zoom).toBeGreaterThan(0));
+    }
   }
 });

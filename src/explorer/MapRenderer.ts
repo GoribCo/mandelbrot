@@ -37,11 +37,12 @@ export class MapRenderer {
   constructor(
     private readonly canvas: HTMLCanvasElement,
     private readonly onStatus: (status: RenderStatus) => void,
+    maxWorkers = 8,
   ) {
     const context = canvas.getContext("2d", { alpha: false });
     if (!context) throw new Error("This browser cannot draw on a canvas.");
     this.context = context;
-    const count = Math.min(8, Math.max(1, (navigator.hardwareConcurrency || 4) - 1));
+    const count = Math.min(maxWorkers, Math.max(1, (navigator.hardwareConcurrency || 4) - 1));
     this.workers = Array.from({ length: count }, () => {
       const worker = new Worker(new URL("./fractal.worker.ts", import.meta.url), { type: "module" });
       worker.onmessage = (event: MessageEvent<WorkerResult>) => this.receive(worker, event.data);

@@ -3,15 +3,26 @@
 import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ChartFrame } from "@/components/ChartFrame";
+import { FRACTALS } from "@/config/fractals";
+import { findTour, tourView } from "@/config/tours";
+import { planFlight } from "@/lib/flight";
 import { clampView, homeView, infoFor, parseView, pixelSizeFor, serialiseView, zoomAt, type ViewState } from "@/lib/view";
 import type { ExplorerText } from "@/i18n";
 import { onPreferenceChange, readPreference } from "@/lib/preferences";
 import { DEFAULT_PALETTE } from "@/lib/palettes";
 import { Controls } from "./Controls";
+import { JuliaPreview } from "./JuliaPreview";
 import { MapRenderer, type RenderStatus } from "./MapRenderer";
+import { PictureDialog } from "./PictureDialog";
+import { TourPanel, type TourStop } from "./Tour";
 import styles from "./Explorer.module.css";
 
 const URL_DELAY_MS = 250;
+const TOAST_MS = 5000;
+/** In full screen, the button to leave fades after this long. */
+const QUIET_MS = 2500;
+/** A press that moves less than this is a click. */
+const CLICK_PIXELS = 5;
 
 interface Point {
   x: number;
@@ -38,10 +49,29 @@ function zoomAround(view: ViewState, factor: number, at: Point, box: DOMRect): V
 /** The colours chosen in the site's settings, for addresses that name none. */
 const preferredColours = () => readPreference("colours") || DEFAULT_PALETTE.id;
 
+/** An address can name a view, or a tour to start. */
+function readAddress(query: URLSearchParams): { view: ViewState; tour: TourStop | null } {
+  const id = findTour(query.get("tour"));
+  if (id) return { view: tourView(id, 0, preferredColours()), tour: { id, stop: 0 } };
+  return { view: parseView(query, preferredColours()), tour: null };
+}
+
 export function Explorer({ text, numbers }: { text: ExplorerText; numbers: string }) {
   const searchParams = useSearchParams();
   const query = searchParams.toString();
-  const [view, setView] = useState(() => parseView(searchParams, preferredColours()));
+  const [start] = useState(() => readAddress(searchParams));
+  const [view, setView] = useState(start.view);
+  const [tour, setTour] = useState(start.tour);
+  const [toast, setToast] = useState("");
+  const [picture, setPicture] = useState(false);
+  const [full, setFull] = useState(false);
+  const [quiet, setQuiet] = useState(false);
+  const [preview, setPreview] = useState(false);
+  /** The point whose Julia set shows, or null for the centre. */
+  const [probe, setProbe] = useState<(Point & { held: boolean }) | null>(null);
+  const frameRef = useRef<HTMLDivElement>(null);
+  const flight = useRef(0);
+  const pressed = useRef<Point>({ x: 0, y: 0 });
   const [seenQuery, setSeenQuery] = useState(query);
   const [writtenQuery, setWrittenQuery] = useState(query);
   const [size, setSize] = useState({ width: 4, height: 3 });
@@ -55,9 +85,115 @@ export function Explorer({ text, numbers }: { text: ExplorerText; numbers: strin
     setSeenQuery(query);
     if (query !== writtenQuery) {
       setWrittenQuery(query);
-      setView(parseView(searchParams, preferredColours()));
+      const next = readAddress(searchParams);
+      setView(next.view);
+      setTour(next.tour);
     }
   }
+
+  /** Any move by hand ends a flight. */
+  const move = (next: ViewState | ((current: ViewState) => ViewState)) => {
+    cancelAnimationFrame(flight.current);
+    setView(next);
+  };
+
+  /** Travels to a view, or jumps there if there is no way or the visitor wants less motion. */
+  function flyTo(to: ViewState) {
+    cancelAnimationFrame(flight.current);
+    const plan = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? null : planFlight(view, to);
+    if (!plan) return setView(to);
+    let began: number | undefined;
+    const step = (now: number) => {
+      began ??= now;
+      const t = Math.min(1, (now - began) / plan.ms);
+      setView(plan.at(t));
+      if (t < 1) flight.current = requestAnimationFrame(step);
+    };
+    flight.current = requestAnimationFrame(step);
+  }
+
+  function goTo(next: TourStop) {
+    setToast("");
+    setTour(next);
+    flyTo(tourView(next.id, next.stop, view.paletteId));
+  }
+
+  function surprise() {
+    const places = FRACTALS.flatMap(({ slug, places }, f) => places.map((place, i) => ({ slug, place, f, i })))
+      .filter(({ slug, place }) => slug !== view.kind || place.x !== view.x || place.y !== view.y);
+    const { slug, place, f, i } = places[Math.floor(Math.random() * places.length)];
+    const home = homeView(slug, place.paletteId ?? view.paletteId);
+    setTour(null);
+    move({ ...home, x: place.x, y: place.y, zoom: place.zoom, params: { ...home.params, ...place.params } });
+    setToast(`${text.fractals[f].places[i]}, ${text.fractals[f].name}`);
+  }
+
+  async function enterFull() {
+    setFull(true);
+    canvasRef.current?.focus();
+    try {
+      await frameRef.current?.requestFullscreen({ navigationUI: "hide" });
+    } catch {
+      // Not on iPhones. The chart still covers the page.
+    }
+  }
+
+  function leaveFull() {
+    setFull(false);
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  }
+
+  /** A small picture of the middle of the chart. */
+  function takeThumbnail(): string {
+    const chart = canvasRef.current;
+    const small = document.createElement("canvas");
+    small.width = 160;
+    small.height = 120;
+    if (!chart) return "";
+    const scale = Math.max(160 / chart.width, 120 / chart.height);
+    const context = small.getContext("2d")!;
+    context.imageSmoothingQuality = "high";
+    context.drawImage(chart, (160 - chart.width * scale) / 2, (120 - chart.height * scale) / 2, chart.width * scale, chart.height * scale);
+    return small.toDataURL("image/jpeg", 0.8);
+  }
+
+  useEffect(() => () => cancelAnimationFrame(flight.current), []);
+
+  useEffect(() => {
+    if (!toast) return;
+    const timer = setTimeout(() => setToast(""), TOAST_MS);
+    return () => clearTimeout(timer);
+  }, [toast]);
+
+  useEffect(() => {
+    if (!full) return;
+    let timer = setTimeout(() => setQuiet(true), QUIET_MS);
+    const wake = () => {
+      clearTimeout(timer);
+      setQuiet(false);
+      timer = setTimeout(() => setQuiet(true), QUIET_MS);
+    };
+    // The browser leaves full screen by itself on Escape.
+    const onChange = () => {
+      if (!document.fullscreenElement) setFull(false);
+    };
+    const onKey = (event: KeyboardEvent) => {
+      wake();
+      if (event.key === "Escape") setFull(false);
+    };
+    window.addEventListener("pointermove", wake);
+    window.addEventListener("pointerdown", wake);
+    window.addEventListener("keydown", onKey);
+    document.addEventListener("fullscreenchange", onChange);
+    return () => {
+      clearTimeout(timer);
+      setQuiet(false);
+      window.removeEventListener("pointermove", wake);
+      window.removeEventListener("pointerdown", wake);
+      window.removeEventListener("keydown", onKey);
+      document.removeEventListener("fullscreenchange", onChange);
+    };
+  }, [full]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -79,6 +215,7 @@ export function Explorer({ text, numbers }: { text: ExplorerText; numbers: strin
       const factor = Math.exp(Math.max(-1, Math.min(1, -event.deltaY * lines * speed)));
       const at = { x: event.clientX, y: event.clientY };
       const box = canvas.getBoundingClientRect();
+      cancelAnimationFrame(flight.current);
       setView((current) => zoomAround(current, factor, at, box));
     };
     canvas.addEventListener("wheel", onWheel, { passive: false });
@@ -117,24 +254,45 @@ export function Explorer({ text, numbers }: { text: ExplorerText; numbers: strin
     if (event.button !== 0) return;
     event.currentTarget.setPointerCapture(event.pointerId);
     pointers.current.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    pressed.current = { x: event.clientX, y: event.clientY };
+  }
+
+  function pointAt(event: React.MouseEvent<HTMLCanvasElement>): Point {
+    const box = event.currentTarget.getBoundingClientRect();
+    const pixel = pixelSizeFor(view, box.width, box.height);
+    return {
+      x: view.x + (event.clientX - box.left - box.width / 2) * pixel,
+      y: view.y - (event.clientY - box.top - box.height / 2) * pixel,
+    };
+  }
+
+  /** With the Julia preview on, a click holds the point, or lets go of it. */
+  function onClick(event: React.MouseEvent<HTMLCanvasElement>) {
+    if (!previewing) return;
+    if (Math.hypot(event.clientX - pressed.current.x, event.clientY - pressed.current.y) > CLICK_PIXELS) return;
+    const touch = (event.nativeEvent as PointerEvent).pointerType === "touch";
+    setProbe({ ...pointAt(event), held: touch || !probe?.held });
   }
 
   function onPointerMove(event: React.PointerEvent<HTMLCanvasElement>) {
     const before = pointers.current.get(event.pointerId);
-    if (!before) return;
+    if (!before) {
+      if (previewing && !probe?.held && event.pointerType === "mouse") setProbe({ ...pointAt(event), held: false });
+      return;
+    }
     const now = { x: event.clientX, y: event.clientY };
     const box = event.currentTarget.getBoundingClientRect();
     const other = [...pointers.current].find(([id]) => id !== event.pointerId)?.[1];
     pointers.current.set(event.pointerId, now);
     if (!other) {
-      setView((current) => panBy(current, now.x - before.x, now.y - before.y, box));
+      move((current) => panBy(current, now.x - before.x, now.y - before.y, box));
       return;
     }
     // Two fingers: follow their midpoint and zoom by how far apart they are.
     const spread = (point: Point) => Math.max(10, Math.hypot(point.x - other.x, point.y - other.y));
     const factor = spread(now) / spread(before);
     const middle = { x: (now.x + other.x) / 2, y: (now.y + other.y) / 2 };
-    setView((current) =>
+    move((current) =>
       zoomAround(panBy(current, (now.x - before.x) / 2, (now.y - before.y) / 2, box), factor, middle, box),
     );
   }
@@ -145,6 +303,10 @@ export function Explorer({ text, numbers }: { text: ExplorerText; numbers: strin
 
   function onKeyDown(event: React.KeyboardEvent<HTMLCanvasElement>) {
     if (event.ctrlKey || event.metaKey || event.altKey) return;
+    if (event.key.toLowerCase() === "f") {
+      event.preventDefault();
+      return full ? leaveFull() : void enterFull();
+    }
     const box = event.currentTarget.getBoundingClientRect();
     const step = Math.min(box.width, box.height) / 8;
     const actions: Record<string, (current: ViewState) => ViewState> = {
@@ -160,9 +322,11 @@ export function Explorer({ text, numbers }: { text: ExplorerText; numbers: strin
     const action = actions[event.key];
     if (!action) return;
     event.preventDefault();
-    setView(action);
+    move(action);
   }
 
+  const previewing = preview && view.kind === "mandelbrot";
+  const { x: probeX, y: probeY } = probe ?? view;
   const pixel = pixelSizeFor(view, size.width, size.height);
   const range = {
     left: view.x - (size.width / 2) * pixel,
@@ -172,39 +336,65 @@ export function Explorer({ text, numbers }: { text: ExplorerText; numbers: strin
   };
 
   return (
-    <div className={styles.explorer}>
-      <ChartFrame
-        range={range}
-        columns={Math.max(3, size.width / 130)}
-        rows={Math.max(3, size.height / 110)}
-        realAxes={infoFor(view.kind).realAxes}
-        className={styles.chart}
-      >
-        <canvas
-          ref={canvasRef}
-          className={styles.canvas}
-          tabIndex={0}
-          role="application"
-          aria-label={text.chartOf.replace("{name}", text.fractals.find(({ slug }) => slug === view.kind)!.full)}
-          aria-describedby="map-keys"
-          onPointerDown={onPointerDown}
-          onPointerMove={onPointerMove}
-          onPointerUp={onPointerEnd}
-          onPointerCancel={onPointerEnd}
-          onDoubleClick={(event) => {
-            const at = { x: event.clientX, y: event.clientY };
-            const box = event.currentTarget.getBoundingClientRect();
-            setView((current) => zoomAround(current, 2.5, at, box));
-          }}
-          onKeyDown={onKeyDown}
-        />
-        {status === "failed" && (
-          <p className={styles.failure} role="alert">
-            {text.failed}
-          </p>
-        )}
-      </ChartFrame>
-      <Controls text={text} numbers={numbers} view={view} drawing={status === "drawing"} onChange={setView} onReset={() => setView(resetPlace)} />
+    <div ref={frameRef} className={styles.explorer} data-full={full} data-quiet={quiet}>
+      <div className={styles.stage}>
+        <ChartFrame
+          range={range}
+          columns={Math.max(3, size.width / 130)}
+          rows={Math.max(3, size.height / 110)}
+          realAxes={infoFor(view.kind).realAxes}
+          className={styles.chart}
+        >
+          <canvas
+            ref={canvasRef}
+            className={styles.canvas}
+            tabIndex={0}
+            role="application"
+            aria-label={text.chartOf.replace("{name}", text.fractals.find(({ slug }) => slug === view.kind)!.full)}
+            aria-describedby="map-keys"
+            onPointerDown={onPointerDown}
+            onPointerMove={onPointerMove}
+            onPointerUp={onPointerEnd}
+            onPointerCancel={onPointerEnd}
+            onClick={onClick}
+            onDoubleClick={(event) => {
+              const at = { x: event.clientX, y: event.clientY };
+              const box = event.currentTarget.getBoundingClientRect();
+              move((current) => zoomAround(current, 2.5, at, box));
+            }}
+            onKeyDown={onKeyDown}
+          />
+          {status === "failed" && (
+            <p className={styles.failure} role="alert">
+              {text.failed}
+            </p>
+          )}
+          {previewing && (
+            <>
+              <i className={styles.probe} style={{
+                left: `${((probeX - range.left) / (range.right - range.left)) * 100}%`,
+                top: `${((range.top - probeY) / (range.top - range.bottom)) * 100}%`,
+              }} />
+              <JuliaPreview text={text} x={probeX} y={probeY} paletteId={view.paletteId} onOpen={move} />
+            </>
+          )}
+          <p className={styles.toast} role="status">{toast && <b>{toast}</b>}</p>
+          {full && <button type="button" className={styles.leave} onClick={leaveFull}>{text.exitFull}</button>}
+        </ChartFrame>
+        {tour && <TourPanel text={text} at={tour} onGo={(stop) => goTo({ ...tour, stop })} onEnd={() => setTour(null)} />}
+      </div>
+      <Controls text={text} numbers={numbers} view={view} drawing={status === "drawing"} onChange={move} onReset={() => move(resetPlace)}
+        onSurprise={surprise}
+        onPicture={() => setPicture(true)}
+        onFull={enterFull}
+        onTour={(id) => goTo({ id, stop: 0 })}
+        preview={preview}
+        onPreview={(on) => {
+          setPreview(on);
+          setProbe(null);
+        }}
+        takeThumbnail={takeThumbnail} />
+      {picture && <PictureDialog text={text} view={view} shown={size} onClose={() => setPicture(false)} />}
     </div>
   );
 }

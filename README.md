@@ -60,6 +60,14 @@ The button at the top right sets the language, theme, text size and the colours 
 
 The pictures on the pages are files in their usual colours. If somebody chooses other colours, their browser draws the pictures they look at again (`src/explorer/drawPicture.ts`).
 
+People can mix colours of their own in the explorer. The id of such a set spells out its colours (`my-…`), so links carry them.
+
+## Explorer extras
+
+- **Tours:** the stops are in `src/config/tours.ts` and their words in `src/i18n/`. `/explorer/?tour=coast` starts one.
+- **Save picture:** `src/explorer/paintPicture.ts` draws the view again at the chosen size, in workers.
+- **My places:** kept in the browser's storage under `fractal-charts-places`, with small pictures.
+
 ## Adding a fractal
 
 1. Add its formula to `src/lib/formulas.ts`, with tests.

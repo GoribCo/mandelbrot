@@ -6,6 +6,7 @@ import { RichText } from "@/components/RichText";
 import { SiteFooter } from "@/components/SiteFooter";
 import { Explorer } from "@/explorer/Explorer";
 import styles from "@/explorer/Explorer.module.css";
+import { TOUR_IDS } from "@/config/tours";
 import { UI, explorerText, fractalsIn } from "@/i18n";
 import { languageInfo, localPath, type Lang } from "@/i18n/languages";
 import { pageMetadata } from "@/lib/metadata";
@@ -18,7 +19,7 @@ export function explorerMetadata(lang: Lang): Metadata {
 }
 
 export function ExplorerView({ lang }: { lang: Lang }) {
-  const { explorer, controls, nav } = UI[lang];
+  const { explorer, controls, nav, tours } = UI[lang];
   // The view comes from the address bar, so it can only be read in the browser.
   return (
     <>
@@ -41,6 +42,12 @@ export function ExplorerView({ lang }: { lang: Lang }) {
           <ul>
             {fractalsIn(lang).map(({ slug, full }) => (
               <li key={slug}><Link href={localPath(lang, explorerHref(slug))}>{full}</Link></li>
+            ))}
+          </ul>
+          <p>{explorer.aboutTours}</p>
+          <ul>
+            {TOUR_IDS.map((id) => (
+              <li key={id}><Link href={localPath(lang, `/explorer/?tour=${id}`)}>{tours[id].title}</Link></li>
             ))}
           </ul>
         </div>

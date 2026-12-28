@@ -5,7 +5,7 @@ import { useEffect, type ReactNode } from "react";
 import { BASE_PATH } from "@/config/site";
 import { LANGUAGES, languageInfo, localPath, splitPath, type Lang } from "@/i18n/languages";
 import type { Ui } from "@/i18n/types";
-import { DEFAULT_PALETTE, PALETTES } from "@/lib/palettes";
+import { DEFAULT_PALETTE, PALETTES, findPalette, isOwnPalette } from "@/lib/palettes";
 import { colourBrowser, readPreference, savePreference, usePreference, type Preference } from "@/lib/preferences";
 import styles from "./SettingsMenu.module.css";
 
@@ -25,6 +25,8 @@ export function SettingsButton({ lang, label, className = "" }: { lang: Lang; la
 
 export function SettingsMenu({ lang, text, palettes }: { lang: Lang; text: Text; palettes: Ui["palettes"] }) {
   const { path } = splitPath(usePathname());
+  /** Mixed in the explorer. */
+  const own = usePreference("own");
   useEffect(() => colourBrowser(readPreference("theme")), [path]);
 
   return (
@@ -59,11 +61,11 @@ export function SettingsMenu({ lang, text, palettes }: { lang: Lang; text: Text;
         name="colours"
         label={text.colours}
         className={styles.colours}
-        options={PALETTES.map(({ id, stops, inside }) => [
+        options={[...PALETTES, ...(isOwnPalette(own) ? [findPalette(own)] : [])].map(({ id, stops, inside }) => [
           id === DEFAULT_PALETTE.id ? "" : id,
           <>
             <i key="swatch" style={{ background: `linear-gradient(90deg, ${stops.join(", ")} 78%, ${inside} 78%)` }} />
-            {palettes[id]}
+            {palettes[isOwnPalette(id) ? "own" : id]}
           </>,
         ])}
       />
