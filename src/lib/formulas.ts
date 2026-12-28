@@ -27,8 +27,16 @@ export type FractalKind =
   | "power-tower"
   | "biomorph"
   | "mcmullen"
+  | "teardrop"
+  | "cosine-mandelbrot"
+  | "exponential-julia"
+  | "glynn"
   | "apollonian-gasket"
+  | "sierpinski-triangle"
   | "sierpinski-carpet"
+  | "hexaflake"
+  | "dragon-curve"
+  | "barnsley-fern"
   | "koch-snowflake";
 
 export interface FractalParams {
@@ -38,7 +46,7 @@ export interface FractalParams {
   /** The constant c of a Phoenix set, and how much of the step before last it adds. */
   phoenixC: number;
   phoenixP: number;
-  /** The exponent of a Multibrot set, or the degree of z^n - 1 for Newton and Nova. For a gasket, how many circles stand in the ring. */
+  /** The exponent of a Multibrot set, or the degree of z^n - 1 for Newton and Nova. For a gasket, how many circles stand in the ring. For a flake, its corners. */
   power: number;
   /** The order in which a Lyapunov fractal applies its two growth rates, in letters A and B. */
   sequence: string;
@@ -58,12 +66,19 @@ const LOG_NEWTON_EPSILON = Math.log(NEWTON_EPSILON);
 /** For formulas that grow like e^z: they have escaped once the exponent passes this. */
 const WAVE_LIMIT = 40;
 const TOWER_LIMIT = 600;
+/** Exponential Julia sets call a point gone once the real part of z passes this. */
+export const EXPONENTIAL_LIMIT = 50;
+export const GLYNN_POWER = 1.5;
 const BIOMORPH_LIMIT = 10;
 const KOCH_LIMIT = 2;
 /** Contour lines between the middle of a circle or a hole and its edge. */
 const RINGS = 3;
 const LOG_3 = Math.log(3);
 const HALF_ROOT_3 = Math.sqrt(3) / 2;
+/** Pieces to try for one point of a shape made of copies. Only points in the thick of its edge come near it. */
+const MOST_PIECES = 4000;
+/** A piece that could bring the shape only this little nearer is left out. */
+const CLOSE_ENOUGH = 0.99;
 
 /** A whole escape step made continuous, where each step makes the next exponent about e^exponent. */
 function smoothExponential(step: number, exponent: number, limit: number): number {
@@ -594,6 +609,91 @@ export function mcmullen(zx: number, zy: number, lx: number, ly: number, power: 
   return INSIDE;
 }
 
+/** The Mandelbrot set turned inside out: each pixel stands for c = 1 / pixel. */
+export function teardrop(x: number, y: number, maxIterations: number): number {
+  const m = x * x + y * y;
+  return m === 0 ? 0 : mandelbrot(x / m, -y / m, maxIterations);
+}
+
+/**
+ * Whether c cos z has a value that stays put and draws in its surroundings. Then the orbit of 0 ends there, as
+ * every turning point of c cos z has the same orbit from its second step on. Newton's method finds the value, if it is near 0.
+ */
+function cosineSettles(cx: number, cy: number): boolean {
+  let zx = cx;
+  let zy = cy;
+  for (let n = 0; n < 12; n++) {
+    const up = Math.exp(zy) / 2;
+    const down = 0.25 / up;
+    const cosX = Math.cos(zx) * (up + down);
+    const cosY = -Math.sin(zx) * (up - down);
+    const sinX = Math.sin(zx) * (up + down);
+    const sinY = Math.cos(zx) * (up - down);
+    // The slope of c cos z there is -s. It draws in if that is less than 1 in size.
+    const sx = cx * sinX - cy * sinY;
+    const sy = cx * sinY + cy * sinX;
+    const offX = zx - (cx * cosX - cy * cosY);
+    const offY = zy - (cx * cosY + cy * cosX);
+    if (offX * offX + offY * offY < 1e-24) return sx * sx + sy * sy < 0.9999;
+    const m = (1 + sx) * (1 + sx) + sy * sy;
+    zx -= (offX * (1 + sx) + offY * sy) / m;
+    zy -= (offY * (1 + sx) - offX * sy) / m;
+    if (!(Math.abs(zy) < WAVE_LIMIT)) return false;
+  }
+  return false;
+}
+
+/** z -> c cos z from 0, where the cosine turns back. Escapes up or down, like the sine. */
+export function cosineMandelbrot(cx: number, cy: number, maxIterations: number): number {
+  if (cosineSettles(cx, cy)) return INSIDE;
+  let zx = 0;
+  let zy = 0;
+  const repeats = repeatCheck();
+  for (let n = 0; n < maxIterations; n++) {
+    const height = Math.abs(zy);
+    if (height > WAVE_LIMIT) return smoothExponential(n, height, WAVE_LIMIT);
+    // One exponential instead of cosh and sinh, which take most of the time here.
+    const up = Math.exp(zy) / 2;
+    const down = 0.25 / up;
+    const x = Math.cos(zx) * (up + down);
+    const y = -Math.sin(zx) * (up - down);
+    zx = cx * x - cy * y;
+    zy = cx * y + cy * x;
+    if (repeats(n, zx, zy)) return INSIDE;
+  }
+  return INSIDE;
+}
+
+/** z -> c e^z, starting from z. Escapes to the right, where the exponential grows without limit. */
+export function exponentialJulia(zx: number, zy: number, cx: number, cy: number, maxIterations: number): number {
+  const repeats = repeatCheck();
+  for (let n = 0; n < maxIterations; n++) {
+    if (zx > EXPONENTIAL_LIMIT) return smoothExponential(n, zx, EXPONENTIAL_LIMIT);
+    const size = Math.exp(zx);
+    const x = size * Math.cos(zy);
+    const y = size * Math.sin(zy);
+    zx = cx * x - cy * y;
+    zy = cx * y + cy * x;
+    if (repeats(n, zx, zy)) return INSIDE;
+  }
+  return INSIDE;
+}
+
+/** z -> z^1.5 + c, starting from z, with the main value of the root. */
+export function glynn(zx: number, zy: number, cx: number, cy: number, maxIterations: number): number {
+  const repeats = repeatCheck();
+  for (let n = 0; n < maxIterations; n++) {
+    const size = Math.hypot(zx, zy) ** GLYNN_POWER;
+    const angle = Math.atan2(zy, zx) * GLYNN_POWER;
+    zx = size * Math.cos(angle) + cx;
+    zy = size * Math.sin(angle) + cy;
+    const m = zx * zx + zy * zy;
+    if (m > BAILOUT_SQUARED) return smooth(n, m, GLYNN_POWER);
+    if (repeats(n, zx, zy)) return INSIDE;
+  }
+  return INSIDE;
+}
+
 /**
  * A gasket: a ring of equal circles inside a circle of radius 1, one more in the middle,
  * and ever smaller ones in the gaps. Each gap has three sides, and one circle crosses all
@@ -645,6 +745,168 @@ export function carpet(x: number, y: number, maxLevels: number): number {
   }
   return INSIDE;
 }
+
+/** Sierpinski triangle with corners 1 from the centre. The value is the size order of the hole a point is in. */
+export function triangle(x: number, y: number, maxLevels: number): number {
+  // How near the point is to each corner, from 0 on the far side to 1 at the corner. They add up to 1.
+  let a = (1 + 2 * y) / 3;
+  let b = (1 - y + 2 * HALF_ROOT_3 * x) / 3;
+  let c = (1 - y - 2 * HALF_ROOT_3 * x) / 3;
+  const low = Math.min(a, b, c);
+  if (low < 0) return shade(0, 1 / (1 - 3 * low));
+  for (let n = 1; n <= maxLevels; n++) {
+    const high = Math.max(a, b, c);
+    if (high < 0.5) return shade(n, 6 * high - 2);
+    a = a >= 0.5 ? 2 * a - 1 : 2 * a;
+    b = b >= 0.5 ? 2 * b - 1 : 2 * b;
+    c = c >= 0.5 ? 2 * c - 1 : 2 * c;
+  }
+  return INSIDE;
+}
+
+/**
+ * A flake: a regular shape with `corners` corners, 1 from the centre, replaced by smaller copies that
+ * stand in its corners and just touch. With 5 or 6 corners, one more fits exactly in the middle.
+ */
+export function flake(x: number, y: number, corners: number, maxLevels: number): number {
+  const half = Math.PI / corners;
+  const inner = Math.cos(half);
+  let sum = 1;
+  for (let k = 1; k <= Math.floor(corners / 4); k++) sum += Math.cos(2 * k * half);
+  const size = 1 / (2 * sum);
+  // The middle one of five stands on its head.
+  const middle = corners === 6 ? 1 : corners === 5 ? -1 : 0;
+  /** 0 at the centre and 1 on the sides. The first corner is at the top. */
+  const reach = (u: number, v: number) => {
+    const side = Math.atan2(v, u) - Math.PI / 2 - half;
+    return (Math.hypot(u, v) * Math.cos(side - Math.round(side / (2 * half)) * 2 * half)) / inner;
+  };
+  const first = reach(x, y);
+  if (first > 1) return shade(0, 1 / first);
+  for (let n = 1; n <= maxLevels; n++) {
+    const corner = Math.PI / 2 + Math.round((Math.atan2(y, x) - Math.PI / 2) / (2 * half)) * 2 * half;
+    let u = (x - (1 - size) * Math.cos(corner)) / size;
+    let v = (y - (1 - size) * Math.sin(corner)) / size;
+    let near = reach(u, v);
+    if (middle) {
+      const inMiddle = reach((middle * x) / size, (middle * y) / size);
+      if (inMiddle < near) {
+        u = (middle * x) / size;
+        v = (middle * y) / size;
+        near = inMiddle;
+      }
+    }
+    if (near > 1) return shade(n, 1 / near);
+    x = u;
+    y = v;
+  }
+  return INSIDE;
+}
+
+/** Where a copy of the whole shape lands: (x, y) goes to (a x + b y + e, c x + d y + f). */
+type Copy = readonly [a: number, b: number, c: number, d: number, e: number, f: number];
+
+/**
+ * A shape made of smaller copies of itself, inside a box from (left, bottom) to (right, top)
+ * and with (pointX, pointY) as one of its points. Finds how near
+ * the shape is by following the point back into each copy, and leaves out copies too far away to matter.
+ * The value grows by 1.5 each time the shape is 3 times nearer. `extra` is the distance to a part that is not a copy.
+ */
+function shapeOfCopies(copies: readonly Copy[], [left, bottom, right, top]: readonly [number, number, number, number], [pointX, pointY]: readonly [number, number], extra?: (x: number, y: number) => number) {
+  const back = copies.map(([a, b, c, d, e, f]) => {
+    const area = a * d - b * c;
+    return { a: d / area, b: -b / area, c: -c / area, d: a / area, e, f, size: Math.sqrt(Math.abs(area)) };
+  });
+  const [centreX, centreY] = [(left + right) / 2, (bottom + top) / 2];
+  const [halfWidth, halfHeight] = [(right - left) / 2, (top - bottom) / 2];
+  const radius = Math.max(halfWidth, halfHeight);
+  /** From a point to the box. Negative inside it. */
+  const toBox = (x: number, y: number) => {
+    const across = Math.abs(x - centreX) - halfWidth;
+    const up = Math.abs(y - centreY) - halfHeight;
+    return across > 0 && up > 0 ? Math.sqrt(across * across + up * up) : Math.max(across, up);
+  };
+  // Pieces still to try: x, y, size and the least distance they can have.
+  const stack = new Float64Array(4 * copies.length * 200);
+  let lastX = NaN;
+  let lastY = NaN;
+  let lastDistance = 0;
+
+  /** How near the shape is, or 0 on it. Leaves out everything further than `within`, and gives Infinity if nothing is nearer. */
+  const nearest = (x: number, y: number, finest: number, within: number): number => {
+    let best = Infinity;
+    let limit = within;
+    let top = 4;
+    stack[0] = x;
+    stack[1] = y;
+    stack[2] = 1;
+    stack[3] = toBox(x, y);
+    for (let tried = 0; top > 0; tried++) {
+      if (tried > MOST_PIECES) return 0;
+      top -= 4;
+      const px = stack[top];
+      const py = stack[top + 1];
+      const size = stack[top + 2];
+      const distance = stack[top + 3];
+      if (distance >= limit) continue;
+      const last = size * radius < finest;
+      if (last && distance <= 0) return 0;
+      const dx = px - pointX;
+      const dy = py - pointY;
+      best = Math.min(best, size * Math.sqrt(dx * dx + dy * dy));
+      if (last) continue;
+      if (extra) {
+        const away = size * extra(px, py);
+        // A bare line would be too thin to see.
+        if (away < 2 * finest) return 0;
+        best = Math.min(best, away);
+      }
+      limit = Math.min(limit, best * CLOSE_ENOUGH);
+      const from = top;
+      for (const copy of back) {
+        const u = px - copy.e;
+        const v = py - copy.f;
+        const nextX = copy.a * u + copy.b * v;
+        const nextY = copy.c * u + copy.d * v;
+        const nextSize = size * copy.size;
+        const next = nextSize * toBox(nextX, nextY);
+        if (next >= limit) continue;
+        // The nearest goes on top, to be tried first.
+        let at = top;
+        for (; at > from && stack[at - 1] < next; at -= 4) for (let k = 0; k < 4; k++) stack[at + k] = stack[at + k - 4];
+        stack[at] = nextX;
+        stack[at + 1] = nextY;
+        stack[at + 2] = nextSize;
+        stack[at + 3] = next;
+        top += 4;
+      }
+    }
+    return best;
+  };
+
+  return (x: number, y: number, maxLevels: number): number => {
+    const finest = radius * 2 ** -maxLevels;
+    // Pictures go pixel by pixel, and the shape cannot be much further away than it was from the pixel before.
+    const moved = Math.hypot(x - lastX, y - lastY);
+    const within = 1.5 * (lastDistance + moved + 3 * finest);
+    let distance = nearest(x, y, finest, Number.isNaN(within) ? Infinity : within);
+    if (distance > within) distance = nearest(x, y, finest, Infinity);
+    lastX = x;
+    lastY = y;
+    lastDistance = distance;
+    return distance === 0 ? INSIDE : Math.max(0, 4 - (1.5 * Math.log(distance / radius)) / LOG_3);
+  };
+}
+
+/** Heighway's dragon, from 0 to 1. */
+export const dragon = shapeOfCopies([[0.5, -0.5, 0.5, 0.5, 0, 0], [-0.5, -0.5, 0.5, -0.5, 1, 0]], [-1 / 3, -1 / 3, 7 / 6, 1], [0.6, 0.2]);
+
+/** Barnsley's fern. Its fourth rule flattens the whole fern to a stem from (0, 0) to (0, 1.6). */
+export const fern = shapeOfCopies(
+  [[0.85, 0.04, -0.04, 0.85, 0, 1.6], [0.2, -0.26, 0.23, 0.22, 0, 1.6], [-0.15, 0.28, 0.26, 0.24, 0, 0.44]],
+  [-2.2, 0, 2.7, 10], [0.308, 5.09],
+  (x, y) => Math.hypot(x, y - Math.max(0, Math.min(1.6, y))),
+);
 
 /** Koch snowflake, from a triangle with corners 1 from the centre. The value grows by 1 each time the coast is 3 times nearer. */
 export function koch(x: number, y: number, maxLevels: number): number {
@@ -723,6 +985,22 @@ export function escapeValue(
       return biomorph(x, y, params.juliaRe, params.juliaIm, params.power, maxIterations);
     case "mcmullen":
       return mcmullen(x, y, params.juliaRe, params.juliaIm, params.power, maxIterations);
+    case "teardrop":
+      return teardrop(x, y, maxIterations);
+    case "cosine-mandelbrot":
+      return cosineMandelbrot(x, y, maxIterations);
+    case "exponential-julia":
+      return exponentialJulia(x, y, params.juliaRe, params.juliaIm, maxIterations);
+    case "glynn":
+      return glynn(x, y, params.juliaRe, params.juliaIm, maxIterations);
+    case "sierpinski-triangle":
+      return triangle(x, y, maxIterations);
+    case "hexaflake":
+      return flake(x, y, params.power, maxIterations);
+    case "dragon-curve":
+      return dragon(x, y, maxIterations);
+    case "barnsley-fern":
+      return fern(x, y, maxIterations);
     case "apollonian-gasket":
       return gasket(x, y, params.power, maxIterations);
     case "sierpinski-carpet":

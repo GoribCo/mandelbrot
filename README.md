@@ -1,6 +1,6 @@
 # Fractal Charts
 
-Twenty-four fractals drawn like sea charts, with an explorer that zooms up to a trillion times, and up to 10^100 in the Mandelbrot set and Julia sets.
+Thirty-two fractals drawn like sea charts, with an explorer that zooms up to a trillion times, and up to 10^100 in the Mandelbrot set and Julia sets.
 In English, Bangla, German and Hindi.
 Built with Next.js as a static export for GitHub Pages.
 
@@ -58,7 +58,7 @@ In the explorer, "Moving colours" shifts the colour cycle of a finished chart wi
 
 ## Screen sizes
 
-Below 64rem (phones, and tablets held upright) the site works like an app: tabs along the bottom, a sheet with the 24 fractals, and an explorer that fills the screen. On a phone held sideways the tabs move to the left edge. From 64rem up there is a normal header, and the explorer's controls sit beside the chart. From 112rem the content is centred and everything is slightly larger.
+Below 64rem (phones, and tablets held upright) the site works like an app: tabs along the bottom, a sheet with the 32 fractals, and an explorer that fills the screen. On a phone held sideways the tabs move to the left edge. From 64rem up there is a normal header, and the explorer's controls sit beside the chart. From 112rem the content is centred and everything is slightly larger.
 
 ## Installing and offline use
 

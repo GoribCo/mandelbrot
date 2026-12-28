@@ -32,9 +32,9 @@ export const en = {
   tex: { pixel: "pixel", or: "or", some: "for some" },
   home: {
     title: "Fractal Charts: explore the Mandelbrot set and more",
-    description: "Chart the Mandelbrot set, Julia sets, the Burning Ship and 21 more fractals. Read how each works, then zoom in further than ordinary numbers can go.",
+    description: "Chart the Mandelbrot set, Julia sets, the Burning Ship and 29 more fractals. Read how each works, then zoom in further than ordinary numbers can go.",
     imageAlt: "The Mandelbrot set drawn as a sea chart, with buff land and blue contoured water.",
-    heading: "24 endless coastlines",
+    heading: "32 endless coastlines",
     intro: "These shapes come from short rules, repeated. Zoom in anywhere along the shore and there is more shore.",
     open: "Open the explorer",
     chartAlt: "Chart of the Mandelbrot set: a heart-shaped land with a round island to its left, ringed by contour lines.",
@@ -46,7 +46,7 @@ export const en = {
     waterNote: "Points that escape. The colour shows how many steps it took, so it changes fastest near the coast.",
     contour: "Contour",
     contourNote: "A line where the count goes up by one step. Close lines mean a small move changes a lot.",
-    list: "The 24 fractals",
+    list: "The 32 fractals",
     sights: "More coasts to visit",
     sightsNote: "Each picture opens that exact spot in the explorer.",
     gallery: "See all {count} places in the gallery",
@@ -59,7 +59,7 @@ export const en = {
   },
   gallery: {
     title: "Gallery of {count} fractal places",
-    description: "Pictures of {count} places in 24 fractals, from Seahorse Valley in the Mandelbrot set to the tip of a snowflake. Open any of them and zoom on.",
+    description: "Pictures of {count} places in 32 fractals, from Seahorse Valley in the Mandelbrot set to the tip of a snowflake. Open any of them and zoom on.",
     imageAlt: "Twelve fractal pictures side by side.",
     intro: "{count} places worth seeing. Pick one to find out what it is, then open it and zoom on.",
     filter: "Fractal",
@@ -176,14 +176,14 @@ export const en = {
   },
   explorer: {
     title: "Mandelbrot and Julia set explorer",
-    description: "Zoom into the Mandelbrot set, Julia sets and 22 more fractals in your browser. Change colours and settings, and share a link to any spot.",
+    description: "Zoom into the Mandelbrot set, Julia sets and 30 more fractals in your browser. Change colours and settings, and share a link to any spot.",
     imageAlt: "Curling spirals in Seahorse Valley, on the edge of the Mandelbrot set.",
     appName: "Fractal Charts explorer",
     noScript: "The explorer needs JavaScript. The other pages work without it.",
     about: "About the explorer",
     aboutTours: "Save what you see as a picture or wallpaper, keep your favourite places, or mix your own colours. You can also light the chart like a 3D relief, or follow a single point through the formula, step by step. New here? Take a guided tour:",
     aboutText: [
-      "The explorer draws 24 fractals live in your browser, and zooms in up to a trillion times. In the Mandelbrot set and Julia sets it goes on to 10¹⁰⁰, a 1 with a hundred zeros. Drag to move, scroll or pinch to zoom, and double-click to jump closer.",
+      "The explorer draws 32 fractals live in your browser, and zooms in up to a trillion times. In the Mandelbrot set and Julia sets it goes on to 10¹⁰⁰, a 1 with a hundred zeros. Drag to move, scroll or pinch to zoom, and double-click to jump closer.",
       "You can change the colours and the step limit. Many fractals also have settings of their own, such as the constant of a Julia set, the power of a Multibrot set or the number of circles in a gasket. The address updates as you go, so copying it saves the exact spot and settings.",
       "Start with one of these, or read [how it works](/how-it-works/):",
     ],
@@ -377,7 +377,7 @@ export const en = {
     otherText: [
       "Some charts use land and water in their own way. In [Nova](/fractals/nova/), water is where the orbit settles down and land is where it never does. In both [Magnet](/fractals/magnet/) fractals, water is where it either escapes or settles on 1.",
       "The [Lyapunov fractal](/fractals/lyapunov/) has no complex numbers at all. It measures whether small differences fade or grow. Water is order, and land is chaos.",
-      "Three shapes come from cutting and filling, not from orbits. In the [Apollonian gasket](/fractals/apollonian-gasket/) and the [Sierpinski carpet](/fractals/sierpinski-carpet/), the shade shows how many rounds passed before a circle or a hole appeared. Around the [Koch snowflake](/fractals/koch-snowflake/), it shows how near the coast is.",
+      "Seven shapes come from cutting, folding and filling, not from orbits. In the [Apollonian gasket](/fractals/apollonian-gasket/), the [Sierpinski triangle](/fractals/sierpinski-triangle/), the [Sierpinski carpet](/fractals/sierpinski-carpet/) and the [Hexaflake](/fractals/hexaflake/), the shade shows how many rounds passed before a circle or a hole appeared. Around the [Dragon curve](/fractals/dragon-curve/), the [Barnsley fern](/fractals/barnsley-fern/) and the [Koch snowflake](/fractals/koch-snowflake/), it shows how near the shape is.",
     ],
     end: "Where the zoom ends",
     endText: [

@@ -45,6 +45,7 @@ export function Controls({
   takeThumbnail: () => string;
 }) {
   const info = infoFor(view.kind);
+  const { constantReach = 2 } = info;
   /** Phones and tablets keep everything but the basics in a sheet. */
   const [open, setOpen] = useState(false);
   /** Runs something that happens on the chart, so uncover it. */
@@ -102,9 +103,9 @@ export function Controls({
 
         {info.constant && (
           <>
-            <Slider label={text.realPart.replace("{name}", info.constant)} value={view.params.juliaRe} min={-2} max={2} step={0.001}
+            <Slider label={text.realPart.replace("{name}", info.constant)} value={view.params.juliaRe} min={-constantReach} max={constantReach} step={0.001}
               onChange={(juliaRe) => setParams({ juliaRe })} />
-            <Slider label={text.imaginaryPart.replace("{name}", info.constant)} value={view.params.juliaIm} min={-2} max={2} step={0.001}
+            <Slider label={text.imaginaryPart.replace("{name}", info.constant)} value={view.params.juliaIm} min={-constantReach} max={constantReach} step={0.001}
               onChange={(juliaIm) => setParams({ juliaIm })} />
           </>
         )}

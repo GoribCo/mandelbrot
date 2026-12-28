@@ -20,12 +20,12 @@ export const SITE_QUESTIONS: readonly Question[] = [
   {
     question: "How far can I zoom in?",
     answer:
-      "In the Fractal Charts explorer, the Mandelbrot set and Julia sets zoom up to 10 to the power of 100, a 1 with a hundred zeros. The other 22 fractals zoom up to a trillion times, where the ordinary numbers a browser uses run out of digits.",
+      "In the Fractal Charts explorer, the Mandelbrot set and Julia sets zoom up to 10 to the power of 100, a 1 with a hundred zeros. The other 30 fractals zoom up to a trillion times, where the ordinary numbers a browser uses run out of digits.",
   },
   {
     question: "Which fractals can I explore?",
     answer:
-      "There are 24. They include the Mandelbrot set, Julia sets, the Burning Ship, the Tricorn, the Newton fractal, the Lyapunov fractal, the Collatz fractal, the Apollonian gasket, the Sierpinski carpet and the Koch snowflake.",
+      "There are 32. They include the Mandelbrot set, Julia sets, the Burning Ship, the Tricorn, the Newton fractal, the Lyapunov fractal, the Collatz fractal, the Sierpinski triangle, the Dragon curve, the Barnsley fern and the Koch snowflake.",
   },
 ];
 
@@ -282,6 +282,54 @@ export const FRACTAL_QUESTIONS: Record<FractalKind, readonly Question[]> = {
         "Points near zero are thrown far away in one step, which makes the hole in the middle. Any point that reaches that hole later on also escapes, so there is a smaller copy of the hole around each of them.",
     },
   ],
+  teardrop: [
+    {
+      question: "What is the Mandelbrot teardrop?",
+      answer:
+        "It is the Mandelbrot set drawn with 1/c in place of c. That turns the picture inside out: the land surrounds the water, and the water has the shape of a drop. It is also called the inverse Mandelbrot set.",
+    },
+    {
+      question: "Is the teardrop a different fractal from the Mandelbrot set?",
+      answer:
+        "It holds the same information. Every point of one picture matches exactly one point of the other, except zero, which matches infinity. Only the shapes are bent, so familiar places appear in new positions.",
+    },
+  ],
+  "cosine-mandelbrot": [
+    {
+      question: "What is the cosine Mandelbrot set?",
+      answer:
+        "It is the set of constants c for which repeating c times the cosine of z, starting from zero, stays bounded. It asks the same question as the Mandelbrot set, but with a wave in place of a square.",
+    },
+    {
+      question: "Why does it contain small Mandelbrot sets?",
+      answer:
+        "Near the top of its wave, the cosine is almost a parabola, and a parabola is what squaring draws. In places where only that part of the wave matters, the formula acts like the one for the Mandelbrot set, and the same shape appears.",
+    },
+  ],
+  "exponential-julia": [
+    {
+      question: "What is a Cantor bouquet?",
+      answer:
+        "It is the name for the Julia set of c times e to the z when c lies between 0 and 1/e. It consists of endless separate curves, called hairs, that all run off to the right. The mathematician Robert Devaney studied it in the 1980s.",
+    },
+    {
+      question: "What happens at c = 1/e?",
+      answer:
+        "Up to 1/e, about 0.368, most points settle on a single value. As soon as a real c passes that number, nothing settles any more, and the Julia set jumps from a bundle of hairs to the entire plane.",
+    },
+  ],
+  glynn: [
+    {
+      question: "What is the Glynn set?",
+      answer:
+        "It is the Julia set of the formula z to the power 1.5, plus c, with c = −0.2. It is known for its ring of round shapes that look like trees with coiled crowns.",
+    },
+    {
+      question: "Why are there straight cuts in some of the pictures?",
+      answer:
+        "A power of 1.5 involves a square root, and every number has two square roots. The computer always picks the same one, and the choice jumps along the negative axis. That jump, and its later echoes, show up as cuts.",
+    },
+  ],
   "apollonian-gasket": [
     {
       question: "What is an Apollonian gasket?",
@@ -294,6 +342,18 @@ export const FRACTAL_QUESTIONS: Record<FractalKind, readonly Question[]> = {
         "About 1.3057. That puts it between a line, which has dimension 1, and a filled area, which has dimension 2. The gasket itself has no area, because the circles cover everything else.",
     },
   ],
+  "sierpinski-triangle": [
+    {
+      question: "What is the area of the Sierpinski triangle?",
+      answer:
+        "Zero. Each round removes a quarter of what is left, so the area shrinks towards nothing. The total length of all the edges, on the other hand, grows without limit.",
+    },
+    {
+      question: "How is the Sierpinski triangle linked to Pascal's triangle?",
+      answer:
+        "Write out Pascal's triangle and colour every odd number. The coloured numbers form the pattern of the Sierpinski triangle, and the more rows you add, the closer the match.",
+    },
+  ],
   "sierpinski-carpet": [
     {
       question: "What is the area of the Sierpinski carpet?",
@@ -304,6 +364,42 @@ export const FRACTAL_QUESTIONS: Record<FractalKind, readonly Question[]> = {
       question: "What is the dimension of the Sierpinski carpet?",
       answer:
         "About 1.8928, which is log 8 divided by log 3. The carpet is made of eight copies of itself, each a third of the size, and that is what sets the number.",
+    },
+  ],
+  hexaflake: [
+    {
+      question: "What is a hexaflake?",
+      answer:
+        "A hexaflake is a fractal made by replacing a hexagon with seven hexagons a third as wide, six in the corners and one in the middle, and repeating that for ever. Its fractal dimension is about 1.7712.",
+    },
+    {
+      question: "What is a pentaflake?",
+      answer:
+        "It is the same idea with pentagons. Six smaller pentagons fit into a larger one, five in the corners and one upside down in the middle. Set the corners to five in the explorer to see it.",
+    },
+  ],
+  "dragon-curve": [
+    {
+      question: "How do you make a dragon curve with paper?",
+      answer:
+        "Fold a long strip of paper in half several times, always in the same direction. Then open it so that every crease makes a right angle, and stand it on its edge. Four or five folds are enough to see the dragon.",
+    },
+    {
+      question: "Does the dragon curve cross itself?",
+      answer:
+        "No. It touches itself at many corners, but it never crosses. That is why it can fill an area completely, and why several dragons fit together without gaps.",
+    },
+  ],
+  "barnsley-fern": [
+    {
+      question: "What is the Barnsley fern?",
+      answer:
+        "It is a fractal that looks like a fern, made by four simple rules that move, turn and shrink the whole picture. Michael Barnsley published it in his book Fractals Everywhere in 1988.",
+    },
+    {
+      question: "How can four rules draw a whole fern?",
+      answer:
+        "The rules say that the fern is made of smaller copies of itself. One rule covers everything above the lowest leaves, two make the lowest leaves, and one makes the stem. Applied again and again, they settle every detail.",
     },
   ],
   "koch-snowflake": [

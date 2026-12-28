@@ -68,7 +68,7 @@
 .sights li:first-child { grid-area: span 2 / span 2; }
 .sights a { position: relative; display: block; height: 100%; }
 .sights img { width: 100%; height: 100%; object-fit: cover; }
-/* With 24 pictures, the first of them large, the last row has one gap to fill. */
+/* With 32 pictures, the first of them large, the last row has one gap to fill. */
 .sights li:last-child { grid-column: span 2; }
 .sights li:last-child img { aspect-ratio: 8 / 3; }
 .sights span {

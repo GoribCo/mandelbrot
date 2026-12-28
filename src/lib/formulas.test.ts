@@ -1,8 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  INSIDE, buffalo, burningShip, celtic, mandelbrot, multibrot, newton, orbit, phoenix, quadratic,
-  biomorph, carpet, collatz, gasket, koch, lambda, lyapunov, lyapunovExponent, magnet, magnet2, mcmullen, nova,
-  perpendicularShip, powerTower, sineJulia, spider, renderRows, tricorn,
+  biomorph, buffalo, burningShip, carpet, celtic, collatz, cosineMandelbrot, dragon, exponentialJulia, fern, flake, gasket, glynn, INSIDE, koch, lambda, lyapunov, lyapunovExponent, magnet, magnet2, mandelbrot, mcmullen, multibrot, newton, nova, orbit, perpendicularShip, phoenix, powerTower, quadratic, renderRows, sineJulia, spider, teardrop, triangle, tricorn,
 } from "./formulas.ts";
 
 const params = { juliaRe: -0.8, juliaIm: 0.156, phoenixC: 0.5667, phoenixP: -0.5, power: 3, sequence: "AB" };
@@ -322,6 +320,77 @@ describe("shapes built in levels", () => {
     expect(koch(0, 1.001, 40)).toBeGreaterThan(0);
     expect(koch(1 / Math.sqrt(3) - 0.001, 0, 40)).toBe(INSIDE);
     expect(koch(1 / Math.sqrt(3) + 0.001, 0, 40)).toBeGreaterThan(0);
+  });
+});
+
+describe("teardrop, cosine, exponential and glynn", () => {
+  it("puts the Mandelbrot point c at 1/c", () => {
+    for (const [cx, cy] of [[-0.7, 0.4], [0.3, 0.5], [-1.76, 0.03], [0.1, 0.2]]) {
+      const m = cx * cx + cy * cy;
+      expect(teardrop(cx / m, -cy / m, 400)).toBeCloseTo(mandelbrot(cx, cy, 400), 5);
+    }
+    expect(teardrop(0, 0, 400)).toBe(0);
+    expect(teardrop(4.01, 0, 400)).toBe(INSIDE);
+    expect(teardrop(3.9, 0, 400)).toBeGreaterThan(0);
+  });
+  it("keeps small constants of the cosine inside, and mirrors the rest", () => {
+    expect(cosineMandelbrot(0.5, 0, 400)).toBe(INSIDE);
+    expect(cosineMandelbrot(1, 2.5, 400)).toBeGreaterThanOrEqual(0);
+    expect(cosineMandelbrot(1, 2.5, 400)).toBeCloseTo(cosineMandelbrot(-1, 2.5, 400), 6);
+  });
+  it("lets the exponential settle up to 1/e, and not beyond", () => {
+    expect(exponentialJulia(0, 0, 0.36, 0, 2000)).toBe(INSIDE);
+    expect(exponentialJulia(0, 0, 0.38, 0, 2000)).toBeGreaterThan(0);
+    expect(exponentialJulia(0.3, 0.2 + 2 * Math.PI, -2.5, 1.5, 60)).toBeCloseTo(exponentialJulia(0.3, 0.2, -2.5, 1.5, 60), 4);
+  });
+  it("mirrors the glynn set, and lets far points go", () => {
+    expect(glynn(0.2, 0.7, -0.2, 0, 900)).toBeCloseTo(glynn(0.2, -0.7, -0.2, 0, 900), 5);
+    expect(glynn(3, 1, -0.2, 0, 900)).toBeGreaterThan(0);
+  });
+});
+
+describe("triangle, flake, dragon and fern", () => {
+  const share = (inside: (x: number, y: number) => boolean, [left, bottom, width, height]: number[], size: number) => {
+    let land = 0;
+    for (let i = 0; i < size; i++)
+      for (let j = 0; j < size; j++) if (inside(left + (width * (i + 0.5)) / size, bottom + (height * (j + 0.5)) / size)) land++;
+    return (land / size ** 2) * width * height;
+  };
+  it("leaves 3/4 of the triangle after each round", () => {
+    const whole = (3 * Math.sqrt(3)) / 4;
+    for (const levels of [1, 3])
+      expect(share((x, y) => triangle(x, y, levels) === INSIDE, [-1, -0.6, 2, 1.7], 500) / whole).toBeCloseTo(0.75 ** levels, 2);
+  });
+  it("makes flakes of as many copies as fit", () => {
+    const area = (corners: number, levels: number) => share((x, y) => flake(x, y, corners, levels) === INSIDE, [-1.05, -1.05, 2.1, 2.1], 500);
+    const golden = (3 - Math.sqrt(5)) / 2;
+    expect(area(6, 1) / ((3 * Math.sqrt(3)) / 2)).toBeCloseTo(7 / 9, 2);
+    expect(area(5, 1) / (2.5 * Math.sin(0.4 * Math.PI))).toBeCloseTo(6 * golden ** 2, 2);
+    expect(flake(0, 0, 8, 5)).toBeGreaterThan(0);
+  });
+  it("gives the dragon an area of 1/2, and both its ends", () => {
+    expect(share((x, y) => dragon(x, y, 13) === INSIDE, [-0.4, -0.4, 1.7, 1.5], 300)).toBeCloseTo(0.5, 1);
+    expect(dragon(0, 0, 20)).toBe(INSIDE);
+    expect(dragon(1, 0, 20)).toBe(INSIDE);
+    expect(dragon(0.5, -0.4, 20)).toBeGreaterThan(0);
+  });
+  it("keeps every point of the fern that the four rules reach", () => {
+    let [x, y] = [0, 0];
+    let seed = 7;
+    for (let i = 0; i < 3000; i++) {
+      seed = (seed * 16807) % 2147483647;
+      const pick = seed % 100;
+      if (pick < 1) [x, y] = [0, 0.16 * y];
+      else if (pick < 80) [x, y] = [0.85 * x + 0.04 * y, -0.04 * x + 0.85 * y + 1.6];
+      else if (pick < 90) [x, y] = [0.2 * x - 0.26 * y, 0.23 * x + 0.22 * y + 1.6];
+      else [x, y] = [-0.15 * x + 0.28 * y, 0.26 * x + 0.24 * y + 0.44];
+      expect(fern(x, y, 12)).toBe(INSIDE);
+    }
+    expect(fern(-1, 0.5, 12)).toBeGreaterThan(0);
+  });
+  it("grows towards the shape by about 1.5 for each time 3 times nearer", () => {
+    // Below the foot of the stem, which is the nearest part there.
+    expect(fern(0, -0.01, 16) - fern(0, -0.03, 16)).toBeCloseTo(1.5, 1);
   });
 });
 

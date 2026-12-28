@@ -147,28 +147,84 @@ import image143 from "./generated/mcmullen-spindles.webp";
 import image144 from "./generated/mcmullen-dust-rings.webp";
 import image145 from "./generated/mcmullen-bat.webp";
 import image146 from "./generated/mcmullen-orbits.webp";
-import image147 from "./generated/apollonian-gasket.webp";
-import image148 from "./generated/apollonian-gasket-centre.webp";
-import image149 from "./generated/apollonian-gasket-south-gap.webp";
-import image150 from "./generated/apollonian-gasket-four.webp";
-import image151 from "./generated/apollonian-gasket-eight.webp";
-import image152 from "./generated/apollonian-gasket-bubbles.webp";
-import image153 from "./generated/apollonian-gasket-five.webp";
-import image154 from "./generated/sierpinski-carpet.webp";
-import image155 from "./generated/sierpinski-carpet-corner.webp";
-import image156 from "./generated/sierpinski-carpet-small-corner.webp";
-import image157 from "./generated/sierpinski-carpet-window.webp";
-import image158 from "./generated/sierpinski-carpet-quilt.webp";
-import image159 from "./generated/sierpinski-carpet-frame.webp";
-import image160 from "./generated/sierpinski-carpet-lights.webp";
-import image161 from "./generated/koch-snowflake.webp";
-import image162 from "./generated/koch-snowflake-peak.webp";
-import image163 from "./generated/koch-snowflake-shoulder.webp";
-import image164 from "./generated/koch-snowflake-inlet.webp";
-import image165 from "./generated/koch-snowflake-headland.webp";
-import image166 from "./generated/koch-snowflake-bay.webp";
-import image167 from "./generated/koch-snowflake-tip.webp";
-import image168 from "./generated/hero.webp";
+import image147 from "./generated/teardrop.webp";
+import image148 from "./generated/teardrop-point.webp";
+import image149 from "./generated/teardrop-west-disc.webp";
+import image150 from "./generated/teardrop-north-disc.webp";
+import image151 from "./generated/teardrop-snow-branch.webp";
+import image152 from "./generated/teardrop-strait.webp";
+import image153 from "./generated/teardrop-needle.webp";
+import image154 from "./generated/cosine-mandelbrot.webp";
+import image155 from "./generated/cosine-mandelbrot-notch.webp";
+import image156 from "./generated/cosine-mandelbrot-east-heart.webp";
+import image157 from "./generated/cosine-mandelbrot-east-bud.webp";
+import image158 from "./generated/cosine-mandelbrot-garlands.webp";
+import image159 from "./generated/cosine-mandelbrot-north-bud.webp";
+import image160 from "./generated/cosine-mandelbrot-frost.webp";
+import image161 from "./generated/exponential-julia.webp";
+import image162 from "./generated/exponential-julia-pinwheel.webp";
+import image163 from "./generated/exponential-julia-bouquet.webp";
+import image164 from "./generated/exponential-julia-eyes.webp";
+import image165 from "./generated/exponential-julia-garden.webp";
+import image166 from "./generated/exponential-julia-creepers.webp";
+import image167 from "./generated/exponential-julia-fingers.webp";
+import image168 from "./generated/glynn.webp";
+import image169 from "./generated/glynn-west-tree.webp";
+import image170 from "./generated/glynn-north-tree.webp";
+import image171 from "./generated/glynn-splinters.webp";
+import image172 from "./generated/glynn-coil.webp";
+import image173 from "./generated/glynn-stars.webp";
+import image174 from "./generated/glynn-galaxies.webp";
+import image175 from "./generated/apollonian-gasket.webp";
+import image176 from "./generated/apollonian-gasket-centre.webp";
+import image177 from "./generated/apollonian-gasket-south-gap.webp";
+import image178 from "./generated/apollonian-gasket-four.webp";
+import image179 from "./generated/apollonian-gasket-eight.webp";
+import image180 from "./generated/apollonian-gasket-bubbles.webp";
+import image181 from "./generated/apollonian-gasket-five.webp";
+import image182 from "./generated/sierpinski-triangle.webp";
+import image183 from "./generated/sierpinski-triangle-top.webp";
+import image184 from "./generated/sierpinski-triangle-shoreline.webp";
+import image185 from "./generated/sierpinski-triangle-east-side.webp";
+import image186 from "./generated/sierpinski-triangle-small-tent.webp";
+import image187 from "./generated/sierpinski-triangle-summit.webp";
+import image188 from "./generated/sierpinski-triangle-corner-lights.webp";
+import image189 from "./generated/sierpinski-carpet.webp";
+import image190 from "./generated/sierpinski-carpet-corner.webp";
+import image191 from "./generated/sierpinski-carpet-small-corner.webp";
+import image192 from "./generated/sierpinski-carpet-window.webp";
+import image193 from "./generated/sierpinski-carpet-quilt.webp";
+import image194 from "./generated/sierpinski-carpet-frame.webp";
+import image195 from "./generated/sierpinski-carpet-lights.webp";
+import image196 from "./generated/hexaflake.webp";
+import image197 from "./generated/hexaflake-pentaflake.webp";
+import image198 from "./generated/hexaflake-seven.webp";
+import image199 from "./generated/hexaflake-crossing.webp";
+import image200 from "./generated/hexaflake-eight.webp";
+import image201 from "./generated/hexaflake-lace.webp";
+import image202 from "./generated/hexaflake-crown.webp";
+import image203 from "./generated/dragon-curve.webp";
+import image204 from "./generated/dragon-curve-first-end.webp";
+import image205 from "./generated/dragon-curve-last-end.webp";
+import image206 from "./generated/dragon-curve-west-coast.webp";
+import image207 from "./generated/dragon-curve-dragon-bay.webp";
+import image208 from "./generated/dragon-curve-inlet.webp";
+import image209 from "./generated/dragon-curve-hatchling.webp";
+import image210 from "./generated/barnsley-fern.webp";
+import image211 from "./generated/barnsley-fern-tip.webp";
+import image212 from "./generated/barnsley-fern-west-leaves.webp";
+import image213 from "./generated/barnsley-fern-stem.webp";
+import image214 from "./generated/barnsley-fern-canopy.webp";
+import image215 from "./generated/barnsley-fern-undergrowth.webp";
+import image216 from "./generated/barnsley-fern-forest.webp";
+import image217 from "./generated/koch-snowflake.webp";
+import image218 from "./generated/koch-snowflake-peak.webp";
+import image219 from "./generated/koch-snowflake-shoulder.webp";
+import image220 from "./generated/koch-snowflake-inlet.webp";
+import image221 from "./generated/koch-snowflake-headland.webp";
+import image222 from "./generated/koch-snowflake-bay.webp";
+import image223 from "./generated/koch-snowflake-tip.webp";
+import image224 from "./generated/hero.webp";
 
 export const IMAGES: Record<string, StaticImageData> = {
   "mandelbrot": image0,
@@ -318,26 +374,82 @@ export const IMAGES: Record<string, StaticImageData> = {
   "mcmullen-dust-rings": image144,
   "mcmullen-bat": image145,
   "mcmullen-orbits": image146,
-  "apollonian-gasket": image147,
-  "apollonian-gasket-centre": image148,
-  "apollonian-gasket-south-gap": image149,
-  "apollonian-gasket-four": image150,
-  "apollonian-gasket-eight": image151,
-  "apollonian-gasket-bubbles": image152,
-  "apollonian-gasket-five": image153,
-  "sierpinski-carpet": image154,
-  "sierpinski-carpet-corner": image155,
-  "sierpinski-carpet-small-corner": image156,
-  "sierpinski-carpet-window": image157,
-  "sierpinski-carpet-quilt": image158,
-  "sierpinski-carpet-frame": image159,
-  "sierpinski-carpet-lights": image160,
-  "koch-snowflake": image161,
-  "koch-snowflake-peak": image162,
-  "koch-snowflake-shoulder": image163,
-  "koch-snowflake-inlet": image164,
-  "koch-snowflake-headland": image165,
-  "koch-snowflake-bay": image166,
-  "koch-snowflake-tip": image167,
-  "hero": image168,
+  "teardrop": image147,
+  "teardrop-point": image148,
+  "teardrop-west-disc": image149,
+  "teardrop-north-disc": image150,
+  "teardrop-snow-branch": image151,
+  "teardrop-strait": image152,
+  "teardrop-needle": image153,
+  "cosine-mandelbrot": image154,
+  "cosine-mandelbrot-notch": image155,
+  "cosine-mandelbrot-east-heart": image156,
+  "cosine-mandelbrot-east-bud": image157,
+  "cosine-mandelbrot-garlands": image158,
+  "cosine-mandelbrot-north-bud": image159,
+  "cosine-mandelbrot-frost": image160,
+  "exponential-julia": image161,
+  "exponential-julia-pinwheel": image162,
+  "exponential-julia-bouquet": image163,
+  "exponential-julia-eyes": image164,
+  "exponential-julia-garden": image165,
+  "exponential-julia-creepers": image166,
+  "exponential-julia-fingers": image167,
+  "glynn": image168,
+  "glynn-west-tree": image169,
+  "glynn-north-tree": image170,
+  "glynn-splinters": image171,
+  "glynn-coil": image172,
+  "glynn-stars": image173,
+  "glynn-galaxies": image174,
+  "apollonian-gasket": image175,
+  "apollonian-gasket-centre": image176,
+  "apollonian-gasket-south-gap": image177,
+  "apollonian-gasket-four": image178,
+  "apollonian-gasket-eight": image179,
+  "apollonian-gasket-bubbles": image180,
+  "apollonian-gasket-five": image181,
+  "sierpinski-triangle": image182,
+  "sierpinski-triangle-top": image183,
+  "sierpinski-triangle-shoreline": image184,
+  "sierpinski-triangle-east-side": image185,
+  "sierpinski-triangle-small-tent": image186,
+  "sierpinski-triangle-summit": image187,
+  "sierpinski-triangle-corner-lights": image188,
+  "sierpinski-carpet": image189,
+  "sierpinski-carpet-corner": image190,
+  "sierpinski-carpet-small-corner": image191,
+  "sierpinski-carpet-window": image192,
+  "sierpinski-carpet-quilt": image193,
+  "sierpinski-carpet-frame": image194,
+  "sierpinski-carpet-lights": image195,
+  "hexaflake": image196,
+  "hexaflake-pentaflake": image197,
+  "hexaflake-seven": image198,
+  "hexaflake-crossing": image199,
+  "hexaflake-eight": image200,
+  "hexaflake-lace": image201,
+  "hexaflake-crown": image202,
+  "dragon-curve": image203,
+  "dragon-curve-first-end": image204,
+  "dragon-curve-last-end": image205,
+  "dragon-curve-west-coast": image206,
+  "dragon-curve-dragon-bay": image207,
+  "dragon-curve-inlet": image208,
+  "dragon-curve-hatchling": image209,
+  "barnsley-fern": image210,
+  "barnsley-fern-tip": image211,
+  "barnsley-fern-west-leaves": image212,
+  "barnsley-fern-stem": image213,
+  "barnsley-fern-canopy": image214,
+  "barnsley-fern-undergrowth": image215,
+  "barnsley-fern-forest": image216,
+  "koch-snowflake": image217,
+  "koch-snowflake-peak": image218,
+  "koch-snowflake-shoulder": image219,
+  "koch-snowflake-inlet": image220,
+  "koch-snowflake-headland": image221,
+  "koch-snowflake-bay": image222,
+  "koch-snowflake-tip": image223,
+  "hero": image224,
 };

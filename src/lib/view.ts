@@ -169,7 +169,7 @@ export function parseView(query: { get(name: string): string | null }, defaultPa
     clampFixed(parseFixed(query.get(name) ?? "") ?? fallback, reach);
   const kind = (findFractal(query.get("f")) ?? FRACTALS[0]).slug;
   const home = homeView(kind, findPalette(query.get("p") ?? defaultPalette).id);
-  const { power, sequences, reach = REACH } = infoFor(kind);
+  const { power, sequences, reach = REACH, constantReach = 2 } = infoFor(kind);
   const zoom = number("z", home.zoom, MIN_ZOOM, maxZoomFor(kind));
   const range = iterationRange(kind, zoom);
   const iterations = number("i", NaN, range.min, range.max);
@@ -181,8 +181,8 @@ export function parseView(query: { get(name: string): string | null }, defaultPa
     iterations: Number.isNaN(iterations) ? null : Math.round(iterations),
     relief: query.get("r") === "1",
     params: {
-      juliaRe: number("cr", home.params.juliaRe, -2, 2),
-      juliaIm: number("ci", home.params.juliaIm, -2, 2),
+      juliaRe: number("cr", home.params.juliaRe, -constantReach, constantReach),
+      juliaIm: number("ci", home.params.juliaIm, -constantReach, constantReach),
       phoenixC: number("pc", home.params.phoenixC, -2, 2),
       phoenixP: number("pp", home.params.phoenixP, -1, 1),
       power: power

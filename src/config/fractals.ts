@@ -30,6 +30,8 @@ export interface FractalInfo {
   power?: { label: string; min: number; max: number };
   /** The letter for the constant in `params.juliaRe` and `juliaIm`, if the formula has one for the whole picture. */
   constant?: string;
+  /** How far either part of it may go from zero, if not 2. */
+  constantReach?: number;
   /** For shapes built in levels, each smaller than the last: how many to draw, and how many more for each doubling of the zoom. */
   levels?: { start: number; perDoubling: number; max: number };
   /** How far from zero the centre may go, if not the usual distance. */
@@ -528,6 +530,100 @@ export const FRACTALS: readonly FractalInfo[] = [
     ],
   },
   {
+    slug: "teardrop",
+    name: "Mandelbrot teardrop",
+    summary: "The Mandelbrot set turned inside out, with the sea on the inside.",
+    body: [
+      "This is the Mandelbrot set with one change. Each pixel stands for 1 divided by c instead of c. Whatever was near zero moves far away, and whatever was far away moves close to zero.",
+      "So the land now lies all around, and the endless sea of the usual picture is squeezed into a drop. Zero, in the middle of the smallest ring, stands for everything infinitely far out.",
+      "The coast is the same coast, bent. The notch of the heart, at c = 1/4, becomes the sharp point at 4. The end of the western spike, at c = −2, now points inwards at −1/2.",
+    ],
+    formula: String.raw`\begin{aligned} &z_{n+1} = z_n^2 + \frac{1}{p} \\ &z_0 = 0, \quad p = \text{pixel} \end{aligned}`,
+    formulaNote: "Each pixel p gives a different c, namely 1/p.",
+    home: { x: 1.5, y: 0, width: 6.4, height: 4.4 },
+    params: BASE_PARAMS,
+    reach: 8,
+    places: [
+      { id: "point", name: "The point", note: "The sharp end of the drop, where the notch of the heart has been turned outwards.", x: 3.3, y: 0, zoom: 4 },
+      { id: "west-disc", name: "West disc", note: "The large round disc of the usual set, now a headland in the bay.", x: -0.95, y: 0, zoom: 5 },
+      { id: "north-disc", name: "North disc", note: "A round bud hangs from the upper shore, fringed with smaller ones.", x: -0.25, y: 1.4, zoom: 6 },
+      { id: "snow-branch", name: "Snow branch", note: "A many-armed star grows down into the water.", x: 0.25, y: 1.45, zoom: 12, paletteId: "night" },
+      { id: "strait", name: "The strait", note: "Seahorse Valley, bent into a narrow channel between two frayed shores.", x: -1.3, y: 0.2, zoom: 30, paletteId: "twilight" },
+      { id: "needle", name: "The needle", note: "A small copy of the whole set, on the spike that points to zero.", x: -0.57, y: 0, zoom: 30, paletteId: "ember" },
+    ],
+  },
+  {
+    slug: "cosine-mandelbrot",
+    name: "Cosine Mandelbrot set",
+    summary: "The Mandelbrot question, asked of a wave instead of a square.",
+    body: [
+      "Start at zero, take the cosine, multiply by c, and repeat. As in the Mandelbrot set, c is land if the numbers stay bounded and water if they run away.",
+      "In the middle, two hearts have grown together back to back. Further out along the axis lie more islands. Many look like the Mandelbrot set itself, although no squaring takes place.",
+      "That is no accident. Close to its highest point, a cosine wave is almost a parabola, which is the shape of a square. Wherever a formula has such a turning point, small Mandelbrot sets tend to appear.",
+    ],
+    formula: String.raw`\begin{aligned} &z_{n+1} = c \cos z_n \\ &z_0 = 0 \end{aligned}`,
+    formulaNote: "Each pixel is a different c.",
+    home: { x: 0, y: 0, width: 9, height: 6.6 },
+    params: BASE_PARAMS,
+    reach: 12,
+    places: [
+      { id: "notch", name: "The notch", note: "Where the two hearts meet, seen from the north.", x: 0, y: 0.8, zoom: 12 },
+      { id: "east-heart", name: "East heart", note: "The next island along the axis, a Mandelbrot set lying the other way round.", x: 3.2, y: 0, zoom: 5 },
+      { id: "east-bud", name: "East bud", note: "A round bud and its antenna, reaching for the next island.", x: 2, y: 0, zoom: 14 },
+      { id: "garlands", name: "Garlands", note: "Scalloped water between branches of tiny islands.", x: 1.7, y: 0.9, zoom: 7, paletteId: "spectrum" },
+      { id: "north-bud", name: "North bud", note: "A bud on top of the eastern heart, with its own small crown.", x: 3.23, y: 0.45, zoom: 18, paletteId: "night" },
+      { id: "frost", name: "Frost", note: "Feathered growth in the gap between two buds.", x: 1.02, y: 0.78, zoom: 24, paletteId: "twilight" },
+    ],
+  },
+  {
+    slug: "exponential-julia",
+    name: "Exponential Julia sets",
+    summary: "Fingers, hairs and pinwheels from the fastest of the everyday functions.",
+    body: [
+      "Take the number e to the power z, multiply by a constant c, and repeat. The constant is fixed for the whole picture, and each pixel is a different starting value. To the right the exponential grows enormously, so that is where points run away.",
+      "The picture repeats every 2π upwards, because the exponential does. Fingers of water reach in from the right, each split into thinner fingers, without end.",
+      "For a c between 0 and 1/e, about 0.368, the runaway points form endless separate hairs, which Robert Devaney called a Cantor bouquet. Move c just past 1/e and the hairs suddenly spread over the whole plane.",
+    ],
+    formula: String.raw`\begin{aligned} &z_{n+1} = c\, e^{\,z_n} \\ &z_0 = \text{pixel} \end{aligned}`,
+    formulaNote: "The first view uses c = −2.5 + 1.5i. A point counts as gone once the real part of z passes 50.",
+    home: { x: 0, y: 0, width: 12, height: 9 },
+    params: { ...BASE_PARAMS, juliaRe: -2.5, juliaIm: 1.5 },
+    constant: "c",
+    constantReach: 3,
+    reach: 20,
+    places: [
+      { id: "pinwheel", name: "Pinwheel", note: "The spiral at the centre of the first view, with smaller ones thrown off all around.", x: -1, y: 0, zoom: 3, params: { juliaRe: -2.5, juliaIm: 1.5 } },
+      { id: "bouquet", name: "Cantor bouquet", note: "With c = 0.3, hairs of water reach into solid land.", x: 4, y: 0, zoom: 1.3, params: { juliaRe: 0.3, juliaIm: 0 } },
+      { id: "eyes", name: "Two eyes", note: "With c = 0.4, just past the limit, two spirals open where there was land.", x: 1, y: 0, zoom: 3, params: { juliaRe: 0.4, juliaIm: 0 } },
+      { id: "garden", name: "The garden", note: "With c = 1 + i, fans and flowers fill the whole plane.", x: 0, y: 0, zoom: 1, params: { juliaRe: 1, juliaIm: 1 }, paletteId: "twilight" },
+      { id: "creepers", name: "Creepers", note: "With c = 1 + 0.5i, thin growth climbs between blocks of land.", x: 1, y: 0, zoom: 1.2, params: { juliaRe: 1, juliaIm: 0.5 }, paletteId: "night" },
+      { id: "fingers", name: "Fingers", note: "With c = −2, one great finger and the ever thinner ones beside it.", x: 2.5, y: 3.14, zoom: 2, params: { juliaRe: -2, juliaIm: 0 }, paletteId: "ember" },
+    ],
+  },
+  {
+    slug: "glynn",
+    name: "Glynn set",
+    summary: "A ring of round trees, from a power halfway between 1 and 2.",
+    body: [
+      "Ordinary Julia sets repeat z² + c. Here the power is 1.5 instead of 2. That means taking a square root along the way, and a square root always has two answers to choose from.",
+      "For the constant −0.2, the coast curls up into round trees with branches of white water, arranged in a ring. Each crown holds two more coiled crowns. This picture is usually called the Glynn set.",
+      "Choosing one of the two square roots leaves a seam along the negative axis. With other constants it shows as straight cuts through the picture, and the trees give way to stars, spirals and splinters.",
+    ],
+    formula: String.raw`\begin{aligned} &z_{n+1} = z_n^{\,1.5} + c \\ &z_0 = \text{pixel} \end{aligned}`,
+    formulaNote: "The first view uses c = −0.2.",
+    home: { x: 0.3, y: 0, width: 2.5, height: 1.75 },
+    params: { ...BASE_PARAMS, juliaRe: -0.2, juliaIm: 0 },
+    constant: "c",
+    places: [
+      { id: "west-tree", name: "West tree", note: "The tree at the western end, lying on its side.", x: -0.51, y: 0, zoom: 5 },
+      { id: "north-tree", name: "North tree", note: "The largest crown on the northern shore, with two coils inside.", x: 0.24, y: 0.49, zoom: 5 },
+      { id: "splinters", name: "Splinters", note: "With c = −0.2 + 0.1i, the ring of trees breaks into shards.", x: 0.3, y: 0, zoom: 1, params: { juliaRe: -0.2, juliaIm: 0.1 } },
+      { id: "coil", name: "The coil", note: "One of the two spirals inside the northern crown.", x: 0.315, y: 0.47, zoom: 14, paletteId: "ember" },
+      { id: "stars", name: "Stars", note: "With c = −0.1 + 0.6i, five-pointed stars, cut off where the seam runs.", x: 0, y: 0, zoom: 0.75, params: { juliaRe: -0.1, juliaIm: 0.6 }, paletteId: "twilight" },
+      { id: "galaxies", name: "Galaxies", note: "With c = 0.3 + 0.4i, spirals of spirals on both sides of the seam.", x: 0, y: 0, zoom: 0.72, params: { juliaRe: 0.3, juliaIm: 0.4 }, paletteId: "night" },
+    ],
+  },
+  {
     slug: "apollonian-gasket",
     name: "Apollonian gasket",
     summary: "Circles packed inside a circle, with a smaller one in every gap.",
@@ -552,6 +648,29 @@ export const FRACTALS: readonly FractalInfo[] = [
     ],
   },
   {
+    slug: "sierpinski-triangle",
+    name: "Sierpinski triangle",
+    summary: "Cut the middle out of a triangle, then out of the three that are left.",
+    body: [
+      "Join the midpoints of a triangle's sides and you get four smaller triangles. Remove the middle one. Do the same to the three that remain, and keep going.",
+      "Each round keeps three quarters of the area, so in the end none is left. What survives is a lace of edges with a fractal dimension of about 1.585. It is made of three copies of itself, each half as wide.",
+      "Wacław Sierpiński described it in 1915, but Italian floor makers had laid the pattern in marble centuries before. It also turns up in Pascal's triangle, if you colour in the odd numbers.",
+    ],
+    formula: String.raw`\dim = \frac{\log 3}{\log 2} \approx 1.5850`,
+    formulaNote: "Three copies, each half the size, make up the whole.",
+    home: { x: 0, y: 0.25, width: 2.3, height: 1.9 },
+    params: BASE_PARAMS,
+    levels: { start: 9, perDoubling: 1, max: 60 },
+    places: [
+      { id: "top", name: "Top half", note: "The upper of the three copies, identical to the whole.", x: 0, y: 0.6, zoom: 2.3 },
+      { id: "shoreline", name: "South shore", note: "Two copies meet at the middle of the lowest side.", x: 0, y: -0.36, zoom: 5 },
+      { id: "east-side", name: "East side", note: "Half way down the right side, where two copies touch in a single point.", x: 0.4, y: 0.25, zoom: 7 },
+      { id: "small-tent", name: "Small tent", note: "One of the nine copies that the second round leaves.", x: -0.65, y: -0.34, zoom: 5.5, paletteId: "night" },
+      { id: "summit", name: "Summit", note: "The highest corner, 40 times closer, looks just like the start.", x: 0, y: 0.98, zoom: 40, paletteId: "twilight" },
+      { id: "corner-lights", name: "Corner lights", note: "The left corner, where each triangle is lit from the ones inside it.", x: -0.8, y: -0.465, zoom: 18, paletteId: "ember" },
+    ],
+  },
+  {
     slug: "sierpinski-carpet",
     name: "Sierpinski carpet",
     summary: "Cut the middle out of a square, then out of every square that is left.",
@@ -572,6 +691,78 @@ export const FRACTALS: readonly FractalInfo[] = [
       { id: "quilt", name: "Quilt", note: "The square to the right of the largest hole.", x: 0.667, y: 0, zoom: 3.3, paletteId: "twilight" },
       { id: "frame", name: "Frame", note: "A corner of the largest hole, close enough to fill the view.", x: -0.3, y: 0.3, zoom: 24, paletteId: "spectrum" },
       { id: "lights", name: "City lights", note: "Far down in the bottom left corner, the pattern has not changed.", x: -0.963, y: -0.963, zoom: 37, paletteId: "ember" },
+    ],
+  },
+  {
+    slug: "hexaflake",
+    name: "Hexaflake",
+    summary: "A hexagon made of seven hexagons, each made of seven more.",
+    body: [
+      "Take a hexagon and replace it with seven smaller ones, each a third as wide: one in every corner and one in the middle. Do the same to each of those, for ever.",
+      "What is left has no area, and a fractal dimension of about 1.77. Look at its outline and at the gaps inside, and you will find the edge of the Koch snowflake.",
+      "Other shapes work too. In the explorer you can choose from five to eight corners. Five gives the pentaflake, which also has room for one in the middle. Seven and eight leave a hole there.",
+    ],
+    formula: String.raw`\dim = \frac{\log 7}{\log 3} \approx 1.7712`,
+    formulaNote: "This is for six corners: seven copies, each a third of the size, make up the whole.",
+    home: { x: 0, y: 0, width: 2.6, height: 2.3 },
+    params: { ...BASE_PARAMS, power: 6 },
+    power: { label: "Corners", min: 5, max: 8 },
+    levels: { start: 5, perDoubling: 0.7, max: 45 },
+    places: [
+      { id: "pentaflake", name: "Pentaflake", note: "Six pentagons in a pentagon, the middle one upside down.", x: 0, y: 0, zoom: 1.1, params: { power: 5 } },
+      { id: "seven", name: "Seven corners", note: "Seven heptagons in a ring, around a hole.", x: 0, y: 0, zoom: 1.1, params: { power: 7 } },
+      { id: "crossing", name: "Crossing", note: "Two hexagons touch at a corner, with gaps on either side.", x: 0.29, y: 0.5, zoom: 9, params: { power: 6 } },
+      { id: "eight", name: "Eight corners", note: "Rings of eight, made of rings of eight.", x: 0, y: 0, zoom: 1.1, params: { power: 8 }, paletteId: "spectrum" },
+      { id: "lace", name: "Lace", note: "The heart of the pentaflake, woven around five long gaps.", x: 0, y: 0, zoom: 3, params: { power: 5 }, paletteId: "twilight" },
+      { id: "crown", name: "Crown", note: "The top ring of the shape with eight corners.", x: 0, y: 0.7, zoom: 3.4, params: { power: 8 }, paletteId: "ember" },
+    ],
+  },
+  {
+    slug: "dragon-curve",
+    name: "Dragon curve",
+    summary: "Fold a strip of paper in half again and again, then open every fold to a right angle.",
+    body: [
+      "Fold a strip of paper in half, always in the same direction, as often as you can. Then unfold it so that every crease is a right angle. Seen from the side, the paper forms the start of a dragon.",
+      "Keep folding for ever and the line fills an area without ever crossing itself. It turns into this island. If its two ends are 1 apart, its area is exactly one half, while its coast is endless, with a dimension of about 1.52.",
+      "John Heighway, Bruce Banks and William Harter, physicists at NASA, studied it in the 1960s. Martin Gardner made it famous in his Scientific American column in 1967, and it later decorated the chapters of the novel Jurassic Park.",
+    ],
+    formula: String.raw`\begin{aligned} &f_1(z) = \tfrac{1}{2}(1 + i)\, z \\ &f_2(z) = 1 - \tfrac{1}{2}(1 - i)\, z \end{aligned}`,
+    formulaNote: "The dragon is made of two smaller dragons. These two rules say where each of them goes.",
+    home: { x: 0.42, y: 0.17, width: 1.7, height: 1.3 },
+    params: BASE_PARAMS,
+    levels: { start: 9, perDoubling: 1, max: 50 },
+    places: [
+      { id: "first-end", name: "First end", note: "The line starts here, inside a curl.", x: 0, y: 0, zoom: 6 },
+      { id: "last-end", name: "Last end", note: "The other end of the line, in a curl of the same shape.", x: 1, y: 0, zoom: 7 },
+      { id: "west-coast", name: "West coast", note: "Curls of every size, each turning the same way.", x: -0.2, y: 0.35, zoom: 8 },
+      { id: "dragon-bay", name: "Dragon bay", note: "Water winds in between two large curls.", x: 0.45, y: 0.4, zoom: 4, paletteId: "night" },
+      { id: "inlet", name: "The inlet", note: "Deep in the bend below the body, 60 times closer.", x: 0.4, y: 0, zoom: 60, paletteId: "twilight" },
+      { id: "hatchling", name: "Hatchling", note: "A small curl at 200 times, no simpler than the whole.", x: 0.4, y: 0.4, zoom: 200, paletteId: "ember" },
+    ],
+  },
+  {
+    slug: "barnsley-fern",
+    name: "Barnsley fern",
+    summary: "A whole fern from four short rules, with a smaller fern in every leaf.",
+    body: [
+      "This fern is made of copies of itself. One rule shrinks the whole fern a little and moves it up, which gives everything above the lowest leaves. Two more rules make the lowest leaf on each side. The last one squeezes the fern flat into a stem.",
+      "Michael Barnsley presented it in his book Fractals Everywhere in 1988. He chose the numbers so that it would look like a real plant, the black spleenwort. Just 24 numbers hold the whole drawing.",
+      "Most programs draw it with chance: start anywhere, pick a rule at random, plot the point, repeat. This chart instead follows each pixel back through the rules, so the leaves stay sharp however far you zoom.",
+    ],
+    formula: String.raw`\begin{aligned} &f_1 = \begin{pmatrix} 0.85x + 0.04y \\ -0.04x + 0.85y + 1.6 \end{pmatrix} \\ &f_2 = \begin{pmatrix} 0.2x - 0.26y \\ 0.23x + 0.22y + 1.6 \end{pmatrix} \\ &f_3 = \begin{pmatrix} -0.15x + 0.28y \\ 0.26x + 0.24y + 0.44 \end{pmatrix} \\ &f_4 = \begin{pmatrix} 0 \\ 0.16y \end{pmatrix} \end{aligned}`,
+    formulaNote: "Each rule says where a point (x, y) of the fern goes. All four results belong to the fern too.",
+    home: { x: 0.24, y: 5, width: 8, height: 11 },
+    params: BASE_PARAMS,
+    levels: { start: 9, perDoubling: 1, max: 52 },
+    realAxes: true,
+    reach: 14,
+    places: [
+      { id: "tip", name: "The tip", note: "The top bends over to the right, and never quite ends.", x: 1.6, y: 9, zoom: 4 },
+      { id: "west-leaves", name: "Western leaves", note: "Each leaf on this side is a smaller fern.", x: -1.4, y: 4, zoom: 3.5 },
+      { id: "stem", name: "The stem", note: "The bare stem at the foot, up to the lowest leaves.", x: 0.2, y: 1.2, zoom: 5 },
+      { id: "canopy", name: "Canopy", note: "Leaves on both sides of the midrib, in the upper half.", x: 0.8, y: 7, zoom: 6, paletteId: "night" },
+      { id: "undergrowth", name: "Undergrowth", note: "Leaves within leaves, just above the first fork.", x: 0, y: 2, zoom: 12, paletteId: "spectrum" },
+      { id: "forest", name: "The forest", note: "A thousand times closer to the tip, whole ferns crowd the view.", x: 2.4, y: 9.8, zoom: 1000, paletteId: "ember" },
     ],
   },
   {
@@ -601,7 +792,7 @@ export const FRACTALS: readonly FractalInfo[] = [
 
 /** "Celtic" alone could be anything, so titles say "Celtic fractal". */
 export function fullName({ name }: Pick<FractalInfo, "name">): string {
-  return /\b(sets?|fractal|gasket|carpet|snowflake|biomorphs)$/i.test(name) ? name : `${name} fractal`;
+  return /\b(sets?|fractal|gasket|triangle|carpet|snowflake|biomorphs|teardrop|curve|fern)$/i.test(name) ? name : `${name} fractal`;
 }
 
 export function findFractal(slug: string | null): FractalInfo | undefined {

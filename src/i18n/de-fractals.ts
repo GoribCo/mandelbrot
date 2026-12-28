@@ -481,6 +481,94 @@ export const deFractals: FractalTexts = {
       ["Warum gibt es darin so viele Löcher?", "Punkte nahe null werden in einem Schritt weit weggeschleudert, so entsteht das Loch in der Mitte. Jeder Punkt, der dieses Loch später erreicht, entkommt ebenfalls. Darum liegt um jeden von ihnen eine kleinere Kopie des Lochs."],
     ],
   },
+  teardrop: {
+    name: "Mandelbrot-Tropfen",
+    summary: "Die Mandelbrot-Menge, von innen nach außen gekehrt, mit dem Meer im Inneren.",
+    body: [
+      "Das ist die Mandelbrot-Menge mit einer Änderung: Jeder Pixel steht für 1 geteilt durch c statt für c. Was nahe bei null lag, rückt weit weg, und was weit weg war, rückt nahe an die Null.",
+      "Das Land liegt nun also ringsum, und das endlose Meer des gewohnten Bildes ist in einen Tropfen gepresst. Die Null, in der Mitte des kleinsten Rings, steht für alles, was unendlich weit draußen liegt.",
+      "Die Küste ist dieselbe, nur verbogen. Die Kerbe des Herzens bei c = 1/4 wird zur scharfen Spitze bei 4. Das Ende des westlichen Stachels bei c = −2 zeigt jetzt bei −1/2 nach innen.",
+    ],
+    note: "Jeder Pixel p ergibt ein anderes c, nämlich 1/p.",
+    places: {
+      point: ["Die Spitze", "Das scharfe Ende des Tropfens, wo die Kerbe des Herzens nach außen gekehrt ist."],
+      "west-disc": ["Westscheibe", "Die große runde Scheibe der gewohnten Menge, jetzt eine Landzunge in der Bucht."],
+      "north-disc": ["Nordscheibe", "Eine runde Knospe hängt am oberen Ufer, von kleineren gesäumt."],
+      "snow-branch": ["Schneezweig", "Ein vielarmiger Stern wächst ins Wasser hinab."],
+      strait: ["Die Meerenge", "Das Seepferdchental, zu einem schmalen Kanal zwischen zwei ausgefransten Ufern gebogen."],
+      needle: ["Die Nadel", "Eine kleine Kopie der ganzen Menge, auf dem Stachel, der zur Null zeigt."],
+    },
+    questions: [
+      ["Was ist der Mandelbrot-Tropfen?", "Es ist die Mandelbrot-Menge, gezeichnet mit 1/c statt c. Das kehrt das Bild von innen nach außen: Das Land umgibt das Wasser, und das Wasser hat die Form eines Tropfens. Man nennt ihn auch die inverse Mandelbrot-Menge."],
+      ["Ist der Tropfen ein anderes Fraktal als die Mandelbrot-Menge?", "Er enthält dieselbe Information. Jeder Punkt des einen Bildes entspricht genau einem Punkt des anderen, außer der Null, die dem Unendlichen entspricht. Nur die Formen sind verbogen, darum tauchen bekannte Orte an neuen Stellen auf."],
+    ],
+  },
+  "cosine-mandelbrot": {
+    name: "Kosinus-Mandelbrot-Menge",
+    summary: "Die Mandelbrot-Frage, gestellt an eine Welle statt an ein Quadrat.",
+    body: [
+      "Beginne bei null, nimm den Kosinus, multipliziere mit c und wiederhole das. Wie bei der Mandelbrot-Menge ist c Land, wenn die Zahlen beschränkt bleiben, und Wasser, wenn sie davonlaufen.",
+      "In der Mitte sind zwei Herzen Rücken an Rücken zusammengewachsen. Weiter draußen auf der Achse liegen weitere Inseln. Viele sehen aus wie die Mandelbrot-Menge selbst, obwohl hier nichts quadriert wird.",
+      "Das ist kein Zufall. Nahe an ihrem höchsten Punkt ist eine Kosinuswelle fast eine Parabel, und das ist die Form des Quadrierens. Wo eine Formel einen solchen Wendepunkt hat, tauchen gern kleine Mandelbrot-Mengen auf.",
+    ],
+    note: "Jeder Pixel ist ein anderes c.",
+    places: {
+      notch: ["Die Kerbe", "Hier treffen sich die beiden Herzen, von Norden gesehen."],
+      "east-heart": ["Ostherz", "Die nächste Insel auf der Achse, eine Mandelbrot-Menge, die andersherum liegt."],
+      "east-bud": ["Ostknospe", "Eine runde Knospe mit ihrer Antenne, die zur nächsten Insel reicht."],
+      garlands: ["Girlanden", "Wellenrandiges Wasser zwischen Zweigen aus winzigen Inseln."],
+      "north-bud": ["Nordknospe", "Eine Knospe oben auf dem östlichen Herzen, mit eigener kleiner Krone."],
+      frost: ["Frost", "Gefiederter Bewuchs in der Lücke zwischen zwei Knospen."],
+    },
+    questions: [
+      ["Was ist die Kosinus-Mandelbrot-Menge?", "Es ist die Menge der Konstanten c, für die die Zahlen beschränkt bleiben, wenn man von null aus immer wieder c mal den Kosinus von z berechnet. Sie stellt dieselbe Frage wie die Mandelbrot-Menge, aber mit einer Welle statt eines Quadrats."],
+      ["Warum enthält sie kleine Mandelbrot-Mengen?", "Nahe am Gipfel seiner Welle ist der Kosinus fast eine Parabel, und eine Parabel entsteht auch beim Quadrieren. Wo nur dieser Teil der Welle zählt, verhält sich die Formel wie die der Mandelbrot-Menge, und dieselbe Form erscheint."],
+    ],
+  },
+  "exponential-julia": {
+    name: "Exponential-Julia-Mengen",
+    summary: "Finger, Haare und Windräder aus der schnellsten der alltäglichen Funktionen.",
+    body: [
+      "Nimm die Zahl e hoch z, multipliziere mit einer Konstanten c und wiederhole das. Die Konstante gilt für das ganze Bild, und jeder Pixel ist ein anderer Startwert. Nach rechts wächst die Exponentialfunktion gewaltig, dort laufen die Punkte also davon.",
+      "Das Bild wiederholt sich nach oben alle 2π, weil die Exponentialfunktion es tut. Von rechts greifen Finger aus Wasser herein, jeder in dünnere Finger gespalten, ohne Ende.",
+      "Liegt c zwischen 0 und 1/e, etwa 0,368, bilden die entlaufenden Punkte endlos viele getrennte Haare. Robert Devaney nannte das einen Cantor-Strauß. Schiebe c knapp über 1/e, und die Haare breiten sich plötzlich über die ganze Ebene aus.",
+    ],
+    note: "Die erste Ansicht nutzt c = −2,5 + 1,5i. Ein Punkt gilt als entkommen, sobald der Realteil von z über 50 steigt.",
+    places: {
+      pinwheel: ["Windrad", "Die Spirale in der Mitte der ersten Ansicht, mit kleineren ringsherum."],
+      bouquet: ["Cantor-Strauß", "Bei c = 0,3 greifen Haare aus Wasser in festes Land."],
+      eyes: ["Zwei Augen", "Bei c = 0,4, knapp hinter der Grenze, öffnen sich zwei Spiralen, wo eben noch Land war."],
+      garden: ["Der Garten", "Bei c = 1 + i füllen Fächer und Blüten die ganze Ebene."],
+      creepers: ["Ranken", "Bei c = 1 + 0,5i klettert dünner Bewuchs zwischen Blöcken aus Land."],
+      fingers: ["Finger", "Bei c = −2 ein großer Finger und daneben immer dünnere."],
+    },
+    questions: [
+      ["Was ist ein Cantor-Strauß?", "So heißt die Julia-Menge von c mal e hoch z, wenn c zwischen 0 und 1/e liegt. Sie besteht aus endlos vielen getrennten Kurven, Haare genannt, die alle nach rechts davonlaufen. Der Mathematiker Robert Devaney untersuchte sie in den 1980er-Jahren."],
+      ["Was passiert bei c = 1/e?", "Bis 1/e, etwa 0,368, pendeln sich die meisten Punkte auf einen einzigen Wert ein. Sobald ein reelles c diese Zahl überschreitet, kommt nichts mehr zur Ruhe, und die Julia-Menge springt von einem Bündel Haare zur ganzen Ebene."],
+    ],
+  },
+  glynn: {
+    name: "Glynn-Menge",
+    summary: "Ein Ring aus runden Bäumen, aus einer Potenz genau zwischen 1 und 2.",
+    body: [
+      "Gewöhnliche Julia-Mengen wiederholen z² + c. Hier ist die Potenz 1,5 statt 2. Dafür muss man unterwegs eine Quadratwurzel ziehen, und eine Quadratwurzel hat immer zwei mögliche Antworten.",
+      "Bei der Konstanten −0,2 rollt sich die Küste zu runden Bäumen mit Ästen aus weißem Wasser ein, in einem Ring angeordnet. In jeder Krone stecken zwei weitere eingerollte Kronen. Dieses Bild heißt meist Glynn-Menge.",
+      "Weil man sich für eine der beiden Wurzeln entscheidet, bleibt entlang der negativen Achse eine Naht. Bei anderen Konstanten zeigt sie sich als gerade Schnitte im Bild, und aus den Bäumen werden Sterne, Spiralen und Splitter.",
+    ],
+    note: "Die erste Ansicht nutzt c = −0,2.",
+    places: {
+      "west-tree": ["Westbaum", "Der Baum am westlichen Ende, auf der Seite liegend."],
+      "north-tree": ["Nordbaum", "Die größte Krone am Nordufer, mit zwei Spiralen im Inneren."],
+      splinters: ["Splitter", "Bei c = −0,2 + 0,1i zerbricht der Ring aus Bäumen in Scherben."],
+      coil: ["Die Schnecke", "Eine der beiden Spiralen in der nördlichen Krone."],
+      stars: ["Sterne", "Bei c = −0,1 + 0,6i fünfzackige Sterne, abgeschnitten, wo die Naht verläuft."],
+      galaxies: ["Galaxien", "Bei c = 0,3 + 0,4i Spiralen aus Spiralen auf beiden Seiten der Naht."],
+    },
+    questions: [
+      ["Was ist die Glynn-Menge?", "Es ist die Julia-Menge der Formel z hoch 1,5 plus c mit c = −0,2. Bekannt ist sie für ihren Ring aus runden Formen, die wie Bäume mit eingerollten Kronen aussehen."],
+      ["Warum haben manche Bilder gerade Schnitte?", "Eine Potenz von 1,5 enthält eine Quadratwurzel, und jede Zahl hat zwei Quadratwurzeln. Der Computer nimmt immer die gleiche, und diese Wahl springt entlang der negativen Achse. Der Sprung und seine späteren Echos erscheinen als Schnitte."],
+    ],
+  },
   "apollonian-gasket": {
     name: "Apollonische Kreispackung",
     summary: "Kreise, dicht gepackt in einem Kreis, mit einem kleineren in jeder Lücke.",
@@ -504,6 +592,28 @@ export const deFractals: FractalTexts = {
       ["Welche Dimension hat die apollonische Kreispackung?", "Etwa 1,3057. Damit liegt sie zwischen einer Linie mit Dimension 1 und einer gefüllten Fläche mit Dimension 2. Das Netz selbst hat keine Fläche, denn die Kreise bedecken alles andere."],
     ],
   },
+  "sierpinski-triangle": {
+    name: "Sierpinski-Dreieck",
+    summary: "Schneide die Mitte aus einem Dreieck, dann aus den dreien, die übrig bleiben.",
+    body: [
+      "Verbinde die Seitenmitten eines Dreiecks, und du erhältst vier kleinere Dreiecke. Entferne das mittlere. Mach dasselbe mit den drei übrigen und immer so weiter.",
+      "Jede Runde lässt drei Viertel der Fläche übrig, am Ende also nichts. Was bleibt, ist eine Spitze aus Kanten mit einer fraktalen Dimension von etwa 1,585. Sie besteht aus drei Kopien ihrer selbst, jede halb so breit.",
+      "Wacław Sierpiński beschrieb es 1915, doch italienische Bodenleger hatten das Muster schon Jahrhunderte zuvor in Marmor gelegt. Es erscheint auch im Pascalschen Dreieck, wenn man die ungeraden Zahlen färbt.",
+    ],
+    note: "Drei Kopien, jede halb so groß, ergeben das Ganze.",
+    places: {
+      top: ["Obere Hälfte", "Die obere der drei Kopien, genau wie das Ganze."],
+      shoreline: ["Südufer", "Zwei Kopien treffen sich in der Mitte der untersten Seite."],
+      "east-side": ["Ostseite", "Auf halber Höhe der rechten Seite, wo zwei Kopien sich in einem einzigen Punkt berühren."],
+      "small-tent": ["Kleines Zelt", "Eine der neun Kopien, die die zweite Runde übrig lässt."],
+      summit: ["Gipfel", "Die höchste Ecke sieht 40-mal näher genauso aus wie der Anfang."],
+      "corner-lights": ["Lichter in der Ecke", "Die linke Ecke, in der jedes Dreieck von denen in seinem Inneren erhellt wird."],
+    },
+    questions: [
+      ["Welche Fläche hat das Sierpinski-Dreieck?", "Null. Jede Runde entfernt ein Viertel von dem, was noch da ist, die Fläche schrumpft also gegen nichts. Die Gesamtlänge aller Kanten wächst dagegen ohne Grenze."],
+      ["Was hat das Sierpinski-Dreieck mit dem Pascalschen Dreieck zu tun?", "Schreibe das Pascalsche Dreieck auf und färbe jede ungerade Zahl. Die gefärbten Zahlen bilden das Muster des Sierpinski-Dreiecks, und je mehr Zeilen du ergänzt, desto genauer stimmt es überein."],
+    ],
+  },
   "sierpinski-carpet": {
     name: "Sierpinski-Teppich",
     summary: "Schneide die Mitte aus einem Quadrat, dann aus jedem Quadrat, das übrig bleibt.",
@@ -524,6 +634,73 @@ export const deFractals: FractalTexts = {
     questions: [
       ["Welche Fläche hat der Sierpinski-Teppich?", "Null. Jede Runde entfernt ein Neuntel von dem, was noch da ist. Die Fläche schrumpft also immer um denselben Anteil, und am Ende bleibt nichts. Trotzdem hängt der Teppich in einem Stück zusammen."],
       ["Welche Dimension hat der Sierpinski-Teppich?", "Etwa 1,8928, das ist log 8 geteilt durch log 3. Der Teppich besteht aus acht Kopien seiner selbst, jede ein Drittel so groß, und daraus ergibt sich die Zahl."],
+    ],
+  },
+  hexaflake: {
+    name: "Hexaflake",
+    summary: "Ein Sechseck aus sieben Sechsecken, jedes davon aus sieben weiteren.",
+    body: [
+      "Nimm ein Sechseck und ersetze es durch sieben kleinere, jedes ein Drittel so breit: eines in jeder Ecke und eines in der Mitte. Mach dasselbe mit jedem davon, für immer.",
+      "Übrig bleibt eine Form ohne Fläche, mit einer fraktalen Dimension von etwa 1,77. Sieh dir ihren Umriss und die Lücken im Inneren an, und du findest den Rand der Koch-Schneeflocke.",
+      "Es geht auch mit anderen Formen. Im Explorer kannst du fünf bis acht Ecken wählen. Fünf ergeben die Pentaflake, in der ebenfalls eines in die Mitte passt. Bei sieben und acht bleibt dort ein Loch.",
+    ],
+    note: "Das gilt für sechs Ecken: Sieben Kopien, jede ein Drittel so groß, ergeben das Ganze.",
+    power: "Ecken",
+    places: {
+      pentaflake: ["Pentaflake", "Sechs Fünfecke in einem Fünfeck, das mittlere auf dem Kopf."],
+      seven: ["Sieben Ecken", "Sieben Siebenecke im Ring um ein Loch."],
+      crossing: ["Kreuzung", "Zwei Sechsecke berühren sich an einer Ecke, mit Lücken auf beiden Seiten."],
+      eight: ["Acht Ecken", "Achterringe, gemacht aus Achterringen."],
+      lace: ["Spitze", "Das Herz der Pentaflake, um fünf lange Lücken gewebt."],
+      crown: ["Krone", "Der oberste Ring der Form mit acht Ecken."],
+    },
+    questions: [
+      ["Was ist eine Hexaflake?", "Eine Hexaflake ist ein Fraktal, das entsteht, wenn man ein Sechseck durch sieben Sechsecke ersetzt, die ein Drittel so breit sind, sechs in den Ecken und eines in der Mitte, und das für immer wiederholt. Ihre fraktale Dimension beträgt etwa 1,7712."],
+      ["Was ist eine Pentaflake?", "Dieselbe Idee mit Fünfecken. Sechs kleinere Fünfecke passen in ein größeres, fünf in die Ecken und eines auf dem Kopf in die Mitte. Stelle im Explorer fünf Ecken ein, um sie zu sehen."],
+    ],
+  },
+  "dragon-curve": {
+    name: "Drachenkurve",
+    summary: "Falte einen Papierstreifen immer wieder in der Mitte und öffne dann jeden Knick zum rechten Winkel.",
+    body: [
+      "Falte einen Papierstreifen in der Mitte, immer in dieselbe Richtung, so oft du kannst. Öffne ihn dann so, dass jeder Knick ein rechter Winkel ist. Von der Seite gesehen bildet das Papier den Anfang eines Drachen.",
+      "Falte immer weiter, und die Linie füllt eine Fläche, ohne sich je zu kreuzen. So wird sie zu dieser Insel. Liegen ihre Enden 1 auseinander, beträgt ihre Fläche genau ein Halb, ihre Küste aber ist endlos, mit einer Dimension von etwa 1,52.",
+      "John Heighway, Bruce Banks und William Harter, Physiker bei der NASA, untersuchten sie in den 1960er-Jahren. Martin Gardner machte sie 1967 in seiner Kolumne im Scientific American berühmt, und später schmückte sie die Kapitel des Romans Jurassic Park.",
+    ],
+    note: "Der Drache besteht aus zwei kleineren Drachen. Diese zwei Regeln sagen, wohin jeder von ihnen kommt.",
+    places: {
+      "first-end": ["Erstes Ende", "Hier beginnt die Linie, in einer Locke."],
+      "last-end": ["Letztes Ende", "Das andere Ende der Linie, in einer Locke von derselben Form."],
+      "west-coast": ["Westküste", "Locken in jeder Größe, alle in dieselbe Richtung gedreht."],
+      "dragon-bay": ["Drachenbucht", "Wasser windet sich zwischen zwei großen Locken hinein."],
+      inlet: ["Der Meeresarm", "Tief in der Biegung unter dem Körper, 60-mal näher."],
+      hatchling: ["Drachenjunges", "Eine kleine Locke bei 200-facher Vergrößerung, nicht einfacher als das Ganze."],
+    },
+    questions: [
+      ["Wie macht man eine Drachenkurve aus Papier?", "Falte einen langen Papierstreifen mehrmals in der Mitte, immer in dieselbe Richtung. Öffne ihn dann so, dass jeder Knick einen rechten Winkel bildet, und stelle ihn auf die Kante. Vier oder fünf Faltungen genügen, um den Drachen zu erkennen."],
+      ["Kreuzt sich die Drachenkurve selbst?", "Nein. Sie berührt sich an vielen Ecken, kreuzt sich aber nie. Darum kann sie eine Fläche vollständig füllen, und darum passen mehrere Drachen lückenlos zusammen."],
+    ],
+  },
+  "barnsley-fern": {
+    name: "Barnsley-Farn",
+    summary: "Ein ganzer Farn aus vier kurzen Regeln, mit einem kleineren Farn in jedem Blatt.",
+    body: [
+      "Dieser Farn besteht aus Kopien seiner selbst. Eine Regel verkleinert den ganzen Farn ein wenig und schiebt ihn nach oben, das ergibt alles über den untersten Blättern. Zwei weitere ergeben das unterste Blatt auf jeder Seite. Die letzte drückt den Farn flach zu einem Stiel.",
+      "Michael Barnsley stellte ihn 1988 in seinem Buch Fractals Everywhere vor. Er wählte die Zahlen so, dass er wie eine echte Pflanze aussieht, der Schwarze Streifenfarn. Nur 24 Zahlen enthalten die ganze Zeichnung.",
+      "Die meisten Programme zeichnen ihn mit Zufall: irgendwo beginnen, eine Regel auslosen, den Punkt setzen, wiederholen. Diese Karte verfolgt stattdessen jeden Pixel durch die Regeln zurück. So bleiben die Blätter scharf, egal wie weit du hineinzoomst.",
+    ],
+    note: "Jede Regel sagt, wohin ein Punkt (x, y) des Farns kommt. Alle vier Ergebnisse gehören ebenfalls zum Farn.",
+    places: {
+      tip: ["Die Spitze", "Oben neigt er sich nach rechts und endet nie ganz."],
+      "west-leaves": ["Westblätter", "Jedes Blatt auf dieser Seite ist ein kleinerer Farn."],
+      stem: ["Der Stiel", "Der kahle Stiel am Fuß, bis zu den untersten Blättern."],
+      canopy: ["Blätterdach", "Blätter auf beiden Seiten der Mittelrippe, in der oberen Hälfte."],
+      undergrowth: ["Unterholz", "Blätter in Blättern, gleich über der ersten Gabelung."],
+      forest: ["Der Wald", "Tausendmal näher an der Spitze drängen sich ganze Farne im Bild."],
+    },
+    questions: [
+      ["Was ist der Barnsley-Farn?", "Es ist ein Fraktal, das wie ein Farn aussieht. Es entsteht aus vier einfachen Regeln, die das ganze Bild verschieben, drehen und verkleinern. Michael Barnsley veröffentlichte es 1988 in seinem Buch Fractals Everywhere."],
+      ["Wie können vier Regeln einen ganzen Farn zeichnen?", "Die Regeln sagen, dass der Farn aus kleineren Kopien seiner selbst besteht. Eine Regel deckt alles über den untersten Blättern ab, zwei ergeben die untersten Blätter, und eine ergibt den Stiel. Immer wieder angewandt, legen sie jedes Detail fest."],
     ],
   },
   "koch-snowflake": {

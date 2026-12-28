@@ -1,5 +1,5 @@
 /** Follows one point of a fractal step by step. No React, no DOM. */
-import type { FractalKind, FractalParams } from "./formulas.ts";
+import { EXPONENTIAL_LIMIT, GLYNN_POWER, type FractalKind, type FractalParams } from "./formulas.ts";
 
 type Point = readonly [x: number, y: number];
 
@@ -23,7 +23,9 @@ export interface PointPath {
 }
 
 /** Shapes that no path of a point explains. */
-const WITHOUT: readonly FractalKind[] = ["lyapunov", "apollonian-gasket", "sierpinski-carpet", "koch-snowflake"];
+const WITHOUT: readonly FractalKind[] = [
+  "lyapunov", "apollonian-gasket", "sierpinski-triangle", "sierpinski-carpet", "hexaflake", "dragon-curve", "barnsley-fern", "koch-snowflake",
+];
 export const hasPath = (kind: FractalKind) => !WITHOUT.includes(kind);
 
 const SHOWN = 200;
@@ -124,6 +126,28 @@ function ruleFor(kind: FractalKind, p: Point, params: FractalParams): Rule {
         start: p, gone: ([, y]) => !(Math.abs(y) <= 40),
         step: ([x, y]) => times(constant, [Math.sin(x) * Math.cosh(y), Math.cos(x) * Math.sinh(y)]),
       };
+    case "cosine-mandelbrot":
+      return {
+        start: zero, gone: ([, y]) => !(Math.abs(y) <= 40),
+        step: ([x, y]) => times(p, [Math.cos(x) * Math.cosh(y), -Math.sin(x) * Math.sinh(y)]),
+      };
+    case "exponential-julia":
+      return {
+        start: p, gone: ([x]) => !(x <= EXPONENTIAL_LIMIT),
+        step: ([x, y]) => times(constant, scale([Math.cos(y), Math.sin(y)], Math.exp(x))),
+      };
+    case "glynn":
+      return {
+        start: p, gone,
+        step([x, y]) {
+          const angle = Math.atan2(y, x) * GLYNN_POWER;
+          return add(scale([Math.cos(angle), Math.sin(angle)], Math.hypot(x, y) ** GLYNN_POWER), constant);
+        },
+      };
+    case "teardrop": {
+      const c = px === 0 && py === 0 ? ([Infinity, 0] as const) : divide(one, p);
+      return { start: zero, gone, step: (z) => add(square(z), c) };
+    }
     case "collatz":
       return {
         start: p, gone: ([x, y]) => !(Math.PI * Math.abs(y) <= 40 && Math.abs(x) <= 1e12),

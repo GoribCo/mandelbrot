@@ -51,7 +51,7 @@ export function GalleryView({ lang }: { lang: Lang }) {
           <ul>
             {places.map((place) => (
               <li key={place.id}>
-                {/* Loading 144 pages ahead would cost visitors a lot of data. */}
+                {/* Loading 192 pages ahead would cost visitors a lot of data. */}
                 <Link href={localPath(lang, placePath(slug, place.id))} prefetch={false}>
                   <Picture name={`${slug}-${place.id}`} paletteId={place.paletteId} alt={fill(words.placeAlt, { place: place.name, name: full })} sizes="(max-width: 52rem) 50vw, 33vw" />
                   <span>{place.name}</span>

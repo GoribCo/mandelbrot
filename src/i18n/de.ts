@@ -1,7 +1,7 @@
 import type { Ui } from "./types.ts";
 
 export const de: Ui = {
-  description: "Kostenlose Karten von 24 Fraktalen, von der Mandelbrot-Menge bis zur Koch-Schneeflocke, mit Formeln, Bildern und einem Explorer mit extrem tiefem Zoom.",
+  description: "Kostenlose Karten von 32 Fraktalen, von der Mandelbrot-Menge bis zur Koch-Schneeflocke, mit Formeln, Bildern und einem Explorer mit extrem tiefem Zoom.",
   skip: "Zum Inhalt springen",
   nav: { label: "Hauptmenü", home: "Start", fractals: "Fraktale", gallery: "Galerie", explorer: "Explorer", how: "So geht’s", classroom: "Für den Unterricht" },
   footer: {
@@ -26,9 +26,9 @@ export const de: Ui = {
   tex: { pixel: "Pixel", or: "oder", some: "für ein" },
   home: {
     title: "Fractal Charts: Mandelbrot-Menge und mehr erkunden",
-    description: "Karten der Mandelbrot-Menge, der Julia-Mengen, des Burning Ship und 21 weiterer Fraktale. Lies, wie sie entstehen, und zoome extrem tief hinein.",
+    description: "Karten der Mandelbrot-Menge, der Julia-Mengen, des Burning Ship und 29 weiterer Fraktale. Lies, wie sie entstehen, und zoome extrem tief hinein.",
     imageAlt: "Die Mandelbrot-Menge als Seekarte, mit gelbem Land und blauem Wasser voller Höhenlinien.",
-    heading: "24 endlose Küsten",
+    heading: "32 endlose Küsten",
     intro: "Diese Formen entstehen aus kurzen Regeln, die sich wiederholen. Zoome irgendwo ans Ufer, und es kommt immer mehr Ufer.",
     open: "Explorer öffnen",
     chartAlt: "Karte der Mandelbrot-Menge: ein herzförmiges Land mit einer runden Insel links davon, umgeben von Höhenlinien.",
@@ -40,7 +40,7 @@ export const de: Ui = {
     waterNote: "Punkte, die entkommen. Die Farbe zeigt, nach wie vielen Schritten. Darum wechselt sie an der Küste am schnellsten.",
     contour: "Höhenlinie",
     contourNote: "Hier steigt die Zahl der Schritte um eins. Dichte Linien heißen: Eine kleine Bewegung ändert viel.",
-    list: "Die 24 Fraktale",
+    list: "Die 32 Fraktale",
     sights: "Noch mehr Küsten",
     sightsNote: "Jedes Bild öffnet genau diese Stelle im Explorer.",
     gallery: "Alle {count} Orte in der Galerie ansehen",
@@ -53,7 +53,7 @@ export const de: Ui = {
   },
   gallery: {
     title: "Galerie mit {count} Fraktal-Orten",
-    description: "Bilder von {count} Orten in 24 Fraktalen, von der Mandelbrot-Menge bis zur Schneeflocke. Öffne einen davon und zoome weiter.",
+    description: "Bilder von {count} Orten in 32 Fraktalen, von der Mandelbrot-Menge bis zur Schneeflocke. Öffne einen davon und zoome weiter.",
     imageAlt: "Zwölf Fraktalbilder nebeneinander.",
     intro: "{count} sehenswerte Orte. Wähle einen aus, erfahre, was er zeigt, und zoome dann weiter.",
     filter: "Fraktal",
@@ -169,14 +169,14 @@ export const de: Ui = {
   },
   explorer: {
     title: "Explorer für Mandelbrot- und Julia-Mengen",
-    description: "Zoome im Browser in die Mandelbrot-Menge, Julia-Mengen und 22 weitere Fraktale. Ändere Farben und Einstellungen und teile jede Stelle als Link.",
+    description: "Zoome im Browser in die Mandelbrot-Menge, Julia-Mengen und 30 weitere Fraktale. Ändere Farben und Einstellungen und teile jede Stelle als Link.",
     imageAlt: "Gewundene Spiralen im Seepferdchental, am Rand der Mandelbrot-Menge.",
     appName: "Fractal Charts Explorer",
     noScript: "Der Explorer braucht JavaScript. Die anderen Seiten funktionieren ohne.",
     about: "Über den Explorer",
     aboutTours: "Speichere, was du siehst, als Bild oder Hintergrund, merke dir Lieblingsorte oder mische eigene Farben. Du kannst die Karte auch als 3D-Relief beleuchten oder einem einzelnen Punkt Schritt für Schritt durch die Formel folgen. Neu hier? Mach eine geführte Tour:",
     aboutText: [
-      "Der Explorer zeichnet 24 Fraktale live in deinem Browser und zoomt bis zu billionenfach hinein. Bei der Mandelbrot-Menge und den Julia-Mengen geht es weiter bis 10¹⁰⁰, einer 1 mit hundert Nullen. Ziehe, um die Karte zu verschieben, und scrolle oder spreize zwei Finger, um zu zoomen. Ein Doppelklick bringt dich näher heran.",
+      "Der Explorer zeichnet 32 Fraktale live in deinem Browser und zoomt bis zu billionenfach hinein. Bei der Mandelbrot-Menge und den Julia-Mengen geht es weiter bis 10¹⁰⁰, einer 1 mit hundert Nullen. Ziehe, um die Karte zu verschieben, und scrolle oder spreize zwei Finger, um zu zoomen. Ein Doppelklick bringt dich näher heran.",
       "Du kannst die Farben und die Schrittgrenze ändern. Viele Fraktale haben auch eigene Einstellungen, etwa die Konstante einer Julia-Menge, die Potenz einer Multibrot-Menge oder die Zahl der Kreise in einer apollonischen Kreispackung. Die Adresse ändert sich laufend mit. Kopierst du sie, hast du genau diese Stelle samt Einstellungen gespeichert.",
       "Fang mit einem dieser Fraktale an oder lies, [wie sie entstehen](/how-it-works/):",
     ],
@@ -370,7 +370,7 @@ export const de: Ui = {
     otherText: [
       "Manche Karten nutzen Land und Wasser auf ihre eigene Art. Bei [Nova](/fractals/nova/) ist Wasser dort, wo die Bahn zur Ruhe kommt, und Land dort, wo sie es nie tut. Bei beiden [Magnet-Fraktalen](/fractals/magnet/) ist Wasser dort, wo sie entkommt oder bei 1 zur Ruhe kommt.",
       "Das [Ljapunow-Fraktal](/fractals/lyapunov/) kommt ganz ohne komplexe Zahlen aus. Es misst, ob kleine Unterschiede verschwinden oder wachsen. Wasser ist Ordnung, Land ist Chaos.",
-      "Drei Formen entstehen durch Schneiden und Füllen, nicht aus Bahnen. Bei der [apollonischen Kreispackung](/fractals/apollonian-gasket/) und beim [Sierpinski-Teppich](/fractals/sierpinski-carpet/) zeigt die Helligkeit, nach wie vielen Runden ein Kreis oder ein Loch entstand. Rund um die [Koch-Schneeflocke](/fractals/koch-snowflake/) zeigt sie, wie nah die Küste ist.",
+      "Sieben Formen entstehen durch Schneiden, Falten und Füllen, nicht aus Bahnen. Bei der [apollonischen Kreispackung](/fractals/apollonian-gasket/), beim [Sierpinski-Dreieck](/fractals/sierpinski-triangle/), beim [Sierpinski-Teppich](/fractals/sierpinski-carpet/) und bei der [Hexaflake](/fractals/hexaflake/) zeigt die Helligkeit, nach wie vielen Runden ein Kreis oder ein Loch entstand. Rund um die [Drachenkurve](/fractals/dragon-curve/), den [Barnsley-Farn](/fractals/barnsley-fern/) und die [Koch-Schneeflocke](/fractals/koch-snowflake/) zeigt sie, wie nah die Form ist.",
     ],
     end: "Wo der Zoom endet",
     endText: [
@@ -388,7 +388,7 @@ export const de: Ui = {
   questions: [
     { question: "Was ist ein Fraktal?", answer: "Ein Fraktal ist eine Form, die immer neue Details zeigt, egal wie weit man hineinzoomt. Viele Fraktale, auch die Mandelbrot-Menge, entstehen, indem man eine kurze Formel wiederholt und für jeden Punkt festhält, was passiert." },
     { question: "Ist Fractal Charts kostenlos?", answer: "Ja. Fractal Charts ist kostenlos, braucht kein Konto und keine Installation. Die Seite stammt von GoribCo und läuft in jedem modernen Browser." },
-    { question: "Wie weit kann ich hineinzoomen?", answer: "Im Explorer von Fractal Charts lassen sich die Mandelbrot-Menge und die Julia-Mengen bis zu 10¹⁰⁰-fach vergrößern, eine 1 mit hundert Nullen. Die anderen 22 Fraktale zoomen bis zu billionenfach. Danach reichen die Stellen der gewöhnlichen Zahlen im Browser nicht mehr aus." },
-    { question: "Welche Fraktale kann ich erkunden?", answer: "Es sind 24. Dazu gehören die Mandelbrot-Menge, die Julia-Mengen, das Burning Ship, das Tricorn, das Newton-Fraktal, das Ljapunow-Fraktal, das Collatz-Fraktal, die apollonische Kreispackung, der Sierpinski-Teppich und die Koch-Schneeflocke." },
+    { question: "Wie weit kann ich hineinzoomen?", answer: "Im Explorer von Fractal Charts lassen sich die Mandelbrot-Menge und die Julia-Mengen bis zu 10¹⁰⁰-fach vergrößern, eine 1 mit hundert Nullen. Die anderen 30 Fraktale zoomen bis zu billionenfach. Danach reichen die Stellen der gewöhnlichen Zahlen im Browser nicht mehr aus." },
+    { question: "Welche Fraktale kann ich erkunden?", answer: "Es sind 32. Dazu gehören die Mandelbrot-Menge, die Julia-Mengen, das Burning Ship, das Tricorn, das Newton-Fraktal, das Ljapunow-Fraktal, das Collatz-Fraktal, die apollonische Kreispackung, der Sierpinski-Teppich und die Koch-Schneeflocke." },
   ],
 };
