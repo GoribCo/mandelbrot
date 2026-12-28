@@ -1,0 +1,50 @@
+.hero { position: relative; padding: 0 var(--gutter); }
+.intro {
+  position: absolute;
+  z-index: 1;
+  left: calc(var(--gutter) + 4.25rem);
+  top: 4.25rem;
+  width: min(27%, 25rem);
+  display: grid;
+  gap: 1.1rem;
+  justify-items: start;
+}
+.legend {
+  padding: 4.5rem var(--gutter) 0;
+  display: grid;
+  grid-template-columns: minmax(12rem, 1fr) 3fr;
+  gap: 1.5rem 3rem;
+}
+.legend dl { margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem 2.5rem; }
+.legend dt { font-weight: 700; font-size: 1.25rem; display: grid; gap: 0.5rem; }
+.legend dt i { height: 1.75rem; border: 1px solid var(--ink); }
+.legend dd { margin: 0.2rem 0 0; }
+.contour {
+  background: repeating-linear-gradient(100deg, #1d5a73 0 1.5px, #b5dbe5 1.5px 1.1rem);
+}
+.fractals { padding: 5.5rem var(--gutter) 0; scroll-margin-top: -2rem; }
+.fractals ul {
+  list-style: none;
+  margin: 2rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3rem 2rem;
+}
+.fractals li { position: relative; }
+.fractals h3 { margin: 0.9rem 0 0.25rem; }
+/* The whole entry is the link target. */
+.fractals h3 a::after { content: ""; position: absolute; inset: 0; }
+.fractals li p { max-width: 24rem; }
+
+@media (max-width: 75rem) {
+  .intro { left: calc(var(--gutter) + 3.25rem); top: 3rem; gap: 0.8rem; font-size: 1.0625rem; }
+  .intro h1 { font-size: 2.35rem; }
+}
+@media (max-width: 60rem) { .fractals ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 36rem) { .fractals ul { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 52rem) {
+  .intro { position: static; width: auto; padding: 1rem 0 1.75rem; font-size: inherit; }
+  .intro h1 { font-size: 2.75rem; }
+  .legend, .legend dl { grid-template-columns: 1fr; }
+}

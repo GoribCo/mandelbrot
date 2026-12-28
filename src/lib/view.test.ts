@@ -1,0 +1,62 @@
+import { describe, expect, it } from "vitest";
+import { FRACTALS } from "../config/fractals.ts";
+import {
+  MAX_ZOOM, explorerHref, homeView, parseView, pixelSizeFor, serialiseView, zoomAt,
+} from "./view.ts";
+
+const read = (text: string) => parseView(new URLSearchParams(text));
+
+describe("view links", () => {
+  it("restores every fractal's home view", () => {
+    for (const { slug } of FRACTALS) expect(read(serialiseView(homeView(slug)))).toEqual(homeView(slug));
+  });
+  it("keeps all settings", () => {
+    const view = {
+      ...homeView("julia", "ember"), x: 0.123, y: -0.4, zoom: 250, iterations: 900,
+      params: { juliaRe: 0.285, juliaIm: 0.01, power: 3 },
+    };
+    expect(read(serialiseView(view))).toEqual(view);
+  });
+  it("lands within a pixel at the deepest zoom", () => {
+    const view = { ...homeView("mandelbrot"), x: -0.74364388703715102, y: 0.13182590420533012, zoom: MAX_ZOOM };
+    const back = read(serialiseView(view));
+    const pixel = pixelSizeFor(view, 1600, 1000);
+    expect(Math.abs(back.x - view.x)).toBeLessThan(pixel);
+    expect(Math.abs(back.y - view.y)).toBeLessThan(pixel);
+  });
+  it("falls back on bad input", () => {
+    expect(read("f=nope&x=abc&y=&z=Infinity&i=&p=zzz")).toEqual(homeView("mandelbrot"));
+    expect(read("z=1e99").zoom).toBe(MAX_ZOOM);
+    expect(read("f=newton&n=2.6").params.power).toBe(3);
+  });
+  it("links to every listed place", () => {
+    for (const { slug, places } of FRACTALS)
+      for (const place of places) {
+        const view = read(explorerHref(slug, place).split("?")[1]);
+        const pixel = pixelSizeFor(view, 1600, 1000);
+        expect(Math.abs(view.x - place.x)).toBeLessThan(pixel);
+        expect(Math.abs(view.y - place.y)).toBeLessThan(pixel);
+        expect(view.params).toMatchObject(place.params ?? {});
+      }
+  });
+});
+
+describe("zooming", () => {
+  it("keeps the point under the cursor still", () => {
+    const view = homeView("mandelbrot");
+    const next = zoomAt(view, 8, 0.4, -0.3);
+    expect(next.x + 0.4 / 8).toBeCloseTo(view.x + 0.4, 12);
+    expect(next.y - 0.3 / 8).toBeCloseTo(view.y - 0.3, 12);
+  });
+  it("does not drift at the limit", () => {
+    const view = { ...homeView("mandelbrot"), zoom: MAX_ZOOM };
+    expect(zoomAt(view, 2, 0.1, 0.1)).toEqual(view);
+  });
+  it("still tells neighbouring pixels apart at the limit, on a large screen", () => {
+    for (const { slug } of FRACTALS) {
+      const pixel = pixelSizeFor({ kind: slug, zoom: MAX_ZOOM }, 3840, 2160);
+      expect(1.9 + pixel).not.toBe(1.9);
+      expect(1.9 + 2 * pixel).not.toBe(1.9 + pixel);
+    }
+  });
+});

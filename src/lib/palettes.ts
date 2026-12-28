@@ -1,0 +1,157 @@
+/** Turns escape values into pixels. No React, no DOM. */
+import { INSIDE } from "./formulas.ts";
+
+type Rgb = readonly [number, number, number];
+
+export interface Palette {
+  id: string;
+  name: string;
+  /** Colours of a repeating cycle, from quick escapes to slow ones. */
+  stops: readonly string[];
+  inside: string;
+  /** Contour lines, or null for none. */
+  contour: string | null;
+  /** One colour for each Newton root. */
+  roots: readonly string[];
+}
+
+export const PALETTES: readonly Palette[] = [
+  {
+    id: "chart",
+    name: "Chart",
+    stops: ["#f7fbfa", "#dff0f1", "#b5dbe5", "#7fbdd2", "#4796b3", "#7fbdd2", "#c5e3ea"],
+    inside: "#f2d68a",
+    contour: "#1d5a73",
+    roots: ["#f2d68a", "#8cc6d8", "#dba3c4", "#a9cfa0", "#eab08a", "#b3b4dd", "#d9d4a0", "#93cdbd"],
+  },
+  {
+    id: "night",
+    name: "Night watch",
+    stops: ["#0d1b33", "#17335a", "#2a5f8c", "#62a5b8", "#d7ead9", "#7d9fc0", "#2c3f74"],
+    inside: "#05080f",
+    contour: null,
+    roots: ["#2a5f8c", "#7a4a86", "#3f8a80", "#a8763f", "#50609f", "#8c4657", "#5e8648", "#3b7ba6"],
+  },
+  {
+    id: "ember",
+    name: "Ember",
+    stops: ["#1f0a1c", "#5b1230", "#ab2b2a", "#e8752a", "#fcd27a", "#fff6da", "#c98a5e", "#5f2a3f"],
+    inside: "#140610",
+    contour: null,
+    roots: ["#ab2b2a", "#e8a03a", "#6d2350", "#d9683f", "#8d3b2c", "#c9476a", "#f0c878", "#7a3a62"],
+  },
+  {
+    id: "spectrum",
+    name: "Spectrum",
+    stops: ["#23378f", "#2387c4", "#4cc3a5", "#d6df5e", "#f3a03f", "#d8466a", "#7b3aa3"],
+    inside: "#0b0a1e",
+    contour: null,
+    roots: ["#d8466a", "#2387c4", "#e8b93f", "#4cb78f", "#7b3aa3", "#f0833f", "#23378f", "#9cc750"],
+  },
+  {
+    id: "graphite",
+    name: "Graphite",
+    stops: ["#ffffff", "#d4d4d4", "#8c8c8c", "#3d3d3d", "#8c8c8c", "#d4d4d4"],
+    inside: "#000000",
+    contour: null,
+    roots: ["#f0f0f0", "#a6a6a6", "#636363", "#d0d0d0", "#858585", "#474747", "#bcbcbc", "#747474"],
+  },
+];
+
+export const DEFAULT_PALETTE = PALETTES[0];
+
+export function findPalette(id: string | null): Palette {
+  return PALETTES.find((palette) => palette.id === id) ?? DEFAULT_PALETTE;
+}
+
+function hexToRgb(hex: string): Rgb {
+  const n = parseInt(hex.slice(1), 16);
+  return [n >> 16, (n >> 8) & 255, n & 255];
+}
+
+const TABLE_SIZE = 1024;
+const tables = new Map<string, Uint8Array>();
+
+function colourTable(palette: Palette): Uint8Array {
+  const cached = tables.get(palette.id);
+  if (cached) return cached;
+  const stops = palette.stops.map(hexToRgb);
+  const table = new Uint8Array(TABLE_SIZE * 3);
+  for (let i = 0; i < TABLE_SIZE; i++) {
+    const position = (i / TABLE_SIZE) * stops.length;
+    const index = Math.floor(position);
+    const from = stops[index];
+    const to = stops[(index + 1) % stops.length];
+    for (let channel = 0; channel < 3; channel++) {
+      table[i * 3 + channel] = from[channel] + (to[channel] - from[channel]) * (position - index);
+    }
+  }
+  tables.set(palette.id, table);
+  return table;
+}
+
+/** Colour cycles per square root of the escape value. */
+const CYCLES = 0.13;
+
+/**
+ * Colours rows of `values` into `out` (RGBA). `values` and `roots` hold exactly
+ * `width` × `rows` entries.
+ */
+export function colourise(
+  values: Float32Array,
+  roots: Uint8Array,
+  width: number,
+  palette: Palette,
+  isNewton: boolean,
+  out: Uint8ClampedArray | Uint8Array,
+): void {
+  const table = colourTable(palette);
+  const inside = hexToRgb(palette.inside);
+  const rootColours = palette.roots.map(hexToRgb);
+  const contour = palette.contour ? hexToRgb(palette.contour) : null;
+
+  for (let i = 0, o = 0; i < values.length; i++, o += 4) {
+    const value = values[i];
+    let r: number;
+    let g: number;
+    let b: number;
+    if (value === INSIDE) {
+      [r, g, b] = inside;
+    } else {
+      if (isNewton) {
+        const base = rootColours[roots[i] % rootColours.length];
+        // Slow points are darker.
+        const light = 0.4 + 0.6 / (1 + Math.max(0, value - 6) * 0.08);
+        r = base[0] * light;
+        g = base[1] * light;
+        b = base[2] * light;
+      } else {
+        const t = Math.sqrt(value) * CYCLES;
+        const index = Math.floor((t - Math.floor(t)) * TABLE_SIZE) * 3;
+        r = table[index];
+        g = table[index + 1];
+        b = table[index + 2];
+      }
+      if (contour) {
+        const right = (i + 1) % width === 0 ? value : values[i + 1];
+        const below = i + width < values.length ? values[i + width] : value;
+        const step = Math.floor(value);
+        const crosses =
+          (right !== INSIDE && Math.floor(right) !== step) ||
+          (below !== INSIDE && Math.floor(below) !== step);
+        if (crosses) {
+          // Fade the lines out where they would crowd into solid ink.
+          const slope = Math.abs(right - value) + Math.abs(below - value);
+          const strength = 0.85 * Math.max(0, 1 - slope / 0.3);
+          r += (contour[0] - r) * strength;
+          g += (contour[1] - g) * strength;
+          b += (contour[2] - b) * strength;
+        }
+      }
+    }
+    out[o] = r;
+    out[o + 1] = g;
+    out[o + 2] = b;
+    out[o + 3] = 255;
+  }
+}

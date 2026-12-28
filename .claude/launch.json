@@ -1,0 +1,7 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "export-preview", "runtimeExecutable": "env", "runtimeArgs": ["NEXT_PUBLIC_BASE_PATH=/mandelbrot", "node", "scripts/serve-out.mjs"], "port": 4173 },
+    { "name": "dev", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev"], "port": 3001 }
+  ]
+}

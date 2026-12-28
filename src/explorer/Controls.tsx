@@ -1,0 +1,191 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { FRACTALS } from "@/config/fractals";
+import type { FractalKind, FractalParams } from "@/lib/formulas";
+import { PALETTES } from "@/lib/palettes";
+import {
+  MAX_ITERATIONS, MAX_ZOOM, MIN_ITERATIONS, MIN_ZOOM,
+  homeView, infoFor, iterationsFor, serialiseView, zoomAt, type ViewState,
+} from "@/lib/view";
+import styles from "./Explorer.module.css";
+
+type Change = (next: ViewState | ((current: ViewState) => ViewState)) => void;
+
+function formatZoom(zoom: number): string {
+  if (zoom < 1e6) return zoom.toLocaleString("en", { maximumFractionDigits: zoom < 10 ? 2 : 0 });
+  return zoom.toLocaleString("en", { notation: "compact", compactDisplay: "long", maximumFractionDigits: 1 });
+}
+
+function formatCentre(value: number, zoom: number, suffix = ""): string {
+  const decimals = Math.min(17, Math.max(3, Math.ceil(Math.log10(zoom)) + 3));
+  return `${value.toFixed(decimals).replace("-", "−")}${suffix}`;
+}
+
+export function Controls({
+  view, drawing, onChange, onReset,
+}: {
+  view: ViewState;
+  drawing: boolean;
+  onChange: Change;
+  onReset: () => void;
+}) {
+  const info = infoFor(view.kind);
+  const setParams = (params: Partial<FractalParams>) =>
+    onChange((current) => ({ ...current, params: { ...current.params, ...params } }));
+
+  return (
+    <form className={styles.controls} onSubmit={(event) => event.preventDefault()}>
+      <h1 className={styles.title}>Explorer</h1>
+
+      <label className={styles.field}>
+        <span>Fractal</span>
+        <select
+          value={view.kind}
+          onChange={(event) => onChange(homeView(event.target.value as FractalKind, view.paletteId))}
+        >
+          {FRACTALS.map(({ slug, name }) => <option key={slug} value={slug}>{name}</option>)}
+        </select>
+      </label>
+
+      {view.kind === "julia" && (
+        <>
+          <Slider label="Constant c, real part" value={view.params.juliaRe} min={-2} max={2} step={0.001}
+            onChange={(juliaRe) => setParams({ juliaRe })} />
+          <Slider label="Constant c, imaginary part" value={view.params.juliaIm} min={-2} max={2} step={0.001}
+            onChange={(juliaIm) => setParams({ juliaIm })} />
+        </>
+      )}
+      {info.power && (
+        <Slider label={info.power.label} value={view.params.power} min={info.power.min} max={info.power.max} step={1}
+          onChange={(power) => setParams({ power })} />
+      )}
+
+      <div className={styles.buttons}>
+        <button type="button" disabled={view.zoom >= MAX_ZOOM}
+          onClick={() => onChange((current) => zoomAt(current, 2, 0, 0))}>Zoom in</button>
+        <button type="button" disabled={view.zoom <= MIN_ZOOM}
+          onClick={() => onChange((current) => zoomAt(current, 0.5, 0, 0))}>Zoom out</button>
+        <button type="button" onClick={onReset}>Show all</button>
+        <CopyLink view={view} />
+      </div>
+
+      <dl className={styles.position}>
+        <dt>Centre</dt>
+        <dd>
+          {formatCentre(view.x, view.zoom)}<br />
+          {formatCentre(view.y, view.zoom, "i")}
+        </dd>
+        <dt>Zoom</dt>
+        <dd>{formatZoom(view.zoom)}×</dd>
+      </dl>
+      {view.zoom >= MAX_ZOOM && (
+        <p className={styles.note}>This is the deepest zoom. Past here, ordinary numbers run out of digits.</p>
+      )}
+
+      {view.kind === "mandelbrot" && (
+        <button
+          type="button"
+          className={styles.wide}
+          onClick={() =>
+            onChange({
+              ...homeView("julia", view.paletteId),
+              params: {
+                ...view.params,
+                juliaRe: Number(Math.max(-2, Math.min(2, view.x)).toFixed(6)),
+                juliaIm: Number(Math.max(-2, Math.min(2, view.y)).toFixed(6)),
+              },
+            })
+          }
+        >
+          Show the Julia set for this centre
+        </button>
+      )}
+
+      <fieldset className={styles.palettes}>
+        <legend>Colours</legend>
+        {PALETTES.map(({ id, name, stops, inside }) => (
+          <label key={id}>
+            <input type="radio" name="palette" value={id} checked={view.paletteId === id}
+              onChange={() => onChange((current) => ({ ...current, paletteId: id }))} />
+            <span
+              className={styles.swatch}
+              style={{ background: `linear-gradient(90deg, ${stops.join(", ")} 78%, ${inside} 78%)` }}
+            />
+            <span>{name}</span>
+          </label>
+        ))}
+      </fieldset>
+
+      <div className={styles.iterations}>
+        <Slider label="Step limit" value={iterationsFor(view)} min={MIN_ITERATIONS} max={MAX_ITERATIONS} step={10}
+          onChange={(iterations) => onChange((current) => ({ ...current, iterations }))} />
+        <label className={styles.check}>
+          <input type="checkbox" checked={view.iterations === null}
+            onChange={(event) => {
+              const iterations = event.target.checked ? null : iterationsFor(view);
+              onChange((current) => ({ ...current, iterations }));
+            }} />
+          <span>Set it from the zoom</span>
+        </label>
+        <p className={styles.note}>
+          A higher limit sharpens the coast in deep zooms, and takes longer to draw.
+        </p>
+      </div>
+
+      <p id="map-keys" className={styles.note}>
+        Drag to move, scroll or pinch to zoom. With the chart selected, use the arrow keys, + and −, and 0 to show all.
+      </p>
+      <p className={styles.status}>{drawing ? "Drawing…" : ""}</p>
+    </form>
+  );
+}
+
+function Slider({
+  label, value, min, max, step, onChange,
+}: {
+  label: string;
+  value: number;
+  min: number;
+  max: number;
+  step: number;
+  onChange: (value: number) => void;
+}) {
+  return (
+    <label className={styles.field}>
+      <span>
+        {label}
+        <output>{String(value).replace("-", "−")}</output>
+      </span>
+      <input type="range" min={min} max={max} step={step} value={value}
+        onChange={(event) => onChange(Number(event.target.value))} />
+    </label>
+  );
+}
+
+function CopyLink({ view }: { view: ViewState }) {
+  const [result, setResult] = useState<"copied" | "failed" | null>(null);
+
+  useEffect(() => {
+    if (!result) return;
+    const timer = setTimeout(() => setResult(null), 2500);
+    return () => clearTimeout(timer);
+  }, [result]);
+
+  async function copy() {
+    // The address bar lags slightly behind the view, so build the link afresh.
+    const url = `${window.location.origin}${window.location.pathname}?${serialiseView(view)}`;
+    try {
+      await navigator.clipboard.writeText(url);
+      setResult("copied");
+    } catch {
+      setResult("failed");
+    }
+  }
+
+  return (
+    <button type="button" onClick={copy} aria-live="polite">
+      {result === "copied" ? "Link copied" : result === "failed" ? "Copy failed" : "Copy link"}
+    </button>
+  );
+}

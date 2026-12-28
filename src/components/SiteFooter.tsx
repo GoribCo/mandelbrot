@@ -1,0 +1,13 @@
+import Link from "next/link";
+import { FRACTALS } from "@/config/fractals";
+
+export function SiteFooter() {
+  return (
+    <footer className="site-footer">
+      <nav aria-label="Fractals">
+        {FRACTALS.map(({ slug, name }) => <Link key={slug} href={`/fractals/${slug}/`}>{name}</Link>)}
+      </nav>
+      <p>Every picture here is drawn from its formula. The explorer runs on your own device.</p>
+    </footer>
+  );
+}
