@@ -1,12 +1,15 @@
 /** The explorer's view and its address-bar form. No React, no DOM. */
 import { FRACTALS, findFractal, type FractalInfo } from "../config/fractals.ts";
+import type { DeepRequest } from "./deep.ts";
+import { fixed, formatFixed, parseFixed, toNumber, type Fixed } from "./fixed.ts";
 import type { FractalKind, FractalParams } from "./formulas.ts";
 import { DEFAULT_PALETTE, findPalette } from "./palettes.ts";
 
 export interface ViewState {
   kind: FractalKind;
-  x: number;
-  y: number;
+  /** The centre, exactly. */
+  x: Fixed;
+  y: Fixed;
   zoom: number;
   /** null picks a limit from the zoom. */
   iterations: number | null;
@@ -17,10 +20,20 @@ export interface ViewState {
 export const MIN_ZOOM = 0.25;
 /** Past this, neighbouring pixels round to the same double-precision number. */
 export const MAX_ZOOM = 1e12;
+/** For the fractals that have an exact way to draw them. Exact positions have digits up to here. */
+export const DEEP_MAX_ZOOM = 1e100;
+/** From here on, those are drawn the exact way. */
+const DEEP_FROM = 1e10;
 export const MIN_ITERATIONS = 20;
-export const MAX_ITERATIONS = 5000;
+const MAX_ITERATIONS = 5000;
 /** How far from the origin the centre may go, for most fractals. */
 const REACH = 4;
+
+const isDeepKind = (kind: FractalKind) => kind === "mandelbrot" || kind === "julia";
+
+export function maxZoomFor(kind: FractalKind): number {
+  return isDeepKind(kind) ? DEEP_MAX_ZOOM : MAX_ZOOM;
+}
 
 export function clamp(value: number, min: number, max: number): number {
   return Math.min(max, Math.max(min, value));
@@ -32,7 +45,7 @@ export function infoFor(kind: FractalKind): FractalInfo {
 
 export function homeView(kind: FractalKind, paletteId = DEFAULT_PALETTE.id): ViewState {
   const { home, params } = infoFor(kind);
-  return { kind, x: home.x, y: home.y, zoom: 1, iterations: null, paletteId, params };
+  return { kind, x: fixed(home.x), y: fixed(home.y), zoom: 1, iterations: null, paletteId, params };
 }
 
 export function autoIterations(kind: FractalKind, zoom: number): number {
@@ -45,13 +58,18 @@ export function autoIterations(kind: FractalKind, zoom: number): number {
   if (kind === "lyapunov") return 600;
   // Many Julia sets have no interior, and a low limit would show false land in them.
   const base = kind === "julia" ? 1000 : kind === "sine-julia" ? 500 : 250;
-  return Math.round(base + 90 * Math.max(0, Math.log2(zoom)));
+  const doublings = Math.max(0, Math.log2(zoom));
+  // Tiny copies of the set turn slowly. The exact way skips most steps, so more of them cost little.
+  const slow = kind === "mandelbrot" ? clamp(Math.log10(zoom / DEEP_FROM) / 20, 0, 1) : 0;
+  return Math.round(base + 90 * doublings * (1 + 3 * slow));
 }
 
 /** The smallest and largest step limit, or number of levels, that can be set by hand. */
-export function iterationRange(kind: FractalKind): { min: number; max: number } {
+export function iterationRange(kind: FractalKind, zoom: number): { min: number; max: number } {
   const { levels } = infoFor(kind);
-  return levels ? { min: 1, max: levels.max } : { min: MIN_ITERATIONS, max: MAX_ITERATIONS };
+  if (levels) return { min: 1, max: levels.max };
+  // Deep places need more steps, so the range grows with them.
+  return { min: MIN_ITERATIONS, max: Math.max(MAX_ITERATIONS, Math.ceil(autoIterations(kind, zoom) / 5000) * 10000) };
 }
 
 export function iterationsFor(view: ViewState): number {
@@ -68,13 +86,31 @@ export function pixelSizeFor(
   return Math.max(home.width / width, home.height / height) / view.zoom;
 }
 
+/** What the workers need to know of a view's place. */
+export function placeFor({ kind, x, y, zoom, params }: ViewState): { centerX: number; centerY: number; exact?: DeepRequest } {
+  const centre = { centerX: toNumber(x), centerY: toNumber(y) };
+  if (!isDeepKind(kind) || zoom < DEEP_FROM) return centre;
+  const constant = kind === "julia" ? { x: fixed(params.juliaRe), y: fixed(params.juliaIm) } : undefined;
+  return { ...centre, exact: { x, y, constant } };
+}
+
+function clampFixed(value: Fixed, reach: number): Fixed {
+  const limit = fixed(reach);
+  return value > limit ? limit : value < -limit ? -limit : value;
+}
+
+/** Moves the centre by a distance on the plane. */
+export function shift(view: ViewState, dx: number, dy: number): ViewState {
+  return clampView({ ...view, x: view.x + fixed(dx), y: view.y + fixed(dy) });
+}
+
 export function clampView(view: ViewState): ViewState {
   const { reach = REACH } = infoFor(view.kind);
   return {
     ...view,
-    x: clamp(view.x, -reach, reach),
-    y: clamp(view.y, -reach, reach),
-    zoom: clamp(view.zoom, MIN_ZOOM, MAX_ZOOM),
+    x: clampFixed(view.x, reach),
+    y: clampFixed(view.y, reach),
+    zoom: clamp(view.zoom, MIN_ZOOM, maxZoomFor(view.kind)),
   };
 }
 
@@ -85,15 +121,15 @@ export function zoomAt(
   offsetX: number,
   offsetY: number,
 ): ViewState {
-  const zoom = clamp(view.zoom * factor, MIN_ZOOM, MAX_ZOOM);
+  const zoom = clamp(view.zoom * factor, MIN_ZOOM, maxZoomFor(view.kind));
   const keep = 1 - view.zoom / zoom;
-  return clampView({ ...view, zoom, x: view.x + offsetX * keep, y: view.y + offsetY * keep });
+  return shift({ ...view, zoom }, offsetX * keep, offsetY * keep);
 }
 
 /** Drops digits too small to see, so that links stay short. */
-function coordinate(value: number, zoom: number): string {
-  const decimals = clamp(Math.ceil(Math.log10(zoom)) + 5, 4, 18);
-  return String(Number(value.toFixed(decimals)));
+function coordinate(value: Fixed, zoom: number): string {
+  const text = formatFixed(value, Math.max(4, Math.ceil(Math.log10(zoom)) + 5));
+  return text.replace(/\.?0+$/, "").replace(/^-0$/, "0") || "0";
 }
 
 /** `pinColours` names the default colours too, for links that must look the same to people who prefer others. */
@@ -126,16 +162,19 @@ export function parseView(query: { get(name: string): string | null }, defaultPa
     const value = text === null || text.trim() === "" ? NaN : Number(text);
     return Number.isFinite(value) ? clamp(value, min, max) : fallback;
   };
+  const position = (name: string, fallback: Fixed, reach: number) =>
+    clampFixed(parseFixed(query.get(name) ?? "") ?? fallback, reach);
   const kind = (findFractal(query.get("f")) ?? FRACTALS[0]).slug;
   const home = homeView(kind, findPalette(query.get("p") ?? defaultPalette).id);
   const { power, sequences, reach = REACH } = infoFor(kind);
-  const range = iterationRange(kind);
+  const zoom = number("z", home.zoom, MIN_ZOOM, maxZoomFor(kind));
+  const range = iterationRange(kind, zoom);
   const iterations = number("i", NaN, range.min, range.max);
   return {
     ...home,
-    x: number("x", home.x, -reach, reach),
-    y: number("y", home.y, -reach, reach),
-    zoom: number("z", home.zoom, MIN_ZOOM, MAX_ZOOM),
+    x: position("x", home.x, reach),
+    y: position("y", home.y, reach),
+    zoom,
     iterations: Number.isNaN(iterations) ? null : Math.round(iterations),
     params: {
       juliaRe: number("cr", home.params.juliaRe, -2, 2),
@@ -157,7 +196,7 @@ export function explorerHref(
 ): string {
   const home = homeView(kind, place?.paletteId);
   const view = place
-    ? { ...home, x: place.x, y: place.y, zoom: place.zoom, params: { ...home.params, ...place.params } }
+    ? { ...home, x: fixed(place.x), y: fixed(place.y), zoom: place.zoom, params: { ...home.params, ...place.params } }
     : home;
   return `/explorer/?${serialiseView(view)}`;
 }

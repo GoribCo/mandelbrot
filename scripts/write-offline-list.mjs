@@ -37,7 +37,7 @@ function groupOf(file) {
   const folder = file.split("/")[0];
   if (others.includes(folder)) return folder;
   if (scriptFonts.has(fontName(file))) return scriptFonts.get(fontName(file));
-  return /^(_next\/|icon\.svg$)/.test(file) ? "shared" : "en";
+  return /^(_next\/|icon\.svg$|favicon\.ico$)/.test(file) ? "shared" : "en";
 }
 
 const files = [

@@ -1,4 +1,4 @@
-import { iterationsFor, pixelSizeFor, type ViewState } from "@/lib/view";
+import { iterationsFor, pixelSizeFor, placeFor, type ViewState } from "@/lib/view";
 import type { PaintJob, PaintResult } from "./paint.worker";
 
 const STRIP_ROWS = 24;
@@ -40,8 +40,7 @@ export function paintPicture(
         kind: view.kind,
         params: view.params,
         maxIterations: iterationsFor(view),
-        centerX: view.x,
-        centerY: view.y,
+        ...placeFor(view),
         pixelSize, width, height, rowStart,
         rowEnd: Math.min(height, rowStart + STRIP_ROWS),
         paletteId: view.paletteId,

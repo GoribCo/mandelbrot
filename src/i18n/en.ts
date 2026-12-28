@@ -32,7 +32,7 @@ export const en = {
   tex: { pixel: "pixel", or: "or", some: "for some" },
   home: {
     title: "Fractal Charts: explore the Mandelbrot set and more",
-    description: "Chart the Mandelbrot set, Julia sets, the Burning Ship and 21 more fractals. Read how each works, then zoom in up to a trillion times.",
+    description: "Chart the Mandelbrot set, Julia sets, the Burning Ship and 21 more fractals. Read how each works, then zoom in further than ordinary numbers can go.",
     imageAlt: "The Mandelbrot set drawn as a sea chart, with buff land and blue contoured water.",
     heading: "24 endless coastlines",
     intro: "These shapes come from short rules, repeated. Zoom in anywhere along the shore and there is more shore.",
@@ -71,7 +71,7 @@ export const en = {
     about: "About the explorer",
     aboutTours: "Save what you see as a picture or wallpaper, keep your favourite places, or mix your own colours. New here? Take a guided tour:",
     aboutText: [
-      "The explorer draws 24 fractals live in your browser, and zooms in up to a trillion times. Drag to move, scroll or pinch to zoom, and double-click to jump closer.",
+      "The explorer draws 24 fractals live in your browser, and zooms in up to a trillion times. In the Mandelbrot set and Julia sets it goes on to 10¹⁰⁰, a 1 with a hundred zeros. Drag to move, scroll or pinch to zoom, and double-click to jump closer.",
       "You can change the colours and the step limit. Many fractals also have settings of their own, such as the constant of a Julia set, the power of a Multibrot set or the number of circles in a gasket. The address updates as you go, so copying it saves the exact spot and settings.",
       "Start with one of these, or read [how it works](/how-it-works/):",
     ],
@@ -92,6 +92,7 @@ export const en = {
     centre: "Centre",
     zoom: "Zoom",
     deepest: "This is the deepest zoom. Past here, ordinary numbers run out of digits.",
+    deepestExact: "This is the deepest zoom, a 1 with a hundred zeros.",
     julia: "Show the Julia set for this centre",
     levels: "Levels of detail",
     steps: "Step limit",
@@ -154,6 +155,16 @@ export const en = {
         "Small copies lie along the western spike too. This is the largest of them.",
       ],
     },
+    dive: {
+      title: "The long dive",
+      stops: [
+        "This is the whole Mandelbrot set. The dive heads for a single point on its edge.",
+        "A trillion times closer, ordinary numbers run out of digits. From here on, one point is worked out exactly and the others are measured from it.",
+        "If the first view were as wide as your hand, the whole set would now be wider than the visible universe. The spirals go on.",
+        "Now the spirals come in pairs around a new centre. Something is waiting there.",
+        "Here is the whole Mandelbrot set again. You have zoomed in by 3 followed by 91 zeros.",
+      ],
+    },
     constants: {
       title: "One number, many shapes",
       stops: [
@@ -213,8 +224,8 @@ export const en = {
     ],
     end: "Where the zoom ends",
     endText: [
-      "The coast has no end, but the numbers do. Your browser stores each coordinate with about 16 significant digits. At a zoom of a trillion, neighbouring pixels differ only in the last few of them. Any deeper and they would round to the same number, so the explorer stops there.",
-      "Programs that go further use slower arithmetic with hundreds of digits. This site trades that depth for speed: it splits the chart into strips and shares them between the processor cores on your device.",
+      "The coast has no end, but ordinary numbers do. Your browser stores each coordinate with about 16 significant digits. At a zoom of a trillion, neighbouring pixels differ only in the last few of them. Any deeper and they would round to the same number, so most fractals here stop there.",
+      "The Mandelbrot set and Julia sets go on. The explorer works out one point with 120 digits, then follows only the tiny difference between that point and each pixel. That takes them to 10¹⁰⁰, a 1 with a hundred zeros. See it in the [long dive](/explorer/?tour=dive).",
     ],
     endLink: "See a spot forty million times deeper than the first view",
   },

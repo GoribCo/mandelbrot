@@ -12,7 +12,7 @@ import { HERO } from "../src/config/hero.ts";
 import { renderRows, type FractalKind, type FractalParams } from "../src/lib/formulas.ts";
 import { colourise, findPalette } from "../src/lib/palettes.ts";
 import { PAGE_PICTURES, picturePixelSize } from "../src/lib/pictures.ts";
-import { autoIterations, homeView, pixelSizeFor } from "../src/lib/view.ts";
+import { autoIterations, homeView, infoFor, pixelSizeFor } from "../src/lib/view.ts";
 
 interface Picture {
   file: string;
@@ -58,6 +58,7 @@ async function draw(picture: Picture): Promise<void> {
 function listPictures(): Picture[] {
   const pictures: Picture[] = [];
   const og = { width: 1200, height: 630 };
+  const home = (kind: FractalKind) => ({ ...homeView(kind), x: infoFor(kind).home.x, y: infoFor(kind).home.y });
   for (const picture of PAGE_PICTURES) {
     pictures.push({
       ...picture,
@@ -65,8 +66,8 @@ function listPictures(): Picture[] {
       pixelSize: picturePixelSize(picture, picture.width, picture.height),
     });
   }
-  for (const { slug } of FRACTALS) pictures.push({ ...homeView(slug), file: `public/og/${slug}.png`, ...og });
-  const mandelbrot = homeView("mandelbrot");
+  for (const { slug } of FRACTALS) pictures.push({ ...home(slug), file: `public/og/${slug}.png`, ...og });
+  const mandelbrot = home("mandelbrot");
   const [seahorse, elephant] = FRACTALS[0].places;
   const hero = { ...mandelbrot, x: HERO.x, y: HERO.y };
   pictures.push({ ...hero, file: "public/og/home.png", ...og });
@@ -95,9 +96,32 @@ function writeIndex(pictures: Picture[]): void {
   );
 }
 
+/** Browsers ask for favicon.ico even on sites with an SVG icon. It is a small header around PNG files. */
+async function drawFavicon(svg: string, file: string): Promise<void> {
+  const sizes = [16, 32, 48];
+  const images = await Promise.all(sizes.map((size) =>
+    sharp(Buffer.from(svg), { density: 1200 }).resize(size, size).ensureAlpha().png().toBuffer()));
+  const header = Buffer.alloc(6 + 16 * sizes.length);
+  header.writeUInt16LE(1, 2);
+  header.writeUInt16LE(sizes.length, 4);
+  let offset = header.length;
+  images.forEach((image, i) => {
+    const entry = 6 + 16 * i;
+    header.writeUInt8(sizes[i], entry);
+    header.writeUInt8(sizes[i], entry + 1);
+    header.writeUInt16LE(1, entry + 4);
+    header.writeUInt16LE(32, entry + 6);
+    header.writeUInt32LE(image.length, entry + 8);
+    header.writeUInt32LE(offset, entry + 12);
+    offset += image.length;
+  });
+  writeFileSync(file, Buffer.concat([header, ...images]));
+}
+
 /** App icons, from the browser tab icon. Phones crop them, so these have no rounded corners. */
 async function drawIcons(): Promise<void> {
-  const svg = readFileSync("src/app/icon.svg", "utf8").replace(' rx="4"', "");
+  const icon = readFileSync("src/app/icon.svg", "utf8");
+  const svg = icon.replace(' rx="4"', "");
   const save = (source: string, size: number, file: string) =>
     sharp(Buffer.from(source), { density: 1200 }).resize(size, size).png().toFile(file);
   // Maskable icons may lose their outer tenth, so the drawing gets extra room.
@@ -108,6 +132,7 @@ async function drawIcons(): Promise<void> {
     save(svg, 512, "public/icons/512.png"),
     save(roomy, 512, "public/icons/maskable.png"),
     save(roomy, 180, "src/app/apple-icon.png"),
+    drawFavicon(icon, "src/app/favicon.ico"),
   ]);
 }
 

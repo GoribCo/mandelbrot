@@ -20,7 +20,7 @@ export const SITE_QUESTIONS: readonly Question[] = [
   {
     question: "How far can I zoom in?",
     answer:
-      "The Fractal Charts explorer zooms up to a trillion times. Beyond that, the ordinary numbers a browser uses run out of digits, and neighbouring pixels would become the same point.",
+      "In the Fractal Charts explorer, the Mandelbrot set and Julia sets zoom up to 10 to the power of 100, a 1 with a hundred zeros. The other 22 fractals zoom up to a trillion times, where the ordinary numbers a browser uses run out of digits.",
   },
   {
     question: "Which fractals can I explore?",

@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import type { ExplorerText } from "@/i18n";
 import type { ViewState } from "@/lib/view";
 import { juliaOf } from "./Controls";
-import { formatCentre } from "./format";
+import { formatConstant } from "./format";
 import { MapRenderer } from "./MapRenderer";
 import styles from "./Explorer.module.css";
 
@@ -38,15 +38,15 @@ export function JuliaPreview({ text, x, y, paletteId, onOpen }: {
   }, []);
 
   useEffect(() => {
-    rendererRef.current?.show({ ...juliaOf({ x, y, paletteId }), iterations: 300 });
+    rendererRef.current?.show({ ...juliaOf(x, y, paletteId), iterations: 300 });
   }, [x, y, paletteId]);
 
-  const imaginary = formatCentre(Math.abs(y), 1);
+  const imaginary = formatConstant(Math.abs(y));
   return (
     <figure className={styles.preview}>
       <canvas ref={canvasRef} role="img" aria-label={text.preview} />
-      <figcaption>c = {formatCentre(x, 1)} {y < 0 ? "−" : "+"} {imaginary}i</figcaption>
-      <button type="button" onClick={() => onOpen(juliaOf({ x, y, paletteId }))}>{text.previewOpen}</button>
+      <figcaption>c = {formatConstant(x)} {y < 0 ? "−" : "+"} {imaginary}i</figcaption>
+      <button type="button" onClick={() => onOpen(juliaOf(x, y, paletteId))}>{text.previewOpen}</button>
     </figure>
   );
 }

@@ -1,6 +1,9 @@
-import { renderRows, type RenderRequest } from "../lib/formulas";
+import { renderBand, type DeepRequest } from "../lib/deep";
+import type { RenderRequest } from "../lib/formulas";
 
 export interface WorkerJob extends RenderRequest {
+  /** For a place too deep for ordinary numbers. */
+  exact?: DeepRequest;
   jobId: number;
 }
 
@@ -18,7 +21,7 @@ const scope = self as unknown as {
 };
 
 scope.onmessage = ({ data }) => {
-  const { values, roots } = renderRows(data);
+  const { values, roots } = renderBand(data);
   scope.postMessage(
     { jobId: data.jobId, rowStart: data.rowStart, values, roots },
     [values.buffer, roots.buffer],

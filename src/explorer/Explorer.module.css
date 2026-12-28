@@ -220,6 +220,8 @@
   .tour { padding: 0.7rem 0.5rem 0.2rem; }
   /* The open sheet needs the room. */
   .stage:has(+ .controls .settings[data-open="true"]) .tour { display: none; }
+  /* The words of a tour are where this would be. */
+  .stage:has(.tour) + .controls .status { visibility: hidden; }
   .status {
     position: absolute;
     right: 1rem;

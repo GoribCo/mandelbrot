@@ -6,7 +6,8 @@ import { ChartFrame } from "@/components/ChartFrame";
 import { FRACTALS } from "@/config/fractals";
 import { findTour, tourView } from "@/config/tours";
 import { planFlight } from "@/lib/flight";
-import { clampView, homeView, infoFor, parseView, pixelSizeFor, serialiseView, zoomAt, type ViewState } from "@/lib/view";
+import { fixed, toNumber, type Fixed } from "@/lib/fixed";
+import { homeView, infoFor, parseView, pixelSizeFor, serialiseView, shift, zoomAt, type ViewState } from "@/lib/view";
 import type { ExplorerText } from "@/i18n";
 import { onPreferenceChange, readPreference } from "@/lib/preferences";
 import { DEFAULT_PALETTE } from "@/lib/palettes";
@@ -32,7 +33,7 @@ interface Point {
 /** Moves the picture by a number of CSS pixels. */
 function panBy(view: ViewState, dx: number, dy: number, box: DOMRect): ViewState {
   const pixel = pixelSizeFor(view, box.width, box.height);
-  return clampView({ ...view, x: view.x - dx * pixel, y: view.y + dy * pixel });
+  return shift(view, -dx * pixel, dy * pixel);
 }
 
 /** Zooms around a point given in page coordinates. */
@@ -68,7 +69,7 @@ export function Explorer({ text, numbers }: { text: ExplorerText; numbers: strin
   const [quiet, setQuiet] = useState(false);
   const [preview, setPreview] = useState(false);
   /** The point whose Julia set shows, or null for the centre. */
-  const [probe, setProbe] = useState<(Point & { held: boolean }) | null>(null);
+  const [probe, setProbe] = useState<{ x: Fixed; y: Fixed; held: boolean } | null>(null);
   const frameRef = useRef<HTMLDivElement>(null);
   const flight = useRef(0);
   const pressed = useRef<Point>({ x: 0, y: 0 });
@@ -120,11 +121,11 @@ export function Explorer({ text, numbers }: { text: ExplorerText; numbers: strin
 
   function surprise() {
     const places = FRACTALS.flatMap(({ slug, places }, f) => places.map((place, i) => ({ slug, place, f, i })))
-      .filter(({ slug, place }) => slug !== view.kind || place.x !== view.x || place.y !== view.y);
+      .filter(({ slug, place }) => slug !== view.kind || fixed(place.x) !== view.x || fixed(place.y) !== view.y);
     const { slug, place, f, i } = places[Math.floor(Math.random() * places.length)];
     const home = homeView(slug, place.paletteId ?? view.paletteId);
     setTour(null);
-    move({ ...home, x: place.x, y: place.y, zoom: place.zoom, params: { ...home.params, ...place.params } });
+    move({ ...home, x: fixed(place.x), y: fixed(place.y), zoom: place.zoom, params: { ...home.params, ...place.params } });
     setToast(`${text.fractals[f].places[i]}, ${text.fractals[f].name}`);
   }
 
@@ -259,12 +260,12 @@ export function Explorer({ text, numbers }: { text: ExplorerText; numbers: strin
     pressed.current = { x: event.clientX, y: event.clientY };
   }
 
-  function pointAt(event: React.MouseEvent<HTMLCanvasElement>): Point {
+  function pointAt(event: React.MouseEvent<HTMLCanvasElement>): { x: Fixed; y: Fixed } {
     const box = event.currentTarget.getBoundingClientRect();
     const pixel = pixelSizeFor(view, box.width, box.height);
     return {
-      x: view.x + (event.clientX - box.left - box.width / 2) * pixel,
-      y: view.y - (event.clientY - box.top - box.height / 2) * pixel,
+      x: view.x + fixed((event.clientX - box.left - box.width / 2) * pixel),
+      y: view.y - fixed((event.clientY - box.top - box.height / 2) * pixel),
     };
   }
 
@@ -331,18 +332,13 @@ export function Explorer({ text, numbers }: { text: ExplorerText; numbers: strin
   const previewing = preview && view.kind === "mandelbrot";
   const { x: probeX, y: probeY } = probe ?? view;
   const pixel = pixelSizeFor(view, size.width, size.height);
-  const range = {
-    left: view.x - (size.width / 2) * pixel,
-    right: view.x + (size.width / 2) * pixel,
-    bottom: view.y - (size.height / 2) * pixel,
-    top: view.y + (size.height / 2) * pixel,
-  };
+  const area = { x: view.x, y: view.y, width: size.width * pixel, height: size.height * pixel };
 
   return (
     <div ref={frameRef} className={styles.explorer} data-full={full} data-quiet={quiet}>
       <div className={styles.stage}>
         <ChartFrame
-          range={range}
+          area={area}
           columns={Math.max(3, size.width / 130)}
           rows={Math.max(3, size.height / 110)}
           realAxes={infoFor(view.kind).realAxes}
@@ -375,10 +371,10 @@ export function Explorer({ text, numbers }: { text: ExplorerText; numbers: strin
           {previewing && (
             <>
               <i className={styles.probe} style={{
-                left: `${((probeX - range.left) / (range.right - range.left)) * 100}%`,
-                top: `${((range.top - probeY) / (range.top - range.bottom)) * 100}%`,
+                left: `${50 + (toNumber(probeX - area.x) / area.width) * 100}%`,
+                top: `${50 - (toNumber(probeY - area.y) / area.height) * 100}%`,
               }} />
-              <JuliaPreview text={text} x={probeX} y={probeY} paletteId={view.paletteId} onOpen={move} />
+              <JuliaPreview text={text} x={toNumber(probeX)} y={toNumber(probeY)} paletteId={view.paletteId} onOpen={move} />
             </>
           )}
           <p className={styles.toast} role="status">{toast && <b>{toast}</b>}</p>

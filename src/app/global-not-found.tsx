@@ -15,8 +15,8 @@ export const viewport = siteViewport;
 export default function GlobalNotFound() {
   const texts = Object.fromEntries(LANGUAGES.map(({ code }) => [code, UI[code].notFound])) as Record<Lang, typeof UI.en.notFound>;
   return (
-    <html lang="en" className={fontClasses("en")} suppressHydrationWarning>
-      <body><EarlyScript /><main><NotFoundText texts={texts} /></main></body>
+    <html lang="en" className={fontClasses("en")} data-scroll-behavior="smooth" suppressHydrationWarning>
+      <body suppressHydrationWarning><EarlyScript /><main><NotFoundText texts={texts} /></main></body>
     </html>
   );
 }

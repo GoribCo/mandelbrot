@@ -1,6 +1,6 @@
 # Fractal Charts
 
-Twenty-four fractals drawn like sea charts, with an explorer that zooms up to a trillion times.
+Twenty-four fractals drawn like sea charts, with an explorer that zooms up to a trillion times, and up to 10^100 in the Mandelbrot set and Julia sets.
 In English, Bangla, German and Hindi.
 Built with Next.js as a static export for GitHub Pages.
 
@@ -65,6 +65,7 @@ People can mix colours of their own in the explorer. The id of such a set spells
 ## Explorer extras
 
 - **Tours:** the stops are in `src/config/tours.ts` and their words in `src/i18n/`. `/explorer/?tour=coast` starts one.
+- **Deep zoom:** past 1e10, `src/lib/deep.ts` draws the Mandelbrot set and Julia sets. It works out one orbit exactly (`src/lib/fixed.ts`) and follows each pixel's difference from it. A view's centre is therefore a `Fixed`, not a number.
 - **Save picture:** `src/explorer/paintPicture.ts` draws the view again at the chosen size, in workers.
 - **My places:** kept in the browser's storage under `fractal-charts-places`, with small pictures.
 

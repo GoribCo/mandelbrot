@@ -2,13 +2,14 @@
 
 import { useEffect, useState } from "react";
 import type { ExplorerText } from "@/i18n";
+import { toNumber } from "@/lib/fixed";
 import type { FractalKind, FractalParams } from "@/lib/formulas";
 import type { TourId } from "@/config/tours";
 import { PALETTES, isOwnPalette, ownPaletteId } from "@/lib/palettes";
 import { readPreference } from "@/lib/preferences";
 import {
-  MAX_ZOOM, MIN_ZOOM,
-  homeView, infoFor, iterationRange, iterationsFor, serialiseView, zoomAt, type ViewState,
+  DEEP_MAX_ZOOM, MIN_ZOOM,
+  homeView, infoFor, iterationRange, iterationsFor, maxZoomFor, serialiseView, zoomAt, type ViewState,
 } from "@/lib/view";
 import { formatCentre, formatZoom } from "./format";
 import { OwnColours, startingColours } from "./OwnColours";
@@ -73,7 +74,7 @@ export function Controls({
       <div className={styles.zoom}>
         <button type="button" disabled={view.zoom <= MIN_ZOOM}
           onClick={() => onChange((current) => zoomAt(current, 0.5, 0, 0))}><b aria-hidden="true">−</b><span>{text.zoomOut}</span></button>
-        <button type="button" disabled={view.zoom >= MAX_ZOOM}
+        <button type="button" disabled={view.zoom >= maxZoomFor(view.kind)}
           onClick={() => onChange((current) => zoomAt(current, 2, 0, 0))}><b aria-hidden="true">+</b><span>{text.zoomIn}</span></button>
       </div>
       <button type="button" className={styles.toggle} aria-expanded={open} aria-controls="settings"
@@ -160,8 +161,8 @@ export function Controls({
           <dt>{text.zoom}</dt>
           <dd>{formatZoom(view.zoom, numbers)}×</dd>
         </dl>
-        {view.zoom >= MAX_ZOOM && (
-          <p className={styles.note}>{text.deepest}</p>
+        {view.zoom >= maxZoomFor(view.kind) && (
+          <p className={styles.note}>{view.zoom >= DEEP_MAX_ZOOM ? text.deepestExact : text.deepest}</p>
         )}
 
         {view.kind === "mandelbrot" && (
@@ -171,12 +172,12 @@ export function Controls({
               <b>{text.preview}</b>
             </label>
             <p className={styles.note}>{text.previewNote}</p>
-            <button type="button" className={styles.wide} onClick={() => onChange(juliaOf(view))}>{text.julia}</button>
+            <button type="button" className={styles.wide} onClick={() => onChange(juliaOf(toNumber(view.x), toNumber(view.y), view.paletteId))}>{text.julia}</button>
           </div>
         )}
 
         <div className={styles.iterations}>
-          <Slider label={info.levels ? text.levels : text.steps} value={iterationsFor(view)} {...iterationRange(view.kind)} step={info.levels ? 1 : 10}
+          <Slider label={info.levels ? text.levels : text.steps} value={iterationsFor(view)} {...iterationRange(view.kind, view.zoom)} step={info.levels ? 1 : 10}
             onChange={(iterations) => onChange((current) => ({ ...current, iterations }))} />
           <label className={styles.check}>
             <input type="checkbox" checked={view.iterations === null}
@@ -202,7 +203,7 @@ export function Controls({
 }
 
 /** The Julia set whose constant is a point of the Mandelbrot set. */
-export function juliaOf({ x, y, paletteId }: Pick<ViewState, "x" | "y" | "paletteId">): ViewState {
+export function juliaOf(x: number, y: number, paletteId: string): ViewState {
   const home = homeView("julia", paletteId);
   const constant = (value: number) => Number(Math.max(-2, Math.min(2, value)).toFixed(6));
   return { ...home, params: { ...home.params, juliaRe: constant(x), juliaIm: constant(y) } };
@@ -215,7 +216,7 @@ function linkTo(view: ViewState): string {
 
 /** Opens the device's own share menu. Browsers without one have the copy button. */
 function ShareLink({ text, view }: { text: ExplorerText; view: ViewState }) {
-  if (typeof navigator === "undefined" || !navigator.share) return null;
+  if (!navigator.share) return null;
   const share = async () => {
     try {
       await navigator.share({ title: text.fractals.find(({ slug }) => slug === view.kind)!.full, url: linkTo(view) });

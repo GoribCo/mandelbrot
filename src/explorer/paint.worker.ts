@@ -1,8 +1,11 @@
-import { renderRows, type RenderRequest } from "../lib/formulas";
+import { renderBand, type DeepRequest } from "../lib/deep";
+import type { RenderRequest } from "../lib/formulas";
 import { colourise, findPalette } from "../lib/palettes";
 
 /** Rows and sizes are those of the finished picture. */
 export interface PaintJob extends RenderRequest {
+  /** For a place too deep for ordinary numbers. */
+  exact?: DeepRequest;
   paletteId: string;
   /** Each pixel averages this many samples across and down. */
   samples: number;
@@ -23,7 +26,7 @@ const scope = self as unknown as {
 scope.onmessage = ({ data }) => {
   const { samples, width, height, rowStart, rowEnd } = data;
   const wide = width * samples;
-  const { values, roots } = renderRows({
+  const { values, roots } = renderBand({
     ...data,
     width: wide,
     height: height * samples,

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { BrowserOnly } from "@/components/BrowserOnly";
 import { JsonLd } from "@/components/JsonLd";
 import { RichText } from "@/components/RichText";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -20,20 +21,21 @@ export function explorerMetadata(lang: Lang): Metadata {
 
 export function ExplorerView({ lang }: { lang: Lang }) {
   const { explorer, controls, nav, tours } = UI[lang];
-  // The view comes from the address bar, so it can only be read in the browser.
+  const waiting = (
+    <div className={`${styles.explorer} ${styles.waiting}`}>
+      <h1 className={styles.title}>{controls.title}</h1>
+      <noscript><p>{explorer.noScript}</p></noscript>
+    </div>
+  );
   return (
     <>
       <JsonLd data={explorerSchema(lang, explorer.appName, explorer.description)} />
       <JsonLd data={breadcrumbSchema(lang, nav.home, [[nav.explorer, "/explorer/"]])} />
-      <Suspense
-        fallback={
-          <div className={`${styles.explorer} ${styles.waiting}`}>
-            <h1 className={styles.title}>{controls.title}</h1>
-            <noscript><p>{explorer.noScript}</p></noscript>
-          </div>
-        }
-      >
-        <Explorer text={explorerText(lang)} numbers={languageInfo(lang).numbers} />
+      {/* The view comes from the address bar and saved preferences, so it can only be read in the browser. */}
+      <Suspense fallback={waiting}>
+        <BrowserOnly fallback={waiting}>
+          <Explorer text={explorerText(lang)} numbers={languageInfo(lang).numbers} />
+        </BrowserOnly>
       </Suspense>
       <section className={styles.about} aria-labelledby="about">
         <h2 id="about">{explorer.about}</h2>

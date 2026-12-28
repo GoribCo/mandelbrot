@@ -57,9 +57,9 @@ export const siteViewport: Viewport = {
 export function SiteLayout({ lang, children }: { lang: Lang; children: ReactNode }) {
   const ui = UI[lang];
   return (
-    // The early script adds attributes to <html> that React does not know about.
-    <html lang={lang} className={fontClasses(lang)} suppressHydrationWarning>
-      <body>
+    // The early script adds attributes to <html> that React does not know about, and some browser extensions add some to <body>.
+    <html lang={lang} className={fontClasses(lang)} data-scroll-behavior="smooth" suppressHydrationWarning>
+      <body suppressHydrationWarning>
         <EarlyScript />
         <JsonLd data={siteSchema(lang)} />
         <a className="skip" href="#main">{ui.skip}</a>

@@ -19,8 +19,8 @@ export interface PagePicture {
 }
 
 export const PAGE_PICTURES: readonly PagePicture[] = [
-  ...FRACTALS.flatMap(({ slug, places }): PagePicture[] => {
-    const { kind, params, x, y, zoom } = homeView(slug);
+  ...FRACTALS.flatMap(({ slug, places, home: { x, y } }): PagePicture[] => {
+    const { kind, params, zoom } = homeView(slug);
     return [
       { name: slug, kind, params, x, y, zoom, width: 1200, height: 900 },
       ...places.map((place) => ({

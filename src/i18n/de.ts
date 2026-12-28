@@ -1,7 +1,7 @@
 import type { Ui } from "./types.ts";
 
 export const de: Ui = {
-  description: "Kostenlose Karten von 24 Fraktalen, von der Mandelbrot-Menge bis zur Koch-Schneeflocke, mit Formeln, Bildern und einem Explorer mit billionenfachem Zoom.",
+  description: "Kostenlose Karten von 24 Fraktalen, von der Mandelbrot-Menge bis zur Koch-Schneeflocke, mit Formeln, Bildern und einem Explorer mit extrem tiefem Zoom.",
   skip: "Zum Inhalt springen",
   nav: { label: "Hauptmenü", home: "Start", fractals: "Fraktale", explorer: "Explorer", how: "So geht’s" },
   footer: {
@@ -26,7 +26,7 @@ export const de: Ui = {
   tex: { pixel: "Pixel", or: "oder", some: "für ein" },
   home: {
     title: "Fractal Charts: Mandelbrot-Menge und mehr erkunden",
-    description: "Karten der Mandelbrot-Menge, der Julia-Mengen, des Burning Ship und 21 weiterer Fraktale. Lies, wie sie entstehen, und zoome billionenfach hinein.",
+    description: "Karten der Mandelbrot-Menge, der Julia-Mengen, des Burning Ship und 21 weiterer Fraktale. Lies, wie sie entstehen, und zoome extrem tief hinein.",
     imageAlt: "Die Mandelbrot-Menge als Seekarte, mit gelbem Land und blauem Wasser voller Höhenlinien.",
     heading: "24 endlose Küsten",
     intro: "Diese Formen entstehen aus kurzen Regeln, die sich wiederholen. Zoome irgendwo ans Ufer, und es kommt immer mehr Ufer.",
@@ -65,7 +65,7 @@ export const de: Ui = {
     about: "Über den Explorer",
     aboutTours: "Speichere, was du siehst, als Bild oder Hintergrund, merke dir Lieblingsorte oder mische eigene Farben. Neu hier? Mach eine geführte Tour:",
     aboutText: [
-      "Der Explorer zeichnet 24 Fraktale live in deinem Browser und zoomt bis zu billionenfach hinein. Ziehe, um die Karte zu verschieben, und scrolle oder spreize zwei Finger, um zu zoomen. Ein Doppelklick bringt dich näher heran.",
+      "Der Explorer zeichnet 24 Fraktale live in deinem Browser und zoomt bis zu billionenfach hinein. Bei der Mandelbrot-Menge und den Julia-Mengen geht es weiter bis 10¹⁰⁰, einer 1 mit hundert Nullen. Ziehe, um die Karte zu verschieben, und scrolle oder spreize zwei Finger, um zu zoomen. Ein Doppelklick bringt dich näher heran.",
       "Du kannst die Farben und die Schrittgrenze ändern. Viele Fraktale haben auch eigene Einstellungen, etwa die Konstante einer Julia-Menge, die Potenz einer Multibrot-Menge oder die Zahl der Kreise in einer apollonischen Kreispackung. Die Adresse ändert sich laufend mit. Kopierst du sie, hast du genau diese Stelle samt Einstellungen gespeichert.",
       "Fang mit einem dieser Fraktale an oder lies, [wie sie entstehen](/how-it-works/):",
     ],
@@ -86,6 +86,7 @@ export const de: Ui = {
     centre: "Mitte",
     zoom: "Zoom",
     deepest: "Tiefer geht es nicht. Ab hier reichen die Stellen gewöhnlicher Zahlen nicht mehr aus.",
+    deepestExact: "Tiefer geht es nicht: Das ist eine 1 mit hundert Nullen.",
     julia: "Julia-Menge zu dieser Mitte zeigen",
     levels: "Detailstufen",
     steps: "Schrittgrenze",
@@ -148,6 +149,16 @@ export const de: Ui = {
         "Auch auf dem westlichen Dorn liegen kleine Kopien. Das ist die größte davon.",
       ],
     },
+    dive: {
+      title: "Der lange Tauchgang",
+      stops: [
+        "Das ist die ganze Mandelbrot-Menge. Der Tauchgang führt zu einem einzigen Punkt an ihrem Rand.",
+        "Eine Billion Mal näher gehen gewöhnlichen Zahlen die Stellen aus. Ab hier wird ein Punkt exakt berechnet, und alle anderen werden von ihm aus gemessen.",
+        "Wäre die erste Ansicht so breit wie deine Hand, dann wäre die ganze Menge jetzt breiter als das sichtbare Universum. Die Spiralen gehen weiter.",
+        "Jetzt drehen sich die Spiralen paarweise um eine neue Mitte. Dort wartet etwas.",
+        "Da ist die ganze Mandelbrot-Menge noch einmal. Die Vergrößerung ist eine 3 mit 91 Nullen.",
+      ],
+    },
     constants: {
       title: "Eine Zahl, viele Formen",
       stops: [
@@ -207,8 +218,8 @@ export const de: Ui = {
     ],
     end: "Wo der Zoom endet",
     endText: [
-      "Die Küste hat kein Ende, die Zahlen schon. Dein Browser speichert jede Koordinate mit rund 16 gültigen Stellen. Bei billionenfachem Zoom unterscheiden sich benachbarte Pixel nur noch in den letzten davon. Noch tiefer würden sie auf dieselbe Zahl gerundet, darum hält der Explorer dort an.",
-      "Programme, die weiter gehen, rechnen langsamer, mit Hunderten von Stellen. Diese Seite tauscht die Tiefe gegen Tempo: Sie teilt die Karte in Streifen und verteilt sie auf die Prozessorkerne deines Geräts.",
+      "Die Küste hat kein Ende, gewöhnliche Zahlen schon. Dein Browser speichert jede Koordinate mit rund 16 gültigen Stellen. Bei billionenfachem Zoom unterscheiden sich benachbarte Pixel nur noch in den letzten davon. Noch tiefer würden sie auf dieselbe Zahl gerundet, darum ist bei den meisten Fraktalen dort Schluss.",
+      "Bei der Mandelbrot-Menge und den Julia-Mengen geht es weiter. Der Explorer berechnet einen Punkt mit 120 Stellen und verfolgt dann für jedes Pixel nur den winzigen Unterschied dazu. So reichen sie bis 10¹⁰⁰, einer 1 mit hundert Nullen. Das zeigt der [lange Tauchgang](/explorer/?tour=dive).",
     ],
     endLink: "Eine Stelle ansehen, die vierzig Millionen Mal tiefer liegt als die erste Ansicht",
   },
@@ -221,7 +232,7 @@ export const de: Ui = {
   questions: [
     { question: "Was ist ein Fraktal?", answer: "Ein Fraktal ist eine Form, die immer neue Details zeigt, egal wie weit man hineinzoomt. Viele Fraktale, auch die Mandelbrot-Menge, entstehen, indem man eine kurze Formel wiederholt und für jeden Punkt festhält, was passiert." },
     { question: "Ist Fractal Charts kostenlos?", answer: "Ja. Fractal Charts ist kostenlos, braucht kein Konto und keine Installation. Die Seite stammt von GoribCo und läuft in jedem modernen Browser." },
-    { question: "Wie weit kann ich hineinzoomen?", answer: "Der Explorer von Fractal Charts zoomt bis zu billionenfach hinein. Danach reichen die Stellen der gewöhnlichen Zahlen im Browser nicht mehr aus, und benachbarte Pixel würden zum selben Punkt." },
+    { question: "Wie weit kann ich hineinzoomen?", answer: "Im Explorer von Fractal Charts lassen sich die Mandelbrot-Menge und die Julia-Mengen bis zu 10¹⁰⁰-fach vergrößern, eine 1 mit hundert Nullen. Die anderen 22 Fraktale zoomen bis zu billionenfach. Danach reichen die Stellen der gewöhnlichen Zahlen im Browser nicht mehr aus." },
     { question: "Welche Fraktale kann ich erkunden?", answer: "Es sind 24. Dazu gehören die Mandelbrot-Menge, die Julia-Mengen, das Burning Ship, das Tricorn, das Newton-Fraktal, das Ljapunow-Fraktal, das Collatz-Fraktal, die apollonische Kreispackung, der Sierpinski-Teppich und die Koch-Schneeflocke." },
   ],
 };

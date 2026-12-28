@@ -2,7 +2,7 @@
 export const SITE_ORIGIN = "https://goribco.github.io";
 export const SITE_NAME = "Fractal Charts";
 export const SITE_DESCRIPTION =
-  "Free charts of 24 fractals, from the Mandelbrot set to the Koch snowflake, with formulas, pictures and an explorer that zooms up to a trillion times.";
+  "Free charts of 24 fractals, from the Mandelbrot set to the Koch snowflake, with formulas, pictures and an explorer with very deep zoom.";
 
 /** Who makes the site. */
 export const MAKER = {

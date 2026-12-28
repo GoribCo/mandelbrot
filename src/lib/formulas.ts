@@ -48,7 +48,7 @@ export interface FractalParams {
 export const INSIDE = -1;
 
 /** |z|² past which a point counts as escaped. Large, so that colours stay smooth. */
-const BAILOUT_SQUARED = 65536;
+export const BAILOUT_SQUARED = 65536;
 const LOG_BAILOUT = Math.log(BAILOUT_SQUARED) / 2;
 
 /** How close to a root Newton's method must get before it counts as settled. */
@@ -104,7 +104,7 @@ const LOG_MAGNET_EPSILON = Math.log(MAGNET_EPSILON);
 const LYAPUNOV_DEPTH = 6;
 
 /** Turns a whole escape step into a continuous value. */
-function smooth(step: number, magnitudeSquared: number, power: number): number {
+export function smooth(step: number, magnitudeSquared: number, power: number): number {
   const ratio = Math.log(magnitudeSquared) / 2 / LOG_BAILOUT;
   return Math.max(0, step + 1 - Math.log(ratio) / Math.log(power));
 }

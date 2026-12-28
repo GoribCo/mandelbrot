@@ -1,5 +1,6 @@
 /** A smooth way from one view to another. No React, no DOM. */
-import { pixelSizeFor, type ViewState } from "./view.ts";
+import { fixed, toNumber } from "./fixed.ts";
+import { MAX_ZOOM, pixelSizeFor, type ViewState } from "./view.ts";
 
 /** How strongly a long trip zooms out on the way. */
 const RHO = 1.4;
@@ -22,16 +23,16 @@ export function planFlight(from: ViewState, to: ViewState): Flight | null {
   if (from.kind !== to.kind) return null;
   const w0 = pixelSizeFor(from, 1, 1);
   const w1 = pixelSizeFor(to, 1, 1);
-  const dx = to.x - from.x;
-  const dy = to.y - from.y;
+  const dx = toNumber(to.x - from.x);
+  const dy = toNumber(to.y - from.y);
   const distance = Math.hypot(dx, dy);
 
   let length: number;
-  /** Share of the distance covered, and the width in view. */
-  let path: (t: number) => [share: number, width: number];
-  if (distance < 1e-10) {
+  /** Shares of the distance covered and left, and the width in view. Deep down, 1 - covered would lose the rest. */
+  let path: (t: number) => [covered: number, left: number, width: number];
+  if (distance < 1e-6 * Math.min(w0, w1)) {
     length = Math.abs(Math.log(w1 / w0)) / RHO;
-    path = (t) => [t, w0 * (w1 / w0) ** t];
+    path = (t) => [t, 1 - t, w0 * (w1 / w0) ** t];
   } else {
     const rho2 = RHO * RHO;
     const b0 = (w1 * w1 - w0 * w0 + rho2 * rho2 * distance * distance) / (2 * w0 * rho2 * distance);
@@ -41,22 +42,27 @@ export function planFlight(from: ViewState, to: ViewState): Flight | null {
     length = (r1 - r0) / RHO;
     path = (t) => {
       const r = RHO * length * t + r0;
-      const covered = (w0 / rho2) * (Math.cosh(r0) * Math.tanh(r) - Math.sinh(r0));
-      return [covered / distance, (w0 * Math.cosh(r0)) / Math.cosh(r)];
+      const scale = w0 / rho2 / distance / Math.cosh(r);
+      return [
+        scale * Math.sinh(r - r0),
+        scale * Math.sinh(r1 - r) * (Math.cosh(r0) / Math.cosh(r1)),
+        (w0 * Math.cosh(r0)) / Math.cosh(r),
+      ];
     };
   }
   const turns = Math.hypot(to.params.juliaRe - from.params.juliaRe, to.params.juliaIm - from.params.juliaIm);
   return {
-    ms: Math.min(7000, Math.max(turns > 0 ? 2500 : 600, length * 750)),
+    ms: Math.min(Math.max(from.zoom, to.zoom) > MAX_ZOOM ? 14000 : 7000, Math.max(turns > 0 ? 2500 : 600, length * 750)),
     at(t) {
       if (t <= 0) return from;
       if (t >= 1) return to;
       const eased = t * t * (3 - 2 * t);
-      const [share, width] = path(eased);
+      const [covered, left, width] = path(eased);
       return {
         ...to,
-        x: from.x + dx * share,
-        y: from.y + dy * share,
+        // From the nearer end, where the picture is smaller and the digits count.
+        x: covered < left ? from.x + fixed(dx * covered) : to.x - fixed(dx * left),
+        y: covered < left ? from.y + fixed(dy * covered) : to.y - fixed(dy * left),
         zoom: (to.zoom * w1) / width,
         iterations: null,
         params: {

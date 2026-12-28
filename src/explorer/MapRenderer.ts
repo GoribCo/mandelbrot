@@ -1,5 +1,6 @@
 import { colourise, findPalette } from "@/lib/palettes";
-import { iterationsFor, pixelSizeFor, type ViewState } from "@/lib/view";
+import { toNumber } from "@/lib/fixed";
+import { iterationsFor, pixelSizeFor, placeFor, type ViewState } from "@/lib/view";
 import type { WorkerJob, WorkerResult } from "./fractal.worker";
 
 export type RenderStatus = "drawing" | "done" | "failed";
@@ -127,8 +128,10 @@ export class MapRenderer {
     const { width, height } = this.canvas;
     const toPixel = this.pixelSize(to);
     const scale = fromPixel / toPixel;
-    let left = (from.x - to.x) / toPixel + (width / 2) * (1 - scale);
-    let top = (to.y - from.y) / toPixel + (height / 2) * (1 - scale) + rowStart * scale;
+    // A speck, or a single pixel over everything.
+    if (scale > 1e4 || scale < 1e-4) return;
+    let left = toNumber(from.x - to.x) / toPixel + (width / 2) * (1 - scale);
+    let top = toNumber(to.y - from.y) / toPixel + (height / 2) * (1 - scale) + rowStart * scale;
     if (scale === 1) {
       // Whole pixels, so that dragging does not blur the picture.
       left = Math.round(left);
@@ -182,8 +185,7 @@ export class MapRenderer {
       kind: job.view.kind,
       params: job.view.params,
       maxIterations: iterationsFor(job.view),
-      centerX: job.view.x,
-      centerY: job.view.y,
+      ...placeFor(job.view),
       pixelSize: job.pixelSize,
       width,
       height,

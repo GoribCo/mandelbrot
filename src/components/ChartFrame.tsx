@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
-import { divideAxis } from "@/lib/axis";
+import { divideAxis, divideExactAxis } from "@/lib/axis";
+import type { Fixed } from "@/lib/fixed";
 import styles from "./ChartFrame.module.css";
 
 export interface ChartRange {
@@ -9,16 +10,24 @@ export interface ChartRange {
   top: number;
 }
 
+/** A range given by its exact centre, for zooms where the edges are the same ordinary number. */
+export interface ChartArea {
+  x: Fixed;
+  y: Fixed;
+  width: number;
+  height: number;
+}
+
 /** The scaled border of a chart. Each dark or light bar is one round step on the plane. */
 export function ChartFrame({
   range,
+  area,
   columns = 6,
   rows = 5,
   realAxes = false,
   className = "",
   children,
-}: {
-  range: ChartRange;
+}: ({ range: ChartRange; area?: undefined } | { area: ChartArea; range?: undefined }) & {
   columns?: number;
   rows?: number;
   /** Leaves the i off the numbers up the side. */
@@ -26,8 +35,8 @@ export function ChartFrame({
   className?: string;
   children: ReactNode;
 }) {
-  const across = divideAxis(range.left, range.right, columns);
-  const up = divideAxis(range.bottom, range.top, rows);
+  const across = area ? divideExactAxis(area.x, area.width, columns) : divideAxis(range.left, range.right, columns);
+  const up = area ? divideExactAxis(area.y, area.height, rows) : divideAxis(range.bottom, range.top, rows);
   const horizontal = across.segments.map(({ start, length, dark }) =>
     dark ? <i key={start} style={{ left: `${start}%`, width: `${length}%` }} /> : null,
   );
