@@ -746,13 +746,16 @@ export interface RenderRequest {
   /** The rows to compute: rowStart up to, not including, rowEnd. */
   rowStart: number;
   rowEnd: number;
-  /** Quarter turns clockwise about the centre. The width and height are those after turning. */
-  turns?: number;
+  /** Degrees that the picture is turned clockwise about its centre. */
+  angle?: number;
 }
 
-/** What a distance to the right, and one upwards, in a turned picture are on the plane: [cos, sin], exactly. */
-export function turnOf(turns = 0): [number, number] {
-  return ([[1, 0], [0, 1], [-1, 0], [0, -1]] as const)[((turns % 4) + 4) % 4] as [number, number];
+/** What a distance to the right, and one upwards, in a turned picture are on the plane: [cos, sin]. Quarter turns are exact. */
+export function turnOf(angle = 0): [number, number] {
+  const quarters = (((angle / 90) % 4) + 4) % 4;
+  if (Number.isInteger(quarters)) return [[1, 0], [0, 1], [-1, 0], [0, -1]][quarters] as [number, number];
+  const radians = (angle * Math.PI) / 180;
+  return [Math.cos(radians), Math.sin(radians)];
 }
 
 export interface RenderedRows {
@@ -766,7 +769,7 @@ export function renderRows(request: RenderRequest): RenderedRows {
   const rows = request.rowEnd - request.rowStart;
   const values = new Float32Array(width * rows);
   const roots = new Uint8Array(width * rows);
-  const [cos, sin] = turnOf(request.turns);
+  const [cos, sin] = turnOf(request.angle);
   let i = 0;
   for (let row = request.rowStart; row < request.rowEnd; row++) {
     const up = -(row + 0.5 - height / 2) * pixelSize;

@@ -236,7 +236,7 @@ export function renderBand(request: RenderRequest & { exact?: DeepRequest }): Re
   if (!exact) return renderRows(request);
   const value = deepPicture(exact, Math.hypot(width, height) * pixelSize, request.maxIterations);
   const values = new Float32Array(width * (rowEnd - rowStart));
-  const [cos, sin] = turnOf(request.turns);
+  const [cos, sin] = turnOf(request.angle);
   let i = 0;
   for (let row = rowStart; row < rowEnd; row++) {
     const up = -(row + 0.5 - height / 2) * pixelSize;

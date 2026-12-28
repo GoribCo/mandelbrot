@@ -135,7 +135,7 @@
   .pathLine[data-playing="true"] { stroke-dasharray: 1; animation: follow 4s ease-out; }
 }
 @keyframes follow { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-.preview button, .tour button, .leave, .actions > * {
+.preview button, .tour button, .leave, .actions > *, .frameTools > * {
   font: 500 1rem/1.2 var(--font-sans);
   min-height: 2.6rem;
   padding: 0.35rem 0.8rem;
@@ -146,7 +146,7 @@
   cursor: pointer;
   touch-action: manipulation;
 }
-.preview button:hover, .tour button:hover:not(:disabled), .leave:hover, .actions > *:hover:not(:disabled) { background: var(--land); }
+.preview button:hover, .tour button:hover:not(:disabled), .leave:hover, .actions > *:hover:not(:disabled), .frameTools > *:hover { background: var(--land); }
 .tour { padding: 0.8rem 0.5rem 0.4rem 1.9rem; display: grid; gap: 0.6rem; align-content: start; }
 .tour > p { max-width: 44rem; }
 /* Long words in large text scroll, so that the chart keeps most of the room. */
@@ -175,12 +175,23 @@
 .picture { justify-self: center; max-width: 100%; width: 100%; max-height: 45dvh; display: grid; place-items: center; background: var(--surface); outline: 1px solid var(--line); }
 .picture img, .picture canvas, .picture video { width: 100%; height: 100%; max-height: 45dvh; object-fit: contain; filter: none; }
 .picture > * { grid-area: 1 / 1; }
-/* Over the draft. */
-.picture label { align-self: end; display: grid; gap: 0.5rem; padding: 0.7rem 1rem; text-align: center; background: var(--surface); }
+.picture label { display: grid; gap: 0.5rem; padding: 1rem; text-align: center; }
 .picture p { padding: 1rem; }
 .dialog p { margin: 0; }
 .making { display: grid; gap: 0.5rem; }
 .making progress { width: 100%; }
+/* The picture to save. Its shape is that of the file. */
+.frame { position: relative; justify-self: center; width: min(100%, 45dvh * var(--shape)); aspect-ratio: var(--shape); overflow: hidden; outline: 1px solid var(--line); background: var(--surface); cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+.frame:active { cursor: grabbing; }
+.frame[data-locked="true"] { cursor: default; }
+.frame:focus-visible { outline: 3px solid var(--magenta); outline-offset: 2px; }
+.frame > * { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; pointer-events: none; }
+.frame > :first-child { inset: 50% auto auto 50%; }
+/* In reach while the rest scrolls. */
+.dialog .actions { position: sticky; bottom: 0; margin: -0.6rem -1.3rem -1.4rem; padding: 0.6rem 1.3rem 1.4rem; background: var(--paper); }
+.frameTools { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
+.frameTools > :nth-child(-n + 2) { min-width: 2.6rem; font-weight: 700; }
+.dialog .frameNote { margin-top: -0.5rem; text-align: center; color: var(--ink-soft); }
 .picture progress { width: 100%; accent-color: var(--fill); }
 .actions a { display: inline-flex; align-items: center; text-decoration: none; }
 

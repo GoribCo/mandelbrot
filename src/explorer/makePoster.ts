@@ -1,22 +1,17 @@
 import { PngWriter } from "@/lib/png";
-import type { ViewState } from "@/lib/view";
-import { Painter, drawLabel, pixelSizeToShow } from "./paintPicture";
+import { pixelSizeIn, type Framing, type Size } from "@/lib/framing";
+import { Painter, drawLabel } from "./paintPicture";
 
 export const DOTS_PER_INCH = 300;
 /** Points across and down in each dot. */
 const SAMPLES = 2;
 const STRIP_ROWS = 64;
 /** The small copy to look at. A strip becomes whole rows of it, so no seams show. */
-export const SHRINK = 8;
+const SHRINK = 8;
 /** Contour lines are as wide as on a chart with this many pixels along its shorter side, or they would vanish in print. */
 const CHART_PIXELS = 1000;
 /** Finished strips that may wait for one before them. */
 const MOST_WAITING = 24;
-
-interface Size {
-  width: number;
-  height: number;
-}
 
 /** The label as pixels, with its place in the poster. */
 function labelPatch(label: string, size: Size): { left: number; top: number; image: ImageData } {
@@ -35,13 +30,11 @@ function labelPatch(label: string, size: Size): { left: number; top: number; ima
  * Draws a view in print quality. The file is written strip by strip, as the whole poster
  * is larger than some phones allow a canvas to be.
  */
-export async function makePoster({ view, size, shown, turns, label, onProgress, signal }: {
-  view: ViewState;
+export async function makePoster({ framing, size, shown, label, onProgress, signal }: {
+  framing: Framing;
   size: Size;
   /** The size of the chart. */
   shown: Size;
-  /** Quarter turns clockwise. */
-  turns: number;
   label: string | null;
   onProgress: (share: number, preview: HTMLCanvasElement) => void;
   signal: AbortSignal;
@@ -98,12 +91,12 @@ export async function makePoster({ view, size, shown, turns, label, onProgress, 
   try {
     signal.throwIfAborted();
     await painter.paintStrips({
-      view, width, height,
-      pixelSize: pixelSizeToShow(view, size, shown, turns),
+      view: framing.view, width, height,
+      pixelSize: pixelSizeIn(framing, size, shown),
       samples: SAMPLES,
       reach: Math.max(1, Math.round((SAMPLES * Math.min(width, height)) / CHART_PIXELS)),
       stripRows: STRIP_ROWS,
-      turns,
+      angle: framing.angle,
       async onStrip(rowStart, pixels) {
         waiting.set(rowStart, pixels);
         writing ??= write().finally(() => {

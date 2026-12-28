@@ -3,15 +3,11 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { SITE_NAME } from "@/config/site";
 import type { ExplorerText } from "@/i18n";
-import type { ViewState } from "@/lib/view";
-import { SHRINK, makePoster } from "./makePoster";
-import { paintPicture, withLabel } from "./paintPicture";
+import type { Framing, Size } from "@/lib/framing";
+import { FrameEditor } from "./FrameEditor";
+import { makePoster } from "./makePoster";
+import { angleName } from "./paintPicture";
 import styles from "./Explorer.module.css";
-
-interface Size {
-  width: number;
-  height: number;
-}
 
 /** Time left is only worth telling after this long. */
 const GUESS_MS = 3000;
@@ -21,25 +17,25 @@ type State =
   | { step: "making"; share: number; minutes: number | null }
   | { step: "done"; url: string; file: File };
 
-/** Copies a picture to the canvas on the page. */
-function show(picture: HTMLCanvasElement, canvas: HTMLCanvasElement | null) {
+/** Copies the finished part of a picture to the canvas on the page. */
+function show(picture: HTMLCanvasElement, canvas: HTMLCanvasElement | null, share: number) {
   if (!canvas) return;
   if (canvas.width !== picture.width || canvas.height !== picture.height) {
     canvas.width = picture.width;
     canvas.height = picture.height;
   }
-  canvas.getContext("2d")?.drawImage(picture, 0, 0);
+  const rows = Math.max(1, Math.floor(picture.height * share));
+  canvas.getContext("2d")?.drawImage(picture, 0, 0, picture.width, rows, 0, 0, picture.width, rows);
 }
 
 /** The part of the picture window that draws posters. */
-export function PosterMaker({ text, view, shown, size, turns, label, onWork, onClose, children }: {
+export function PosterMaker({ text, framing, shown, size, label, onFraming, onWork, onClose, children }: {
   text: ExplorerText;
-  view: ViewState;
+  framing: Framing;
   shown: Size;
   size: Size;
-  /** Quarter turns clockwise. */
-  turns: number;
   label: boolean;
+  onFraming: (framing: Framing) => void;
   /** Told when there is something to lose, and when not. */
   onWork: (state: "none" | "making" | "done") => void;
   onClose: () => void;
@@ -50,30 +46,17 @@ export function PosterMaker({ text, view, shown, size, turns, label, onWork, onC
   const work = useRef<AbortController | null>(null);
   const [state, setState] = useState<State>({ step: "choosing" });
   // Another choice needs another poster. They cannot change while one is being drawn.
-  const choice = `${size.width} ${size.height} ${turns} ${label}`;
-  const [seen, setSeen] = useState(choice);
-  if (choice !== seen) {
-    setSeen(choice);
+  const { width, height } = size;
+  const [seen, setSeen] = useState({ framing, width, height, label });
+  if (framing !== seen.framing || width !== seen.width || height !== seen.height || label !== seen.label) {
+    setSeen({ framing, width, height, label });
     setState({ step: "choosing" });
   }
   const url = state.step === "done" ? state.url : null;
 
   const choosing = state.step === "choosing";
-  const { width, height } = size;
 
   useEffect(() => () => work.current?.abort(), []);
-  // A small one straight away, to choose by.
-  useEffect(() => {
-    if (!choosing) return;
-    const abort = new AbortController();
-    paintPicture(view, { width: Math.round(width / SHRINK), height: Math.round(height / SHRINK) }, shown, () => {}, abort.signal, turns).then(
-      (picture) => {
-        if (!abort.signal.aborted) show(label ? withLabel(picture, SITE_NAME) : picture, sample.current);
-      },
-      () => {},
-    );
-    return () => abort.abort();
-  }, [choosing, view, shown, width, height, turns, label]);
   useEffect(() => () => {
     if (url) URL.revokeObjectURL(url);
   }, [url]);
@@ -88,15 +71,15 @@ export function PosterMaker({ text, view, shown, size, turns, label, onWork, onC
     const awake = await navigator.wakeLock?.request("screen").catch(() => null);
     try {
       const { file, preview } = await makePoster({
-        view, size, shown, turns, label: label ? SITE_NAME : null, signal: abort.signal,
+        framing, size, shown, label: label ? SITE_NAME : null, signal: abort.signal,
         onProgress(share, picture) {
-          show(picture, sample.current);
+          show(picture, sample.current, share);
           const passed = performance.now() - began;
           setState({ step: "making", share, minutes: passed > GUESS_MS ? (passed * (1 - share)) / share / 60000 : null });
         },
       });
-      show(preview, sample.current);
-      const name = `${view.kind}-poster-${size.width}x${size.height}${turns ? `-rotated-${turns * 90}` : ""}.png`;
+      show(preview, sample.current, 1);
+      const name = `${framing.view.kind}-poster-${size.width}x${size.height}${angleName(framing.angle)}.png`;
       setState({ step: "done", url: URL.createObjectURL(file), file: new File([file], name, { type: "image/png" }) });
       onWork("done");
     } catch {
@@ -119,9 +102,9 @@ export function PosterMaker({ text, view, shown, size, turns, label, onWork, onC
 
   return (
     <>
-      <div className={styles.picture} style={{ aspectRatio: `${width} / ${height}` }}>
-        <canvas ref={sample} />
-      </div>
+      <FrameEditor name={text.frameNote} framing={framing} size={size} shown={shown} label={label} locked={making} onFraming={onFraming}>
+        {!choosing && <canvas ref={sample} />}
+      </FrameEditor>
       {state.step === "choosing" && (
         <>
           <p>{text.posterNote}</p>

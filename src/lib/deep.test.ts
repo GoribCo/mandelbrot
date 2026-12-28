@@ -54,7 +54,7 @@ describe("turned pictures", () => {
   const exact = { x: fixed(-0.7463), y: fixed(0.1102) };
 
   it.each([["ordinary", undefined], ["exact", exact]])("move every pixel clockwise, the %s way", (_, place) => {
-    const draw = (turns: number, w: number, h: number) => [...renderBand({ ...picture, exact: place, turns, width: w, height: h, rowEnd: h }).values];
+    const draw = (turns: number, w: number, h: number) => [...renderBand({ ...picture, exact: place, angle: turns * 90, width: w, height: h, rowEnd: h }).values];
     let before = draw(0, width, height);
     let [w, h] = [width, height];
     for (const turns of [1, 2, 3, 4]) {
