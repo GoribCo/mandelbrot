@@ -64,7 +64,7 @@ export const FRACTALS: readonly FractalInfo[] = [
     body: [
       "Julia sets use the same rule as the Mandelbrot set, but the roles swap. The constant c is fixed for the whole picture, and each pixel is a different starting value.",
       "There is one Julia set for every point on the plane. Some are a single connected piece, others are separate specks. The Mandelbrot set tells you which: c inside it gives a connected set.",
-      "Gaston Julia and Pierre Fatou studied these sets around 1918, sixty years before anyone could draw one in detail.",
+      "Gaston Julia and Pierre Fatou studied these sets around 1918, decades before computers could draw them.",
     ],
     formula: String.raw`z_{n+1} = z_n^2 + c, \qquad z_0 = \text{pixel}`,
     formulaNote: "c stays the same across the picture. In the explorer you can change it.",
@@ -140,7 +140,7 @@ export const FRACTALS: readonly FractalInfo[] = [
     body: [
       "The Tricorn reflects z across the real axis before squaring it. The result has threefold symmetry: turn it by a third of a full circle and it lands on itself.",
       "It is sometimes called the Mandelbar set, after the bar that mathematicians write over a reflected number. Small Tricorns and small Mandelbrot sets both appear along its edge.",
-      "Its coast has smooth arcs that the Mandelbrot set lacks, and unlike the Mandelbrot set it is known not to be path connected.",
+      "Its coast has smooth arcs that the Mandelbrot set lacks, and some of its parts cannot be joined by any path inside the set. Whether the Mandelbrot set has such parts is still an open question.",
     ],
     formula: String.raw`z_{n+1} = \overline{z_n}^{\,2} + c, \qquad z_0 = 0`,
     formulaNote: "The bar means reflection across the real axis.",

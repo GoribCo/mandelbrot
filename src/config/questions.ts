@@ -34,12 +34,12 @@ export const FRACTAL_QUESTIONS: Record<FractalKind, readonly Question[]> = {
     {
       question: "Who discovered the Mandelbrot set?",
       answer:
-        "Robert Brooks and Peter Matelski published the first picture of the Mandelbrot set in 1978. Benoit Mandelbrot studied it in detail from 1980, and Adrien Douady and John Hubbard later named it after him.",
+        "Credit is disputed. Robert Brooks and Peter Matelski drew a rough picture of it in a paper they circulated in 1979 and published in 1981. Benoit Mandelbrot, working separately, drew it from late 1979 and made it famous. Adrien Douady and John Hubbard named the set after him.",
     },
     {
       question: "Is the Mandelbrot set infinite?",
       answer:
-        "The Mandelbrot set has a finite area of about 1.5 and fits inside a circle of radius 2. Its boundary is what never ends: it shows new detail at every scale, and its fractal dimension is 2, the highest a curve on a plane can have.",
+        "No, but its edge is endlessly detailed. The Mandelbrot set fits inside a circle of radius 2, and its area is estimated at about 1.507. Mitsuhiro Shishikura proved that its boundary has a fractal dimension of 2, the highest possible on a plane.",
     },
   ],
   julia: [
@@ -58,7 +58,7 @@ export const FRACTAL_QUESTIONS: Record<FractalKind, readonly Question[]> = {
     {
       question: "Why is it called the Burning Ship fractal?",
       answer:
-        "A small copy on the real axis looks like a ship with tall masts and rigging, and in the fiery colours often used for it, the ship seems to be in flames.",
+        "The Burning Ship fractal is named after how it looks. Zoom in along the real axis, to the left of the main shape, and you find what looks like a ship in flames, with tall masts and rigging. Pictures are usually flipped so that the ship floats upright.",
     },
     {
       question: "How does the Burning Ship differ from the Mandelbrot set?",
@@ -82,7 +82,7 @@ export const FRACTAL_QUESTIONS: Record<FractalKind, readonly Question[]> = {
     {
       question: "What is the formula for the Buffalo fractal?",
       answer:
-        "The Buffalo fractal squares z, makes both the real and imaginary parts of the result positive, and adds c. It starts from z = 0, and each pixel is a different c.",
+        "The Buffalo fractal squares z, makes both the real and imaginary parts of the result positive, and adds c. It starts from z = 0, and each pixel is a different c. Some programs use the name Buffalo for other, related formulas.",
     },
     {
       question: "What is the difference between the Buffalo and Celtic fractals?",
