@@ -9,7 +9,7 @@ import { join } from "node:path";
 import { gzipSync } from "node:zlib";
 
 const all = readdirSync("out", { recursive: true }).map(String).map((file) => file.replaceAll("\\", "/"));
-const pages = all.filter((file) => file.endsWith("index.html") && !/^(404|_not-found)\//.test(file));
+const pages = all.filter((file) => file.endsWith("index.html") && !/^(404|_not-found|embed)\//.test(file));
 /** The folder of each language but English. */
 const others = [...new Set(pages.map((file) => file.split("/")[0]))].filter((folder) => /^[a-z]{2}$/.test(folder));
 const html = pages.map((file) => readFileSync(join("out", file), "utf8")).join("\n");
@@ -50,7 +50,7 @@ const files = [
       /^_next\/static\/.+\.(js|css)$/.test(file) || isNeededFont(file) ||
       /^(([a-z]{2}\/)?manifest\.webmanifest|icon\.svg)$/.test(file) ||
       // What the router loads instead of a whole page when a link is followed.
-      (/(^|\/)(index|__next\..+)\.txt$/.test(file) && !/^(404|_not-found)\//.test(file)),
+      (/(^|\/)(index|__next\..+)\.txt$/.test(file) && !/^(404|_not-found|embed)\//.test(file)),
   ),
 ].filter((file) => !isPlace(file)).sort();
 

@@ -1,0 +1,86 @@
+import type { SheetTexts } from "./sheets.ts";
+
+export const deSheets: SheetTexts = {
+  carpet: {
+    title: "Löcher in den Teppich schneiden",
+    summary: "Zähle die Quadrate des Sierpinski-Teppichs, finde die Regel und male das nächste Bild aus.",
+    intro: "Beginne mit einem Quadrat. Teile es in neun gleiche Quadrate und nimm das mittlere heraus. Mach dann mit jedem übrigen Quadrat dasselbe, immer wieder. Diese Form heißt Sierpinski-Teppich.",
+    table: ["Bild", "Dunkle Quadrate"],
+    tasks: [
+      ["Zähle die dunklen Quadrate in Bild 1 und 2. Berechne die Zahl für Bild 3, ohne zu zählen.", "8, 64 und 512."],
+      ["Was machst du mit jeder Zahl, um die nächste zu erhalten?", "Mal 8 nehmen. Aus jedem dunklen Quadrat werden acht kleinere."],
+      ["Male dieses Gitter so aus, dass es wie Bild 2 aussieht.", "Der große Block in der Mitte bleibt weiß, ebenso das mittlere Kästchen in jedem anderen Block."],
+      ["Welcher Bruchteil des ersten Quadrats ist in Bild 1 noch dunkel? Und in Bild 2?", "In Bild 1 sind es 8/9. In Bild 2 sind es 8/9 davon, also 64/81."],
+      ["Stell dir vor, es geht immer so weiter. Was passiert mit der dunklen Fläche? Und mit der Zahl der Quadrate?", "Die dunkle Fläche schrumpft gegen null, denn jeder Schritt lässt nur 8/9 davon übrig. Die Zahl der Quadrate wächst ohne Ende."],
+    ],
+    teacher: "Wer schnell fertig ist, kann mit Bild 4 weitermachen. Es hat 4096 dunkle Quadrate, die etwa 62 % des ersten Quadrats bedecken.",
+  },
+  map: {
+    title: "Eine Karte aus Zahlen lesen",
+    summary: "Lies auf einer Karte der Mandelbrot-Menge Positionen ab, miss eine runde Insel und finde ein verstecktes Tal.",
+    intro: "Das ist eine Karte der Mandelbrot-Menge. Die große einfarbige Form ist Land, der Rest ist Wasser. Die Zahlen am Rand sagen dir, wo du bist. Lies zuerst nach rechts, dann nach oben. Zahlen links von 0 oder unter 0 haben ein Minuszeichen.",
+    tasks: [
+      ["Schreibe die Positionen von A, B, C und D auf.", "A (−1 | 0), B (0,5 | 0,5), C (0 | 0,5), D (−1,5 | −0,5)."],
+      ["Welche dieser Punkte liegen auf Land?", "A und C."],
+      ["Die Karte sieht über und unter der Linie bei 0 gleich aus. Wo liegt das Spiegelbild von C? Liegt es auf Land?", "Bei (0 | −0,5). Es liegt auf Land, genau wie C."],
+      ["Wie breit ist der runde Teil links neben dem großen Herz? Miss mit den Zahlen am Rand.", "Etwa 0,5. Er reicht von −1,25 bis −0,75."],
+      ["Scanne den Code, um die Karte zu öffnen. Geh zu −0,75 nach rechts und 0,1 nach oben und zoome hinein, bis du geringelte Schwänze siehst. Zeichne, was du findest.", "Das ist das Seepferdchental. Die Zeichnung sollte Spiralen oder geringelte Schwänze zeigen."],
+    ],
+    teacher: "Der Explorer zeigt Mitte und Zoom in den Einstellungen. So können alle prüfen, wo sie sind. Ohne Geräte lässt du Aufgabe 5 einfach weg.",
+  },
+  koch: {
+    title: "Eine Schneeflocke mit endlosem Rand",
+    summary: "Verfolge den Rand der Koch-Schneeflocke Schritt für Schritt und sieh, wie eine kleine Form einen endlosen Rand hat.",
+    intro: "Beginne mit einem Dreieck, dessen Seiten 9 cm lang sind. Teile jede Seite in drei gleiche Teile und setze auf den mittleren ein kleineres Dreieck. Wiederhole das mit jeder neuen Seite. Helge von Koch beschrieb diese Kurve 1904.",
+    table: ["Bild", "Zahl der Seiten", "Länge einer Seite (cm)", "Ganzer Rand (cm)"],
+    tasks: [
+      ["Fülle die Tabelle aus. Die erste Zeile ist schon fertig.", "Aus jeder Seite werden vier, jede ein Drittel so lang."],
+      ["Mit welcher Zahl nimmst du den ganzen Rand jedes Mal mal?", "Mit 4/3. Vier neue Seiten, jede ein Drittel der alten, ergeben vier Drittel."],
+      ["Wie lang ist der Rand in Bild 4? Du darfst einen Taschenrechner benutzen.", "64 × 4/3 sind etwa 85,3 cm."],
+      ["Hört der Rand irgendwann auf zu wachsen? Begründe.", "Nein. Er wird bei jedem Schritt um ein Drittel länger und übertrifft so jede Länge, die du nennen kannst."],
+      ["Würde die fertige Schneeflocke noch auf dieses Blatt passen? Begründe.", "Ja. Sie verlässt nie den Kreis durch die drei Ecken des ersten Dreiecks. Ein endloser Rand passt um eine kleine Fläche."],
+    ],
+    teacher: "Die Fläche hat dagegen eine Grenze: 8/5 des ersten Dreiecks. Echte Küsten verhalten sich ähnlich. Je kürzer das Lineal, desto länger die gemessene Küste.",
+  },
+  rule: {
+    title: "Bleiben oder weglaufen?",
+    summary: "Wiederhole eine kurze Regel von Hand und finde heraus, welche Zahlen klein bleiben. So entsteht auch die Mandelbrot-Menge.",
+    intro: "Wähle eine Zahl c und beginne mit 0. Nimm deine Zahl mal sich selbst und addiere dann c. Wiederhole das immer wieder. Bei manchen Werten von c laufen die Zahlen weg. Bei anderen bleiben sie für immer klein.",
+    table: ["Start", "Schritt"],
+    tasks: [
+      ["Fülle die Tabelle aus. Die erste Zeile ist schon fertig. Runde auf zwei Stellen nach dem Komma.", "Achte auf die Minuszeichen: −1 mal −1 ist 1."],
+      ["Bei welchen Werten von c laufen die Zahlen weg?", "Bei 1 und −3."],
+      ["Beschreibe, was bei den anderen drei Werten passiert.", "Bei −1 springen die Zahlen zwischen 0 und −1. Bei −2 erreichen sie 2 und bleiben dort. Bei 0,2 pendeln sie sich nahe 0,28 ein."],
+      ["Trage alle fünf Werte von c auf dieser Linie ein: einen Kreis, wenn die Zahlen klein bleiben, und ein Kreuz, wenn sie weglaufen.", "Kreise bei −2, −1 und 0,2. Kreuze bei −3 und 1."],
+      ["Finde das größte c, bei dem die Zahlen klein bleiben. Probiere Werte zwischen 0,2 und 1.", "Es ist 0,25. Knapp darüber laufen die Zahlen auch weg, aber anfangs sehr langsam."],
+    ],
+    teacher: "Die Mandelbrot-Menge stellt diese Frage für jeden Punkt einer Ebene, nicht nur für die Punkte einer Linie. Auf der Linie reicht ihr Land von −2 bis 0,25. Das Blatt zu komplexen Zahlen macht hier weiter.",
+  },
+  zoom: {
+    title: "Wie tief ist ein tiefer Zoom?",
+    summary: "Verwandle Zoomzahlen mit Zehnerpotenzen in echte Größen, bis das Bild breiter ist als das Universum.",
+    intro: "Stell dir vor, das erste Bild ist 10 cm breit gedruckt. Bei Zoom 400 füllt ein winziger Teil davon vergrößert denselben Platz. Wie breit wäre das ganze erste Bild, wenn du es genauso stark vergrößerst?",
+    table: ["Zoom", "Breite in Metern", "Als Zehnerpotenz"],
+    tasks: [
+      ["Fülle die Tabelle aus. Die erste Zeile ist schon fertig.", "Die Breite ist der Zoom mal 0,1 m."],
+      ["Der Mount Everest ist 8,8 km hoch. Welche Zeile der Tabelle kommt dem am nächsten?", "Zoom 40 000. Das Bild wäre 4 km breit."],
+      ["Bei welchem Zoom wäre das Bild so breit wie die Erde, etwa 12 700 km?", "12 700 km sind 1,27 × 10⁷ m. Geteilt durch 0,1 m ergibt das einen Zoom von etwa 1,3 × 10⁸, also 130 Millionen."],
+      ["Der Explorer zoomt bis 10¹⁰⁰. Wie breit wäre das Bild dann? Das sichtbare Universum ist etwa 10²⁷ m breit. Wievielmal so breit ist das Bild?", "Das Bild wäre 10⁹⁹ m breit. Das ist 10⁷²-mal so breit wie das sichtbare Universum."],
+    ],
+    teacher: "Der Code öffnet einen geführten Tauchgang, der bei Zoom 3 × 10⁹¹ endet. Am besten wirkt er auf einem großen Bildschirm vor der Klasse.",
+  },
+  complex: {
+    title: "Schritte mit komplexen Zahlen",
+    summary: "Quadrieren, addieren, wiederholen: Prüfe drei komplexe Zahlen von Hand und entscheide, ob sie zur Mandelbrot-Menge gehören.",
+    intro: "Beginne mit z = 0. Quadriere z, addiere die komplexe Zahl c und wiederhole das. Entfernt sich z nie weiter als 2 von null, gehört c zur Mandelbrot-Menge. Denk daran: i² = −1.",
+    table: ["Start", "Schritt"],
+    tasks: [
+      ["Fülle die Tabelle aus.", "Zum Beispiel ist (1 + i)² = 2i, und mit c ergibt das 1 + 3i."],
+      ["Der Abstand von a + bi zu null ist √(a² + b²). In welchen Zeilen überschreitet er 2, und bei welchem Schritt?", "Bei c = 1 + i in Schritt 2 und bei c = −1 + i in Schritt 3. Beide Male ist der Abstand √10, etwa 3,2."],
+      ["Trage die Zahlen der ersten Zeile in diese Ebene ein und verbinde sie der Reihe nach.", "Die Linie geht von 0 zu i, dann zu −1 + i, dann zu −i und zurück zu −1 + i."],
+      ["Was passiert bei c = i, wenn du weitermachst? Gehört es zur Menge?", "Die Zahlen springen für immer zwischen −1 + i und −i hin und her. Sie überschreiten 2 nie, also gehört c = i zur Menge."],
+      ["Berechne die erste Zeile noch einmal mit c = −i. Was sagt das Ergebnis über das Bild der Menge?", "Jede Zahl ist das Spiegelbild der Zahl bei c = i. Darum sieht die Menge über und unter der reellen Achse gleich aus."],
+    ],
+    teacher: "Bei diesen Werten von c kann eine Zahl, die 2 überschritten hat, nie zurückkehren. Einmal genügt also. Der Explorer zeichnet solche Wege: Schalte in den Einstellungen den Weg eines Punktes ein.",
+  },
+};

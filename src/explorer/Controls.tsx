@@ -23,7 +23,7 @@ import styles from "./Explorer.module.css";
 type Change = (next: ViewState | ((current: ViewState) => ViewState)) => void;
 
 export function Controls({
-  text, numbers, view, drawing, onChange, onReset, onSurprise, onPicture, onVideo, onFull, onTour, probing, onProbing, takeThumbnail,
+  text, numbers, view, drawing, onChange, onReset, onSurprise, onPicture, onVideo, onEmbed, onFull, onTour, probing, onProbing, takeThumbnail,
 }: {
   text: ExplorerText;
   /** The locale to write numbers in. */
@@ -35,6 +35,7 @@ export function Controls({
   onSurprise: () => void;
   onPicture: () => void;
   onVideo: () => void;
+  onEmbed: () => void;
   onFull: () => void;
   onTour: (id: TourId) => void;
   probing: Probing | null;
@@ -93,6 +94,7 @@ export function Controls({
           {canMakeVideo() && <button type="button" onClick={close(onVideo)}>{text.saveVideo}</button>}
           <CopyLink text={text} view={view} />
           <ShareLink text={text} view={view} />
+          <button type="button" onClick={close(onEmbed)}>{text.embed}</button>
         </div>
 
         {info.constant && (

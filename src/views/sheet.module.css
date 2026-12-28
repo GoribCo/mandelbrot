@@ -1,0 +1,75 @@
+.intro { padding: 1.5rem var(--gutter) 0; }
+.intro p { margin-top: 0.6rem; max-width: 42rem; }
+.after { padding: 0 var(--gutter); margin-top: 1rem; }
+.list { list-style: none; margin: 0; padding: 2rem var(--gutter) 1.5rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem 2rem; }
+.list li { position: relative; }
+.list img { width: 100%; aspect-ratio: 5 / 3; object-fit: cover; }
+.list h3 { margin: 0.8rem 0 0.25rem; }
+.list h3 a::after { content: ""; position: absolute; inset: 0; }
+.list .facts { margin-top: 0.3rem; color: var(--ink-soft); }
+.others { padding-top: 4rem; }
+.others h2 { padding: 0 var(--gutter); }
+
+.sheet { max-width: 56rem; margin: 0 auto; padding: 1.5rem var(--gutter) 0; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.8rem 1.5rem; }
+.bar label { display: flex; align-items: center; gap: 0.6rem; min-height: 2.6rem; margin-left: auto; cursor: pointer; }
+.bar input { width: 1.05rem; height: 1.05rem; margin: 0; accent-color: var(--magenta); }
+.bar button { font: inherit; font-weight: 700; border: 0; cursor: pointer; touch-action: manipulation; }
+
+/* Paper stays white in the dark theme, as it will be when printed. The build settles the page colours on the root element, so a colour scheme alone does not reset them here. */
+.paper { color-scheme: light; --paper: #f7fbfa; --surface: #fff; --ink: #14313d; --ink-soft: #456470; --line: #a9bfc6; --magenta: #a11d68; --chart-light: 1; margin-top: 1.5rem; padding: clamp(1rem, 5vw, 3rem); background: #fff; color: var(--ink); border: 1px solid var(--line); font-size: 1.0625rem; line-height: 1.4; font-variant-numeric: lining-nums; }
+.paper h1 { font-size: 1.9em; }
+.paper h2 { font-size: 1.5em; }
+.paper h3 { margin: 1.4em 0 0.3em; font-size: 1.15em; }
+.names { display: grid; grid-template-columns: 2fr 1fr; gap: 1.5rem; margin-bottom: 1.4em; }
+.names span { border-bottom: 1px solid var(--ink); padding-bottom: 0.1em; }
+.head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1.5rem; }
+.head p { margin-top: 0.5em; }
+.live { width: 6.2em; font-size: 0.95em; line-height: 1.2; text-align: center; color: var(--ink); }
+.live svg { display: block; width: 100%; }
+
+.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.2em; margin-top: 1em; }
+.steps[data-count="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.steps figure { margin: 0; }
+.steps figcaption { margin-top: 0.3em; text-align: center; font-weight: 700; }
+.steps svg { display: block; width: 100%; }
+.solid { fill: var(--ink); }
+.outline { fill: #dff0f4; stroke: var(--ink); stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
+.thin, .thick { fill: none; stroke: #8fa3ab; stroke-width: 1px; vector-effect: non-scaling-stroke; }
+.thick { stroke: var(--ink); stroke-width: 1.5px; }
+.map { width: min(100%, 27em); margin: 0.8em auto 0; }
+.point { position: absolute; translate: -50% -50%; display: grid; place-items: center; width: 1.5em; height: 1.5em; border: 2px solid var(--ink); border-radius: 50%; background: #fff; line-height: 1; }
+/* The exact spot is the middle of the ring. */
+
+.tasks { margin: 1.1em 0 0; padding-left: 1.5em; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.8em; }
+.tasks li::marker { font-weight: 700; }
+.tasks li { break-inside: avoid; }
+.lines i { display: block; height: 1.95em; border-bottom: 1px solid #8fa3ab; }
+.box { height: 9em; margin-top: 0.4em; border: 1px solid var(--ink); }
+.grid { display: block; width: 11em; margin-top: 0.4em; }
+.plane { display: block; width: min(100%, 16em); }
+.numberLine { display: block; width: min(100%, 30em); margin-top: 0.2em; }
+.numberLine text, .plane text { font-size: 0.22px; text-anchor: middle; fill: var(--ink); }
+.plane text { font-size: 0.27px; paint-order: stroke; stroke: #fff; stroke-width: 0.1px; }
+.scroll { overflow-x: auto; margin-top: 0.4em; }
+.paper table { border-collapse: collapse; font-variant-numeric: lining-nums tabular-nums; }
+.paper th, .paper td { min-width: 4.4em; height: 1.9em; padding: 0.1em 0.6em; border: 1px solid var(--ink); text-align: center; line-height: 1.2; }
+.paper th { background: #e9f3f5; }
+.paper td[data-filled="true"] { font-weight: 700; color: var(--fill); }
+.source { margin-top: 1.4em; color: var(--ink-soft); font-size: 0.85em; }
+
+@media (max-width: 60rem) { .list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 40rem) {
+  .list { grid-template-columns: minmax(0, 1fr); }
+  .bar label { margin-left: 0; }
+  .steps[data-count="4"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media print {
+  .sheet { max-width: none; padding: 0; }
+  .paper { margin: 0; padding: 0; border: 0; font-size: 11pt; line-height: 1.32; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .steps[data-count="4"] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .scroll { overflow: visible; }
+  .answers { break-before: page; padding-top: 0.4em; }
+  .sheet:has(.bar input:not(:checked)) .answers { display: none; }
+  .live { text-decoration: none; }
+}

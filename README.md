@@ -40,6 +40,14 @@ Crawlers read `robots.txt` only at the root of a domain, so the one under `/mand
 
 After each build, `scripts/make-share-pictures.mts` makes the 1200 × 630 pictures that chats and social sites show beside a link to a place. They exist only in `out/og/places/`, not in the repository, so the development server does not have them.
 
+## Classroom sheets
+
+`/classroom/` lists worksheets to print. `src/config/sheets.ts` holds what does not depend on the language, such as the tables with their answers, and `src/i18n/*-sheets.ts` the words. Each sheet must fit on one page for pupils and one for the answers, on both A4 and US Letter, so print it after a change. The code on a sheet leads to the live site.
+
+## Charts on other websites
+
+"Embed" in the explorer gives the HTML for an `<iframe>`. It shows `/embed/<language>/`, a page with only the chart, which takes the same address settings as the explorer. Websites that use it depend on that address and those settings, so keep them working.
+
 ## Screen sizes
 
 Below 64rem (phones, and tablets held upright) the site works like an app: tabs along the bottom, a sheet with the 24 fractals, and an explorer that fills the screen. On a phone held sideways the tabs move to the left edge. From 64rem up there is a normal header, and the explorer's controls sit beside the chart. From 112rem the content is centred and everything is slightly larger.

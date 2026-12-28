@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import { FRACTALS } from "../config/fractals.ts";
 import { FRACTAL_QUESTIONS } from "../config/questions.ts";
 import { TOURS, TOUR_IDS, tourView } from "../config/tours.ts";
+import { SHEETS } from "../config/sheets.ts";
+import { SHEET_TEXTS } from "./sheets.ts";
 import { FRACTAL_TEXTS, UI, fractalsIn } from "./index.ts";
 import { LANGUAGES, OTHER_LANGS, localPath, splitPath } from "./languages.ts";
 
@@ -47,8 +49,8 @@ describe.each(OTHER_LANGS)("%s", (lang) => {
     it("is written in its own script", () => {
       const letters = lang === "bn" ? /[\u0980-\u09ff]/ : /[\u0900-\u097f]/;
       const wrong = lang === "bn" ? /[\u0900-\u0963\u0966-\u097f]/ : /[\u0980-\u09ff]/;
-      for (const [path, value] of [...texts(UI[lang]), ...texts(FRACTAL_TEXTS[lang])]) {
-        if (![".fractal.placeAlt", ".place.title"].includes(path)) expect(value, path).toMatch(letters);
+      for (const [path, value] of [...texts(UI[lang]), ...texts(FRACTAL_TEXTS[lang]), ...texts(SHEET_TEXTS[lang])]) {
+        if (![".fractal.placeAlt", ".place.title", ".classroom.sheetTitle"].includes(path)) expect(value, path).toMatch(letters);
         expect(value, path).not.toMatch(wrong);
       }
     });
@@ -60,6 +62,17 @@ it("has words for every stop of every tour", () => {
     for (const id of TOUR_IDS) {
       expect(UI[code].tours[id].stops).toHaveLength(TOURS[id].length);
       TOURS[id].forEach((_, stop) => expect(tourView(id, stop, "chart").zoom).toBeGreaterThan(0));
+    }
+  }
+});
+
+it("has the same tasks on every classroom sheet", () => {
+  for (const { code } of LANGUAGES) {
+    for (const { id, tasks } of SHEETS) {
+      const text = SHEET_TEXTS[code][id];
+      expect(text.tasks, `${code} ${id}`).toHaveLength(tasks.length);
+      expect(text.table?.length, `${code} ${id}`).toBe(SHEET_TEXTS.en[id].table?.length);
+      for (const [path, value] of texts(text)) expect(value.trim(), path).toBeTruthy();
     }
   }
 });

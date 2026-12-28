@@ -106,6 +106,18 @@ export function HomeView({ lang }: { lang: Lang }) {
         </ul>
         <p className={styles.all}><Link href={localPath(lang, "/gallery/")}>{fill(home.gallery, { count: String(PLACES.length) })}</Link></p>
       </section>
+      <section className={styles.uses}>
+        <div>
+          <h2>{home.forClass.title}</h2>
+          <p>{home.forClass.note}</p>
+          <p><Link href={localPath(lang, "/classroom/")}>{home.forClass.link}</Link></p>
+        </div>
+        <div>
+          <h2>{home.forSite.title}</h2>
+          <p>{home.forSite.note}</p>
+          <p><Link href={localPath(lang, "/explorer/")}>{home.forSite.link}</Link></p>
+        </div>
+      </section>
       <Questions title={home.questions} questions={questions} />
       <SiteFooter lang={lang} />
     </>

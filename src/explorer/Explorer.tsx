@@ -8,13 +8,16 @@ import { findTour, tourView } from "@/config/tours";
 import { planFlight } from "@/lib/flight";
 import { fixed, toNumber, type Fixed } from "@/lib/fixed";
 import { followPoint, hasPath } from "@/lib/pointPath";
-import { DEEP_FROM, homeView, infoFor, iterationsFor, parseView, pixelSizeFor, serialiseView, shift, zoomAt, type ViewState } from "@/lib/view";
+import { DEEP_FROM, homeView, infoFor, iterationsFor, parseView, pixelSizeFor, serialiseView, type ViewState } from "@/lib/view";
 import type { ExplorerText } from "@/i18n";
+import type { Lang } from "@/i18n/languages";
 import { onPreferenceChange, readPreference } from "@/lib/preferences";
 import { DEFAULT_PALETTE } from "@/lib/palettes";
 import { Controls } from "./Controls";
+import { EmbedDialog } from "./EmbedDialog";
 import { JuliaPreview } from "./JuliaPreview";
 import { MapRenderer, type RenderStatus } from "./MapRenderer";
+import { followSize, keyMove, resetPlace, usePointers, wheelFactor, zoomAround, type Point } from "./moves";
 import { PathOnChart, PathPanel } from "./PathOfPoint";
 import { PictureDialog } from "./PictureDialog";
 import { VideoDialog } from "./VideoDialog";
@@ -32,28 +35,6 @@ const CLICK_PIXELS = 5;
 
 export type Probing = "julia" | "path";
 
-interface Point {
-  x: number;
-  y: number;
-}
-
-/** Moves the picture by a number of CSS pixels. */
-function panBy(view: ViewState, dx: number, dy: number, box: DOMRect): ViewState {
-  const pixel = pixelSizeFor(view, box.width, box.height);
-  return shift(view, -dx * pixel, dy * pixel);
-}
-
-/** Zooms around a point given in page coordinates. */
-function zoomAround(view: ViewState, factor: number, at: Point, box: DOMRect): ViewState {
-  const pixel = pixelSizeFor(view, box.width, box.height);
-  return zoomAt(
-    view,
-    factor,
-    (at.x - box.left - box.width / 2) * pixel,
-    -(at.y - box.top - box.height / 2) * pixel,
-  );
-}
-
 /** The colours chosen in the site's settings, for addresses that name none. */
 const preferredColours = () => readPreference("colours") || DEFAULT_PALETTE.id;
 
@@ -64,7 +45,7 @@ function readAddress(query: URLSearchParams): { view: ViewState; tour: TourStop 
   return { view: parseView(query, preferredColours()), tour: null };
 }
 
-export function Explorer({ text, numbers }: { text: ExplorerText; numbers: string }) {
+export function Explorer({ lang, text, numbers }: { lang: Lang; text: ExplorerText; numbers: string }) {
   const searchParams = useSearchParams();
   const query = searchParams.toString();
   const [start] = useState(() => readAddress(searchParams));
@@ -73,6 +54,7 @@ export function Explorer({ text, numbers }: { text: ExplorerText; numbers: strin
   const [toast, setToast] = useState("");
   const [picture, setPicture] = useState(false);
   const [video, setVideo] = useState(false);
+  const [embed, setEmbed] = useState(false);
   const [full, setFull] = useState(false);
   const [quiet, setQuiet] = useState(false);
   /** What to show of a point of the chart. */
@@ -88,7 +70,7 @@ export function Explorer({ text, numbers }: { text: ExplorerText; numbers: strin
   const [status, setStatus] = useState<RenderStatus>("drawing");
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const rendererRef = useRef<MapRenderer | null>(null);
-  const pointers = useRef(new Map<number, Point>());
+  const pointers = usePointers();
 
   // A link on this page changed the address. Ignore changes this component made.
   if (query !== seenQuery) {
@@ -210,20 +192,10 @@ export function Explorer({ text, numbers }: { text: ExplorerText; numbers: strin
     if (!canvas) return;
     const renderer = new MapRenderer(canvas, setStatus);
     rendererRef.current = renderer;
-    const observer = new ResizeObserver(() => {
-      const { width, height } = canvas.getBoundingClientRect();
-      if (width < 1 || height < 1) return;
-      const density = Math.min(2, window.devicePixelRatio || 1);
-      setSize({ width, height });
-      renderer.resize(Math.round(width * density), Math.round(height * density));
-    });
-    observer.observe(canvas);
+    const observer = followSize(canvas, renderer, setSize);
     const onWheel = (event: WheelEvent) => {
       event.preventDefault();
-      const lines = event.deltaMode === WheelEvent.DOM_DELTA_LINE ? 16 : 1;
-      // Browsers report a trackpad pinch as a wheel with Ctrl held, in smaller steps.
-      const speed = event.ctrlKey ? 0.01 : 0.002;
-      const factor = Math.exp(Math.max(-1, Math.min(1, -event.deltaY * lines * speed)));
+      const factor = wheelFactor(event);
       const at = { x: event.clientX, y: event.clientY };
       const box = canvas.getBoundingClientRect();
       if (!box.width || !box.height) return;
@@ -264,8 +236,7 @@ export function Explorer({ text, numbers }: { text: ExplorerText; numbers: strin
 
   function onPointerDown(event: React.PointerEvent<HTMLCanvasElement>) {
     if (event.button !== 0) return;
-    event.currentTarget.setPointerCapture(event.pointerId);
-    pointers.current.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    pointers.down(event);
     pressed.current = { x: event.clientX, y: event.clientY };
   }
 
@@ -287,30 +258,13 @@ export function Explorer({ text, numbers }: { text: ExplorerText; numbers: strin
   }
 
   function onPointerMove(event: React.PointerEvent<HTMLCanvasElement>) {
-    const before = pointers.current.get(event.pointerId);
-    if (!before) {
-      if ((previewing || pathing) && !probe?.held && event.pointerType === "mouse") setProbe({ ...pointAt(event), held: false });
-      return;
-    }
-    const now = { x: event.clientX, y: event.clientY };
-    const box = event.currentTarget.getBoundingClientRect();
-    const other = [...pointers.current].find(([id]) => id !== event.pointerId)?.[1];
-    pointers.current.set(event.pointerId, now);
-    if (!other) {
-      move((current) => panBy(current, now.x - before.x, now.y - before.y, box));
-      return;
-    }
-    // Two fingers: follow their midpoint and zoom by how far apart they are.
-    const spread = (point: Point) => Math.max(10, Math.hypot(point.x - other.x, point.y - other.y));
-    const factor = spread(now) / spread(before);
-    const middle = { x: (now.x + other.x) / 2, y: (now.y + other.y) / 2 };
-    move((current) =>
-      zoomAround(panBy(current, (now.x - before.x) / 2, (now.y - before.y) / 2, box), factor, middle, box),
-    );
+    const drag = pointers.drag(event);
+    if (drag) return move(drag);
+    if ((previewing || pathing) && !probe?.held && event.pointerType === "mouse") setProbe({ ...pointAt(event), held: false });
   }
 
   function onPointerEnd(event: React.PointerEvent<HTMLCanvasElement>) {
-    pointers.current.delete(event.pointerId);
+    pointers.up(event);
   }
 
   function onKeyDown(event: React.KeyboardEvent<HTMLCanvasElement>) {
@@ -321,18 +275,7 @@ export function Explorer({ text, numbers }: { text: ExplorerText; numbers: strin
       return full ? leaveFull() : void enterFull();
     }
     const box = event.currentTarget.getBoundingClientRect();
-    const step = Math.min(box.width, box.height) / 8;
-    const actions: Record<string, (current: ViewState) => ViewState> = {
-      ArrowLeft: (current) => panBy(current, step, 0, box),
-      ArrowRight: (current) => panBy(current, -step, 0, box),
-      ArrowUp: (current) => panBy(current, 0, step, box),
-      ArrowDown: (current) => panBy(current, 0, -step, box),
-      "+": (current) => zoomAt(current, 1.5, 0, 0),
-      "=": (current) => zoomAt(current, 1.5, 0, 0),
-      "-": (current) => zoomAt(current, 1 / 1.5, 0, 0),
-      "0": resetPlace,
-    };
-    const action = actions[event.key];
+    const action = keyMove(event.key, box);
     if (!action) return;
     event.preventDefault();
     move(action);
@@ -412,6 +355,7 @@ export function Explorer({ text, numbers }: { text: ExplorerText; numbers: strin
           cancelAnimationFrame(flight.current);
           setVideo(true);
         }}
+        onEmbed={() => setEmbed(true)}
         onFull={enterFull}
         onTour={(id) => goTo({ id, stop: 0 })}
         probing={probing}
@@ -421,13 +365,8 @@ export function Explorer({ text, numbers }: { text: ExplorerText; numbers: strin
         }}
         takeThumbnail={takeThumbnail} />
       {picture && <PictureDialog text={text} view={view} shown={size} onClose={() => setPicture(false)} />}
+      {embed && <EmbedDialog text={text} lang={lang} view={view} onClose={() => setEmbed(false)} />}
       {video && <VideoDialog text={text} view={view} shown={size} onClose={() => setVideo(false)} />}
     </div>
   );
-}
-
-/** Back to the whole fractal, keeping its settings and colours. */
-function resetPlace(view: ViewState): ViewState {
-  const { x, y, zoom } = homeView(view.kind);
-  return { ...view, x, y, zoom };
 }

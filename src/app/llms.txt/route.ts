@@ -1,6 +1,8 @@
 import { FRACTALS, fullName } from "@/config/fractals";
 import { PLACES, placePath } from "@/config/places";
 import { FRACTAL_QUESTIONS, SITE_QUESTIONS, type Question } from "@/config/questions";
+import { SHEETS, sheetPath } from "@/config/sheets";
+import { SHEET_TEXTS } from "@/i18n/sheets";
 import { MAKER, SITE_DESCRIPTION, SITE_NAME, absoluteUrl } from "@/config/site";
 import { LANGUAGES, localPath } from "@/i18n/languages";
 
@@ -26,6 +28,12 @@ export function GET() {
     `- [Gallery](${absoluteUrl("/gallery/")}): ${PLACES.length} places worth seeing, each with a page of its own.`,
     `- [Explorer](${absoluteUrl("/explorer/")}): pan, zoom and recolour any of the fractals. The address keeps the view, so a link opens the same spot.`,
     `- [How it works](${absoluteUrl("/how-it-works/")}): orbits, escape, smooth colouring, Newton's method and the limits of zooming.`,
+    "",
+    "## Classroom",
+    "",
+    `[Free worksheets](${absoluteUrl("/classroom/")}) to print, each with a page of answers.`,
+    "",
+    ...SHEETS.map(({ id, ages }) => `- [${SHEET_TEXTS.en[id].title}](${absoluteUrl(sheetPath(id))}), ages ${ages.join(" to ")}: ${SHEET_TEXTS.en[id].summary}`),
     "",
     "## Fractals",
     "",

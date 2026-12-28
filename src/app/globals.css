@@ -141,3 +141,12 @@ h3 { overflow-wrap: anywhere; }
   /* The rail already leads home, and the pictures need the height. */
   .site-header { display: none; }
 }
+
+/* On paper only the page itself counts. The sheets for schools are made for it, on A4 and US Letter. */
+@media print {
+  @page { margin: 13mm; }
+  /* Counts for more than the dark theme and the larger text chosen in the settings. */
+  :root:root:root { color-scheme: light; --chart-light: 1; --size: 100%; --scale: 1; --tabs: 0px; --rail: 0px; }
+  body { background: #fff; }
+  body > :not(main), .site-footer, .screen-only { display: none !important; }
+}

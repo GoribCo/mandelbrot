@@ -34,7 +34,7 @@ export function ExplorerView({ lang }: { lang: Lang }) {
       {/* The view comes from the address bar and saved preferences, so it can only be read in the browser. */}
       <Suspense fallback={waiting}>
         <BrowserOnly fallback={waiting}>
-          <Explorer text={explorerText(lang)} numbers={languageInfo(lang).numbers} />
+          <Explorer lang={lang} text={explorerText(lang)} numbers={languageInfo(lang).numbers} />
         </BrowserOnly>
       </Suspense>
       <section className={styles.about} aria-labelledby="about">

@@ -29,7 +29,14 @@ function urlsIn(value) {
   return value && typeof value === "object" ? Object.values(value).flatMap(urlsIn) : [];
 }
 
-const pages = files.filter((f) => f.endsWith("index.html") && !/^(404|_not-found)\//.test(f));
+/** Charts for other websites to show. Search engines are told to leave them out. */
+const isEmbed = (page) => page.startsWith("embed/");
+for (const lang of LANGS) {
+  const file = join("out", "embed", lang, "index.html");
+  if (!existsSync(file)) problems.push(`embed/${lang} is missing`);
+  else if (!/<meta name="robots" content="noindex/.test(readFileSync(file, "utf8"))) problems.push(`embed/${lang}: search engines may list it`);
+}
+const pages = files.filter((f) => f.endsWith("index.html") && !/^(404|_not-found)\//.test(f) && !isEmbed(f));
 for (const page of [...pages, "404.html"]) {
   const html = readFileSync(join("out", page), "utf8").replaceAll("&amp;", "&");
   const attributes = html.matchAll(/<[^>]*?\s(?:href|src)="(\/[^"]*)"/g);

@@ -63,6 +63,30 @@ export function pictureSchema(page: { lang: Lang; title: string; description: st
   };
 }
 
+/** A sheet to print for school. */
+export function worksheetSchema(sheet: {
+  lang: Lang; title: string; description: string; path: string; image: string;
+  ages: readonly [from: number, to: number]; minutes: number;
+}) {
+  const url = absoluteUrl(localPath(sheet.lang, sheet.path));
+  return {
+    "@type": "LearningResource",
+    "@id": `${url}#sheet`,
+    name: sheet.title,
+    description: sheet.description,
+    url,
+    image: absoluteUrl(`/og/${sheet.image}`),
+    learningResourceType: "Worksheet",
+    typicalAgeRange: sheet.ages.join("-"),
+    timeRequired: `PT${sheet.minutes}M`,
+    author: { "@id": MAKER_ID },
+    publisher: { "@id": MAKER_ID },
+    isPartOf: { "@id": SITE_ID },
+    inLanguage: sheet.lang,
+    isAccessibleForFree: true,
+  };
+}
+
 export function explorerSchema(lang: Lang, name: string, description: string) {
   const url = absoluteUrl(localPath(lang, "/explorer/"));
   return {

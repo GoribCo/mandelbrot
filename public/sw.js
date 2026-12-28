@@ -85,7 +85,8 @@ self.addEventListener("fetch", (event) => {
 
   // The language may be new, or another site on this origin may have cleared the storage, so check on every page view.
   // The page itself comes first.
-  if (request.mode === "navigate") event.waitUntil(pause(4000).then(() => savePages([request.url])).catch(() => {}));
+  // A chart inside another website is no visit to this one.
+  if (request.mode === "navigate" && !key.startsWith(inScope("embed/"))) event.waitUntil(pause(4000).then(() => savePages([request.url])).catch(() => {}));
 
   event.respondWith(
     (async () => {

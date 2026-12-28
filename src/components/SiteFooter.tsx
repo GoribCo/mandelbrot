@@ -10,6 +10,10 @@ export function SiteFooter({ lang }: { lang: Lang }) {
       <nav aria-label={nav.fractals}>
         {fractalsIn(lang).map(({ slug, name }) => <Link key={slug} href={localPath(lang, `/fractals/${slug}/`)}>{name}</Link>)}
       </nav>
+      <nav aria-label={nav.label}>
+        <Link href={localPath(lang, "/gallery/")}>{nav.gallery}</Link>
+        <Link href={localPath(lang, "/classroom/")}>{nav.classroom}</Link>
+      </nav>
       <p>{footer.drawn}</p>
       <p>
         <a href={MAKER.url}>{MAKER.copyright}</a>, {footer.makers}

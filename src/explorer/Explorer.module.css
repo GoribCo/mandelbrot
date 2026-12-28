@@ -178,6 +178,7 @@
 .picture label { display: grid; gap: 0.5rem; padding: 1rem; text-align: center; }
 .picture p { padding: 1rem; }
 .dialog p { margin: 0; }
+.code { width: 100%; padding: 0.5rem 0.6rem; font: 0.875rem/1.4 ui-monospace, monospace; overflow-wrap: anywhere; color: inherit; background: var(--surface); border: 1px solid var(--ink); border-radius: 3px; resize: vertical; }
 .making { display: grid; gap: 0.5rem; }
 .making progress { width: 100%; }
 /* The picture to save. Its shape is that of the file. */
