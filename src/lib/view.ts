@@ -136,9 +136,9 @@ export function parseView(query: { get(name: string): string | null }): ViewStat
 /** Link to a place in the explorer, without the base path. */
 export function explorerHref(
   kind: FractalKind,
-  place?: { x: number; y: number; zoom: number; params?: Partial<FractalParams> },
+  place?: { x: number; y: number; zoom: number; params?: Partial<FractalParams>; paletteId?: string },
 ): string {
-  const home = homeView(kind);
+  const home = homeView(kind, place?.paletteId);
   const view = place
     ? { ...home, x: place.x, y: place.y, zoom: place.zoom, params: { ...home.params, ...place.params } }
     : home;

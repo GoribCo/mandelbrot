@@ -1,8 +1,13 @@
 import type { Metadata, Viewport } from "next";
 import { Alegreya_Sans } from "next/font/google";
+import Image from "next/image";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
+import { OfflineSupport } from "@/components/OfflineSupport";
+import { TabBar, TopNav } from "@/components/SiteNav";
+import { FRACTALS } from "@/config/fractals";
 import { MAKER, SITE_DESCRIPTION, SITE_NAME, SITE_ORIGIN } from "@/config/site";
+import { IMAGES } from "@/images";
 import { siteSchema } from "@/lib/schema";
 import "./globals.css";
 
@@ -21,9 +26,10 @@ export const metadata: Metadata = {
   authors: [{ name: MAKER.name, url: MAKER.url }],
   creator: MAKER.name,
   publisher: MAKER.name,
+  appleWebApp: { capable: true, title: "Fractals", statusBarStyle: "default" },
 };
 
-export const viewport: Viewport = { themeColor: "#f7fbfa" };
+export const viewport: Viewport = { themeColor: "#f7fbfa", viewportFit: "cover" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -33,13 +39,19 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a className="skip" href="#main">Skip to content</a>
         <header className="site-header">
           <Link href="/" className="site-name">{SITE_NAME}</Link>
-          <nav aria-label="Main">
-            <Link href="/#fractals">Fractals</Link>
-            <Link href="/explorer/">Explorer</Link>
-            <Link href="/how-it-works/">How it works</Link>
-          </nav>
+          <TopNav />
         </header>
         <main id="main">{children}</main>
+        <TabBar>
+          <ul>
+            {FRACTALS.map(({ slug, name }) => (
+              <li key={slug}>
+                <Link href={`/fractals/${slug}/`}><Image src={IMAGES[slug]} alt="" sizes="33vw" />{name}</Link>
+              </li>
+            ))}
+          </ul>
+        </TabBar>
+        <OfflineSupport />
       </body>
     </html>
   );

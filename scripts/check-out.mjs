@@ -69,6 +69,10 @@ for (const [, url] of sitemap.matchAll(/<(?:image:)?loc>(.*?)<\//g))
 const guide = readFileSync("out/llms.txt", "utf8");
 for (const [, url] of guide.matchAll(/\]\((https:[^)]+)\)/g))
   if (url !== "https://goribco.github.io/" && !resolves(new URL(url).pathname)) problems.push(`llms.txt: ${url} does not resolve`);
+const manifest = JSON.parse(readFileSync("out/manifest.webmanifest", "utf8"));
+for (const path of [manifest.start_url, ...manifest.icons.map(({ src }) => src)])
+  if (!resolves(path)) problems.push(`manifest.webmanifest: ${path} does not resolve`);
+if (!existsSync("out/sw.js")) problems.push("sw.js is missing");
 
 for (const file of files.filter((f) => f.endsWith(".js"))) {
   if (/ParseError|katex-display/.test(readFileSync(join("out", file), "utf8"))) problems.push(`${file}: contains KaTeX`);

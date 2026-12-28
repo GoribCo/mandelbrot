@@ -3,14 +3,14 @@
  * Run `pnpm images` after changing a formula or a palette. To redraw only some
  * of them, name them: `pnpm images julia tricorn-west-horn`.
  */
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { availableParallelism } from "node:os";
 import { Worker, isMainThread, parentPort } from "node:worker_threads";
 import sharp from "sharp";
 import { FRACTALS } from "../src/config/fractals.ts";
 import { HERO } from "../src/config/hero.ts";
 import { renderRows, type FractalKind, type FractalParams } from "../src/lib/formulas.ts";
-import { DEFAULT_PALETTE, colourise } from "../src/lib/palettes.ts";
+import { colourise, findPalette } from "../src/lib/palettes.ts";
 import { autoIterations, homeView, pixelSizeFor } from "../src/lib/view.ts";
 
 interface Picture {
@@ -22,6 +22,7 @@ interface Picture {
   zoom: number;
   width: number;
   height: number;
+  paletteId?: string;
   /** Overrides the size worked out from the zoom. */
   pixelSize?: number;
 }
@@ -42,7 +43,7 @@ async function draw(picture: Picture): Promise<void> {
     centerX: x, centerY: y, rowStart: 0, rowEnd: height,
   });
   const pixels = new Uint8Array(width * height * 4);
-  colourise(values, roots, width, DEFAULT_PALETTE, kind === "newton", pixels);
+  colourise(values, roots, width, findPalette(picture.paletteId ?? null), kind === "newton", pixels);
   const image = sharp(pixels, { raw: { width, height, channels: 4 } })
     .resize(picture.width, picture.height)
     .removeAlpha();
@@ -63,6 +64,7 @@ function listPictures(): Picture[] {
       pictures.push({
         kind: slug, x: place.x, y: place.y, zoom: place.zoom,
         params: { ...home.params, ...place.params },
+        paletteId: place.paletteId,
         file: `src/images/generated/${slug}-${place.id}.webp`, width: 800, height: 600,
       });
     }
@@ -100,7 +102,24 @@ function writeIndex(pictures: Picture[]): void {
   );
 }
 
+/** App icons, from the browser tab icon. Phones crop them, so these have no rounded corners. */
+async function drawIcons(): Promise<void> {
+  const svg = readFileSync("src/app/icon.svg", "utf8").replace(' rx="4"', "");
+  const save = (source: string, size: number, file: string) =>
+    sharp(Buffer.from(source), { density: 1200 }).resize(size, size).png().toFile(file);
+  // Maskable icons may lose their outer tenth, so the drawing gets extra room.
+  const roomy = svg.replace("<g ", '<g transform="translate(3.2 3.2) scale(0.8)" ');
+  mkdirSync("public/icons", { recursive: true });
+  await Promise.all([
+    save(svg, 192, "public/icons/192.png"),
+    save(svg, 512, "public/icons/512.png"),
+    save(roomy, 512, "public/icons/maskable.png"),
+    save(roomy, 180, "src/app/apple-icon.png"),
+  ]);
+}
+
 if (isMainThread) {
+  await drawIcons();
   writeIndex(listPictures());
   mkdirSync("src/images/generated", { recursive: true });
   mkdirSync("public/og", { recursive: true });

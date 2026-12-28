@@ -1,0 +1,88 @@
+.top { display: flex; gap: 1.5rem; }
+.top a { padding: 0.6rem 0; }
+.top a[aria-current] { font-weight: 700; text-decoration: underline; text-decoration-thickness: 3px; text-decoration-color: var(--magenta); }
+.tabs, .sheet { display: none; }
+
+@media (width < 64rem) {
+  .top { display: none; }
+  .tabs {
+    position: fixed;
+    z-index: 5;
+    inset: auto 0 0;
+    height: var(--tabs);
+    padding: 6px env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    display: flex;
+    /* The same scaled edge that borders every chart. */
+    background:
+      linear-gradient(var(--ink), var(--ink)) 0 0 / 100% 1px no-repeat,
+      linear-gradient(var(--ink), var(--ink)) 0 5px / 100% 1px no-repeat,
+      repeating-linear-gradient(90deg, var(--ink) 0 2.5rem, #fff 2.5rem 5rem) 0 0 / 100% 6px no-repeat,
+      var(--paper);
+  }
+  .tabs a, .tabs button {
+    flex: 1;
+    min-width: 0;
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 0.1rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ink);
+    font: 500 0.875rem/1.2 var(--font-sans), "Gill Sans", sans-serif;
+    text-decoration: none;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .tabs svg { width: 1.6rem; height: 1.6rem; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; }
+  .tabs [aria-current] { color: var(--magenta); font-weight: 800; }
+  .tabs [aria-current] svg { fill: var(--land); }
+  .tabs :focus-visible { outline-offset: -3px; }
+
+  .sheet:popover-open { display: block; }
+  .sheet {
+    position: fixed;
+    inset: auto 0 var(--tabs);
+    width: auto;
+    max-width: 44rem;
+    max-height: calc(100dvh - var(--tabs) - var(--header));
+    margin: 0 auto;
+    padding: 1.1rem var(--gutter) 1.25rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 0;
+    border-radius: 14px 14px 0 0;
+    background: var(--paper);
+    color: var(--ink);
+    transition: translate 0.22s ease-out;
+  }
+  .sheet::backdrop { background: rgb(20 49 61 / 0.5); }
+  .sheet ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.9rem 0.75rem;
+  }
+  .sheet a { display: grid; gap: 0.35rem; color: var(--ink); font-weight: 700; font-size: 1rem; line-height: 1.15; text-decoration: none; }
+  .sheet img { border: 1px solid var(--ink); }
+  @starting-style { .sheet:popover-open { translate: 0 100%; } }
+}
+
+/* A phone on its side has little height to spare, so the tabs move to the left edge. */
+@media (width < 64rem) and (height < 30rem) and (orientation: landscape) {
+  .tabs {
+    inset: 0 auto 0 0;
+    width: var(--rail);
+    height: auto;
+    padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom) env(safe-area-inset-left);
+    flex-direction: column;
+    background: var(--paper);
+    border-right: 1px solid var(--ink);
+  }
+  .sheet { inset: auto 0 0 var(--rail); max-height: 100dvh; }
+  .sheet ul { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) { .sheet { transition: none; } }

@@ -9,6 +9,8 @@ export interface Place {
   y: number;
   zoom: number;
   params?: Partial<FractalParams>;
+  /** Colours for the picture and its link, if not the chart ones. */
+  paletteId?: string;
 }
 
 export interface FractalInfo {
@@ -55,6 +57,9 @@ export const FRACTALS: readonly FractalInfo[] = [
       { id: "seahorse-valley", name: "Seahorse Valley", note: "The cleft between the heart and the disc, lined with curling tails.", x: -0.7463, y: 0.1102, zoom: 400 },
       { id: "elephant-valley", name: "Elephant Valley", note: "The notch on the right of the heart, where trunks march in single file.", x: 0.2865, y: 0.0115, zoom: 130 },
       { id: "spiral-island", name: "Spiral island", note: "A small copy of the whole set, wrapped in seahorse spirals.", x: -0.743643887037151, y: 0.13182590420533, zoom: 40000 },
+      { id: "west-outpost", name: "West outpost", note: "The largest of the small copies, far out on the western spike.", x: -1.7549, y: 0, zoom: 55 },
+      { id: "snow-star", name: "Snow star", note: "A crossing where feathered branches meet, each one tipped with its own star.", x: -0.374004139, y: 0.659792175, zoom: 900, paletteId: "night" },
+      { id: "great-wheel", name: "The great wheel", note: "A beaded spiral deep in Seahorse Valley, turning around a single point.", x: -0.748, y: 0.1, zoom: 1200, paletteId: "ember" },
     ],
   },
   {
@@ -74,6 +79,9 @@ export const FRACTALS: readonly FractalInfo[] = [
       { id: "rabbit", name: "Douady rabbit", note: "Three lobes meet at every joint, because c sits in a period-3 bud.", x: 0, y: 0, zoom: 1, params: { juliaRe: -0.123, juliaIm: 0.745 } },
       { id: "dendrite", name: "Dendrite", note: "At c = i the set has no interior at all, only branches.", x: 0, y: 0, zoom: 1, params: { juliaRe: 0, juliaIm: 1 } },
       { id: "siegel", name: "Siegel disc", note: "Orbits near the centre circle for ever and never settle.", x: 0, y: 0, zoom: 1, params: { juliaRe: -0.390541, juliaIm: -0.586788 } },
+      { id: "basilica", name: "Basilica", note: "At c = −1, round domes shrink along the axis like a church and its reflection.", x: 0, y: 0, zoom: 1, params: { juliaRe: -1, juliaIm: 0 } },
+      { id: "whirlpools", name: "Whirlpools", note: "With c just outside the Mandelbrot set, the pieces curl into spirals.", x: 0, y: 0, zoom: 1.1, params: { juliaRe: -0.7269, juliaIm: 0.1889 }, paletteId: "night" },
+      { id: "frost-wheels", name: "Frost wheels", note: "At c = −0.4 + 0.6i, every wheel is ringed by smaller wheels.", x: 0, y: 0, zoom: 1.1, params: { juliaRe: -0.4, juliaIm: 0.6 }, paletteId: "ember" },
     ],
   },
   {
@@ -93,6 +101,9 @@ export const FRACTALS: readonly FractalInfo[] = [
       { id: "small-ship", name: "The small ship", note: "The best-known vessel, on the line running west from the hull.", x: -1.7605, y: 0.0325, zoom: 28 },
       { id: "rigging", name: "In the rigging", note: "Lattices of straight spars above the small ship.", x: -1.7715, y: 0.0415, zoom: 280 },
       { id: "broken-water", name: "Broken water", note: "Debris and small wrecks along the upper deck of the main hull.", x: -0.95, y: 0.9, zoom: 7 },
+      { id: "convoy", name: "The convoy", note: "Small ships and their masts, lined up in front of the main hull.", x: -1.5, y: 0.09, zoom: 6 },
+      { id: "watchtower", name: "Watchtower", note: "A lone tower on the far end of the deck, above a sheer drop.", x: 0.6778, y: 1.0639, zoom: 6 },
+      { id: "sparks", name: "Sparks", note: "Ragged streaks blowing off the edge of the deck.", x: 0.741, y: 1.1271, zoom: 40, paletteId: "ember" },
     ],
   },
   {
@@ -112,6 +123,9 @@ export const FRACTALS: readonly FractalInfo[] = [
       { id: "west-arrowhead", name: "West arrowhead", note: "A complete small copy on the real axis, with frost in its wake.", x: -1.768, y: 0, zoom: 65 },
       { id: "frost-field", name: "Frost field", note: "Crosses packed so tightly that they blur into drifts.", x: -1.36, y: 0.15, zoom: 25 },
       { id: "outer-crosses", name: "Outer crosses", note: "The last outpost to the west, where the crosses stand apart.", x: -1.8, y: 0.19, zoom: 12 },
+      { id: "north-spire", name: "North spire", note: "The upper tip of the arrowhead, breaking up into lattice.", x: -0.6958, y: 1.2292, zoom: 15 },
+      { id: "west-gate", name: "West gate", note: "The middle of the western cliff, where a small arrowhead stands in a cove.", x: -1.404, y: 0, zoom: 6 },
+      { id: "north-cape", name: "North cape", note: "Frost on one side of the point, long streaks on the other.", x: -1.2375, y: 0.2917, zoom: 6, paletteId: "night" },
     ],
   },
   {
@@ -131,6 +145,9 @@ export const FRACTALS: readonly FractalInfo[] = [
       { id: "calf", name: "The calf", note: "A small copy of the whole beast, standing under latticed towers.", x: -1.765, y: 0.02, zoom: 38 },
       { id: "pine-forest", name: "Pine forest", note: "Branching towers of every height along the western shore.", x: -1.62, y: 0.06, zoom: 24 },
       { id: "ridge", name: "Shattered ridge", note: "The broken edge along the top of the hump.", x: -0.1, y: 1.2, zoom: 4 },
+      { id: "twin-islands", name: "Twin islands", note: "Two islands adrift in the spray above the northern shore.", x: -1.0042, y: 1.5361, zoom: 6 },
+      { id: "shallows", name: "The shallows", note: "Star-shaped islets scattered below the western shore.", x: -1.19045, y: -0.04983, zoom: 40 },
+      { id: "cliff-climbers", name: "Cliff climbers", note: "Thickets clinging to the steep western side.", x: -1.51267, y: 0.09618, zoom: 40, paletteId: "ember" },
     ],
   },
   {
@@ -150,6 +167,9 @@ export const FRACTALS: readonly FractalInfo[] = [
       { id: "west-horn", name: "West horn", note: "The long spit on the real axis, with islands strung along it.", x: -1.55, y: 0, zoom: 5 },
       { id: "west-island", name: "West island", note: "A complete small copy near the tip of the horn.", x: -1.7548, y: 0, zoom: 45 },
       { id: "north-horn", name: "North-east horn", note: "The same coast as the west horn, turned by a third of a circle.", x: 0.775, y: 1.342, zoom: 5 },
+      { id: "tilted-isle", name: "Tilted isle", note: "A stretched lobe on the coast, with branches reaching out to sea.", x: -1.0651, y: 0.12604, zoom: 40 },
+      { id: "shards", name: "Shards", note: "One of the smooth arcs, where the coast is pulled into long splinters.", x: 0.40156, y: -0.50417, zoom: 40 },
+      { id: "sea-smoke", name: "Sea smoke", note: "Fine, drifting detail beside a small headland.", x: -1.21836, y: 0.05586, zoom: 120, paletteId: "night" },
     ],
   },
   {
@@ -170,6 +190,9 @@ export const FRACTALS: readonly FractalInfo[] = [
       { id: "cube-cleft", name: "Cubic cleft", note: "The gap between the two lobes of the cubic set, lined like Elephant Valley.", x: 0.43, y: 0, zoom: 14, params: { power: 3 } },
       { id: "quartic", name: "Fourth power", note: "Three lobes, each with its own valleys.", x: 0, y: 0, zoom: 1, params: { power: 4 } },
       { id: "sextic", name: "Sixth power", note: "Five lobes, already close to a ring.", x: 0, y: 0, zoom: 1, params: { power: 6 } },
+      { id: "snowdrift", name: "Snowdrift", note: "A many-armed crossing on the cubic coast, dotted with islands.", x: -0.40655, y: 0.63941, zoom: 120, params: { power: 3 } },
+      { id: "octic", name: "Eighth power", note: "Seven lobes, and an outline close to a circle.", x: 0, y: 0, zoom: 1, params: { power: 8 } },
+      { id: "cubic-spirals", name: "Cubic spirals", note: "Curling tails around a small lobe of the cubic set.", x: -0.080241, y: -0.782585, zoom: 400, params: { power: 3 }, paletteId: "spectrum" },
     ],
   },
   {
@@ -189,6 +212,9 @@ export const FRACTALS: readonly FractalInfo[] = [
       { id: "crest", name: "The crest", note: "Curling plumes on the head of the right-hand bird.", x: 0.42, y: 0.58, zoom: 12 },
       { id: "shells", name: "Twin shells", note: "With c = 0.1 and p = 0.6, the feathers wind up into beaded spirals.", x: 0, y: 0, zoom: 1.05, params: { phoenixC: 0.1, phoenixP: 0.6 } },
       { id: "crown", name: "The crown", note: "With c = −0.4 and p = 0.5, the pieces join into one crowned figure.", x: 0, y: 0, zoom: 0.8, params: { phoenixC: -0.4, phoenixP: 0.5 } },
+      { id: "totem", name: "The totem", note: "With c = −0.8 and p = 0.2, diamonds stack up on the vertical axis.", x: 0, y: 0, zoom: 0.8, params: { phoenixC: -0.8, phoenixP: 0.2 } },
+      { id: "ferns", name: "Four ferns", note: "With c = 0.45 and p = −0.2, the birds fall apart into curled fronds.", x: 0, y: 0, zoom: 1.1, params: { phoenixC: 0.45, phoenixP: -0.2 }, paletteId: "night" },
+      { id: "plumage", name: "Plumage", note: "Hooked feathers along the inner edge of the right-hand bird.", x: 0.42, y: 0.05, zoom: 8, paletteId: "ember" },
     ],
   },
   {
@@ -209,6 +235,9 @@ export const FRACTALS: readonly FractalInfo[] = [
       { id: "crossing", name: "The crossing", note: "The centre, where every chain of islands meets.", x: 0, y: 0, zoom: 2.5, params: { power: 3 } },
       { id: "chain", name: "Island chain", note: "One seam up close. Each bead is ringed by smaller beads.", x: -1.35, y: 0, zoom: 5, params: { power: 3 } },
       { id: "five-roots", name: "Five roots", note: "More roots give more seams and larger slow regions.", x: 0, y: 0, zoom: 1, params: { power: 5 } },
+      { id: "four-roots", name: "Four roots", note: "Two seams cross at the centre, one on each diagonal.", x: 0, y: 0, zoom: 1, params: { power: 4 } },
+      { id: "fan", name: "The fan", note: "With five roots, a bead on a seam opens into a fan of all five colours.", x: 0.53, y: 0.38, zoom: 6, params: { power: 5 } },
+      { id: "clover", name: "Clover", note: "With four roots, leaves of every colour meet at a single point.", x: 0.62, y: 0.62, zoom: 6, params: { power: 4 }, paletteId: "spectrum" },
     ],
   },
 ];

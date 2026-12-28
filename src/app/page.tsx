@@ -6,6 +6,7 @@ import { Questions } from "@/components/Questions";
 import { SiteFooter } from "@/components/SiteFooter";
 import { FRACTALS, fullName } from "@/config/fractals";
 import { SITE_QUESTIONS } from "@/config/questions";
+import { explorerHref } from "@/lib/view";
 import { SITE_NAME, absoluteUrl } from "@/config/site";
 import { IMAGES } from "@/images";
 import { pageMetadata } from "@/lib/metadata";
@@ -18,6 +19,12 @@ export const metadata = pageMetadata({
   path: "/",
   image: "home",
   imageAlt: "The Mandelbrot set drawn as a sea chart, with buff land and blue contoured water.",
+});
+
+/** One place from each fractal, drawn in the explorer's other colours. */
+const SIGHTS = FRACTALS.flatMap((fractal) => {
+  const place = fractal.places.findLast(({ paletteId }) => paletteId);
+  return place ? [{ fractal, place }] : [];
 });
 
 export default function Home() {
@@ -67,8 +74,24 @@ export default function Home() {
           {FRACTALS.map(({ slug, name, summary }) => (
             <li key={slug}>
               <Image src={IMAGES[slug]} alt={`${name}, whole view`} sizes="(max-width: 40rem) 100vw, 33vw" />
-              <h3><Link href={`/fractals/${slug}/`}>{name}</Link></h3>
-              <p>{summary}</p>
+              <div>
+                <h3><Link href={`/fractals/${slug}/`}>{name}</Link></h3>
+                <p>{summary}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section className={styles.sights} aria-labelledby="sights">
+        <h2 id="sights">The same coasts in other colours</h2>
+        <p>Each picture opens that exact spot in the explorer.</p>
+        <ul>
+          {SIGHTS.map(({ fractal, place }) => (
+            <li key={fractal.slug}>
+              <Link href={explorerHref(fractal.slug, place)}>
+                <Image src={IMAGES[`${fractal.slug}-${place.id}`]} alt={`${place.name} in the ${fullName(fractal)}`} />
+                <span>{place.name}</span>
+              </Link>
             </li>
           ))}
         </ul>

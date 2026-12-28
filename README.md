@@ -33,6 +33,12 @@ The build writes `sitemap.xml`, `robots.txt` and `llms.txt`, plus the titles, de
 
 Crawlers read `robots.txt` only at the root of a domain, so the one under `/mandelbrot/` has no effect. Submit `https://goribco.github.io/mandelbrot/sitemap.xml` in Google Search Console and Bing Webmaster Tools instead.
 
+## Screen sizes
+
+Below 64rem (phones, and tablets held upright) the site works like an app: tabs along the bottom, a sheet with the nine fractals, and an explorer that fills the screen. On a phone held sideways the tabs move to the left edge. From 64rem up there is a normal header, and the explorer's controls sit beside the chart. From 112rem the content is centred and everything is slightly larger.
+
+It can be installed from the browser menu. `src/app/manifest.ts` describes the app, and `public/sw.js` keeps visited pages for reading offline.
+
 ## Adding a fractal
 
 1. Add its formula to `src/lib/formulas.ts`, with tests.

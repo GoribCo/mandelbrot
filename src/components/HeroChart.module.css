@@ -19,3 +19,7 @@
   .narrow { display: grid; }
   .place { font-size: 1rem; }
 }
+@media (width < 64rem) and (height < 30rem) and (orientation: landscape) {
+  .wide { display: none; }
+  .narrow { display: grid; }
+}

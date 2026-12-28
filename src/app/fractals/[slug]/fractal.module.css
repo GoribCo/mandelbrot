@@ -17,7 +17,7 @@
   margin: 1.75rem 0 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 2.5rem 2rem;
 }
 .places li { position: relative; }
@@ -28,4 +28,21 @@
 @media (max-width: 52rem) {
   .article { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
   .chart { grid-column: 1; grid-row: auto; }
+  .places { padding-top: 3.5rem; }
+  .places ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1.25rem; }
+}
+@media (max-width: 36rem) {
+  /* Swipe through the places. The next one peeks in from the edge. */
+  .places ul {
+    display: flex;
+    gap: 0.9rem;
+    margin-inline: calc(-1 * var(--gutter));
+    padding: 0 var(--gutter) 0.5rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+  }
+  .places li { flex: 0 0 80%; scroll-snap-align: start; }
 }

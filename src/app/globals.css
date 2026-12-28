@@ -9,14 +9,33 @@
   --magenta: #a11d68;
   --gutter: clamp(1rem, 3.5vw, 3rem);
   --header: 4rem;
+  /* Space kept free for the tabs of phones and tablets: along the bottom, or down the left edge. */
+  --tabs: 0px;
+  --rail: 0px;
+}
+/* Past 1800px, keep lines and pictures from stretching: centre the content and enlarge everything a little. */
+@media (width >= 112rem) {
+  html { font-size: 112.5%; }
+  :root { --gutter: max(3rem, (100vw - 104rem) / 2); }
+}
+@media (width >= 150rem) { html { font-size: 131.25%; } }
+@media (width < 64rem) {
+  :root {
+    --header: calc(3.25rem + env(safe-area-inset-top));
+    --tabs: calc(4.25rem + env(safe-area-inset-bottom));
+  }
+}
+@media (width < 64rem) and (height < 30rem) and (orientation: landscape) {
+  :root { --header: 0px; --tabs: 0px; --rail: calc(5.5rem + env(safe-area-inset-left)); }
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 body {
   margin: 0;
+  padding: 0 0 var(--tabs) var(--rail);
   background: var(--paper);
   color: var(--ink);
   font: 400 1.1875rem/1.5 var(--font-sans), "Gill Sans", sans-serif;
@@ -45,8 +64,6 @@ img { display: block; max-width: 100%; height: auto; }
 }
 .site-header a { color: var(--ink); text-decoration: none; }
 .site-header a:hover { text-decoration: underline; }
-.site-header nav { display: flex; gap: 1.5rem; }
-.site-header nav a { padding: 0.6rem 0; }
 .site-name { font-weight: 800; font-size: 1.375rem; padding: 0.4rem 0; }
 
 .site-footer {
@@ -75,7 +92,21 @@ img { display: block; max-width: 100%; height: auto; }
 .formula .katex-display { margin: 0; text-align: left; }
 .formula .katex-display > .katex { text-align: left; }
 
-@media (max-width: 34rem) {
-  .site-header { padding-block: 0.5rem; }
-  .site-header nav { gap: 1.25rem; }
+/* Phones and tablets: the name stays in view at the top, like an app's title bar. */
+@media (width < 64rem) {
+  html { scroll-padding-top: calc(var(--header) + 1rem); }
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 4;
+    height: var(--header);
+    padding-top: env(safe-area-inset-top);
+    background: var(--paper);
+    border-bottom: 1px solid var(--shoal);
+  }
+  .site-footer { margin-top: 4rem; }
+}
+@media (width < 64rem) and (height < 30rem) and (orientation: landscape) {
+  /* The rail already leads home, and the pictures need the height. */
+  .site-header { display: none; }
 }

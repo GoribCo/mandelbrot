@@ -31,14 +31,22 @@ export function Controls({
   onReset: () => void;
 }) {
   const info = infoFor(view.kind);
+  /** Phones and tablets keep everything but the basics in a sheet. */
+  const [open, setOpen] = useState(false);
   const setParams = (params: Partial<FractalParams>) =>
     onChange((current) => ({ ...current, params: { ...current.params, ...params } }));
 
   return (
-    <form className={styles.controls} onSubmit={(event) => event.preventDefault()}>
+    <form
+      className={styles.controls}
+      onSubmit={(event) => event.preventDefault()}
+      onKeyDown={(event) => {
+        if (event.key === "Escape") setOpen(false);
+      }}
+    >
       <h1 className={styles.title}>Explorer</h1>
 
-      <label className={styles.field}>
+      <label className={`${styles.field} ${styles.fractal}`}>
         <span>Fractal</span>
         <select
           value={view.kind}
@@ -48,102 +56,110 @@ export function Controls({
         </select>
       </label>
 
-      {view.kind === "julia" && (
-        <>
-          <Slider label="Constant c, real part" value={view.params.juliaRe} min={-2} max={2} step={0.001}
-            onChange={(juliaRe) => setParams({ juliaRe })} />
-          <Slider label="Constant c, imaginary part" value={view.params.juliaIm} min={-2} max={2} step={0.001}
-            onChange={(juliaIm) => setParams({ juliaIm })} />
-        </>
-      )}
-      {view.kind === "phoenix" && (
-        <>
-          <Slider label="Constant c" value={view.params.phoenixC} min={-2} max={2} step={0.0001}
-            onChange={(phoenixC) => setParams({ phoenixC })} />
-          <Slider label="Memory p" value={view.params.phoenixP} min={-1} max={1} step={0.001}
-            onChange={(phoenixP) => setParams({ phoenixP })} />
-        </>
-      )}
-      {info.power && (
-        <Slider label={info.power.label} value={view.params.power} min={info.power.min} max={info.power.max} step={1}
-          onChange={(power) => setParams({ power })} />
-      )}
-
-      <div className={styles.buttons}>
-        <button type="button" disabled={view.zoom >= MAX_ZOOM}
-          onClick={() => onChange((current) => zoomAt(current, 2, 0, 0))}>Zoom in</button>
+      <div className={styles.zoom}>
         <button type="button" disabled={view.zoom <= MIN_ZOOM}
-          onClick={() => onChange((current) => zoomAt(current, 0.5, 0, 0))}>Zoom out</button>
-        <button type="button" onClick={onReset}>Show all</button>
-        <CopyLink view={view} />
+          onClick={() => onChange((current) => zoomAt(current, 0.5, 0, 0))}><b aria-hidden="true">−</b><span>Zoom out</span></button>
+        <button type="button" disabled={view.zoom >= MAX_ZOOM}
+          onClick={() => onChange((current) => zoomAt(current, 2, 0, 0))}><b aria-hidden="true">+</b><span>Zoom in</span></button>
       </div>
+      <button type="button" className={styles.toggle} aria-expanded={open} aria-controls="settings"
+        onClick={() => setOpen(!open)}>{open ? "Done" : "Settings"}</button>
 
-      <dl className={styles.position}>
-        <dt>Centre</dt>
-        <dd>
-          {formatCentre(view.x, view.zoom)}<br />
-          {formatCentre(view.y, view.zoom, "i")}
-        </dd>
-        <dt>Zoom</dt>
-        <dd>{formatZoom(view.zoom)}×</dd>
-      </dl>
-      {view.zoom >= MAX_ZOOM && (
-        <p className={styles.note}>This is the deepest zoom. Past here, ordinary numbers run out of digits.</p>
-      )}
+      <div id="settings" className={styles.settings} data-open={open}>
+        <div className={styles.buttons}>
+          <button type="button" onClick={onReset}>Show all</button>
+          <CopyLink view={view} />
+        </div>
 
-      {view.kind === "mandelbrot" && (
-        <button
-          type="button"
-          className={styles.wide}
-          onClick={() =>
-            onChange({
-              ...homeView("julia", view.paletteId),
-              params: {
-                ...view.params,
-                juliaRe: Number(Math.max(-2, Math.min(2, view.x)).toFixed(6)),
-                juliaIm: Number(Math.max(-2, Math.min(2, view.y)).toFixed(6)),
-              },
-            })
-          }
-        >
-          Show the Julia set for this centre
-        </button>
-      )}
+        {view.kind === "julia" && (
+          <>
+            <Slider label="Constant c, real part" value={view.params.juliaRe} min={-2} max={2} step={0.001}
+              onChange={(juliaRe) => setParams({ juliaRe })} />
+            <Slider label="Constant c, imaginary part" value={view.params.juliaIm} min={-2} max={2} step={0.001}
+              onChange={(juliaIm) => setParams({ juliaIm })} />
+          </>
+        )}
+        {view.kind === "phoenix" && (
+          <>
+            <Slider label="Constant c" value={view.params.phoenixC} min={-2} max={2} step={0.0001}
+              onChange={(phoenixC) => setParams({ phoenixC })} />
+            <Slider label="Memory p" value={view.params.phoenixP} min={-1} max={1} step={0.001}
+              onChange={(phoenixP) => setParams({ phoenixP })} />
+          </>
+        )}
+        {info.power && (
+          <Slider label={info.power.label} value={view.params.power} min={info.power.min} max={info.power.max} step={1}
+            onChange={(power) => setParams({ power })} />
+        )}
 
-      <fieldset className={styles.palettes}>
-        <legend>Colours</legend>
-        {PALETTES.map(({ id, name, stops, inside }) => (
-          <label key={id}>
-            <input type="radio" name="palette" value={id} checked={view.paletteId === id}
-              onChange={() => onChange((current) => ({ ...current, paletteId: id }))} />
-            <span
-              className={styles.swatch}
-              style={{ background: `linear-gradient(90deg, ${stops.join(", ")} 78%, ${inside} 78%)` }}
-            />
-            <span>{name}</span>
+        <fieldset className={styles.palettes}>
+          <legend>Colours</legend>
+          {PALETTES.map(({ id, name, stops, inside }) => (
+            <label key={id}>
+              <input type="radio" name="palette" value={id} checked={view.paletteId === id}
+                onChange={() => onChange((current) => ({ ...current, paletteId: id }))} />
+              <span
+                className={styles.swatch}
+                style={{ background: `linear-gradient(90deg, ${stops.join(", ")} 78%, ${inside} 78%)` }}
+              />
+              <span>{name}</span>
+            </label>
+          ))}
+        </fieldset>
+
+        <dl className={styles.position}>
+          <dt>Centre</dt>
+          <dd>
+            {formatCentre(view.x, view.zoom)}<br />
+            {formatCentre(view.y, view.zoom, "i")}
+          </dd>
+          <dt>Zoom</dt>
+          <dd>{formatZoom(view.zoom)}×</dd>
+        </dl>
+        {view.zoom >= MAX_ZOOM && (
+          <p className={styles.note}>This is the deepest zoom. Past here, ordinary numbers run out of digits.</p>
+        )}
+
+        {view.kind === "mandelbrot" && (
+          <button
+            type="button"
+            className={styles.wide}
+            onClick={() =>
+              onChange({
+                ...homeView("julia", view.paletteId),
+                params: {
+                  ...view.params,
+                  juliaRe: Number(Math.max(-2, Math.min(2, view.x)).toFixed(6)),
+                  juliaIm: Number(Math.max(-2, Math.min(2, view.y)).toFixed(6)),
+                },
+              })
+            }
+          >
+            Show the Julia set for this centre
+          </button>
+        )}
+
+        <div className={styles.iterations}>
+          <Slider label="Step limit" value={iterationsFor(view)} min={MIN_ITERATIONS} max={MAX_ITERATIONS} step={10}
+            onChange={(iterations) => onChange((current) => ({ ...current, iterations }))} />
+          <label className={styles.check}>
+            <input type="checkbox" checked={view.iterations === null}
+              onChange={(event) => {
+                const iterations = event.target.checked ? null : iterationsFor(view);
+                onChange((current) => ({ ...current, iterations }));
+              }} />
+            <span>Set it from the zoom</span>
           </label>
-        ))}
-      </fieldset>
+          <p className={styles.note}>
+            A higher limit sharpens the coast in deep zooms, and takes longer to draw.
+          </p>
+        </div>
 
-      <div className={styles.iterations}>
-        <Slider label="Step limit" value={iterationsFor(view)} min={MIN_ITERATIONS} max={MAX_ITERATIONS} step={10}
-          onChange={(iterations) => onChange((current) => ({ ...current, iterations }))} />
-        <label className={styles.check}>
-          <input type="checkbox" checked={view.iterations === null}
-            onChange={(event) => {
-              const iterations = event.target.checked ? null : iterationsFor(view);
-              onChange((current) => ({ ...current, iterations }));
-            }} />
-          <span>Set it from the zoom</span>
-        </label>
-        <p className={styles.note}>
-          A higher limit sharpens the coast in deep zooms, and takes longer to draw.
+        <p id="map-keys" className={styles.note}>
+          Drag to move, scroll or pinch to zoom. With the chart selected, use the arrow keys, + and −, and 0 to show all.
         </p>
+        <a href="#about" className={styles.aboutLink} onClick={() => setOpen(false)}>About the explorer</a>
       </div>
-
-      <p id="map-keys" className={styles.note}>
-        Drag to move, scroll or pinch to zoom. With the chart selected, use the arrow keys, + and −, and 0 to show all.
-      </p>
       <p className={styles.status}>{drawing ? "Drawing…" : ""}</p>
     </form>
   );
