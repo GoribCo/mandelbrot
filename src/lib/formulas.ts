@@ -5,7 +5,11 @@
  * The imaginary axis always points up.
  */
 
+import { programOf, runRule } from "./ownFormula.ts";
+
 export type FractalKind =
+  /** A formula that somebody typed in the explorer. It has no folder in contents/. */
+  | "own"
   | "mandelbrot"
   | "julia"
   | "burning-ship"
@@ -50,6 +54,10 @@ export interface FractalParams {
   power: number;
   /** The order in which a Lyapunov fractal applies its two growth rates, in letters A and B. */
   sequence: string;
+  /** What "own" repeats, as it was typed. */
+  rule: string;
+  /** For "own": c is the constant above for the whole picture, as in a Julia set. Otherwise it is the point, as in the Mandelbrot set. */
+  fixed: boolean;
 }
 
 /** Returned for points that never escape, or never settle on a root. */
@@ -936,6 +944,54 @@ export function koch(x: number, y: number, maxLevels: number): number {
   return INSIDE;
 }
 
+/** How short a step of somebody's own formula must be to count as settled. */
+const OWN_EPSILON = 1e-4;
+
+/**
+ * The value of a point under a formula that somebody typed. It starts from the point itself: z² + c takes 0
+ * to c anyway, and formulas such as c/z have nothing to say about 0.
+ */
+export function ownValue(rule: string, x: number, y: number, cx: number, cy: number, maxIterations: number): number {
+  const program = programOf(rule);
+  const { re, im, result, degree } = program;
+  // Where a far point does not run away by itself, as in Newton's method, what counts is how soon it settles.
+  const settles = !(degree > 1);
+  re[0] = x;
+  im[0] = y;
+  re[1] = cx;
+  im[1] = cy;
+  const repeats = repeatCheck();
+  let before = Math.log(Math.max(1, x * x + y * y));
+  let gapBefore = Infinity;
+  for (let n = 0; n < maxIterations; n++) {
+    const px = re[0];
+    const py = im[0];
+    runRule(program);
+    const zx = (re[0] = re[result]);
+    const zy = (im[0] = im[result]);
+    const size = zx * zx + zy * zy;
+    // Also for "not a number".
+    if (!(size <= BAILOUT_SQUARED)) {
+      if (degree > 1 && degree < Infinity && size < Infinity) return smooth(n, size, degree);
+      return n + between(before, Math.log(size), 2 * LOG_BAILOUT);
+    }
+    before = Math.log(Math.max(1, size));
+    if (settles) {
+      const gap = Math.hypot(zx - px, zy - py);
+      if (gap < OWN_EPSILON) return n + (gapBefore < Infinity ? between(-Math.log(gapBefore), -Math.log(gap), -Math.log(OWN_EPSILON)) : 0);
+      gapBefore = gap;
+    }
+    if (repeats(n, zx, zy)) return INSIDE;
+  }
+  return INSIDE;
+}
+
+/** How far on the way from one value to the next a limit lies, from 0 to 1. This joins up the bands of colour of any formula. */
+function between(from: number, to: number, limit: number): number {
+  const part = (limit - from) / (to - from);
+  return part > 0 ? Math.min(1, part) : 0;
+}
+
 /** The escape value of one point, for every fractal except Newton. */
 export function escapeValue(
   kind: Exclude<FractalKind, "newton">,
@@ -945,6 +1001,8 @@ export function escapeValue(
   maxIterations: number,
 ): number {
   switch (kind) {
+    case "own":
+      return params.fixed ? ownValue(params.rule, x, y, params.juliaRe, params.juliaIm, maxIterations) : ownValue(params.rule, x, y, x, y, maxIterations);
     case "mandelbrot":
       return mandelbrot(x, y, maxIterations);
     case "julia":

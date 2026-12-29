@@ -39,7 +39,14 @@ scope.onmessage = async ({ data: { id, picture } }) => {
   await pause();
   if (newest !== id) return;
   gpu ??= new Gpu();
-  if (!gpu.suits(picture)) return scope.postMessage({ id, refused: true });
+  let suits = false;
+  try {
+    suits = gpu.suits(picture);
+  } catch (error) {
+    // A chip may choke on a long formula of somebody, and still be fine for all others.
+    if (picture.kind !== "own") throw error;
+  }
+  if (!suits) return scope.postMessage({ id, refused: true });
   for (let rowStart = 0; rowStart < picture.height;) {
     const rowEnd = Math.min(picture.height, rowStart + rows);
     const startedAt = performance.now();

@@ -14,7 +14,7 @@ export function SiteFooter({ lang }: { lang: Lang }) {
     [nav.fractals, [...familiesIn(lang).map(({ id, name }): [string, string] => [name, `/fractals/#${id}`]), [nav.gallery, "/gallery/"]]],
     [nav.make, [
       [makers.snowflake.heading, SNOWFLAKE_PATH], [makers.plant.heading, PLANT_PATH],
-      [make.poster.title, "/make/#poster"], [make.video.title, "/make/#video"], [make.embed.title, "/make/#embed"],
+      [make.formula.title, "/make/#formula"], [make.poster.title, "/make/#poster"], [make.video.title, "/make/#video"], [make.embed.title, "/make/#embed"],
     ]],
     [nav.learn, [
       [learn.how.title, "/how-it-works/"], [learn.history.title, HISTORY_PATH], [learn.classroom.title, "/classroom/"],

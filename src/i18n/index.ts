@@ -29,7 +29,7 @@ export function fill(text: string, values: Record<string, string>): string {
   return text.replace(/\{(\w+)\}/g, (gap, key) => values[key] ?? gap);
 }
 
-const textOf = (lang: Lang, slug: FractalKind) => (TEXTS[lang].fractals as Record<FractalKind, FractalText>)[slug];
+const textOf = (lang: Lang, slug: FractalKind) => (TEXTS[lang].fractals as Partial<Record<FractalKind, FractalText>>)[slug]!;
 
 function translate(fractal: FractalInfo, lang: Lang): LocalFractal {
   const { name, full = name, summary, body, note, power, places, questions } = textOf(lang, fractal.slug);
@@ -82,9 +82,13 @@ export function explorerText(lang: Lang) {
     tourTexts: tours,
     search: search.label,
     families: familiesIn(lang).map(({ name, fractals }) => ({ name, fractals: fractals.map(({ slug }) => slug) })),
-    fractals: fractalsIn(lang).map(({ slug, name, full, power, places }) => ({
-      slug, name, full, power: power?.label, places: places.map((place) => place.name),
-    })) as readonly {
+    fractals: [
+      ...fractalsIn(lang).map(({ slug, name, full, power, places }) => ({
+        slug, name, full, power: power?.label, places: places.map((place) => place.name),
+      })),
+      // Last, so that the others stay in the order of config/fractals.ts.
+      { slug: "own", name: controls.own.name, full: controls.own.full, places: [] },
+    ] as readonly {
       slug: FractalKind; name: string; full: string; power?: string;
       /** Names of its places, in the order of config/fractals.ts. */
       places: readonly string[];

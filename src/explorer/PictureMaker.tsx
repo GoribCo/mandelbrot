@@ -89,7 +89,7 @@ export function PictureMaker({ text, framing, shown, size, label, ready, onFrami
       });
       show(made.preview, sample.current, 1);
       const ending = made.file.type === "image/png" ? "png" : "jpg";
-      const file = new File([made.file], `${framing.view.kind}-${width}x${height}${angleName(framing.angle)}.${ending}`, { type: made.file.type });
+      const file = new File([made.file], `${framing.view.kind === "own" ? "formula" : framing.view.kind}-${width}x${height}${angleName(framing.angle)}.${ending}`, { type: made.file.type });
       const address = URL.createObjectURL(file);
       setState({ step: "done", url: address, file });
       onWork("done");

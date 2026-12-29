@@ -9,7 +9,7 @@ export default async function Page({ params }: { params: Promise<{ lang: string 
   const lang = (await params).lang as Lang;
   const { controls, embedded, explorer } = UI[lang];
   const { zoomIn, zoomOut, showAll, chartOf, failed } = controls;
-  const names = Object.fromEntries(fractalsIn(lang).map(({ slug, full }) => [slug, full]));
+  const names = { ...Object.fromEntries(fractalsIn(lang).map(({ slug, full }) => [slug, full])), own: controls.own.full };
   const waiting = <noscript><p>{explorer.noScript}</p></noscript>;
   return (
     <main>

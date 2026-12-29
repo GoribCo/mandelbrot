@@ -1,8 +1,9 @@
 /** The explorer's view and its address-bar form. No React, no DOM. */
-import { FRACTALS, findFractal, type FractalInfo } from "../config/fractals.ts";
+import { FRACTALS, OWN, findFractal, type FractalInfo } from "../config/fractals.ts";
 import type { DeepRequest } from "./deep.ts";
 import { fixed, formatFixed, parseFixed, toNumber, type Fixed } from "./fixed.ts";
 import type { FractalKind, FractalParams } from "./formulas.ts";
+import { isProblem, readRule } from "./ownFormula.ts";
 import { DEFAULT_PALETTE, findPalette } from "./palettes.ts";
 
 export interface ViewState {
@@ -42,7 +43,7 @@ export function clamp(value: number, min: number, max: number): number {
 }
 
 export function infoFor(kind: FractalKind): FractalInfo {
-  return findFractal(kind) ?? FRACTALS[0];
+  return kind === "own" ? OWN : (findFractal(kind) ?? FRACTALS[0]);
 }
 
 export function homeView(kind: FractalKind, paletteId = DEFAULT_PALETTE.id): ViewState {
@@ -142,7 +143,8 @@ export function serialiseView(view: ViewState, pinColours = false): string {
   query.set("x", coordinate(view.x, view.zoom));
   query.set("y", coordinate(view.y, view.zoom));
   query.set("z", String(Number(view.zoom.toPrecision(5))));
-  if (info.constant) {
+  if (view.kind === "own") query.set("q", view.params.rule);
+  if (info.constant || (view.kind === "own" && view.params.fixed)) {
     query.set("cr", String(view.params.juliaRe));
     query.set("ci", String(view.params.juliaIm));
   }
@@ -167,9 +169,10 @@ export function parseView(query: { get(name: string): string | null }, defaultPa
   };
   const position = (name: string, fallback: Fixed, reach: number) =>
     clampFixed(parseFixed(query.get(name) ?? "") ?? fallback, reach);
-  const kind = (findFractal(query.get("f")) ?? FRACTALS[0]).slug;
+  const kind = query.get("f") === "own" ? "own" : (findFractal(query.get("f")) ?? FRACTALS[0]).slug;
   const home = homeView(kind, findPalette(query.get("p") ?? defaultPalette).id);
   const { power, sequences, reach = REACH, constantReach = 2 } = infoFor(kind);
+  const rule = query.get("q")?.trim() ?? "";
   const zoom = number("z", home.zoom, MIN_ZOOM, maxZoomFor(kind));
   const range = iterationRange(kind, zoom);
   const iterations = number("i", NaN, range.min, range.max);
@@ -189,6 +192,8 @@ export function parseView(query: { get(name: string): string | null }, defaultPa
         ? Math.round(number("n", home.params.power, power.min, power.max))
         : home.params.power,
       sequence: sequences?.find((sequence) => sequence === query.get("s")) ?? home.params.sequence,
+      rule: kind === "own" && !isProblem(readRule(rule)) ? rule : home.params.rule,
+      fixed: kind === "own" && query.get("cr") !== null,
     },
   };
 }

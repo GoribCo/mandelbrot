@@ -1,4 +1,5 @@
 /** Follows one point of a fractal step by step. No React, no DOM. */
+import { programOf, runRule } from "./ownFormula.ts";
 import { EXPONENTIAL_LIMIT, GLYNN_POWER, type FractalKind, type FractalParams } from "./formulas.ts";
 
 type Point = readonly [x: number, y: number];
@@ -57,6 +58,18 @@ function ruleFor(kind: FractalKind, p: Point, params: FractalParams): Rule {
   const [px, py] = p;
   const gone = far(256);
   switch (kind) {
+    case "own":
+      return {
+        start: p, gone,
+        step([x, y]) {
+          const program = programOf(params.rule);
+          const { re, im, result } = program;
+          [re[0], im[0]] = [x, y];
+          [re[1], im[1]] = params.fixed ? constant : p;
+          runRule(program);
+          return [re[result], im[result]];
+        },
+      };
     case "julia":
       return { start: p, gone, step: (z) => add(square(z), constant) };
     case "burning-ship":

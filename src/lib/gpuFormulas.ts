@@ -5,7 +5,8 @@
  *
  * Newton and the shapes built in levels are missing: they are quick without a chip, or need long lists.
  */
-import { BAILOUT_SQUARED, EXPONENTIAL_LIMIT, GLYNN_POWER, type FractalKind, type RenderRequest } from "./formulas.ts";
+import { BAILOUT_SQUARED, EXPONENTIAL_LIMIT, GLYNN_POWER, type FractalKind, type FractalParams, type RenderRequest } from "./formulas.ts";
+import { programOf, type Op } from "./ownFormula.ts";
 
 /** Pixels must be at least this far apart for their size, or neighbours round to the same number. */
 const FINEST = 1e-6;
@@ -215,15 +216,81 @@ float value(vec2 p) {
     z = power(z, uPower) + uConstant;`),
 };
 
+const OWN_HELP = `
+vec2 power_(vec2 z, vec2 w) {
+  if (z == vec2(0.0)) return w.x > 0.0 ? vec2(0.0) : w == vec2(0.0) ? vec2(1.0, 0.0) : vec2(1e38);
+  vec2 l = vec2(logSize(z), atan(z.y, z.x));
+  float turned = w.x * l.y + w.y * l.x;
+  return exp(w.x * l.x - w.y * l.y) * vec2(cos(turned), sin(turned));
+}
+vec2 tan_(vec2 z) {
+  if (abs(z.y) > 9.0) return vec2(0.0, sign(z.y));
+  vec2 w = waves(2.0 * z.y);
+  return vec2(sin(2.0 * z.x), w.y) / (cos(2.0 * z.x) + w.x);
+}
+vec2 root_(vec2 z) {
+  float size = length(z);
+  return vec2(sqrt(max(0.0, 0.5 * (size + z.x))), (z.y < 0.0 ? -1.0 : 1.0) * sqrt(max(0.0, 0.5 * (size - z.x))));
+}
+float between(float from, float to, float limit) { return clamp((limit - from) / (to - from), 0.0, 1.0); }
+`;
+
+const OWN_STEPS: Record<Op, (a: string, b: string) => string> = {
+  add: (a, b) => `${a} + ${b}`,
+  sub: (a, b) => `${a} - ${b}`,
+  mul: (a, b) => (a === b ? `square(${a})` : `times(${a}, ${b})`),
+  div: (a, b) => `times(${a}, inverse_(${b}))`,
+  pow: (a, b) => `power_(${a}, ${b})`,
+  neg: (a) => `-${a}`,
+  sin: (a) => `vec2(sin(${a}.x), cos(${a}.x)) * waves(${a}.y)`,
+  cos: (a) => `vec2(cos(${a}.x), -sin(${a}.x)) * waves(${a}.y)`,
+  tan: (a) => `tan_(${a})`,
+  exp: (a) => `exp(${a}.x) * vec2(cos(${a}.y), sin(${a}.y))`,
+  log: (a) => `vec2(logSize(${a}), atan(${a}.y, ${a}.x))`,
+  sqrt: (a) => `root_(${a})`,
+  abs: (a) => `vec2(length(${a}), 0.0)`,
+  conj: (a) => `vec2(${a}.x, -${a}.y)`,
+  re: (a) => `vec2(${a}.x, 0.0)`,
+  im: (a) => `vec2(${a}.y, 0.0)`,
+};
+
+/** The program for a formula that somebody typed. It is written from the steps that were read, never from the text. */
+function ownProgram({ rule, fixed }: FractalParams): string {
+  const { steps, constants, result, degree } = programOf(rule);
+  const number = (value: number) => `float(${value.toExponential(9)})`;
+  const slots = ["z", "c", ...constants.map(([x, y]) => `vec2(${number(x)}, ${number(y)})`)];
+  const lines = steps.map(({ op, a, b }, i) => {
+    slots.push(`s${i}`);
+    return `vec2 s${i} = ${OWN_STEPS[op](slots[a], slots[b])};`;
+  });
+  const logLimit = Math.log(BAILOUT_SQUARED) / 2;
+  const far = degree > 1 && degree < Infinity
+    ? `smoothly(n, z, ${number(degree)})`
+    : `float(n) + between(before, logSize(z), ${number(logLimit)})`;
+  const settled = `
+    float gap = length(z - was);
+    if (gap < 1e-4) return float(n) + (n > 0 ? between(-log(gapBefore), -log(max(gap, 1e-30)), -log(1e-4)) : 0.0);
+    gapBefore = gap;`;
+  return OWN_HELP + orbit(`vec2 z = p;
+  vec2 c = ${fixed ? "uConstant" : "p"};
+  float before = max(0.0, logSize(z));
+  float gapBefore = 1.0;`, `
+    vec2 was = z;
+    ${lines.join("\n    ")}
+    z = ${slots[result]};
+    if (gone(z) || !(dot(z, z) <= BAILOUT)) return ${far};
+    before = max(0.0, logSize(z));${degree > 1 ? "" : settled}`);
+}
+
 /** The program for a fractal, or null if there is none. */
-export function gpuProgram(kind: FractalKind): string | null {
-  const formula = FORMULAS[kind];
+export function gpuProgram(kind: FractalKind, params: FractalParams): string | null {
+  const formula = kind === "own" ? ownProgram(params) : FORMULAS[kind];
   return formula ? HEAD + formula + MAIN : null;
 }
 
 /** Whether a chip has enough digits for a picture. It may still turn out not to draw it well enough. */
 export function suitsGpu({ kind, params, centerX, centerY, pixelSize, width, height, angle }: Omit<RenderRequest, "rowStart" | "rowEnd">): boolean {
-  if (!FORMULAS[kind] || angle || params.sequence.length > MOST_LETTERS) return false;
+  if ((kind !== "own" && !FORMULAS[kind]) || angle || params.sequence.length > MOST_LETTERS) return false;
   const reach = Math.max(1, Math.abs(centerX) + (width / 2) * pixelSize, Math.abs(centerY) + (height / 2) * pixelSize);
   return pixelSize >= FINEST * reach;
 }

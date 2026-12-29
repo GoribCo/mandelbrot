@@ -1,4 +1,4 @@
-version: 3
+version: 4
 title: "Help: move, zoom, colour and save"
 description: How to move around a fractal, find a place, change the colours, save a picture, poster or video, and use Fractal Charts offline.
 heading: Help
@@ -12,6 +12,10 @@ sections:
     text:
       - Press the magnifying glass at the top of any page, or the / key, and type a name. In the explorer, “Change fractal” lists every fractal. The search at the top of that list stays on the chart.
       - To look around without a name, open [all fractals](/fractals/) or the [gallery](/gallery/). “Surprise me” in the explorer picks a place for you.
+  - heading: Try your own formula
+    text:
+      - In the explorer, open “Change fractal” and choose “Your own formula”. Type what z becomes in each step, such as z^3 + c/z, and the picture follows. “Examples to try” has formulas to start from, and “What you can write” lists every sign and function.
+      - You can zoom, colour, save and share it like any other fractal. A copied link carries the formula too.
   - heading: Change the colours
     text:
       - In the explorer, open “Colours”. “Your own” lets you mix a set. The button for language and display at the top of every page has the colours of all the other pictures, the dark theme and the size of the text.

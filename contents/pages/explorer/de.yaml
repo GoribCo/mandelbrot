@@ -1,4 +1,4 @@
-version: 1 # the version of en.yaml that this translation follows
+version: 2 # the version of en.yaml that this translation follows
 title: Explorer für Mandelbrot- und Julia-Mengen
 description: Zoome im Browser in die Mandelbrot-Menge, Julia-Mengen und {fractals-2} weitere Fraktale. Ändere Farben und Einstellungen und teile jede Stelle als Link.
 imageAlt: Gewundene Spiralen im Seepferdchental, am Rand der Mandelbrot-Menge.
@@ -8,5 +8,5 @@ about: Über den Explorer
 aboutTours: "Speichere, was du siehst, als Bild oder Hintergrund, merke dir Lieblingsorte oder mische eigene Farben. Du kannst die Karte auch als 3D-Relief beleuchten oder einem einzelnen Punkt Schritt für Schritt durch die Formel folgen. Neu hier? Mach eine geführte Tour:"
 aboutText:
   - Der Explorer zeichnet {fractals} Fraktale live in deinem Browser und zoomt bis zu billionenfach hinein. Bei der Mandelbrot-Menge und den Julia-Mengen geht es weiter bis 10¹⁰⁰, einer 1 mit hundert Nullen. Ziehe, um die Karte zu verschieben, und scrolle oder spreize zwei Finger, um zu zoomen. Ein Doppelklick bringt dich näher heran.
-  - Du kannst die Farben und die Schrittgrenze ändern. Viele Fraktale haben auch eigene Einstellungen, etwa die Konstante einer Julia-Menge, die Potenz einer Multibrot-Menge oder die Zahl der Kreise in einer apollonischen Kreispackung. Die Adresse ändert sich laufend mit. Kopierst du sie, hast du genau diese Stelle samt Einstellungen gespeichert.
+  - Du kannst die Farben und die Schrittgrenze ändern. Viele Fraktale haben auch eigene Einstellungen, etwa die Konstante einer Julia-Menge, die Potenz einer Multibrot-Menge oder die Zahl der Kreise in einer apollonischen Kreispackung. Du kannst auch eine eigene Formel eintippen. Die Adresse ändert sich laufend mit. Kopierst du sie, hast du genau diese Stelle samt Einstellungen gespeichert.
   - "Fang mit einem dieser Fraktale an oder lies, [wie sie entstehen](/how-it-works/):"

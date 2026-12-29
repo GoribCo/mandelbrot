@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { FRACTALS } from "../config/fractals.ts";
+import { FRACTALS, OWN } from "../config/fractals.ts";
 import { INSIDE, escapeValue, type FractalKind } from "./formulas.ts";
 import { followPoint, hasPath } from "./pointPath.ts";
 
@@ -7,7 +7,7 @@ const STEPS = 2000;
 /** Those where settling also counts as water. Their paths end in a loop there. */
 const SETTLING: readonly FractalKind[] = ["newton", "nova", "magnet", "magnet-2"];
 
-describe.each(FRACTALS.filter(({ slug }) => hasPath(slug)).map((fractal) => [fractal.slug, fractal] as const))("%s", (slug, { home, params }) => {
+describe.each([...FRACTALS, OWN].filter(({ slug }) => hasPath(slug)).map((fractal) => [fractal.slug, fractal] as const))("%s", (slug, { home, params }) => {
   it("agrees with the chart on which points leave, and when", () => {
     let left = 0;
     let agreed = 0;

@@ -1,4 +1,4 @@
-version: 2 # raise it when the meaning of a text here changes; the other languages then show as out of date
+version: 3 # raise it when the meaning of a text here changes; the other languages then show as out of date
 skip: Skip to content
 nav:
   label: Main
@@ -59,6 +59,31 @@ controls:
     colours: Colours
     save: Save
   change: Change fractal
+  own:
+    name: Your own formula
+    hint: Type one, such as z^3 + c/z
+    full: formula you typed
+    label: In each step, z becomes
+    note: The picture follows as you type.
+    meaning: What c is
+    point: The point, as in the Mandelbrot set
+    fixed: Fixed, as in a Julia set
+    examples: Examples to try
+    help: What you can write
+    letters: z starts at each point of the chart, and changes with every step. c stays as it is.
+    numbers: Numbers. i is the imaginary unit, and pi and e have their usual values.
+    signs: Plus, minus, times, divided by, to the power of, and brackets. You can leave out the times sign, as in 2z.
+    size: How far z is from 0
+    functions: Functions, always with brackets. conj mirrors z, and re and im are its real and imaginary part.
+    problems:
+      empty: Type a formula with z in it.
+      long: This formula is too long. Try a shorter one.
+      bracket: A bracket is missing, or there is one too many.
+      noZ: The formula needs a z, or nothing changes from step to step.
+      noValue: Part of this has no value, such as a division by zero.
+      unknown: “{part}” means nothing here. See “What you can write”.
+      call: Put brackets after “{part}”, as in {part}(z).
+      missing: Something is missing after “{part}”.
   follow: Follow a point
   detail: Position and detail
   title: Explorer

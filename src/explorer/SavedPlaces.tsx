@@ -19,7 +19,7 @@ export function SavedPlaces({ text, numbers, view, takeThumbnail, onOpen }: {
   const [removed, setRemoved] = useState<{ place: SavedPlace; index: number } | null>(null);
 
   function add() {
-    const { name } = text.fractals.find(({ slug }) => slug === view.kind)!;
+    const name = view.kind === "own" ? view.params.rule : text.fractals.find(({ slug }) => slug === view.kind)!.name;
     const place = {
       id: `${Date.now()}`,
       name: view.zoom > 1.5 ? `${name}, ${formatZoom(view.zoom, numbers)}×` : name,

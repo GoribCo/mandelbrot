@@ -9,7 +9,7 @@ import { explorerHref } from "@/lib/view";
 import { Picture } from "./Picture";
 
 /** What the pages "Make" and "Learn" list, and the home page with them. */
-export const THINGS = ["snowflake", "plant", "poster", "video", "embed"] as const;
+export const THINGS = ["snowflake", "plant", "formula", "poster", "video", "embed"] as const;
 export type Thing = (typeof THINGS)[number];
 export const LESSONS = ["how", "history", "classroom"] as const;
 export type Lesson = (typeof LESSONS)[number];
@@ -22,6 +22,7 @@ export function thingText(lang: Lang, thing: Thing): { title: string; note: stri
   switch (thing) {
     case "snowflake": return { title: makers.snowflake.heading, note: makers.snowflake.intro, path: SNOWFLAKE_PATH };
     case "plant": return { title: makers.plant.heading, note: makers.plant.intro, path: PLANT_PATH };
+    case "formula": return { ...make.formula, path: `${explorerHref("own")}&open=formula` };
     case "poster": return { ...make.poster, path: saving("mandelbrot", { x: -0.748, y: 0.1, zoom: 1200, paletteId: "ember" }) };
     case "video": return { ...make.video, path: saving("mandelbrot", { x: -0.743643887037151, y: 0.13182590420533, zoom: 40000 }) };
     case "embed": return { ...make.embed, path: saving("burning-ship") };
@@ -38,6 +39,7 @@ const DRAWN = {
   plant: plantSvg({ ...PLANTS.tree, steps: 7, colours: "chart" }, 480, 300),
 };
 const PICTURES: Record<Exclude<Thing, keyof typeof DRAWN> | Lesson, [name: string, paletteId?: string]> = {
+  formula: ["mcmullen"],
   poster: ["mandelbrot-great-wheel", "ember"],
   video: ["mandelbrot-spiral-island"],
   embed: ["burning-ship"],

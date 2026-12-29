@@ -1,4 +1,4 @@
-version: 3
+version: 4
 title: "Hilfe: bewegen, zoomen, färben, speichern"
 description: So bewegst du dich in einem Fraktal, findest einen Ort, änderst die Farben, speicherst Bild, Poster oder Video und nutzt Fractal Charts offline.
 heading: Hilfe
@@ -12,6 +12,10 @@ sections:
     text:
       - Drück auf die Lupe oben auf jeder Seite oder auf die Taste / und tipp einen Namen ein. Im Explorer zeigt „Fraktal wechseln“ alle Fraktale. Mit der Suche oben in dieser Liste bleibst du auf der Karte.
       - Zum Stöbern ohne Namen gibt es [alle Fraktale](/fractals/) und die [Galerie](/gallery/). „Überrasch mich“ im Explorer sucht einen Ort für dich aus.
+  - heading: Eine eigene Formel ausprobieren
+    text:
+      - Öffne im Explorer „Fraktal wechseln“ und wähle „Eigene Formel“. Tipp ein, was in jedem Schritt aus z wird, etwa z^3 + c/z, und das Bild ändert sich mit. Unter „Beispiele zum Ausprobieren“ stehen Formeln für den Anfang, unter „Was du schreiben kannst“ alle Zeichen und Funktionen.
+      - Du kannst sie wie jedes andere Fraktal zoomen, färben, speichern und teilen. Ein kopierter Link enthält auch die Formel.
   - heading: Farben ändern
     text:
       - Öffne im Explorer „Farben“. Dort kannst du auch eigene mischen. Der Knopf für Sprache und Anzeige oben auf jeder Seite hat die Farben aller anderen Bilder, das dunkle Design und die Schriftgröße.

@@ -72,7 +72,7 @@ export function VideoDialog({ text, view, shown, onClose }: {
           setState({ step: "making", share, minutes: left === null ? null : left / 60000 });
         },
       });
-      const name = `${first.view.kind}-zoom-${size.width}x${size.height}.mp4`;
+      const name = `${first.view.kind === "own" ? "formula" : first.view.kind}-zoom-${size.width}x${size.height}.mp4`;
       setState({ step: "done", url: URL.createObjectURL(blob), file: new File([blob], name, { type: "video/mp4" }) });
     } catch {
       if (!abort.signal.aborted) setState({ step: "choosing", failed: true });

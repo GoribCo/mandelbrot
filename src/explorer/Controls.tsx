@@ -12,6 +12,7 @@ import { DEEP_FROM, DEEP_MAX_ZOOM, homeView, infoFor, iterationRange, iterations
 import type { ColourFlow, Probing } from "./Explorer";
 import { formatCentre, formatZoom } from "./format";
 import { canMakeVideo } from "./makeVideo";
+import { OwnFormula } from "./OwnFormula";
 import { OwnColours, startingColours } from "./OwnColours";
 import { SavedPlaces } from "./SavedPlaces";
 import { TourList } from "./Tour";
@@ -50,6 +51,7 @@ export function Controls({
 }) {
   const info = infoFor(view.kind);
   const { constantReach = 2 } = info;
+  const constant = view.kind === "own" ? (view.params.fixed ? "c" : "") : info.constant;
   /** Runs something that happens on the chart. */
   const uncover = (action: () => void) => () => {
     onUncover();
@@ -79,17 +81,24 @@ export function Controls({
       </div>
 
       <div id="panel-go" className={styles.panel} hidden={panel !== "go"}>
+        {view.kind === "own" && (
+          <OwnFormula text={text} params={view.params} onChange={setParams}
+            onExample={(params) => uncover(() => onChange((current) => {
+              const home = homeView("own", current.paletteId);
+              return { ...home, relief: current.relief, params: { ...home.params, ...params } };
+            }))()} />
+        )}
         <div className={styles.buttons}>
           <button type="button" onClick={uncover(onSurprise)}>{text.surprise}</button>
           <button type="button" onClick={onReset}>{text.showAll}</button>
           <button type="button" onClick={uncover(onFull)}>{text.full}</button>
         </div>
 
-        {info.constant && (
+        {constant && (
           <>
-            <Slider label={text.realPart.replace("{name}", info.constant)} value={view.params.juliaRe} min={-constantReach} max={constantReach} step={0.001}
+            <Slider label={text.realPart.replace("{name}", constant)} value={view.params.juliaRe} min={-constantReach} max={constantReach} step={0.001}
               onChange={(juliaRe) => setParams({ juliaRe })} />
-            <Slider label={text.imaginaryPart.replace("{name}", info.constant)} value={view.params.juliaIm} min={-constantReach} max={constantReach} step={0.001}
+            <Slider label={text.imaginaryPart.replace("{name}", constant)} value={view.params.juliaIm} min={-constantReach} max={constantReach} step={0.001}
               onChange={(juliaIm) => setParams({ juliaIm })} />
           </>
         )}

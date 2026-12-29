@@ -1,4 +1,4 @@
-import { renderRows, type FractalKind, type RenderRequest } from "../lib/formulas";
+import { renderRows, type FractalKind, type FractalParams, type RenderRequest } from "../lib/formulas";
 import { agreement, gpuProgram, sequenceBits, suitsGpu } from "../lib/gpuFormulas";
 
 export type Picture = Omit<RenderRequest, "rowStart" | "rowEnd">;
@@ -22,6 +22,8 @@ interface Program {
 export class Gpu {
   private readonly gl: WebGL2RenderingContext;
   private readonly programs = new Map<FractalKind, Program>();
+  /** Which formula the program for "own" is for. */
+  private ownKey = "";
   private readonly target: WebGLRenderbuffer | null;
   private width = 0;
 
@@ -50,7 +52,7 @@ export class Gpu {
   /** At most MOST_ROWS rows. */
   rows({ kind, params, maxIterations, centerX, centerY, pixelSize, width, height, rowStart, rowEnd }: RenderRequest): Float32Array<ArrayBuffer> {
     const { gl } = this;
-    const { program, at } = this.program(kind);
+    const { program, at } = this.program(kind, params);
     if (width > this.width) {
       gl.renderbufferStorage(gl.RENDERBUFFER, gl.RGBA8, width, MOST_ROWS);
       gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.RENDERBUFFER, this.target);
@@ -76,17 +78,25 @@ export class Gpu {
     return values;
   }
 
-  private program(kind: FractalKind): Program {
+  private program(kind: FractalKind, params: FractalParams): Program {
+    if (kind === "own" && this.ownKey !== `${params.fixed} ${params.rule}`) {
+      this.ownKey = `${params.fixed} ${params.rule}`;
+      const old = this.programs.get(kind);
+      if (old) this.gl.deleteProgram(old.program);
+      this.programs.delete(kind);
+    }
     const known = this.programs.get(kind);
     if (known) return known;
     const { gl } = this;
     const program = gl.createProgram();
-    for (const [type, source] of [[gl.VERTEX_SHADER, CORNERS], [gl.FRAGMENT_SHADER, gpuProgram(kind)]] as const) {
+    for (const [type, source] of [[gl.VERTEX_SHADER, CORNERS], [gl.FRAGMENT_SHADER, gpuProgram(kind, params)]] as const) {
       const shader = gl.createShader(type);
       if (!shader || !source) throw new Error(`There is no program for ${kind}.`);
       gl.shaderSource(shader, source);
       gl.compileShader(shader);
       gl.attachShader(program, shader);
+      // Goes with its program.
+      gl.deleteShader(shader);
       if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) throw new Error(`${kind}: ${gl.getShaderInfoLog(shader)}`);
     }
     gl.linkProgram(program);

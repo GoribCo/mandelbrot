@@ -1,9 +1,12 @@
-version: 1 # raise it when the meaning of a text here changes; the other languages then show as out of date
+version: 2 # raise it when the meaning of a text here changes; the other languages then show as out of date
 title: Make a fractal, a poster or a zoom video
 description: Draw your own snowflake, grow a fractal plant, print a poster, record a zoom video or put a live fractal on your website. Free, in your browser.
 imageAlt: A snowflake, a tree and a fern, each grown from one short rule.
 heading: Make something
-intro: Draw a fractal of your own, or take a view home as a picture, poster or video.
+intro: Draw a fractal of your own, type a formula, or take a view home as a picture, poster or video.
+formula:
+  title: Explore your own formula
+  note: Type a rule such as z^3 + c/z, and see the fractal it makes. No code needed.
 poster:
   title: Make a poster
   note: Any view of the explorer, sharp enough to print at A2. Smaller sizes fit a phone or desktop.

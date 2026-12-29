@@ -50,17 +50,29 @@ const BASE_PARAMS: FractalParams = {
   phoenixP: -0.5,
   power: 3,
   sequence: "AB",
+  rule: "z^2 + c",
+  fixed: false,
 };
 
 type Slug = (typeof SLUGS)[number];
 /** An error here names a folder in contents/fractals/ that has no formula in lib/formulas.ts, or a formula without a folder. */
-type Unmatched = Exclude<Slug, FractalKind> | Exclude<FractalKind, Slug>;
+type Unmatched = Exclude<Slug, FractalKind> | Exclude<FractalKind, Slug | "own">;
 const unmatched: [Unmatched] extends [never] ? true : Unmatched = true;
 void unmatched;
 
 type Data = Omit<FractalInfo, "params"> & { params?: Partial<FractalParams> };
 
 export const FRACTALS: readonly FractalInfo[] = (DATA as unknown as readonly Data[]).map((data) => ({ ...data, params: { ...BASE_PARAMS, ...data.params } }));
+
+/** Any formula that people type in the explorer. It is no fractal of the site, so it is not in the list. */
+export const OWN: FractalInfo = {
+  slug: "own",
+  family: "mandelbrot",
+  formula: "",
+  home: { x: 0, y: 0, width: 4.6, height: 4 },
+  params: { ...BASE_PARAMS, rule: "z^3 + c/z" },
+  places: [],
+};
 
 export function findFractal(slug: string | null): FractalInfo | undefined {
   return FRACTALS.find((fractal) => fractal.slug === slug);

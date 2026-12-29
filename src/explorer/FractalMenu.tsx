@@ -58,6 +58,10 @@ export function FractalMenu({ text, current, className, onPick, children }: {
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6" /><path d="m15 15 5 5" /></svg>
           {text.search}
         </button>
+        <button type="button" className={styles.typed} aria-current={current === "own" ? "true" : undefined} onClick={() => {
+          menu.current?.hidePopover();
+          if (current !== "own") onPick("own");
+        }}><b>{text.own.name}</b><span>{text.own.hint}</span></button>
         {/* Columns in a box of limited height would run out of its side. */}
         <div className={styles.columns}>
           {text.families.map(({ name, fractals }) => (

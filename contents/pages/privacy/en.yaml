@@ -1,4 +1,4 @@
-version: 1
+version: 2
 title: "Privacy: no cookies, no accounts, no tracking"
 description: Fractal Charts has no cookies, accounts, ads or visitor statistics. What stays in your browser, and what GitHub logs as our host.
 heading: Privacy
@@ -10,7 +10,7 @@ sections:
       - Your browser keeps the language, theme, text size and colours you choose, the places you save, and copies of pages so that they open offline. None of this is sent to us. To delete it, clear the data for this website in your browser’s settings.
   - heading: Where the charts are drawn
     text:
-      - Your own device draws the charts, pictures, posters and videos. They are not uploaded. A link that you copy or share holds the spot and the colours of the chart, and nothing about you.
+      - Your own device draws the charts, pictures, posters and videos. They are not uploaded. A link that you copy or share holds the spot, the colours and any formula you typed, and nothing about you.
   - heading: Our host, GitHub
     text:
       - This site is hosted on GitHub Pages. When you open a page, GitHub logs your IP address for security. GoribCo does not get to see those logs. The [GitHub Privacy Statement](https://docs.github.com/site-policy/privacy-policies/github-privacy-statement) explains what GitHub does with them.

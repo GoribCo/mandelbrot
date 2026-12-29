@@ -3,7 +3,7 @@ import {
   biomorph, buffalo, burningShip, carpet, celtic, collatz, cosineMandelbrot, dragon, exponentialJulia, fern, flake, gasket, glynn, INSIDE, koch, lambda, lyapunov, lyapunovExponent, magnet, magnet2, mandelbrot, mcmullen, multibrot, newton, nova, orbit, perpendicularShip, phoenix, powerTower, quadratic, renderRows, sineJulia, spider, teardrop, triangle, tricorn,
 } from "./formulas.ts";
 
-const params = { juliaRe: -0.8, juliaIm: 0.156, phoenixC: 0.5667, phoenixP: -0.5, power: 3, sequence: "AB" };
+const params = { juliaRe: -0.8, juliaIm: 0.156, phoenixC: 0.5667, phoenixP: -0.5, power: 3, sequence: "AB", rule: "z", fixed: false };
 
 describe("mandelbrot", () => {
   it.each([[0, 0], [-1, 0], [-2, 0], [0.25, 0], [0, 1], [-0.1226, 0.7449], [-1.7549, 0]])(

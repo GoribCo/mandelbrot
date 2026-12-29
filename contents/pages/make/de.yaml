@@ -1,9 +1,12 @@
-version: 1 # the version of en.yaml that this translation follows
+version: 2 # the version of en.yaml that this translation follows
 title: Fraktal, Poster oder Zoom-Video selbst machen
 description: Zeichne eine Schneeflocke, lass eine Pflanze wachsen, drucke ein Poster, mach ein Zoom-Video oder bette ein Fraktal ein. Kostenlos im Browser.
 imageAlt: Eine Schneeflocke, ein Baum und ein Farn, jeweils aus einer kurzen Regel gewachsen.
 heading: Mach etwas Eigenes
-intro: Zeichne ein eigenes Fraktal, oder nimm eine Ansicht als Bild, Poster oder Video mit.
+intro: Zeichne ein eigenes Fraktal, tipp eine Formel ein, oder nimm eine Ansicht als Bild, Poster oder Video mit.
+formula:
+  title: Eigene Formel erkunden
+  note: Tipp eine Regel wie z^3 + c/z ein und sieh, welches Fraktal daraus wird. Ganz ohne Programmieren.
 poster:
   title: Ein Poster machen
   note: Jede Ansicht aus dem Explorer, scharf genug für den Druck in A2. Kleinere Größen passen auf Handy und Desktop.

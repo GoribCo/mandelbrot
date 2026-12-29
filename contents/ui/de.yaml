@@ -1,4 +1,4 @@
-version: 2 # the version of en.yaml that this translation follows
+version: 3 # the version of en.yaml that this translation follows
 skip: Zum Inhalt springen
 nav:
   label: Hauptmenü
@@ -59,6 +59,31 @@ controls:
     colours: Farben
     save: Sichern
   change: Fraktal wechseln
+  own:
+    name: Eigene Formel
+    hint: Tipp eine ein, etwa z^3 + c/z
+    full: deine Formel
+    label: In jedem Schritt wird z zu
+    note: Das Bild ändert sich beim Tippen.
+    meaning: Was c ist
+    point: Der Punkt, wie bei Mandelbrot
+    fixed: Fest, wie bei Julia-Mengen
+    examples: Beispiele zum Ausprobieren
+    help: Was du schreiben kannst
+    letters: z beginnt bei jedem Punkt der Karte und ändert sich mit jedem Schritt. c bleibt, wie es ist.
+    numbers: Zahlen. i ist die imaginäre Einheit, pi und e haben ihre üblichen Werte.
+    signs: Plus, minus, mal, geteilt durch, hoch und Klammern. Das Malzeichen kannst du weglassen, wie in 2z.
+    size: Wie weit z von 0 entfernt ist
+    functions: Funktionen, immer mit Klammern. conj spiegelt z, re und im sind Real- und Imaginärteil.
+    problems:
+      empty: Tipp eine Formel ein, in der z vorkommt.
+      long: Diese Formel ist zu lang. Versuch es mit einer kürzeren.
+      bracket: Eine Klammer fehlt, oder es ist eine zu viel.
+      noZ: In der Formel muss z vorkommen, sonst ändert sich von Schritt zu Schritt nichts.
+      noValue: Ein Teil davon hat keinen Wert, etwa eine Division durch null.
+      unknown: „{part}“ hat hier keine Bedeutung. Sieh unter „Was du schreiben kannst“ nach.
+      call: Nach „{part}“ gehören Klammern, wie in {part}(z).
+      missing: Nach „{part}“ fehlt etwas.
   follow: Einem Punkt folgen
   detail: Position und Details
   title: Explorer

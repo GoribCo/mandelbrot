@@ -59,6 +59,20 @@
 .ownSize input { min-width: 0; width: 100%; min-height: 2.75rem; padding: 0.4rem 0.6rem; font: inherit; font-variant-numeric: tabular-nums lining-nums; color: inherit; background: var(--surface); border: 1px solid var(--ink); border-radius: 4px; }
 .ownSize input[aria-invalid="true"] { border-color: var(--magenta); outline: 1px solid var(--magenta); }
 .ownSize p { grid-column: 1 / -1; color: var(--ink-soft); }
+.rule { display: grid; gap: 0.3rem; }
+.rule label { font-weight: 700; }
+.rule > div { display: flex; align-items: center; border: 1px solid var(--ink); border-radius: 4px; background: var(--surface); }
+.rule > div:focus-within { outline: 3px solid var(--fill); outline-offset: 1px; }
+.rule > div:has([aria-invalid="true"]) { border-color: var(--magenta); }
+.rule span { flex: none; padding-left: 0.6rem; color: var(--ink-soft); }
+.rule input { flex: 1; min-width: 0; min-height: 2.75rem; padding: 0.4rem 0.6rem; border: 0; outline: 0; background: none; color: inherit; font: inherit; font-size: 1.125rem; }
+.examples { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.examples button { min-height: 2.6rem; padding: 0.3rem 0.7rem; border: 1px solid var(--line); border-radius: 4px; background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer; touch-action: manipulation; }
+.examples button:hover { border-color: var(--ink); }
+.examples button[aria-current] { background: var(--fill); border-color: var(--fill); color: #fff; }
+.signs { margin: 0; line-height: 1.35; }
+.signs dt { font-weight: 700; }
+.signs dd { margin: 0 0 0.6rem; color: var(--ink-soft); }
 .buttons { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
 .own .buttons { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .buttons button, .wide {
@@ -125,6 +139,7 @@
 .pick { display: flex; align-items: center; gap: 0.8rem; padding: 0.4rem 1rem 0.4rem 0.4rem; border: 1px solid var(--ink); border-radius: 4px; background: var(--surface); color: var(--ink-soft); font: 400 1rem/1.25 var(--font-sans); text-align: left; cursor: pointer; touch-action: manipulation; }
 .pick:hover { background: var(--land); color: var(--ink); }
 .pick img { flex: none; width: 3.5rem; height: auto; }
+.pick i { flex: none; display: grid; place-items: center; width: 3.5rem; height: 2.625rem; background: var(--shoal); color: var(--ink); font-weight: 700; }
 .pick svg { flex: none; width: 0.8rem; height: 0.55rem; margin-left: 0.4rem; fill: none; stroke: var(--ink); stroke-width: 2; }
 .pick b { display: block; color: var(--ink); font-size: 1.0625rem; }
 .zoom { position: absolute; left: 1rem; bottom: 1rem; display: grid; overflow: hidden; border: 1px solid var(--ink); border-radius: 4px; background: var(--surface); }

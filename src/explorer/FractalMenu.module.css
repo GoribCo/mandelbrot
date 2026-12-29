@@ -20,7 +20,10 @@
 .menu ul { list-style: none; margin: 0; padding: 0; }
 .menu button { display: flex; align-items: center; width: 100%; border: 0; border-radius: 4px; background: none; color: var(--ink); font: inherit; line-height: 1.2; text-align: left; cursor: pointer; touch-action: manipulation; }
 .menu li button { min-height: 2.1rem; padding: 0.2rem 0.6rem; }
-.menu .search { gap: 0.5rem; min-height: 2.75rem; margin-bottom: 1rem; padding: 0.3rem 0.6rem; border: 1px solid var(--line); background: var(--surface); color: var(--ink-soft); }
+.menu .search { gap: 0.5rem; min-height: 2.75rem; margin-bottom: 0.5rem; padding: 0.3rem 0.6rem; border: 1px solid var(--line); background: var(--surface); color: var(--ink-soft); }
+.menu .typed { flex-wrap: wrap; gap: 0 0.6rem; min-height: 2.75rem; margin-bottom: 1rem; padding: 0.3rem 0.6rem; border: 1px solid var(--ink); }
+.menu .typed:hover { background: var(--land); }
+.menu .typed[aria-current] { background: var(--fill); border-color: var(--fill); color: #fff; }
 .menu .search:hover { border-color: var(--ink); }
 .search svg { flex: none; width: 1.4rem; height: 1.4rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
 .menu li button:hover { background: var(--band-1); }

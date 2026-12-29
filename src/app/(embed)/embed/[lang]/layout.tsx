@@ -3,6 +3,7 @@ import { SITE_NAME, SITE_ORIGIN } from "@/config/site";
 import { UI } from "@/i18n";
 import { LANGUAGES, htmlAttributes, type Lang } from "@/i18n/languages";
 import { fontClasses } from "@/lib/fonts";
+import "@/app/globals.css";
 
 export const dynamicParams = false;
 

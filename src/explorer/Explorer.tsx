@@ -8,10 +8,10 @@ import { findTour, tourView } from "@/config/tours";
 import { planFlight } from "@/lib/flight";
 import { fixed, toNumber, type Fixed } from "@/lib/fixed";
 import { followPoint, hasPath } from "@/lib/pointPath";
-import { DEEP_FROM, MIN_ZOOM, homeView, iterationsFor, maxZoomFor, parseView, pixelSizeFor, serialiseView, zoomAt, type ViewState } from "@/lib/view";
+import { DEEP_FROM, MIN_ZOOM, homeView, infoFor, iterationsFor, maxZoomFor, parseView, pixelSizeFor, serialiseView, zoomAt, type ViewState } from "@/lib/view";
 import type { ExplorerText } from "@/i18n";
 import { IMAGES } from "@/images";
-import type { FractalKind } from "@/lib/formulas";
+import type { FractalKind, FractalParams } from "@/lib/formulas";
 import type { Lang } from "@/i18n/languages";
 import { onPreferenceChange, readPreference } from "@/lib/preferences";
 import { randomSpot, spotView, type Spot } from "@/lib/randomPlace";
@@ -48,8 +48,8 @@ const preferredColours = () => readPreference("colours") || DEFAULT_PALETTE.id;
 /** From this width on there is room for the panel beside the chart. */
 const isWide = () => window.matchMedia("(width >= 64rem)").matches;
 
-/** An address can ask for the panel for saving, as the page "Make" does. */
-const askedPanel = (query: URLSearchParams): Panel | null => (query.get("open") === "save" ? "save" : null);
+/** An address can ask for the panel for saving, or the one with the formula, as the page "Make" does. */
+const askedPanel = (query: URLSearchParams): Panel | null => (query.get("open") === "save" ? "save" : query.get("open") === "formula" ? "go" : null);
 
 /** An address can name a view, or a tour to start. One that names neither starts somewhere else every time. */
 function readAddress(query: URLSearchParams): { view: ViewState; tour: TourStop | null; spot?: Spot } {
@@ -83,6 +83,8 @@ export function Explorer({ lang, text, numbers }: { lang: Lang; text: ExplorerTe
   const [probe, setProbe] = useState<{ x: Fixed; y: Fixed; held: boolean } | null>(null);
   const frameRef = useRef<HTMLDivElement>(null);
   const flight = useRef(0);
+  /** The last settings of somebody's own formula. */
+  const typed = useRef<FractalParams | null>(null);
   const pressed = useRef<Point>({ x: 0, y: 0 });
   const [seenQuery, setSeenQuery] = useState(query);
   const [writtenQuery, setWrittenQuery] = useState(query);
@@ -136,8 +138,11 @@ export function Explorer({ lang, text, numbers }: { lang: Lang; text: ExplorerTe
 
   /** Jumps to a place, or to a whole fractal. */
   function visit(kind: FractalKind, id = "") {
-    const place = FRACTALS.find(({ slug }) => slug === kind)!.places.find((other) => other.id === id);
-    const home = homeView(kind, place?.paletteId ?? view.paletteId);
+    const place = infoFor(kind).places.find((other) => other.id === id);
+    const usual = homeView(kind, place?.paletteId ?? view.paletteId);
+    // What was typed is still there after a look at another fractal.
+    const home = kind === "own" && typed.current ? { ...usual, params: typed.current } : usual;
+    if (kind === "own") setPanel("go");
     setTour(null);
     move({ ...home, relief: view.relief, ...(place && { x: fixed(place.x), y: fixed(place.y), zoom: place.zoom, params: { ...home.params, ...place.params } }) });
   }
@@ -266,6 +271,7 @@ export function Explorer({ lang, text, numbers }: { lang: Lang; text: ExplorerTe
   }, []);
 
   useEffect(() => {
+    if (view.kind === "own") typed.current = view.params;
     rendererRef.current?.show(view);
   }, [view]);
 
@@ -390,7 +396,8 @@ export function Explorer({ lang, text, numbers }: { lang: Lang; text: ExplorerTe
           <div className={styles.corner}>
             {full ? <button type="button" className={styles.over} onClick={leaveFull}>{text.exitFull}</button> : (
               <FractalMenu text={text} current={view.kind} className={styles.pick} onPick={visit}>
-                <RecolouredImage key={view.kind} name={view.kind} src={IMAGES[view.kind]!.src} own={DEFAULT_PALETTE.id} width={800} height={600} alt="" />
+                {view.kind === "own" ? <i aria-hidden="true">f(z)</i>
+                  : <RecolouredImage key={view.kind} name={view.kind} src={IMAGES[view.kind]!.src} own={DEFAULT_PALETTE.id} width={800} height={600} alt="" />}
                 <span><b>{current.name}</b>{text.change}</span>
               </FractalMenu>
             )}
