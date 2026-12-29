@@ -3,6 +3,12 @@ import { iterationsFor, placeFor, type ViewState } from "@/lib/view";
 import type { PaintJob, PaintResult } from "./paint.worker";
 
 const STRIP_ROWS = 24;
+const SAMPLES = 2;
+/** Contour lines are as wide as on a chart with this many pixels along its shorter side, or they would vanish in large pictures. */
+const CHART_PIXELS = 1000;
+
+/** Width of contour lines, in samples. */
+export const contourReach = ({ width, height }: Size, samples: number) => Math.max(1, Math.round((samples * Math.min(width, height)) / CHART_PIXELS));
 
 /** Draws finished pictures, one at a time, with workers that it keeps until `stop`. */
 export class Painter {
@@ -17,14 +23,14 @@ export class Painter {
   }
 
   /** Fills the canvas. Each of its pixels averages `samples` × `samples` points. */
-  async paint(view: ViewState, canvas: HTMLCanvasElement, pixelSize: number, samples: number, onProgress?: (share: number) => void, angle = 0): Promise<void> {
+  async paint(view: ViewState, canvas: HTMLCanvasElement, pixelSize: number, samples: number, onProgress?: (share: number) => void, angle = 0, reach = 1): Promise<void> {
     const { width, height } = canvas;
     const context = canvas.getContext("2d", { alpha: false });
     if (!context) throw new Error("This browser cannot draw a picture of this size.");
     const strips = Math.ceil(height / STRIP_ROWS);
     let done = 0;
     await this.paintStrips({
-      view, width, height, pixelSize, samples, reach: 1, stripRows: STRIP_ROWS, angle,
+      view, width, height, pixelSize, samples, reach, stripRows: STRIP_ROWS, angle,
       onStrip(rowStart, pixels) {
         context.putImageData(new ImageData(pixels, width), 0, rowStart);
         onProgress?.(++done / strips);
@@ -109,7 +115,7 @@ export async function paintPicture(
   const painter = new Painter();
   signal.addEventListener("abort", () => painter.stop(signal.reason));
   try {
-    await painter.paint(framing.view, canvas, pixelSizeIn(framing, size, shown), 2, onProgress, framing.angle);
+    await painter.paint(framing.view, canvas, pixelSizeIn(framing, size, shown), SAMPLES, onProgress, framing.angle, contourReach(size, SAMPLES));
   } finally {
     painter.stop();
   }

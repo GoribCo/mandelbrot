@@ -1,6 +1,7 @@
 import { PngWriter } from "@/lib/png";
 import { pixelSizeIn, type Framing, type Size } from "@/lib/framing";
-import { Painter, drawLabel } from "./paintPicture";
+import { isLarge } from "@/lib/pictureSize";
+import { Painter, contourReach, drawLabel, paintPicture, withLabel } from "./paintPicture";
 
 export const DOTS_PER_INCH = 300;
 /** Points across and down in each dot. */
@@ -8,12 +9,10 @@ const SAMPLES = 2;
 const STRIP_ROWS = 64;
 /** The small copy to look at. A strip becomes whole rows of it, so no seams show. */
 const SHRINK = 8;
-/** Contour lines are as wide as on a chart with this many pixels along its shorter side, or they would vanish in print. */
-const CHART_PIXELS = 1000;
 /** Finished strips that may wait for one before them. */
 const MOST_WAITING = 24;
 
-/** The label as pixels, with its place in the poster. */
+/** The label as pixels, with its place in the picture. */
 function labelPatch(label: string, size: Size): { left: number; top: number; image: ImageData } {
   const canvas = document.createElement("canvas");
   canvas.width = Math.ceil(size.width / 2);
@@ -26,19 +25,35 @@ function labelPatch(label: string, size: Size): { left: number; top: number; ima
   return { left, top, image: context.getImageData(0, 0, canvas.width, canvas.height) };
 }
 
-/**
- * Draws a view in print quality. The file is written strip by strip, as the whole poster
- * is larger than some phones allow a canvas to be.
- */
-export async function makePoster({ framing, size, shown, label, onProgress, signal }: {
+interface Order {
   framing: Framing;
   size: Size;
   /** The size of the chart. */
   shown: Size;
   label: string | null;
-  onProgress: (share: number, preview: HTMLCanvasElement) => void;
+  /** With `preview`, the rows from the top down to this share of it are done. */
+  onProgress: (share: number, preview?: HTMLCanvasElement) => void;
   signal: AbortSignal;
-}): Promise<{ file: Blob; preview: HTMLCanvasElement }> {
+}
+interface Made {
+  file: Blob;
+  preview: HTMLCanvasElement;
+}
+
+/** Draws a view in full size: as a JPEG, or as a PNG if it is too large for a canvas. */
+export async function makePicture(order: Order): Promise<Made> {
+  const { framing, size, shown, label, onProgress, signal } = order;
+  if (isLarge(size)) return makeLarge(order);
+  const picture = await paintPicture(framing, size, shown, onProgress, signal);
+  const preview = label ? withLabel(picture, label) : picture;
+  const file = await new Promise<Blob | null>((done) => preview.toBlob(done, "image/jpeg", 0.93));
+  signal.throwIfAborted();
+  if (!file) throw new Error("This browser cannot make a picture of this size.");
+  return { file, preview };
+}
+
+/** The file is written strip by strip, as the whole picture is larger than some phones allow a canvas to be. */
+async function makeLarge({ framing, size, shown, label, onProgress, signal }: Order): Promise<Made> {
   const { width, height } = size;
   const patch = label ? labelPatch(label, size) : null;
   const preview = document.createElement("canvas");
@@ -48,7 +63,7 @@ export async function makePoster({ framing, size, shown, label, onProgress, sign
   const strip = document.createElement("canvas");
   strip.width = width;
   const wide = strip.getContext("2d", { alpha: false });
-  if (!small || !wide) throw new Error("This browser cannot draw a poster.");
+  if (!small || !wide) throw new Error("This browser cannot draw a picture of this size.");
   small.imageSmoothingQuality = "high";
 
   function addLabel(pixels: Uint8ClampedArray, rowStart: number): void {
@@ -94,7 +109,7 @@ export async function makePoster({ framing, size, shown, label, onProgress, sign
       view: framing.view, width, height,
       pixelSize: pixelSizeIn(framing, size, shown),
       samples: SAMPLES,
-      reach: Math.max(1, Math.round((SAMPLES * Math.min(width, height)) / CHART_PIXELS)),
+      reach: contourReach(size, SAMPLES),
       stripRows: STRIP_ROWS,
       angle: framing.angle,
       async onStrip(rowStart, pixels) {

@@ -1,4 +1,4 @@
-version: 1 # raise it when the meaning of a text here changes; the other languages then show as out of date
+version: 2 # raise it when the meaning of a text here changes; the other languages then show as out of date
 skip: Skip to content
 nav:
   label: Main
@@ -61,7 +61,6 @@ controls:
   change: Change fractal
   follow: Follow a point
   detail: Position and detail
-  poster: Make a poster
   title: Explorer
   zoomOut: Zoom out
   zoomIn: Zoom in
@@ -93,7 +92,7 @@ controls:
   failed: The chart could not be drawn. Reload the page to try again.
   surprise: Surprise me
   share: Share link
-  save: Save picture
+  save: Save picture or poster
   full: Full screen
   exitFull: Leave full screen
   embed: Embed
@@ -146,7 +145,7 @@ controls:
   back: Back
   end: End tour
   stop: Stop {number} of {total}
-  picture: Save as picture
+  picture: Save picture or poster
   pictureSize: Size
   sizes:
     view: What you see
@@ -155,6 +154,10 @@ controls:
     square: Square, for posts
     a3: Poster A3, 30 × 42 cm
     a2: Poster A2, 42 × 59 cm
+    own: Custom size
+  width: Width in pixels
+  height: Height in pixels
+  sizeLimits: Each side can have {least} to {most} pixels.
   pictureTurn: Rotate
   frameNote: Drag to move. Scroll or pinch to zoom.
   frameAngle: Angle
@@ -164,8 +167,8 @@ controls:
   pictureSave: Save
   pictureShare: Share picture
   pictureFailed: The picture could not be drawn. Try another size.
-  posterNote: Drawn in print quality, at 300 dots per inch. This can take a few minutes, and longer for very deep places. The file can be large. Keep this page open.
-  posterMake: Draw poster
+  pictureLarge: This is a large size for printing, at 300 dots per inch. Drawing can take a few minutes, and longer for very deep places. The file can be large. Keep this page open.
+  pictureDone: The picture is ready. If it was not saved by itself, press “Save”.
   saveVideo: Save video
   video: Save as video
   videoNote: Makes a video that zooms in from the whole fractal to the place you see now. It can take a few minutes, and longer for very deep places. Keep this page open.

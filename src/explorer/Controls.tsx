@@ -37,7 +37,7 @@ export function Controls({
   onChange: Change;
   onReset: () => void;
   onSurprise: () => void;
-  onPicture: (what: "picture" | "poster") => void;
+  onPicture: () => void;
   onVideo: () => void;
   onEmbed: () => void;
   onFull: () => void;
@@ -231,8 +231,7 @@ export function Controls({
 
       <div id="panel-save" className={styles.panel} hidden={panel !== "save"}>
         <div className={styles.buttons}>
-          <button type="button" onClick={() => onPicture("picture")}>{text.save}</button>
-          <button type="button" onClick={() => onPicture("poster")}>{text.poster}</button>
+          <button type="button" onClick={onPicture}>{text.save}</button>
           {canMakeVideo() && <button type="button" onClick={onVideo}>{text.saveVideo}</button>}
           <CopyLink text={text} view={view} />
           <ShareLink text={text} view={view} />

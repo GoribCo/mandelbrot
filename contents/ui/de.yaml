@@ -1,4 +1,4 @@
-version: 1 # the version of en.yaml that this translation follows
+version: 2 # the version of en.yaml that this translation follows
 skip: Zum Inhalt springen
 nav:
   label: Hauptmenü
@@ -61,7 +61,6 @@ controls:
   change: Fraktal wechseln
   follow: Einem Punkt folgen
   detail: Position und Details
-  poster: Poster machen
   title: Explorer
   zoomOut: Verkleinern
   zoomIn: Vergrößern
@@ -93,7 +92,7 @@ controls:
   failed: Die Karte konnte nicht gezeichnet werden. Lade die Seite neu, um es noch einmal zu versuchen.
   surprise: Überrasch mich
   share: Link teilen
-  save: Bild speichern
+  save: Bild oder Poster speichern
   full: Vollbild
   exitFull: Vollbild beenden
   embed: Einbetten
@@ -146,7 +145,7 @@ controls:
   back: Zurück
   end: Tour beenden
   stop: Station {number} von {total}
-  picture: Als Bild speichern
+  picture: Bild oder Poster speichern
   pictureSize: Größe
   sizes:
     view: Wie zu sehen
@@ -155,6 +154,10 @@ controls:
     square: Quadrat, für Beiträge
     a3: Poster A3, 30 × 42 cm
     a2: Poster A2, 42 × 59 cm
+    own: Eigene Größe
+  width: Breite in Pixeln
+  height: Höhe in Pixeln
+  sizeLimits: Jede Seite kann {least} bis {most} Pixel haben.
   pictureTurn: Drehen
   frameNote: Ziehen zum Verschieben. Scrollen oder zwei Finger zum Zoomen.
   frameAngle: Winkel
@@ -164,8 +167,8 @@ controls:
   pictureSave: Speichern
   pictureShare: Bild teilen
   pictureFailed: Das Bild konnte nicht gezeichnet werden. Versuche es mit einer anderen Größe.
-  posterNote: Wird in Druckqualität gezeichnet, mit 300 Punkten pro Zoll. Das kann ein paar Minuten dauern, bei sehr tiefen Stellen länger. Die Datei kann groß werden. Lass diese Seite geöffnet.
-  posterMake: Poster zeichnen
+  pictureLarge: Das ist eine große Größe für den Druck, mit 300 Punkten pro Zoll. Das Zeichnen kann ein paar Minuten dauern, bei sehr tiefen Stellen länger. Die Datei kann groß werden. Lass diese Seite geöffnet.
+  pictureDone: Das Bild ist fertig. Wurde es nicht von selbst gespeichert, drück auf „Speichern“.
   saveVideo: Video speichern
   video: Als Video speichern
   videoNote: Erstellt ein Video, das vom ganzen Fraktal bis zu der Stelle zoomt, die du gerade siehst. Das kann ein paar Minuten dauern, bei sehr tiefen Stellen länger. Lass diese Seite geöffnet.

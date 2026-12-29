@@ -65,7 +65,7 @@ export function Explorer({ lang, text, numbers }: { lang: Lang; text: ExplorerTe
   const [tour, setTour] = useState(start.tour);
   const [toast, setToast] = useState("");
   const [panel, setPanel] = useState<Panel | null>(() => askedPanel(searchParams) ?? (isWide() ? "go" : null));
-  const [picture, setPicture] = useState<"picture" | "poster" | null>(null);
+  const [picture, setPicture] = useState(false);
   const [video, setVideo] = useState(false);
   const [embed, setEmbed] = useState(false);
   const [full, setFull] = useState(false);
@@ -412,9 +412,9 @@ export function Explorer({ lang, text, numbers }: { lang: Lang; text: ExplorerTe
         onSurprise={surprise}
         flow={flow}
         onFlow={setColourFlow}
-        onPicture={(what) => {
+        onPicture={() => {
           holdColours();
-          setPicture(what);
+          setPicture(true);
         }}
         onVideo={() => {
           holdColours();
@@ -433,7 +433,7 @@ export function Explorer({ lang, text, numbers }: { lang: Lang; text: ExplorerTe
           setProbe(null);
         }}
         takeThumbnail={takeThumbnail} />
-      {picture && <PictureDialog text={text} view={view} shown={size} poster={picture === "poster"} onClose={() => setPicture(null)} />}
+      {picture && <PictureDialog text={text} view={view} shown={size} onClose={() => setPicture(false)} />}
       {embed && <EmbedDialog text={text} lang={lang} view={view} onClose={() => setEmbed(false)} />}
       {video && <VideoDialog text={text} view={view} shown={size} onClose={() => setVideo(false)} />}
     </div>

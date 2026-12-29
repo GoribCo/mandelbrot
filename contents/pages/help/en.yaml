@@ -1,4 +1,4 @@
-version: 2
+version: 3
 title: "Help: move, zoom, colour and save"
 description: How to move around a fractal, find a place, change the colours, save a picture, poster or video, and use Fractal Charts offline.
 heading: Help
@@ -17,7 +17,7 @@ sections:
       - In the explorer, open “Colours”. “Your own” lets you mix a set. The button for language and display at the top of every page has the colours of all the other pictures, the dark theme and the size of the text.
   - heading: Save a picture, poster or video
     text:
-      - Open “Save” in the explorer. A picture can have the shape of your screen, a phone or a square. A poster is drawn at print quality, which can take a few minutes. A video zooms from the whole fractal to the place on your chart, so zoom in first.
+      - Open “Save” in the explorer. A picture can have the shape of your screen, a phone, a square or a poster, or a size that you enter in pixels. Posters and other large sizes can take a few minutes. A video zooms from the whole fractal to the place on your chart, so zoom in first.
   - heading: Keep or share a place
     text:
       - “Copy link” in the explorer gives an address that opens the same spot in the same colours. “My places” keeps places in this browser. They are lost if you clear the browser’s data for this site, so copy the link of a place you care about.

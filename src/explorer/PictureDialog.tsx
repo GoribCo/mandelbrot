@@ -3,61 +3,34 @@
 import { useEffect, useRef, useState } from "react";
 import type { ExplorerText } from "@/i18n";
 import { catchAngle, plainAngle, type Framing, type Size } from "@/lib/framing";
+import { LEAST_SIDE, MOST_CANVAS_SIDE, MOST_SIDE, isLarge, isSideways, lay, nearestSide, readSide, usualSize } from "@/lib/pictureSize";
 import { canWritePng } from "@/lib/png";
 import { zoomAt, type ViewState } from "@/lib/view";
-import { PhotoMaker } from "./PhotoMaker";
-import { PosterMaker } from "./PosterMaker";
+import { PictureMaker } from "./PictureMaker";
 import styles from "./Explorer.module.css";
 
-type SizeId = keyof ExplorerText["sizes"];
-
-/** Longest side of a picture in the chart's own shape. */
-const LONGEST = 2400;
 const ZOOM_STEP = 1.25;
 
-/** Upright, at 300 dots an inch. They lie down for a chart that is wider than high. */
-const POSTERS: Partial<Record<SizeId, Size>> = {
-  a3: { width: 3508, height: 4961 },
-  a2: { width: 4961, height: 7016 },
-};
-
-const SCREENS: Partial<Record<SizeId, Size>> = {
-  phone: { width: 1440, height: 3120 },
-  desktop: { width: 3840, height: 2160 },
-  square: { width: 2160, height: 2160 },
-};
-
-const isSideways = ({ width, height }: Size) => width > height;
-const lay = ({ width, height }: Size, sideways: boolean): Size => {
-  const [short, long] = width < height ? [width, height] : [height, width];
-  return sideways ? { width: long, height: short } : { width: short, height: long };
-};
-
-/** The size as it is before anybody turns it. */
-function usualSize(id: SizeId, shown: Size): Size {
-  const poster = POSTERS[id];
-  if (poster) return lay(poster, isSideways(shown));
-  const scale = LONGEST / Math.max(shown.width, shown.height);
-  return SCREENS[id] ?? { width: Math.round(shown.width * scale), height: Math.round(shown.height * scale) };
-}
+type SizeId = keyof ExplorerText["sizes"];
+const SIDES = ["width", "height"] as const;
 
 /** The last choices, for the next time the window opens. */
-let last: { view: ViewState; framing: Framing; sizeId: SizeId; sideways: boolean | null } | null = null;
+let last: { view: ViewState; framing: Framing; sizeId: SizeId; sideways: boolean | null; own: Size | null } | null = null;
 
 /** Lets people frame the view as a picture to keep, and draws it afresh in full size. */
-export function PictureDialog({ text, view, shown, poster, onClose }: {
+export function PictureDialog({ text, view, shown, onClose }: {
   text: ExplorerText;
   view: ViewState;
   shown: Size;
-  /** Opens with a paper size. */
-  poster: boolean;
   onClose: () => void;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
-  const sizes = useRef<HTMLSelectElement>(null);
   /** The chart can be resized behind the dialog. The picture keeps the size it started with. */
   const [first] = useState({ view, shown });
-  const [sizeId, setSizeId] = useState<SizeId>(last && poster === last.sizeId in POSTERS ? last.sizeId : poster ? "a3" : "view");
+  const [sizeId, setSizeId] = useState<SizeId>(last?.sizeId ?? "view");
+  /** The size that people enter, once they have, and what the two fields say, which may not be a size yet. */
+  const [own, setOwn] = useState<Size | null>(last?.own ?? null);
+  const [entered, setEntered] = useState({ width: String(own?.width ?? ""), height: String(own?.height ?? "") });
   const [label, setLabel] = useState(true);
   /** Null as long as nobody has turned the picture. */
   const [sideways, setSideways] = useState<boolean | null>(last?.sideways ?? null);
@@ -71,12 +44,32 @@ export function PictureDialog({ text, view, shown, poster, onClose }: {
 
   useEffect(() => dialog.current?.showModal(), []);
   useEffect(() => {
-    last = { view: first.view, framing, sizeId, sideways };
-  }, [first, framing, sizeId, sideways]);
+    last = { view: first.view, framing, sizeId, sideways, own };
+  }, [first, framing, sizeId, sideways, own]);
 
-  const usual = usualSize(sizeId, first.shown);
-  const size = sideways === null ? usual : lay(usual, sideways);
+  const most = canWritePng() ? MOST_SIDE : MOST_CANVAS_SIDE;
+  const isOwn = sizeId === "own" && own !== null;
+  const usual = usualSize(sizeId === "own" ? "view" : sizeId, first.shown);
+  const size = isOwn ? own : sideways === null ? usual : lay(usual, sideways);
   const { width, height } = size;
+
+  function chooseOwn(next: Size) {
+    setWork("none");
+    setOwn(next);
+    setEntered({ width: String(next.width), height: String(next.height) });
+  }
+  /** The picture follows once both fields hold a size. */
+  function enter(next: typeof entered) {
+    setEntered(next);
+    const [width, height] = [readSide(next.width, most), readSide(next.height, most)];
+    if (width === null || height === null) return;
+    setWork("none");
+    setOwn({ width, height });
+  }
+  /** Leaving a field moves a number outside the limits to the nearest one inside. */
+  function settle(side: (typeof SIDES)[number]) {
+    if (readSide(entered[side], most) === null) enter({ ...entered, [side]: String(nearestSide(entered[side], size[side], most)) });
+  }
 
   function edit(next: Framing) {
     setWork("none");
@@ -93,7 +86,8 @@ export function PictureDialog({ text, view, shown, poster, onClose }: {
         <button type="button" onClick={() => {
           // The whole picture turns, with its frame.
           edit({ ...framing, angle: framing.angle + 90, turned: !framing.turned });
-          setSideways(!isSideways(size));
+          if (isOwn) chooseOwn({ width: height, height: width });
+          else setSideways(!isSideways(size));
         }}>{text.pictureTurn}</button>
         <button type="button" onClick={() => {
           edit({ view: first.view, angle: 0, turned: false });
@@ -103,16 +97,34 @@ export function PictureDialog({ text, view, shown, poster, onClose }: {
       <p className={styles.frameNote}>{text.frameNote}</p>
       <label className={styles.field}>
         <span>{text.pictureSize}<output>{width} × {height}</output></span>
-        <select ref={sizes} value={sizeId} onChange={(event) => {
+        <select value={sizeId} onChange={(event) => {
+          const next = event.target.value as SizeId;
           setWork("none");
           setSideways(null);
-          setSizeId(event.target.value as SizeId);
-          // Posters have a layout of their own, so this list is made anew, and would lose the focus.
-          requestAnimationFrame(() => sizes.current?.focus());
+          setSizeId(next);
+          // Starts from the size chosen before.
+          if (next === "own") chooseOwn({ width: nearestSide("", width, most), height: nearestSide("", height, most) });
         }}>
-          {(Object.keys(text.sizes) as SizeId[]).filter((id) => !(id in POSTERS) || canWritePng()).map((id) => <option key={id} value={id}>{text.sizes[id]}</option>)}
+          {(Object.keys(text.sizes) as SizeId[]).filter((id) => id === "own" || canWritePng() || !isLarge(usualSize(id, first.shown))).map((id) => <option key={id} value={id}>{text.sizes[id]}</option>)}
         </select>
       </label>
+      {isOwn && (
+        <div className={styles.ownSize}>
+          {SIDES.map((side) => (
+            <label key={side} className={styles.field}>
+              <span>{text[side]}</span>
+              <input type="number" inputMode="numeric" min={LEAST_SIDE} max={most} step={1} value={entered[side]}
+                aria-describedby="own-size-limits" aria-invalid={readSide(entered[side], most) === null}
+                onChange={(event) => enter({ ...entered, [side]: event.target.value })}
+                onBlur={() => settle(side)}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter") settle(side);
+                }} />
+            </label>
+          ))}
+          <p id="own-size-limits">{text.sizeLimits.replace("{least}", String(LEAST_SIDE)).replace("{most}", String(most))}</p>
+        </div>
+      )}
       <label className={styles.field}>
         <span>{text.frameAngle}<output>{angle}°</output></span>
         <input type="range" min={-180} max={180} value={angle} onChange={(event) => edit({ ...framing, angle: catchAngle(angle, Number(event.target.value)) })} />
@@ -126,7 +138,7 @@ export function PictureDialog({ text, view, shown, poster, onClose }: {
       </label>
     </>
   );
-  const maker = { text, framing, shown: first.shown, size, label, onFraming: edit, onClose: () => dialog.current?.close(), children: choices };
+  const ready = !isOwn || SIDES.every((side) => readSide(entered[side], most) !== null);
 
   return (
     <dialog ref={dialog} className={styles.dialog} aria-labelledby="picture-title" onClose={onClose}
@@ -141,7 +153,10 @@ export function PictureDialog({ text, view, shown, poster, onClose }: {
       }}>
       <div>
         <h2 id="picture-title">{text.picture}</h2>
-        {sizeId in POSTERS ? <PosterMaker {...maker} onWork={setWork} /> : <PhotoMaker {...maker} />}
+        <PictureMaker text={text} framing={framing} shown={first.shown} size={size} label={label} ready={ready}
+          onFraming={edit} onWork={setWork} onClose={() => dialog.current?.close()}>
+          {choices}
+        </PictureMaker>
       </div>
     </dialog>
   );

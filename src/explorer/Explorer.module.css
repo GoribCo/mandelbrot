@@ -52,6 +52,13 @@
   border-radius: 4px;
 }
 .field input[type="range"] { width: 100%; height: 1.5rem; margin: 0; accent-color: var(--magenta); }
+/* Room for any shape, so that the fields stay under the hand while the frame follows them. */
+.dialog > div:has(.ownSize) { grid-template-rows: auto min(45dvh, 31.4rem, 100vw - 4.1rem); }
+.dialog > div:has(.ownSize) .frame { align-self: center; }
+.ownSize { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.4rem 0.8rem; }
+.ownSize input { min-width: 0; width: 100%; min-height: 2.75rem; padding: 0.4rem 0.6rem; font: inherit; font-variant-numeric: tabular-nums lining-nums; color: inherit; background: var(--surface); border: 1px solid var(--ink); border-radius: 4px; }
+.ownSize input[aria-invalid="true"] { border-color: var(--magenta); outline: 1px solid var(--magenta); }
+.ownSize p { grid-column: 1 / -1; color: var(--ink-soft); }
 .buttons { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
 .own .buttons { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .buttons button, .wide {

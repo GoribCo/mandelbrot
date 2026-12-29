@@ -21,7 +21,7 @@ interface Props {
   /** The size of the chart. */
   shown: Size;
   label: boolean;
-  /** While a poster is being drawn. */
+  /** While the full picture is being drawn. */
   locked?: boolean;
   onFraming: (framing: Framing) => void;
   /** The finished picture, which covers this one. */

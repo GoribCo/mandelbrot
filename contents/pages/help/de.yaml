@@ -1,4 +1,4 @@
-version: 2
+version: 3
 title: "Hilfe: bewegen, zoomen, färben, speichern"
 description: So bewegst du dich in einem Fraktal, findest einen Ort, änderst die Farben, speicherst Bild, Poster oder Video und nutzt Fractal Charts offline.
 heading: Hilfe
@@ -17,7 +17,7 @@ sections:
       - Öffne im Explorer „Farben“. Dort kannst du auch eigene mischen. Der Knopf für Sprache und Anzeige oben auf jeder Seite hat die Farben aller anderen Bilder, das dunkle Design und die Schriftgröße.
   - heading: Bild, Poster oder Video speichern
     text:
-      - Öffne im Explorer „Sichern“. Ein Bild kann die Form deines Bildschirms, eines Handys oder eines Quadrats haben. Ein Poster wird in Druckqualität gezeichnet, das kann ein paar Minuten dauern. Ein Video zoomt vom ganzen Fraktal zum Ort auf deiner Karte. Zoome also erst hinein.
+      - Öffne im Explorer „Sichern“. Ein Bild kann die Form deines Bildschirms, eines Handys, eines Quadrats oder eines Posters haben, oder eine Größe, die du in Pixeln eingibst. Poster und andere große Größen können ein paar Minuten dauern. Ein Video zoomt vom ganzen Fraktal zum Ort auf deiner Karte. Zoome also erst hinein.
   - heading: Einen Ort behalten oder teilen
     text:
       - „Link kopieren“ im Explorer gibt dir eine Adresse, die dieselbe Stelle in denselben Farben öffnet. „Meine Orte“ behält Orte in diesem Browser. Sie gehen verloren, wenn du die Browserdaten dieser Website löschst. Kopiere also den Link zu Orten, die dir wichtig sind.
