@@ -6,7 +6,8 @@ import { fixed } from "@/lib/fixed";
 import { planFlight } from "@/lib/flight";
 import type { FractalKind } from "@/lib/formulas";
 import { DEFAULT_PALETTE } from "@/lib/palettes";
-import { usePreference } from "@/lib/preferences";
+import { readPreference, usePreference } from "@/lib/preferences";
+import { randomSpot, spotView } from "@/lib/randomPlace";
 import { MIN_ZOOM, clampView, homeView, maxZoomFor, pixelSizeFor, serialiseView, shift, zoomAt, type ViewState } from "@/lib/view";
 import styles from "@/components/LiveChart.module.css";
 import { MapRenderer, type RenderStatus } from "./MapRenderer";
@@ -16,8 +17,17 @@ import { followSize, keyMove, usePointers, wheelFactor, zoomAround } from "./mov
 const WORKERS = 4;
 const SPOT_DELAY_MS = 200;
 
+/** Another place for every visit. */
+export function startView() {
+  const spot = randomSpot();
+  const view = spotView(spot, readPreference("colours"));
+  return { spot, view, query: `?${serialiseView(view)}` };
+}
+
 export interface LiveCanvasProps {
   kind: FractalKind;
+  /** What to show at first, if not the whole fractal. */
+  start?: ViewState;
   words: { chart: string; zoomIn: string; zoomOut: string };
   /** One more sets off for another place. */
   trips: number;
@@ -39,12 +49,13 @@ function settle(view: ViewState, room: Room, back = false): ViewState {
   return back ? shift(view, dx, dy) : shift(view, -dx, -dy);
 }
 
-export function LiveCanvas({ kind, words, trips, onSpot }: LiveCanvasProps) {
-  const paletteId = usePreference("colours") || DEFAULT_PALETTE.id;
+export function LiveCanvas({ kind, start, words, trips, onSpot }: LiveCanvasProps) {
+  const paletteId = usePreference("colours") || start?.paletteId || DEFAULT_PALETTE.id;
   const [room, setRoom] = useState<Room | null>(null);
-  /** Null until somebody moves the chart, which shows the whole fractal at any size. */
+  /** Null until somebody moves the chart, which shows the whole fractal, or the start, at any size. */
   const [moved, setMoved] = useState<ViewState | null>(null);
   const [status, setStatus] = useState<RenderStatus>("drawing");
+  /** The picture of the page stays until the same chart is drawn. A start looks different anyway, so it shows while it is drawn. */
   const [drawn, setDrawn] = useState(false);
   const canvas = useRef<HTMLCanvasElement>(null);
   const renderer = useRef<MapRenderer | null>(null);
@@ -55,7 +66,7 @@ export function LiveCanvas({ kind, words, trips, onSpot }: LiveCanvasProps) {
   if (status === "done" && !drawn) setDrawn(true);
 
   const [usual, setUsual] = useState<{ room: Room; kind: FractalKind; view: ViewState } | null>(null);
-  if (room && (usual?.room !== room || usual.kind !== kind)) setUsual({ room, kind, view: settle(homeView(kind), room) });
+  if (room && (usual?.room !== room || usual.kind !== kind)) setUsual({ room, kind, view: settle(start ?? homeView(kind), room) });
   const at = moved ?? usual?.view;
   const x = at?.x, y = at?.y, zoom = at?.zoom, params = at?.params;
 
@@ -141,7 +152,7 @@ export function LiveCanvas({ kind, words, trips, onSpot }: LiveCanvasProps) {
   const shown = zoom ?? 1;
   return (
     <>
-      <canvas ref={canvas} data-drawn={drawn} tabIndex={0} role="application" aria-label={words.chart}
+      <canvas ref={canvas} data-drawn={drawn || (start !== undefined && status !== "failed")} tabIndex={0} role="application" aria-label={words.chart}
         onPointerDown={(event) => {
           if (event.button === 0) pointers.down(event);
         }}
@@ -161,7 +172,7 @@ export function LiveCanvas({ kind, words, trips, onSpot }: LiveCanvasProps) {
           if (event.key === "0") {
             event.preventDefault();
             cancelAnimationFrame(flight.current);
-            return setMoved(null);
+            return setMoved(start && room ? settle(homeView(kind), room) : null);
           }
           const change = keyMove(event.key, event.currentTarget.getBoundingClientRect());
           if (!change) return;

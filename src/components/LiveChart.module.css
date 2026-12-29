@@ -15,6 +15,7 @@
 .zoom button:focus-visible { outline-offset: -4px; }
 /* The words lie on the water, which stays light in the dark theme. The chart can still be dragged between them. */
 .say { position: absolute; left: var(--gutter); bottom: clamp(1.1rem, 3.5cqh, 2.25rem); display: grid; gap: 1rem; justify-items: start; color: #14313d; pointer-events: none; }
+.say .name { font-size: 1rem; }
 .say > div { display: flex; flex-wrap: wrap; gap: 0.6rem; }
 .say a, .say button { pointer-events: auto; }
 /* Other colours and other places are too lively to read on, so there the words get paper of their own. */

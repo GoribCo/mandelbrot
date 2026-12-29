@@ -14,6 +14,7 @@ import { IMAGES } from "@/images";
 import type { FractalKind } from "@/lib/formulas";
 import type { Lang } from "@/i18n/languages";
 import { onPreferenceChange, readPreference } from "@/lib/preferences";
+import { randomSpot, spotView, type Spot } from "@/lib/randomPlace";
 import { DEFAULT_PALETTE, movedPaletteId, stillPaletteId } from "@/lib/palettes";
 import { Controls, type Panel } from "./Controls";
 import { EmbedDialog } from "./EmbedDialog";
@@ -50,11 +51,13 @@ const isWide = () => window.matchMedia("(width >= 64rem)").matches;
 /** An address can ask for the panel for saving, as the page "Make" does. */
 const askedPanel = (query: URLSearchParams): Panel | null => (query.get("open") === "save" ? "save" : null);
 
-/** An address can name a view, or a tour to start. */
-function readAddress(query: URLSearchParams): { view: ViewState; tour: TourStop | null } {
+/** An address can name a view, or a tour to start. One that names neither starts somewhere else every time. */
+function readAddress(query: URLSearchParams): { view: ViewState; tour: TourStop | null; spot?: Spot } {
   const id = findTour(query.get("tour"));
   if (id) return { view: tourView(id, 0, preferredColours()), tour: { id, stop: 0 } };
-  return { view: parseView(query, preferredColours()), tour: null };
+  if (["f", "x", "y", "z"].some((name) => query.has(name))) return { view: parseView(query, preferredColours()), tour: null };
+  const spot = randomSpot();
+  return { view: spotView(spot, readPreference("colours")), tour: null, spot };
 }
 
 export function Explorer({ lang, text, numbers }: { lang: Lang; text: ExplorerText; numbers: string }) {
@@ -63,7 +66,8 @@ export function Explorer({ lang, text, numbers }: { lang: Lang; text: ExplorerTe
   const [start] = useState(() => readAddress(searchParams));
   const [view, setView] = useState(start.view);
   const [tour, setTour] = useState(start.tour);
-  const [toast, setToast] = useState("");
+  const nameOf = ({ fractal, place }: Spot) => `${text.fractals[fractal].places[place]}, ${text.fractals[fractal].name}`;
+  const [toast, setToast] = useState(start.spot ? nameOf(start.spot) : "");
   const [panel, setPanel] = useState<Panel | null>(() => askedPanel(searchParams) ?? (isWide() ? "go" : null));
   const [picture, setPicture] = useState(false);
   const [video, setVideo] = useState(false);
@@ -98,6 +102,7 @@ export function Explorer({ lang, text, numbers }: { lang: Lang; text: ExplorerTe
       const next = readAddress(searchParams);
       setView(next.view);
       setTour(next.tour);
+      if (next.spot) setToast(nameOf(next.spot));
       setPanel(askedPanel(searchParams) ?? panel);
     }
   }
@@ -142,7 +147,7 @@ export function Explorer({ lang, text, numbers }: { lang: Lang; text: ExplorerTe
       .filter(({ slug, place }) => slug !== view.kind || fixed(place.x) !== view.x || fixed(place.y) !== view.y);
     const { slug, place, f, i } = places[Math.floor(Math.random() * places.length)];
     visit(slug, place.id);
-    setToast(`${text.fractals[f].places[i]}, ${text.fractals[f].name}`);
+    setToast(nameOf({ fractal: f, place: i }));
   }
 
   function setColourFlow(next: ColourFlow) {

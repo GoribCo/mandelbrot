@@ -48,6 +48,7 @@ export function HomeView({ lang }: { lang: Lang }) {
         kind="mandelbrot"
         className={styles.hero}
         words={{ chart: fill(controls.chartOf, { name: fractalIn(lang, "mandelbrot")!.full }), zoomIn: controls.zoomIn, zoomOut: controls.zoomOut }}
+        starts={fractals.map(({ full, places }) => ({ full, places: places.map(({ name }) => name) }))}
         actions={{ href: localPath(lang, "/explorer/"), open: home.open, go: home.go }}
         picture={<Picture name="hero" alt={home.chartAlt} loading="eager" fetchPriority="high" className={styles.chart} style={LAYOUT} />}
       >
