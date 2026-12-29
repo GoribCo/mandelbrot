@@ -10,9 +10,9 @@ import { Tex } from "@/components/Tex";
 import { placePath } from "@/config/places";
 import { UI, fill, fractalIn, type LocalFractal } from "@/i18n";
 import { localPath, type Lang } from "@/i18n/languages";
-import { IMAGES } from "@/images";
 import { pageMetadata } from "@/lib/metadata";
 import { articleSchema, breadcrumbSchema } from "@/lib/schema";
+import { pictureNamed } from "@/lib/pictures";
 import { explorerHref, pixelSizeFor } from "@/lib/view";
 import styles from "./fractal.module.css";
 
@@ -44,7 +44,7 @@ export function FractalView({ lang, slug }: { lang: Lang; slug: string }) {
   if (!fractal) notFound();
   const { full: name, english, summary, body, formula, formulaNote, home, places } = fractal;
   const { fractal: words, nav } = UI[lang];
-  const picture = IMAGES[slug];
+  const picture = pictureNamed(slug);
   const pixel = pixelSizeFor({ kind: fractal.slug, zoom: 1 }, picture.width, picture.height);
   const range = {
     left: home.x - (picture.width / 2) * pixel,

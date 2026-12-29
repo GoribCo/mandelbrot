@@ -9,7 +9,7 @@ Built with Next.js as a static export for GitHub Pages.
 | `pnpm dev` | Development server at http://localhost:3000 |
 | `pnpm test` | Unit tests for the formulas, links and axes |
 | `pnpm typecheck`, `pnpm lint` | Static checks |
-| `pnpm images` | Redraws the still pictures. Add names to redraw only some. |
+| `pnpm images` | Redraws the picture files. Add names to redraw only some. |
 | `pnpm build` | Writes the site to `out/` |
 | `pnpm check:out` | Checks links, metadata and scripts in `out/`. Set the same base path as the build. |
 | `pnpm preview` | Serves `out/` as GitHub Pages would |
@@ -38,7 +38,7 @@ Crawlers read `robots.txt` only at the root of a domain, so the one under `/mand
 
 `/gallery/` shows every place, and `/fractals/<fractal>/<place>/` is a page for each one. Both come from `src/config/fractals.ts`. Links that people have shared depend on the `id` of a place, so do not change one after it is published.
 
-After each build, `scripts/make-share-pictures.mts` makes the 1200 × 630 pictures that chats and social sites show beside a link to a place. They exist only in `out/og/places/`, not in the repository, so the development server does not have them.
+After each build, `scripts/make-share-pictures.mts` draws the 1200 × 630 pictures that chats and social sites show beside a link to a place. The first build takes a minute or more for this; later ones reuse what has not changed (`node_modules/.cache/share-pictures`, which the workflow keeps too). They exist only in `out/og/places/`, not in the repository, so the development server does not have them.
 
 ## Classroom sheets
 
@@ -64,7 +64,7 @@ Below 64rem (phones, and tablets held upright) the site works like an app: tabs 
 
 An "Install app" button appears in the header where the browser allows it, and explains the Share menu on iPhones and iPads. `src/lib/manifest.ts` describes the app.
 
-The first visit saves the pages in that language and the explorer, so they work offline. Pictures and the pages of places are saved once seen. Offline, a place that has not been seen opens its fractal's page instead. `public/sw.js` does this and saves only the languages a visitor opens, and `scripts/write-offline-list.mjs` gives it the list of files after each build. A new version takes over when all of the site's tabs are closed; online, pages are always the newest.
+The first visit saves the pages in that language and the explorer, so they work offline. Picture files and the pages of places are saved once seen; the pictures of places are drawn, so they need no saving. Offline, a place that has not been seen opens its fractal's page instead. `public/sw.js` does this and saves only the languages a visitor opens, and `scripts/write-offline-list.mjs` gives it the list of files after each build. A new version takes over when all of the site's tabs are closed; online, pages are always the newest.
 
 ## Languages
 
@@ -80,7 +80,7 @@ To add a language, add it to `src/i18n/languages.ts` and `src/i18n/index.ts`, wr
 
 The button at the top right sets the language, theme, text size and the colours of the pictures and the explorer. They are kept in the browser's storage under `fractal-charts-`. A theme of "Device" follows the system.
 
-The pictures on the pages are files in their usual colours. If somebody chooses other colours, their browser draws the pictures they look at again (`src/explorer/drawPicture.ts`).
+The pictures of whole fractals are files in their usual colours (`src/images`). The places have no files: the browser draws each one when it comes into view, and does the same for any picture once somebody chooses other colours (`src/explorer/drawPicture.ts`). Where no scripts run, or drawing fails, a place shows its picture for shared links.
 
 People can mix colours of their own in the explorer. The id of such a set spells out its colours (`my-…`), so links carry them.
 

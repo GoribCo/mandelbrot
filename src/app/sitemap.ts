@@ -2,15 +2,18 @@ import type { MetadataRoute } from "next";
 import { FRACTALS } from "@/config/fractals";
 import { PLACES, placePath } from "@/config/places";
 import { SHEETS, sheetPath } from "@/config/sheets";
-import { PLANT_PATH, SNOWFLAKE_PATH, absoluteUrl } from "@/config/site";
+import { PLANT_PATH, SNOWFLAKE_PATH, absoluteUrl, shareImageOf } from "@/config/site";
 import { LANGUAGES, localPath } from "@/i18n/languages";
 import { IMAGES } from "@/images";
 import { pageLanguages } from "@/lib/metadata";
 
 export const dynamic = "force-static";
 
-/** Imported pictures already carry the base path, so only the site's origin is missing. */
-const imageUrl = (name: string) => new URL(IMAGES[name].src, absoluteUrl("/")).href;
+/** Places have no file on their pages, so list the one for shared links. Imported files already carry the base path. */
+const imageUrl = (name: string) => {
+  const file = IMAGES[name]?.src;
+  return file ? new URL(file, absoluteUrl("/")).href : absoluteUrl(`/og/${shareImageOf(name)}`);
+};
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages: { path: string; images?: string[] }[] = [

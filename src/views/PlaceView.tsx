@@ -10,8 +10,8 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { placePath, placeShareImage } from "@/config/places";
 import { UI, fill, fractalIn } from "@/i18n";
 import { languageInfo, localPath, type Lang } from "@/i18n/languages";
-import { IMAGES } from "@/images";
 import { pageMetadata } from "@/lib/metadata";
+import { pictureNamed } from "@/lib/pictures";
 import { breadcrumbSchema, pictureSchema } from "@/lib/schema";
 import { explorerHref, pixelSizeFor } from "@/lib/view";
 import styles from "./place.module.css";
@@ -52,7 +52,7 @@ export function PlaceView({ lang, slug, id }: { lang: Lang; slug: string; id: st
   const { place: text, fractal: words, home, controls, nav } = UI[lang];
   const names = { place: place.name, name: full };
   const params = { ...usual, ...place.params };
-  const { width, height } = IMAGES[`${slug}-${id}`];
+  const { width, height } = pictureNamed(`${slug}-${id}`);
   const pixel = pixelSizeFor({ kind: fractal.slug, zoom: place.zoom }, width, height);
   const facts: [string, string][] = [
     [controls.centre, point(place.x, place.y, realAxes)],

@@ -7,9 +7,8 @@ import { ShareButton, type ShareWords } from "./ShareButton";
 import styles from "./DailyPlace.module.css";
 
 export interface DailyChoice {
-  /** File name of the picture, without the ending. */
+  /** Name of its picture. */
   picture: string;
-  src: string;
   paletteId: string;
   name: string;
   note: string;
@@ -42,7 +41,7 @@ export function DailyPlace({ choices, numbers, text }: {
   return (
     <section className={styles.daily} aria-labelledby="daily">
       <div className={styles.view}>
-        {choice && <RecolouredImage key={choice.picture} name={choice.picture} src={choice.src} own={choice.paletteId} width={800} height={600} alt={words(text.alt)} />}
+        {choice && <RecolouredImage key={choice.picture} name={choice.picture} own={choice.paletteId} width={800} height={600} alt={words(text.alt)} />}
       </div>
       <div className={styles.words}>
         <h2 id="daily">{text.title}</h2>

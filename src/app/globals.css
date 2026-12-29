@@ -64,6 +64,10 @@ a { color: var(--magenta); text-underline-offset: 0.18em; text-decoration-thickn
 a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 3px solid var(--magenta); outline-offset: 3px; }
 img { display: block; max-width: 100%; height: auto; filter: brightness(var(--chart-light)); }
+/* The browser draws these. Their stand-ins have another shape. */
+:where(img[data-place]) { aspect-ratio: 4 / 3; object-fit: cover; }
+/* Without scripts nothing draws, so the stand-in takes the place of the empty chart. */
+noscript:has(img) + img { display: none; }
 
 /* Bangla and Hindi letters have marks above and below, and no italics. */
 body:is(:lang(bn), :lang(hi)) {

@@ -1,6 +1,6 @@
 /**
- * Draws the pictures on the pages in other colours than their files have. Loaded only once
- * somebody has chosen colours, so that nobody else pays for it.
+ * Draws the pictures on the pages that have no file: the places, and everything in other colours
+ * than usual. Loaded only once such a picture comes into view.
  */
 import type { FractalKind } from "@/lib/formulas";
 import { colourise, findPalette } from "@/lib/palettes";
@@ -32,6 +32,8 @@ interface Job {
 
 const BAND_ROWS = 16;
 const MAX_WIDTH = 1600;
+/** Places with no file to go by. More takes some of them several seconds. */
+const MAX_PLACE_WIDTH = 1200;
 /** About 60 MB. */
 const MAX_KEPT_PIXELS = 12e6;
 /** Workers hold memory, so they go when there has been nothing to draw for this long. */
@@ -181,7 +183,7 @@ export async function drawPicture(name: string, paletteId: string, shownWidth: n
   const picture = PAGE_PICTURES.find((other) => other.name === name);
   if (!picture || signal.aborted) return null;
   // Two pixels for each one shown: sharp on fine screens, smooth on others. In steps, to reuse values.
-  const width = Math.min(picture.width, MAX_WIDTH, Math.max(1, Math.ceil(shownWidth / 50)) * 100);
+  const width = Math.min(picture.file ? picture.width : MAX_PLACE_WIDTH, MAX_WIDTH, Math.max(1, Math.ceil(shownWidth / 50)) * 100);
   const height = Math.round((width * picture.height) / picture.width);
   const drawn = await valuesFor(picture, width, height, signal);
   // Let the page answer clicks between two pictures.
@@ -195,6 +197,6 @@ export async function drawPicture(name: string, paletteId: string, shownWidth: n
   const image = new ImageData(drawn.width, drawn.height);
   colourise(drawn.values, drawn.roots, drawn.width, findPalette(paletteId), drawn.kind === "newton", image.data);
   context.putImageData(image, 0, 0);
-  const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve));
+  const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/jpeg", 0.92));
   return blob && !signal.aborted ? URL.createObjectURL(blob) : null;
 }

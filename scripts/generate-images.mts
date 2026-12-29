@@ -1,65 +1,23 @@
 /**
- * Draws every still picture on the site with the same formulas as the explorer.
+ * Draws the picture files of the site: every whole fractal, the chart on the home page, and what
+ * shared links show. Browsers draw the places themselves.
  * Run `pnpm images` after changing a formula or a palette. To redraw only some
- * of them, name them: `pnpm images julia tricorn-west-horn`.
+ * of them, name them: `pnpm images julia tricorn`.
  */
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { availableParallelism } from "node:os";
-import { Worker, isMainThread, parentPort } from "node:worker_threads";
 import sharp from "sharp";
-import { FRACTALS, findFractal } from "../src/config/fractals.ts";
+import { FRACTALS } from "../src/config/fractals.ts";
 import { HERO } from "../src/config/hero.ts";
-import { renderRows, type FractalKind, type FractalParams } from "../src/lib/formulas.ts";
-import { colourise, findPalette } from "../src/lib/palettes.ts";
+import type { FractalKind } from "../src/lib/formulas.ts";
 import { PAGE_PICTURES, picturePixelSize } from "../src/lib/pictures.ts";
-import { autoIterations, homeView, infoFor, pixelSizeFor } from "../src/lib/view.ts";
+import { homeView, infoFor } from "../src/lib/view.ts";
+import { drawFiles, type PictureFile } from "./draw.mts";
 
-interface Picture {
-  file: string;
-  kind: FractalKind;
-  params: FractalParams;
-  x: number;
-  y: number;
-  zoom: number;
-  width: number;
-  height: number;
-  paletteId?: string;
-  /** Overrides the size worked out from the zoom. */
-  pixelSize?: number;
-}
-
-/** Each pixel averages this many samples across and down. */
-const SAMPLES = 2;
-
-async function draw(picture: Picture): Promise<void> {
-  const { kind, params, x, y, zoom } = picture;
-  const width = picture.width * SAMPLES;
-  const height = picture.height * SAMPLES;
-  const pixelSize = picture.pixelSize
-    ? picture.pixelSize / SAMPLES
-    : pixelSizeFor({ kind, zoom }, width, height);
-  const { values, roots } = renderRows({
-    kind, params, pixelSize, width, height,
-    // Shapes built in levels stop at the smallest piece that shows. More would only add specks.
-    maxIterations: autoIterations(kind, zoom) * (findFractal(kind)?.levels ? 1 : 2),
-    centerX: x, centerY: y, rowStart: 0, rowEnd: height,
-  });
-  const pixels = new Uint8Array(width * height * 4);
-  colourise(values, roots, width, findPalette(picture.paletteId ?? null), kind === "newton", pixels);
-  const image = sharp(pixels, { raw: { width, height, channels: 4 } })
-    .resize(picture.width, picture.height)
-    .removeAlpha();
-  await (picture.file.endsWith(".png")
-    ? image.png({ palette: true, quality: 90 })
-    : image.webp({ quality: 82 })
-  ).toFile(picture.file);
-}
-
-function listPictures(): Picture[] {
-  const pictures: Picture[] = [];
+function listPictures(): PictureFile[] {
+  const pictures: PictureFile[] = [];
   const og = { width: 1200, height: 630 };
   const home = (kind: FractalKind) => ({ ...homeView(kind), x: infoFor(kind).home.x, y: infoFor(kind).home.y });
-  for (const picture of PAGE_PICTURES) {
+  for (const picture of PAGE_PICTURES.filter(({ file }) => file)) {
     pictures.push({
       ...picture,
       file: `src/images/generated/${picture.name}.webp`,
@@ -77,7 +35,7 @@ function listPictures(): Picture[] {
 }
 
 /** Static imports, so that Next.js adds the base path and the sizes itself. */
-function writeIndex(pictures: Picture[]): void {
+function writeIndex(pictures: PictureFile[]): void {
   const names = pictures
     .map(({ file }) => file.match(/^src\/images\/generated\/(.+)\.webp$/)?.[1])
     .filter((name) => name !== undefined);
@@ -88,7 +46,7 @@ function writeIndex(pictures: Picture[]): void {
       'import type { StaticImageData } from "next/image";',
       ...names.map((name, i) => `import image${i} from "./generated/${name}.webp";`),
       "",
-      "export const IMAGES: Record<string, StaticImageData> = {",
+      "export const IMAGES: Partial<Record<string, StaticImageData>> = {",
       ...names.map((name, i) => `  "${name}": image${i},`),
       "};",
       "",
@@ -136,36 +94,13 @@ async function drawIcons(): Promise<void> {
   ]);
 }
 
-if (isMainThread) {
-  await drawIcons();
-  writeIndex(listPictures());
-  mkdirSync("src/images/generated", { recursive: true });
-  mkdirSync("public/og", { recursive: true });
-  const wanted = process.argv.slice(2);
-  const queue = listPictures().filter(
-    ({ file }) => wanted.length === 0 || wanted.some((name) => file.includes(name)),
-  );
-  const total = queue.length;
-  const threads = Math.min(total, Math.max(1, Math.floor(availableParallelism() / 2)));
-  await Promise.all(
-    Array.from({ length: threads }, () =>
-      new Promise<void>((resolve, reject) => {
-        const worker = new Worker(new URL(import.meta.url));
-        const next = () => {
-          const picture = queue.shift();
-          if (picture) worker.postMessage(picture);
-          else void worker.terminate().then(() => resolve());
-        };
-        worker.on("message", next);
-        worker.on("error", reject);
-        next();
-      }),
-    ),
-  );
-  console.log(`Drew ${total} pictures.`);
-} else {
-  parentPort!.on("message", async (picture: Picture) => {
-    await draw(picture);
-    parentPort!.postMessage("done");
-  });
-}
+await drawIcons();
+writeIndex(listPictures());
+mkdirSync("src/images/generated", { recursive: true });
+mkdirSync("public/og", { recursive: true });
+const wanted = process.argv.slice(2);
+const pictures = listPictures().filter(
+  ({ file }) => wanted.length === 0 || wanted.some((name) => file.includes(name)),
+);
+await drawFiles(pictures);
+console.log(`Drew ${pictures.length} pictures.`);

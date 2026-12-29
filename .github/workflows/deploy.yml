@@ -38,6 +38,13 @@ jobs:
       - run: pnpm lint
       - run: pnpm test
 
+      # Pictures for shared links. Only new and changed places are drawn again.
+      - uses: actions/cache@v6
+        with:
+          path: node_modules/.cache/share-pictures
+          key: share-pictures-${{ hashFiles('src/lib/**', 'src/config/**', 'scripts/draw.mts') }}
+          restore-keys: share-pictures-
+
       - run: pnpm build && pnpm check:out
         env:
           NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}

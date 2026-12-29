@@ -22,3 +22,6 @@ export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 export function absoluteUrl(path: string): string {
   return `${SITE_ORIGIN}${BASE_PATH}${path}`;
 }
+
+/** File in out/og with the picture of a place, by the name of the picture. The build draws it. */
+export const shareImageOf = (picture: string) => `places/${picture}.jpg`;

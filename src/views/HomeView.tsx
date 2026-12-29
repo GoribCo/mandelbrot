@@ -11,7 +11,6 @@ import { PLACES, placePath } from "@/config/places";
 import { PLANT_PATH, SNOWFLAKE_PATH, absoluteUrl } from "@/config/site";
 import { UI, fill, fractalsIn } from "@/i18n";
 import { languageInfo, localPath, type Lang } from "@/i18n/languages";
-import { IMAGES } from "@/images";
 import { plantSvg, snowflakeSvg } from "@/lib/designSvg";
 import { pageMetadata } from "@/lib/metadata";
 import { DEFAULT_PALETTE } from "@/lib/palettes";
@@ -65,7 +64,6 @@ export function HomeView({ lang }: { lang: Lang }) {
         }}
         choices={fractals.flatMap(({ slug, full, places }) => places.map((place) => ({
           picture: `${slug}-${place.id}`,
-          src: IMAGES[`${slug}-${place.id}`].src,
           paletteId: place.paletteId ?? DEFAULT_PALETTE.id,
           name: place.name, note: place.note, fractal: full,
           href: localPath(lang, explorerHref(slug, place)),

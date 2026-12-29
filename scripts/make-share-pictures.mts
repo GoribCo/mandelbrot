@@ -1,32 +1,56 @@
 /**
- * Runs after `next build`. Makes the pictures that chats and social sites show beside a link
- * to a place or a classroom sheet, from the ones on the pages. They are not kept in the repository, as they
- * would double its size.
+ * Runs after `next build`. Makes the pictures that chats and social sites show beside a link to a
+ * place or a classroom sheet. The pages also use those of places where no scripts run. They are not
+ * kept in the repository. Drawing the places takes a minute or more, so finished ones are kept in
+ * CACHE until the place or the way of drawing changes.
  */
-import { mkdirSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync } from "node:fs";
+import { availableParallelism } from "node:os";
 import sharp from "sharp";
 import { SHEETS } from "../src/config/sheets.ts";
-import { PLACES, placeShareImage } from "../src/config/places.ts";
+import { PLACES } from "../src/config/places.ts";
+import { shareImageOf } from "../src/config/site.ts";
 import { plantSvg, snowflakeSvg } from "../src/lib/designSvg.ts";
+import { PAGE_PICTURES, picturePixelSize, pictureNamed } from "../src/lib/pictures.ts";
 import { PLANTS } from "../src/lib/plant.ts";
 import { LINES } from "../src/lib/snowflake.ts";
+import { drawFiles, type PictureFile } from "./draw.mts";
 
 const WIDTH = 1200;
 const HEIGHT = 630;
-const picture = (name: string) => `src/images/generated/${name}.webp`;
+/** The deploy workflow keeps this folder from one run to the next. */
+const CACHE = "node_modules/.cache/share-pictures";
 
 mkdirSync("out/og/places", { recursive: true });
 mkdirSync("out/og/classroom", { recursive: true });
-const waiting = [
-  ...PLACES.map(({ slug, id }) => ({ from: `${slug}-${id}`, to: placeShareImage(slug, id) })),
-  ...SHEETS.map(({ id, picture }) => ({ from: picture, to: `classroom/${id}.jpg` })),
-];
-const count = waiting.length + 4;
-await Promise.all(Array.from({ length: 8 }, async () => {
-  for (let next = waiting.pop(); next; next = waiting.pop()) {
-    await sharp(picture(next.from)).resize(WIDTH, HEIGHT).jpeg({ quality: 84 }).toFile(`out/og/${next.to}`);
-  }
-}));
+mkdirSync(CACHE, { recursive: true });
+
+/** Everything besides the place itself that decides how a picture looks. */
+const WAY = ["src/lib/formulas.ts", "src/lib/palettes.ts", "src/lib/view.ts", "scripts/draw.mts"]
+  .map((file) => readFileSync(file, "utf8")).join();
+const places = PAGE_PICTURES.filter(({ file }) => !file).map(({ name, ...place }) => {
+  const picture: Omit<PictureFile, "file"> = {
+    kind: place.kind, params: place.params, x: place.x, y: place.y, zoom: place.zoom, paletteId: place.paletteId,
+    // As wide as on the pages, with less above and below.
+    pixelSize: (picturePixelSize({ name, ...place }, place.width, place.height) * place.width) / WIDTH,
+    width: WIDTH, height: HEIGHT, samples: 4 / 3,
+  };
+  const key = createHash("sha256").update(WAY).update(JSON.stringify(picture)).digest("hex").slice(0, 16);
+  return { name, picture, saved: `${name}.${key}.jpg` };
+});
+const missing = places.filter(({ saved }) => !existsSync(`${CACHE}/${saved}`));
+// Under another name until all are done, so that a stopped build leaves no half picture behind.
+await drawFiles(missing.map(({ picture, saved }) => ({ ...picture, file: `${CACHE}/new-${saved}` })),
+  process.env.CI ? availableParallelism() : undefined);
+for (const { saved } of missing) renameSync(`${CACHE}/new-${saved}`, `${CACHE}/${saved}`);
+const current = new Set(places.map(({ saved }) => saved));
+for (const file of readdirSync(CACHE)) if (!current.has(file)) rmSync(`${CACHE}/${file}`);
+for (const { name, saved } of places) copyFileSync(`${CACHE}/${saved}`, `out/og/${shareImageOf(name)}`);
+
+const picture = (name: string) => pictureNamed(name).file ? `src/images/generated/${name}.webp` : `out/og/${shareImageOf(name)}`;
+await Promise.all(SHEETS.map(({ id, picture: name }) =>
+  sharp(picture(name)).resize(WIDTH, HEIGHT).jpeg({ quality: 84 }).toFile(`out/og/classroom/${id}.jpg`)));
 
 /** One picture made of many, side by side. */
 async function mosaic(file: string, names: string[], columns: number): Promise<void> {
@@ -52,4 +76,4 @@ async function row(file: string, drawings: string[]): Promise<void> {
 await row("snowflakes.jpg", (["koch", "spikes", "blocks"] as const).map((line, i) =>
   snowflakeSvg({ base: (["hexagon", "triangle", "square"] as const)[i], line: LINES[line], inwards: false, steps: 4, colours: ["night", "ember", "chart"][i] }, WIDTH / 3, HEIGHT)));
 await row("plants.jpg", (["tree", "fern", "bush"] as const).map((plant, i) => plantSvg({ ...PLANTS[plant], colours: ["chart", "night", "ember"][i] }, WIDTH / 3, HEIGHT)));
-console.log(`Made ${count} pictures for shared links.`);
+console.log(`Made ${places.length + SHEETS.length + 4} pictures for shared links. Drew ${missing.length} places; the others were kept from the last build.`);

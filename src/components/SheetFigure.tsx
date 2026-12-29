@@ -1,8 +1,8 @@
 import { MAP_POINTS, type Sheet } from "@/config/sheets";
 import { UI, fill, fractalIn } from "@/i18n";
 import type { Lang } from "@/i18n/languages";
-import { IMAGES } from "@/images";
 import { carpetPath, kochPath } from "@/lib/figures";
+import { pictureNamed } from "@/lib/pictures";
 import { pixelSizeFor } from "@/lib/view";
 import { ChartFrame } from "./ChartFrame";
 import { Picture } from "./Picture";
@@ -45,7 +45,7 @@ export function SheetFigure({ lang, figure }: { lang: Lang; figure: NonNullable<
 /** The Mandelbrot set with points to find. */
 function NumberMap({ lang }: { lang: Lang }) {
   const { home, full } = fractalIn(lang, "mandelbrot")!;
-  const { width, height } = IMAGES.mandelbrot;
+  const { width, height } = pictureNamed("mandelbrot");
   const pixel = pixelSizeFor({ kind: "mandelbrot", zoom: 1 }, width, height);
   const range = {
     left: home.x - (width / 2) * pixel, right: home.x + (width / 2) * pixel,
