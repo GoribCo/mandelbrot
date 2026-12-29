@@ -1,5 +1,5 @@
 /** Turns the path of a point into a tune. No React, no DOM, no sound. */
-import type { PointPath } from "./pointPath.ts";
+import type { PointPath } from "../fractals/path.ts";
 
 export interface Note {
   /** As MIDI counts them: 69 is the A of 440 Hz, and each step of 12 is an octave. */

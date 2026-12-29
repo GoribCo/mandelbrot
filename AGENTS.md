@@ -4,6 +4,10 @@ Everything an editor may change is in `contents/` (see README, "Contents"): no p
 
 <!-- BEGIN:nextjs-agent-rules -->
 
+## Code
+
+`README.md` ("Where things are", "Add a fractal") has the layout. Everything about one fractal's maths is in its file in `src/fractals/rules/`: never test for a fractal by name elsewhere if a line in its `data.yaml` or a part of its rule can say it. `src/fractals/` and what the scripts use of `src/lib/` are also run by plain Node: no React, no enums, imports with `.ts`. Names in addresses (`src/lib/settings.ts`, `src/lib/viewLink.ts`) must keep working, as people have shared them.
+
 ## This is NOT the Next.js you know
 
 This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.

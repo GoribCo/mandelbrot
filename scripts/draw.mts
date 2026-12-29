@@ -3,7 +3,8 @@ import { availableParallelism } from "node:os";
 import { Worker, isMainThread, parentPort } from "node:worker_threads";
 import sharp from "sharp";
 import { findFractal } from "../src/config/fractals.ts";
-import { renderRows, type FractalKind, type FractalParams } from "../src/lib/formulas.ts";
+import { hasRoots, type FractalKind, type FractalParams } from "../src/fractals/index.ts";
+import { renderRows } from "../src/fractals/render.ts";
 import { colourise, findPalette } from "../src/lib/palettes.ts";
 import { autoIterations, pixelSizeFor } from "../src/lib/view.ts";
 
@@ -37,7 +38,7 @@ async function draw({ kind, params, x, y, zoom, samples = 2, ...picture }: Pictu
     centerX: x, centerY: y, rowStart: 0, rowEnd: height,
   });
   const pixels = new Uint8Array(width * height * 4);
-  colourise(values, roots, width, findPalette(picture.paletteId ?? null), kind === "newton", pixels);
+  colourise(values, roots, width, findPalette(picture.paletteId ?? null), hasRoots(kind), pixels);
   const image = sharp(pixels, { raw: { width, height, channels: 4 } })
     .resize(picture.width, picture.height)
     .removeAlpha();

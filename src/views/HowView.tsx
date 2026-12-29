@@ -10,7 +10,7 @@ import { UI } from "@/i18n";
 import { localPath, type Lang } from "@/i18n/languages";
 import { pageMetadata } from "@/lib/metadata";
 import { articleSchema, breadcrumbSchema } from "@/lib/schema";
-import { explorerHref } from "@/lib/view";
+import { explorerHref } from "@/lib/viewLink";
 import styles from "./how.module.css";
 
 const PATH = "/how-it-works/";

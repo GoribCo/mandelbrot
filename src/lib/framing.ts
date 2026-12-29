@@ -1,6 +1,6 @@
 /** What a saved picture shows: a view, moved, zoomed and turned inside a frame. No React, no DOM. */
 import { toNumber } from "./fixed.ts";
-import { turnOf } from "./formulas.ts";
+import { turnOf } from "../fractals/render.ts";
 import { pixelSizeFor, shift, zoomAt, type ViewState } from "./view.ts";
 
 export interface Size {

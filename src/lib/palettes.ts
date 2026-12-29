@@ -1,5 +1,5 @@
 /** Turns escape values into pixels. No React, no DOM. */
-import { INSIDE } from "./formulas.ts";
+import { INSIDE } from "../fractals/tools/escape.ts";
 
 type Rgb = readonly [number, number, number];
 
@@ -184,7 +184,7 @@ export function colourise(
   roots: Uint8Array,
   width: number,
   palette: Palette,
-  isNewton: boolean,
+  byRoot: boolean,
   out: Uint8ClampedArray | Uint8Array,
   relief = false,
   reach = 1,
@@ -211,7 +211,7 @@ export function colourise(
     if (value === INSIDE) {
       [r, g, b] = inside;
     } else {
-      if (isNewton) {
+      if (byRoot) {
         const base = rootColours[roots[i] % rootColours.length];
         // Slow points are darker.
         const light = 0.4 + 0.6 / (1 + Math.max(0, value - 6) * 0.08);
@@ -283,18 +283,18 @@ export interface Flow {
 /** The place in the cycle that stands for land. */
 const LAND = TABLE_SIZE;
 
-export function prepareFlow(values: Float32Array, roots: Uint8Array, width: number, palette: Palette, isNewton: boolean, relief: boolean): Flow {
+export function prepareFlow(values: Float32Array, roots: Uint8Array, width: number, palette: Palette, byRoot: boolean, relief: boolean): Flow {
   const glow = palette.glow ?? false;
   const places = new Uint16Array(values.length);
   for (let i = 0; i < values.length; i++) {
     places[i] = values[i] === INSIDE ? LAND
-      : tableIndex(isNewton ? (roots[i] % palette.roots.length) / palette.roots.length : cyclesAt(values[i], glow));
+      : tableIndex(byRoot ? (roots[i] % palette.roots.length) / palette.roots.length : cyclesAt(values[i], glow));
   }
-  if (!palette.contour && !relief && !isNewton) return { places, veil: null };
+  if (!palette.contour && !relief && !byRoot) return { places, veil: null };
   // Everything but the moving colours turns a colour c into k·c + v. Black gives v, and white gives k.
   const plain = (colour: string) => {
     const out = new Uint8ClampedArray(values.length * 4);
-    colourise(values, roots, width, { ...palette, stops: [colour], inside: colour, roots: [colour], shift: 0 }, isNewton, out, relief);
+    colourise(values, roots, width, { ...palette, stops: [colour], inside: colour, roots: [colour], shift: 0 }, byRoot, out, relief);
     return out;
   };
   const veil = plain("#000000");
@@ -311,8 +311,8 @@ export function prepareFlow(values: Float32Array, roots: Uint8Array, width: numb
 }
 
 /** Fills `out`, one number for each pixel, with the colours moved by `shift` cycles. The veil goes over it. */
-export function paintFlow(places: Uint16Array, palette: Palette, isNewton: boolean, shift: number, out: Uint32Array): void {
-  const table = colourTable(isNewton ? palette.roots : palette.stops);
+export function paintFlow(places: Uint16Array, palette: Palette, byRoot: boolean, shift: number, out: Uint32Array): void {
+  const table = colourTable(byRoot ? palette.roots : palette.stops);
   const start = tableIndex(-shift);
   const colours = new Uint32Array(TABLE_SIZE + 1);
   // Red comes first in memory, which is the lowest byte on every device browsers run on.

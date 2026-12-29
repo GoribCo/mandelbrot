@@ -1,4 +1,4 @@
-import { orbit } from "@/lib/formulas";
+import { orbit } from "@/fractals/rules/mandelbrot";
 import styles from "./OrbitFigure.module.css";
 
 const SCALE = 100;

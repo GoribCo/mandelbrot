@@ -16,6 +16,7 @@ import { plantSvg, snowflakeSvg } from "../src/lib/designSvg.ts";
 import { PAGE_PICTURES, picturePixelSize, pictureNamed } from "../src/lib/pictures.ts";
 import { PLANTS } from "../src/lib/plant.ts";
 import { LINES } from "../src/lib/snowflake.ts";
+import { autoIterations } from "../src/lib/view.ts";
 import { drawFiles, type PictureFile } from "./draw.mts";
 
 const WIDTH = 1200;
@@ -28,7 +29,8 @@ mkdirSync("out/og/classroom", { recursive: true });
 mkdirSync(CACHE, { recursive: true });
 
 /** Everything besides the place itself that decides how a picture looks. */
-const WAY = ["src/lib/formulas.ts", "src/lib/palettes.ts", "src/lib/view.ts", "scripts/draw.mts"]
+const WAY = [...readdirSync("src/fractals", { recursive: true, encoding: "utf8" }).filter((file) => file.endsWith(".ts") && !file.endsWith(".test.ts")).sort().map((file) => `src/fractals/${file}`),
+  "src/lib/palettes.ts", "src/lib/view.ts", "scripts/draw.mts"]
   .map((file) => readFileSync(file, "utf8")).join();
 const places = PAGE_PICTURES.filter(({ file }) => !file).map(({ name, ...place }) => {
   const picture: Omit<PictureFile, "file"> = {
@@ -37,7 +39,7 @@ const places = PAGE_PICTURES.filter(({ file }) => !file).map(({ name, ...place }
     pixelSize: (picturePixelSize({ name, ...place }, place.width, place.height) * place.width) / WIDTH,
     width: WIDTH, height: HEIGHT, samples: 4 / 3,
   };
-  const key = createHash("sha256").update(WAY).update(JSON.stringify(picture)).digest("hex").slice(0, 16);
+  const key = createHash("sha256").update(WAY).update(JSON.stringify(picture)).update(String(autoIterations(place.kind, place.zoom))).digest("hex").slice(0, 16);
   return { name, picture, saved: `${name}.${key}.jpg` };
 });
 const missing = places.filter(({ saved }) => !existsSync(`${CACHE}/${saved}`));

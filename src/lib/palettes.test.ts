@@ -2,7 +2,8 @@ import { expect, it } from "vitest";
 import {
   DEFAULT_PALETTE, colourise, findPalette, isOwnPalette, movedPaletteId, ownPaletteId, paintFlow, prepareFlow,
 } from "./palettes.ts";
-import { homeView, parseView, serialiseView } from "./view.ts";
+import { homeView } from "./view.ts";
+import { parseView, serialiseView } from "./viewLink.ts";
 
 it("carries people's own colours in a link", () => {
   const id = ownPaletteId(["#FF0000", "#00ff00"], "#0000ff");
@@ -48,13 +49,13 @@ it("moves colours the quick way to where the exact way puts them", () => {
   const width = 40;
   const values = Float32Array.from({ length: 1600 }, (_, i) => (i % 11 === 0 ? -1 : 3 + (i % width) * 0.07 + Math.floor(i / width) * 0.05));
   const roots = Uint8Array.from(values, (_, i) => i % 5);
-  for (const [id, isNewton, relief] of [["chart", false, false], ["chart", false, true], ["ember", false, false], ["twilight", false, true], ["spectrum", true, true]] as const) {
+  for (const [id, byRoot, relief] of [["chart", false, false], ["chart", false, true], ["ember", false, false], ["twilight", false, true], ["spectrum", true, true]] as const) {
     for (const shift of [0, 0.25, 0.75]) {
       const exact = new Uint8ClampedArray(values.length * 4);
-      colourise(values, roots, width, findPalette(movedPaletteId(id, shift)), isNewton, exact, relief);
-      const { places, veil } = prepareFlow(values, roots, width, findPalette(id), isNewton, relief);
+      colourise(values, roots, width, findPalette(movedPaletteId(id, shift)), byRoot, exact, relief);
+      const { places, veil } = prepareFlow(values, roots, width, findPalette(id), byRoot, relief);
       const pixels = new Uint32Array(values.length);
-      paintFlow(places, findPalette(id), isNewton, shift, pixels);
+      paintFlow(places, findPalette(id), byRoot, shift, pixels);
       const quick = new Uint8ClampedArray(pixels.buffer);
       let worst = 0;
       for (let i = 0; i < exact.length; i++) {

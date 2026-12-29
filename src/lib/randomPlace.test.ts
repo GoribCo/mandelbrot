@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { FRACTALS } from "../config/fractals.ts";
 import { randomSpot, spotView } from "./randomPlace.ts";
-import { DEEP_FROM, parseView, serialiseView } from "./view.ts";
+import { DEEP_FROM } from "./view.ts";
+import { parseView, serialiseView } from "./viewLink.ts";
 
 describe("random places", () => {
   it("shows another fractal every time, and reaches all of them", () => {

@@ -3,6 +3,8 @@ formula:
   - x_{n+1} = r_n x_n (1 - x_n)
   - \lambda = \lim_{N \to \infty} \frac{1}{N} \sum_{n=1}^{N} \ln |r_n (1 - 2 x_n)|
 home: { x: 2.8, y: 3.1, width: 2.4, height: 1.8 }
+# An average over this many steps, so more of them only makes it steadier.
+steps: { start: 600, perDoubling: 0 }
 sequences: [ AB, AAB, AABB, AABAB, BBBBBBAAAAAA ]
 realAxes: true
 places:

@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { deepPicture, renderBand } from "./deep.ts";
 import { fixed, formatFixed, multiply, parseFixed, toNumber, type Fixed } from "./fixed.ts";
-import { INSIDE, mandelbrot, smooth } from "./formulas.ts";
+import { mandelbrot } from "../fractals/rules/mandelbrot.ts";
+import { INSIDE, smooth } from "../fractals/tools/escape.ts";
 
 describe("exact positions", () => {
   it("reads and writes decimals without losing digits", () => {

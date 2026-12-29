@@ -1,5 +1,5 @@
 import { FAMILIES, FRACTALS as DATA, type SLUGS } from "../generated/fractals.ts";
-import type { FractalKind, FractalParams } from "../lib/formulas.ts";
+import type { FractalKind, FractalParams } from "../fractals/index.ts";
 
 /** Fractals that belong together, from contents/families/. */
 export type FamilyId = (typeof FAMILIES)[number];
@@ -31,6 +31,10 @@ export interface FractalInfo {
   constant?: string;
   /** How far either part of it may go from zero, if not 2. */
   constantReach?: number;
+  /** Other numbers of the formula that can be changed. `label` is a text of contents/ui/, with a gap for `name`. */
+  sliders?: Partial<Record<"phoenixC" | "phoenixP", { label: "constant" | "memory"; name: string; min: number; max: number; step: number }>>;
+  /** The usual step limit at zoom 1, and how many more steps for each doubling of the zoom, if not as for most. */
+  steps?: { start?: number; perDoubling?: number };
   /** For shapes built in levels, each smaller than the last: how many to draw, and how many more for each doubling of the zoom. */
   levels?: { start: number; perDoubling: number; max: number };
   /** How far from zero the centre may go, if not the usual distance. */
@@ -55,7 +59,7 @@ const BASE_PARAMS: FractalParams = {
 };
 
 type Slug = (typeof SLUGS)[number];
-/** An error here names a folder in contents/fractals/ that has no formula in lib/formulas.ts, or a formula without a folder. */
+/** An error here names a folder in contents/fractals/ that has no rule in fractals/index.ts, or a rule without a folder. */
 type Unmatched = Exclude<Slug, FractalKind> | Exclude<FractalKind, Slug | "own">;
 const unmatched: [Unmatched] extends [never] ? true : Unmatched = true;
 void unmatched;
@@ -71,6 +75,7 @@ export const OWN: FractalInfo = {
   formula: "",
   home: { x: 0, y: 0, width: 4.6, height: 4 },
   params: { ...BASE_PARAMS, rule: "z^3 + c/z" },
+  constant: "c",
   places: [],
 };
 

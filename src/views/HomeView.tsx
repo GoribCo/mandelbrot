@@ -13,7 +13,8 @@ import { UI, familiesIn, fill, fractalIn, fractalsIn } from "@/i18n";
 import { languageInfo, localPath, type Lang } from "@/i18n/languages";
 import { pageMetadata } from "@/lib/metadata";
 import { DEFAULT_PALETTE } from "@/lib/palettes";
-import { explorerHref, infoFor } from "@/lib/view";
+import { infoFor } from "@/lib/view";
+import { explorerHref } from "@/lib/viewLink";
 import styles from "./home.module.css";
 
 export function homeMetadata(lang: Lang): Metadata {

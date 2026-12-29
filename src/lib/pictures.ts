@@ -1,7 +1,7 @@
 /** The pictures shown on the pages. Shared by the scripts that draw files and the browser, which draws the places and other colours. No React, no DOM. */
 import { FRACTALS } from "../config/fractals.ts";
 import { HERO } from "../config/hero.ts";
-import type { FractalKind, FractalParams } from "./formulas.ts";
+import type { FractalKind, FractalParams } from "../fractals/index.ts";
 import { homeView, pixelSizeFor } from "./view.ts";
 
 export interface PagePicture {

@@ -3,7 +3,8 @@
  * worked out exactly. Every pixel then follows only its tiny difference from that orbit, for
  * which ordinary numbers are enough. No React, no DOM.
  */
-import { BAILOUT_SQUARED, INSIDE, renderRows, smooth, turnOf, type RenderedRows, type RenderRequest } from "./formulas.ts";
+import { renderRows, turnOf, type RenderedRows, type RenderRequest } from "../fractals/render.ts";
+import { BAILOUT_SQUARED, INSIDE, smooth } from "../fractals/tools/escape.ts";
 import { multiply, toNumber, type Fixed } from "./fixed.ts";
 
 /** An exact orbit, rounded for use, that grows when more steps are needed. */

@@ -1,10 +1,9 @@
-/** The explorer's view and its address-bar form. No React, no DOM. */
-import { FRACTALS, OWN, findFractal, type FractalInfo } from "../config/fractals.ts";
+/** A view of a chart: which part of which fractal, how deep and in which colours. viewLink.ts has its form in addresses. No React, no DOM. */
+import { FRACTALS, OWN, findFractal, type FractalInfo, type Place } from "../config/fractals.ts";
 import type { DeepRequest } from "./deep.ts";
-import { fixed, formatFixed, parseFixed, toNumber, type Fixed } from "./fixed.ts";
-import type { FractalKind, FractalParams } from "./formulas.ts";
-import { isProblem, readRule } from "./ownFormula.ts";
-import { DEFAULT_PALETTE, findPalette } from "./palettes.ts";
+import { fixed, toNumber, type Fixed } from "./fixed.ts";
+import type { FractalKind, FractalParams } from "../fractals/index.ts";
+import { DEFAULT_PALETTE } from "./palettes.ts";
 
 export interface ViewState {
   kind: FractalKind;
@@ -30,7 +29,9 @@ export const DEEP_FROM = 1e10;
 export const MIN_ITERATIONS = 20;
 const MAX_ITERATIONS = 5000;
 /** How far from the origin the centre may go, for most fractals. */
-const REACH = 4;
+export const REACH = 4;
+/** Step limits, for fractals without `steps:` in contents/. */
+const STEPS = { start: 250, perDoubling: 90 };
 
 const isDeepKind = (kind: FractalKind) => kind === "mandelbrot" || kind === "julia";
 
@@ -51,20 +52,27 @@ export function homeView(kind: FractalKind, paletteId = DEFAULT_PALETTE.id): Vie
   return { kind, x: fixed(home.x), y: fixed(home.y), zoom: 1, iterations: null, paletteId, relief: false, params };
 }
 
+/** A place of a fractal, in the colours it names unless others are given. */
+export function placeView(kind: FractalKind, place: Pick<Place, "x" | "y" | "zoom" | "params" | "paletteId">, paletteId = place.paletteId): ViewState {
+  const home = homeView(kind, paletteId);
+  return { ...home, x: fixed(place.x), y: fixed(place.y), zoom: place.zoom, params: { ...home.params, ...place.params } };
+}
+
+/** The Julia set whose constant is a point of the Mandelbrot set. */
+export function juliaOf(x: number, y: number, { paletteId, relief }: Pick<ViewState, "paletteId" | "relief">): ViewState {
+  const home = homeView("julia", paletteId);
+  const constant = (value: number) => Number(Math.max(-2, Math.min(2, value)).toFixed(6));
+  return { ...home, relief, params: { ...home.params, juliaRe: constant(x), juliaIm: constant(y) } };
+}
+
 export function autoIterations(kind: FractalKind, zoom: number): number {
-  const { levels } = infoFor(kind);
-  if (levels) {
-    return clamp(Math.round(levels.start + levels.perDoubling * Math.log2(zoom)), 1, levels.max);
-  }
-  if (kind === "newton") return 80;
-  // An average over this many steps, so more of them only makes it steadier.
-  if (kind === "lyapunov") return 600;
-  // Many Julia sets have no interior, and a low limit would show false land in them.
-  const base = kind === "julia" ? 1000 : kind === "sine-julia" ? 500 : 250;
-  const doublings = Math.max(0, Math.log2(zoom));
+  const { levels, steps } = infoFor(kind);
+  const doublings = Math.log2(zoom);
+  if (levels) return clamp(Math.round(levels.start + levels.perDoubling * doublings), 1, levels.max);
+  const { start, perDoubling } = { ...STEPS, ...steps };
   // Tiny copies of the set turn slowly. The exact way skips most steps, so more of them cost little.
   const slow = kind === "mandelbrot" ? clamp(Math.log10(zoom / DEEP_FROM) / 20, 0, 1) : 0;
-  return Math.round(base + 90 * doublings * (1 + 3 * slow));
+  return Math.round(start + perDoubling * Math.max(0, doublings) * (1 + 3 * slow));
 }
 
 /** The smallest and largest step limit, or number of levels, that can be set by hand. */
@@ -97,7 +105,7 @@ export function placeFor({ kind, x, y, zoom, params }: ViewState): { centerX: nu
   return { ...centre, exact: { x, y, constant } };
 }
 
-function clampFixed(value: Fixed, reach: number): Fixed {
+export function clampFixed(value: Fixed, reach: number): Fixed {
   const limit = fixed(reach);
   return value > limit ? limit : value < -limit ? -limit : value;
 }
@@ -127,85 +135,4 @@ export function zoomAt(
   const zoom = clamp(view.zoom * factor, MIN_ZOOM, maxZoomFor(view.kind));
   const keep = 1 - view.zoom / zoom;
   return shift({ ...view, zoom }, offsetX * keep, offsetY * keep);
-}
-
-/** Drops digits too small to see, so that links stay short. */
-function coordinate(value: Fixed, zoom: number): string {
-  const text = formatFixed(value, Math.max(4, Math.ceil(Math.log10(zoom)) + 5));
-  return text.replace(/\.?0+$/, "").replace(/^-0$/, "0") || "0";
-}
-
-/** `pinColours` names the default colours too, for links that must look the same to people who prefer others. */
-export function serialiseView(view: ViewState, pinColours = false): string {
-  const info = infoFor(view.kind);
-  const query = new URLSearchParams();
-  query.set("f", view.kind);
-  query.set("x", coordinate(view.x, view.zoom));
-  query.set("y", coordinate(view.y, view.zoom));
-  query.set("z", String(Number(view.zoom.toPrecision(5))));
-  if (view.kind === "own") query.set("q", view.params.rule);
-  if (info.constant || (view.kind === "own" && view.params.fixed)) {
-    query.set("cr", String(view.params.juliaRe));
-    query.set("ci", String(view.params.juliaIm));
-  }
-  if (view.kind === "phoenix") {
-    query.set("pc", String(view.params.phoenixC));
-    query.set("pp", String(view.params.phoenixP));
-  }
-  if (info.power) query.set("n", String(view.params.power));
-  if (info.sequences) query.set("s", view.params.sequence);
-  if (view.iterations !== null) query.set("i", String(view.iterations));
-  if (pinColours || view.paletteId !== DEFAULT_PALETTE.id) query.set("p", view.paletteId);
-  if (view.relief) query.set("r", "1");
-  return query.toString();
-}
-
-/** Reads a view from the address bar. Anything missing or invalid gets its default. */
-export function parseView(query: { get(name: string): string | null }, defaultPalette: string = DEFAULT_PALETTE.id): ViewState {
-  const number = (name: string, fallback: number, min: number, max: number) => {
-    const text = query.get(name);
-    const value = text === null || text.trim() === "" ? NaN : Number(text);
-    return Number.isFinite(value) ? clamp(value, min, max) : fallback;
-  };
-  const position = (name: string, fallback: Fixed, reach: number) =>
-    clampFixed(parseFixed(query.get(name) ?? "") ?? fallback, reach);
-  const kind = query.get("f") === "own" ? "own" : (findFractal(query.get("f")) ?? FRACTALS[0]).slug;
-  const home = homeView(kind, findPalette(query.get("p") ?? defaultPalette).id);
-  const { power, sequences, reach = REACH, constantReach = 2 } = infoFor(kind);
-  const rule = query.get("q")?.trim() ?? "";
-  const zoom = number("z", home.zoom, MIN_ZOOM, maxZoomFor(kind));
-  const range = iterationRange(kind, zoom);
-  const iterations = number("i", NaN, range.min, range.max);
-  return {
-    ...home,
-    x: position("x", home.x, reach),
-    y: position("y", home.y, reach),
-    zoom,
-    iterations: Number.isNaN(iterations) ? null : Math.round(iterations),
-    relief: query.get("r") === "1",
-    params: {
-      juliaRe: number("cr", home.params.juliaRe, -constantReach, constantReach),
-      juliaIm: number("ci", home.params.juliaIm, -constantReach, constantReach),
-      phoenixC: number("pc", home.params.phoenixC, -2, 2),
-      phoenixP: number("pp", home.params.phoenixP, -1, 1),
-      power: power
-        ? Math.round(number("n", home.params.power, power.min, power.max))
-        : home.params.power,
-      sequence: sequences?.find((sequence) => sequence === query.get("s")) ?? home.params.sequence,
-      rule: kind === "own" && !isProblem(readRule(rule)) ? rule : home.params.rule,
-      fixed: kind === "own" && query.get("cr") !== null,
-    },
-  };
-}
-
-/** Link to a place in the explorer, without the base path. */
-export function explorerHref(
-  kind: FractalKind,
-  place?: { x: number; y: number; zoom: number; params?: Partial<FractalParams>; paletteId?: string },
-): string {
-  const home = homeView(kind, place?.paletteId);
-  const view = place
-    ? { ...home, x: fixed(place.x), y: fixed(place.y), zoom: place.zoom, params: { ...home.params, ...place.params } }
-    : home;
-  return `/explorer/?${serialiseView(view)}`;
 }

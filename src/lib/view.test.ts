@@ -1,9 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { FRACTALS } from "../config/fractals.ts";
 import { fixed, parseFixed, toNumber } from "./fixed.ts";
-import {
-  DEEP_MAX_ZOOM, MAX_ZOOM, explorerHref, homeView, maxZoomFor, placeFor, shift, parseView, pixelSizeFor, serialiseView, zoomAt,
-} from "./view.ts";
+import { DEEP_MAX_ZOOM, MAX_ZOOM, homeView, maxZoomFor, placeFor, shift, pixelSizeFor, zoomAt } from "./view.ts";
+import { explorerHref, parseView, serialiseView } from "./viewLink.ts";
 
 const read = (text: string) => parseView(new URLSearchParams(text));
 

@@ -3,6 +3,9 @@ formula:
   - z_{n+1} = z_n^2 + c + p z_{n-1}
   - z_{-1} = 0
 home: { x: 0, y: 0, width: 3.2, height: 2.7 }
+sliders:
+  phoenixC: { label: constant, name: c, min: -2, max: 2, step: 0.0001 }
+  phoenixP: { label: memory, name: p, min: -1, max: 1, step: 0.001 }
 places:
   crest: { x: 0.42, y: 0.58, zoom: 12 }
   shells: { x: 0, y: 0, zoom: 1.05, params: { phoenixC: 0.1, phoenixP: 0.6 } }

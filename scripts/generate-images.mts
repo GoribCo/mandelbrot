@@ -8,7 +8,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import sharp from "sharp";
 import { FRACTALS } from "../src/config/fractals.ts";
 import { HERO } from "../src/config/hero.ts";
-import type { FractalKind } from "../src/lib/formulas.ts";
+import type { FractalKind } from "../src/fractals/index.ts";
 import { PAGE_PICTURES, picturePixelSize } from "../src/lib/pictures.ts";
 import { homeView, infoFor } from "../src/lib/view.ts";
 import { drawFiles, type PictureFile } from "./draw.mts";

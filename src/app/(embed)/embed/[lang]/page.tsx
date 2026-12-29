@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import { BrowserOnly } from "@/components/BrowserOnly";
 import { absoluteUrl } from "@/config/site";
-import { EmbeddedChart } from "@/explorer/EmbeddedChart";
+import { EmbeddedChart } from "@/chart/EmbeddedChart";
 import { UI, fractalsIn } from "@/i18n";
 import { localPath, type Lang } from "@/i18n/languages";
 

@@ -1,7 +1,7 @@
 "use client";
 
 import type { ExplorerText } from "@/i18n";
-import type { PointPath } from "@/lib/pointPath";
+import type { PointPath } from "@/fractals/path";
 import { formatConstant } from "./format";
 import styles from "./Explorer.module.css";
 

@@ -1,7 +1,7 @@
 import { TOURS } from "../generated/tours.ts";
-import { fixed, parseFixed } from "../lib/fixed.ts";
-import type { FractalKind } from "../lib/formulas.ts";
-import { homeView, type ViewState } from "../lib/view.ts";
+import { parseFixed } from "../lib/fixed.ts";
+import type { FractalKind } from "../fractals/index.ts";
+import { homeView, placeView, type ViewState } from "../lib/view.ts";
 import { findFractal } from "./fractals.ts";
 
 /** The middle of a small copy of the Mandelbrot set, about 1e-92 across, inside two layers of spirals. */
@@ -33,5 +33,5 @@ export function tourView(id: TourId, stop: number, paletteId: string): ViewState
   if (zoom) return { ...home, x: parseFixed(DEEP.x)!, y: parseFixed(DEEP.y)!, zoom };
   if (!place) return home;
   const at = findFractal(fractal)!.places.find(({ id }) => id === place)!;
-  return { ...home, x: fixed(at.x), y: fixed(at.y), zoom: at.zoom, params: { ...home.params, ...at.params } };
+  return placeView(fractal, at, paletteId);
 }

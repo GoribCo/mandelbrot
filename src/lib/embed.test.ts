@@ -1,6 +1,7 @@
 import { expect, it } from "vitest";
 import { embedCode } from "./embed.ts";
-import { homeView, parseView, serialiseView } from "./view.ts";
+import { homeView } from "./view.ts";
+import { parseView, serialiseView } from "./viewLink.ts";
 
 it("writes code that opens the same view, in the same language", () => {
   const view = { ...homeView("julia", "ember"), zoom: 12.5, relief: true };

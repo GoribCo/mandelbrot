@@ -1,7 +1,7 @@
 /** Page text in every language, from contents/. Import it in server components only, or visitors download all of it. */
 import { FAMILIES, FRACTALS, type FamilyId, type FractalInfo, type Place } from "../config/fractals.ts";
 import { TEXTS } from "../generated/texts.ts";
-import type { FractalKind } from "../lib/formulas.ts";
+import type { FractalKind } from "../fractals/index.ts";
 import { LANGUAGES, languageInfo, type Lang } from "./languages.ts";
 import type { FractalText, Question, Ui } from "./types.ts";
 

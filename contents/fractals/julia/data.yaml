@@ -3,6 +3,8 @@ formula:
   - z_{n+1} = z_n^2 + c
   - z_0 = \text{pixel}
 home: { x: 0, y: 0, width: 3.4, height: 2.4 }
+# Many Julia sets have no interior, and a low limit would show false land in them.
+steps: { start: 1000 }
 constant: c
 places:
   rabbit: { x: 0, y: 0, zoom: 1, params: { juliaRe: -0.123, juliaIm: 0.745 } }

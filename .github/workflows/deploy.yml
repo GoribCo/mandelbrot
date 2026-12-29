@@ -42,7 +42,7 @@ jobs:
       - uses: actions/cache@v6
         with:
           path: node_modules/.cache/share-pictures
-          key: share-pictures-${{ hashFiles('src/lib/**', 'contents/fractals/*/data.yaml', 'scripts/draw.mts') }}
+          key: share-pictures-${{ hashFiles('src/lib/**', 'src/fractals/**', 'contents/fractals/*/data.yaml', 'scripts/draw.mts') }}
           restore-keys: share-pictures-
 
       - run: pnpm build && pnpm check:out

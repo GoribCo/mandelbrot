@@ -51,7 +51,7 @@ export function RecolouredImage({ name, src, own, alt, ...props }: Props) {
     const draw = async (target: Element) => {
       const { signal } = (current = new AbortController());
       try {
-        const { drawPicture } = await import("@/explorer/drawPicture");
+        const { drawPicture } = await import("@/drawing/drawPicture");
         const url = await drawPicture(name, colours, target.clientWidth, signal);
         if (!url) return;
         observer.disconnect();

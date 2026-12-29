@@ -12,7 +12,7 @@ import { UI, explorerText, fractalsIn } from "@/i18n";
 import { languageInfo, localPath, type Lang } from "@/i18n/languages";
 import { pageMetadata } from "@/lib/metadata";
 import { appSchema, breadcrumbSchema } from "@/lib/schema";
-import { explorerHref } from "@/lib/view";
+import { explorerHref } from "@/lib/viewLink";
 
 export function explorerMetadata(lang: Lang): Metadata {
   const { title, description, imageAlt } = UI[lang].explorer;

@@ -5,7 +5,7 @@ import type { Lang } from "@/i18n/languages";
 import { plantSvg, snowflakeSvg } from "@/lib/designSvg";
 import { PLANTS } from "@/lib/plant";
 import { LINES } from "@/lib/snowflake";
-import { explorerHref } from "@/lib/view";
+import { explorerHref } from "@/lib/viewLink";
 import { Picture } from "./Picture";
 
 /** What the pages "Make" and "Learn" list, and the home page with them. */

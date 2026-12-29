@@ -13,7 +13,8 @@ import { languageInfo, localPath, type Lang } from "@/i18n/languages";
 import { pageMetadata } from "@/lib/metadata";
 import { pictureNamed } from "@/lib/pictures";
 import { breadcrumbSchema, pictureSchema } from "@/lib/schema";
-import { explorerHref, pixelSizeFor } from "@/lib/view";
+import { pixelSizeFor } from "@/lib/view";
+import { explorerHref } from "@/lib/viewLink";
 import styles from "./place.module.css";
 
 function find(lang: Lang, slug: string, id: string) {

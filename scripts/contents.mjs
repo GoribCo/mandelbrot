@@ -22,7 +22,9 @@ const FIRST = "en";
 const PAGES = ["home", "fractals", "gallery", "place", "fractal", "explorer", "make", "learn", "how", "classroom", "makers", "history", "help", "faq", "contact", "privacy", "terms", "not-found"];
 /** What contents/site/data.yaml may say about a language. */
 const LANGUAGE_KEYS = ["name", "short", "og", "script", "numbers", "decimal", "hyphens"];
-const FRACTAL_KEYS = ["family", "formula", "home", "params", "power", "constant", "constantReach", "levels", "reach", "sequences", "realAxes", "places"];
+const FRACTAL_KEYS = ["family", "formula", "home", "params", "power", "constant", "constantReach", "sliders", "steps", "levels", "reach", "sequences", "realAxes", "places"];
+const SLIDERS = ["phoenixC", "phoenixP"];
+const SLIDER_KEYS = ["label", "name", "min", "max", "step"];
 const PLACE_KEYS = ["x", "y", "zoom", "params", "colours"];
 
 const isObject = (value) => typeof value === "object" && value !== null && !Array.isArray(value);
@@ -57,6 +59,10 @@ function build() {
   }
   const unknown = (file, value, known) => {
     for (const key of Object.keys(value ?? {})) if (!known.includes(key)) errors.push(`contents/${file}: unknown line "${key}:" (known: ${known.join(", ")})`);
+  };
+
+  const needNumbers = (where, value, keys) => {
+    for (const key of keys) if (typeof value?.[key] !== "number") errors.push(`${where} needs a number for ${key}`);
   };
 
   const site = need("site/data.yaml");
@@ -149,7 +155,8 @@ function build() {
   };
 
   const families = sorted("families");
-  const fractals = sorted("fractals").map((slug) => {
+  /** The numbers of a fractal, checked. A new line in a data.yaml needs its name in FRACTAL_KEYS, and its check here. */
+  function readFractal(slug) {
     const file = `fractals/${slug}/data.yaml`;
     const data = need(file);
     unknown(file, data, FRACTAL_KEYS);
@@ -158,16 +165,25 @@ function build() {
     if (!lines.length || !lines.every((line) => typeof line === "string" && line.trim())) {
       errors.push(`contents/${file}: formula: needs a line of TeX, or a list of lines. One that starts with | or has a colon and a space needs 'quotes' around it`);
     }
-    for (const key of ["x", "y", "width", "height"]) if (typeof data.home?.[key] !== "number") errors.push(`contents/${file}: home: needs a number for ${key}`);
+    needNumbers(`contents/${file}: home:`, data.home, ["x", "y", "width", "height"]);
+    unknown(file, data.sliders, SLIDERS);
+    for (const [name, slider] of Object.entries(data.sliders ?? {})) {
+      unknown(file, slider, SLIDER_KEYS);
+      needNumbers(`contents/${file}: sliders: ${name}`, slider, ["min", "max", "step"]);
+      if (!["constant", "memory"].includes(slider.label) || !slider.name) errors.push(`contents/${file}: sliders: ${name} needs label: constant or memory, and name: with its letter in the formula`);
+    }
+    unknown(file, data.steps, ["start", "perDoubling"]);
+    needNumbers(`contents/${file}: steps:`, data.steps, Object.keys(data.steps ?? {}));
     const places = Object.entries(data.places ?? {}).map(([id, place]) => {
       unknown(file, place, PLACE_KEYS);
-      for (const key of ["x", "y", "zoom"]) if (typeof place[key] !== "number") errors.push(`contents/${file}: ${id} needs a number for ${key}`);
+      needNumbers(`contents/${file}: ${id}`, place, ["x", "y", "zoom"]);
       const { colours, ...rest } = place;
       return { id, ...rest, ...(colours && { paletteId: colours }) };
     });
     if (!places.length) errors.push(`contents/${file}: needs places:`);
     return { slug, ...data, formula: formulaOf(data.formula), places };
-  });
+  }
+  const fractals = sorted("fractals").map(readFractal);
   const byLanguage = (names, part) => {
     const all = names.map((name) => [name, texts(`${part}/${name}`)]);
     return Object.fromEntries(codes.map((code) => [code, Object.fromEntries(all.map(([name, own]) => [name, own[code]]))]));
@@ -244,6 +260,12 @@ function build() {
     };
     files[`texts-${code}.ts`] = `${note}export const texts = ${json(own)};\n`;
   }
+  write(files);
+  return { errors, warnings, summary: `contents/: ${fractals.length} fractals, ${pictures.size - fractals.length} places, ${languages.length} languages` };
+}
+
+/** Puts the files in src/generated/, and takes away what is not among them. */
+function write(files) {
   mkdirSync(GENERATED, { recursive: true });
   for (const name of readdirSync(GENERATED)) if (!(name in files)) rmSync(join(GENERATED, name));
   for (const [name, content] of Object.entries(files)) {
@@ -251,7 +273,6 @@ function build() {
     // Untouched files do not make the dev server work.
     if (!existsSync(path) || readFileSync(path, "utf8") !== content) writeFileSync(path, content);
   }
-  return { errors, warnings, summary: `contents/: ${fractals.length} fractals, ${pictures.size - fractals.length} places, ${languages.length} languages` };
 }
 
 function run() {

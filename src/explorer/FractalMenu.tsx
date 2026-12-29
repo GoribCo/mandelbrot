@@ -3,7 +3,8 @@
 import { useRef, type ReactNode } from "react";
 import { openSearch } from "@/components/Search";
 import type { ExplorerText } from "@/i18n";
-import type { FractalKind } from "@/lib/formulas";
+import type { FractalKind } from "@/fractals";
+import { fractalText } from "./names";
 import styles from "./FractalMenu.module.css";
 
 const GAP = 6;
@@ -73,7 +74,7 @@ export function FractalMenu({ text, current, className, onPick, children }: {
                     <button type="button" aria-current={slug === current ? "true" : undefined} onClick={() => {
                       menu.current?.hidePopover();
                       if (slug !== current) onPick(slug);
-                    }}>{text.fractals.find((fractal) => fractal.slug === slug)!.name}</button>
+                    }}>{fractalText(text, slug).name}</button>
                   </li>
                 ))}
               </ul>
