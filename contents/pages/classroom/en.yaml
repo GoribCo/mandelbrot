@@ -1,0 +1,21 @@
+version: 1 # raise it when the meaning of a text here changes; the other languages then show as out of date
+title: Fractal worksheets for school, free to print
+description: "Six free maths worksheets about fractals, for ages 9 to 18, each with an answer page: patterns, coordinates, powers of ten and complex numbers."
+imageAlt: Six fractal pictures side by side.
+intro: Six worksheets, from counting squares to complex numbers. Each one has a page for pupils, a page of answers, and a code that opens the live fractal on a phone. They are free to print and copy.
+how: Read how fractals work
+sheetTitle: "{title}: maths worksheet"
+ages: Ages {from} to {to}
+time: "{minutes} minutes"
+all: All worksheets
+others: More worksheets
+withAnswers: Print the answers too
+print: Print or save as PDF
+name: Name
+date: Date
+live: See it live
+code: Code that opens this fractal on a phone
+picture: Picture {number}
+answers: Answers
+teacher: For the teacher
+free: Free to print and copy for teaching.

@@ -1,0 +1,33 @@
+version: 1 # raise it when the meaning of a text here changes; the other languages then show as out of date
+name: Perpendicular Burning Ship
+full: Perpendicular Burning Ship fractal
+summary: The Burning Ship with only half of its fold.
+body:
+  - The Burning Ship makes both parts of z positive before each squaring. This relative does so only for the imaginary part, and leaves the real part alone.
+  - That is enough to give straight masts and torn edges, but the hull changes completely. It has a rounded back, and a long tail that sweeps down to the right.
+  - Along the western spike there are small ships with rigging, much like those of the original.
+note: Each pixel is a different c. Some programs draw it upside down.
+places:
+  torn-coast:
+    name: Torn coast
+    note: Where the back of the hull meets the water, the land breaks into shreds.
+  west-fleet:
+    name: Western fleet
+    note: Small ships strung along the spike, growing towards the hull.
+  tail:
+    name: The tail
+    note: The long tail narrows to a thread, with one last island beyond.
+  arch:
+    name: The arch
+    note: A fringed arch hangs over the bay on the northern shore.
+  tall-ship:
+    name: Tall ship
+    note: A ship with layered masts, leaning into the wind.
+  smoulder:
+    name: Smoulder
+    note: Curled fragments drift away from a dark headland.
+questions:
+  - question: What is the formula for the Perpendicular Burning Ship?
+    answer: The Perpendicular Burning Ship makes only the imaginary part of z positive, then squares z and adds c. It starts from zero, and each pixel is a different c.
+  - question: How does it differ from the Burning Ship fractal?
+    answer: The Burning Ship makes both the real and imaginary parts of z positive before squaring. The Perpendicular Burning Ship does it only for the imaginary part, which gives a rounded hull and a long tail.

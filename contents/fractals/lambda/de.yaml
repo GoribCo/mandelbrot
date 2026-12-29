@@ -1,0 +1,33 @@
+version: 1 # the version of en.yaml that this translation follows
+name: Lambda
+full: Lambda-Fraktal
+summary: Die verkleidete Mandelbrot-Menge, gezeichnet aus einer Formel für Wachstum.
+body:
+  - Dahinter steckt dieselbe Wachstumsregel wie beim Ljapunow-Fraktal, aber mit einer Rate statt zweien, und komplexe Zahlen sind erlaubt. Die Rate schreibt man λ, der griechische Buchstabe Lambda, und jeder Pixel ist ein anderes λ.
+  - Zwei gleich große Scheiben berühren sich bei λ = 1, und beide sind von Knospen umringt. Es sind dieselben Knospen wie bei der Mandelbrot-Menge, denn die eine Formel lässt sich in die andere umwandeln. Zu jedem c führen zwei Werte von λ, darum erscheint hier alles doppelt.
+  - Benoît Mandelbrot veröffentlichte 1980 eine Untersuchung dieser Formel. Der Abschnitt der reellen Achse von 1 bis 4 ist die logistische Abbildung, eines der bekanntesten Beispiele für Chaos.
+note: Sie entspricht der Mandelbrot-Menge bei c = λ/2 − λ²/4.
+places:
+  east-bud:
+    name: Ostknospe
+    note: "Der Weg ins Chaos entlang der Achse: Jede Scheibe ist kleiner als die vorige."
+  strait:
+    name: Die Meerenge
+    note: Eine runde Knospe trifft auf die östliche Scheibe, mit gefranstem Wasser auf beiden Seiten.
+  north-bud:
+    name: Nordknospe
+    note: Eine Knospe oben auf der östlichen Scheibe, umkränzt von Zweigen.
+  west-bud:
+    name: Westknospe
+    note: Das Spiegelbild der Ostknospe, auf der anderen Scheibe.
+  cove:
+    name: Die kleine Bucht
+    note: Korallenartige Zweige rücken an eine schmale Lücke heran.
+  reef:
+    name: Das Riff
+    note: Knospen klettern am Ostufer empor, jede mit eigener Gischt.
+questions:
+  - question: Was ist das Lambda-Fraktal?
+    answer: Das Lambda-Fraktal ist eine Karte der Formel λz(1 − z). Jeder Pixel ist ein anderes λ und zählt zum Inneren, wenn die Werte klein bleiben, während man die Formel von einhalb aus wiederholt.
+  - question: Wie hängt das Lambda-Fraktal mit der Mandelbrot-Menge zusammen?
+    answer: Es sind zwei Ansichten derselben Sache. Setzt man c = λ/2 − λ²/4, wird die eine Formel zur anderen. Jedes c gehört zu zwei Werten von λ, darum zeigt das Lambda-Fraktal die Details der Mandelbrot-Menge doppelt.

@@ -1,0 +1,10 @@
+version: 1 # raise it when the meaning of a text here changes; the other languages then show as out of date
+pictures: formula and pictures
+formula: formula
+see: See the formula, places to visit and an interactive chart.
+imageAlt: "{name}, drawn as a sea chart."
+whole: "{name}, whole view"
+explore: Explore this fractal
+places: Places to visit
+placeAlt: "{place} in the {name}"
+questions: Questions about the {name}

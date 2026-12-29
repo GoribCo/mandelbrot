@@ -1,0 +1,33 @@
+version: 1 # raise it when the meaning of a text here changes; the other languages then show as out of date
+name: Multibrot sets
+summary: Raise the power and the set grows another lobe.
+body:
+  - Multibrot sets replace the square in the Mandelbrot rule with a higher power. With a power of d, the set has d − 1 large lobes arranged evenly around the centre.
+  - A cube gives two lobes, a fourth power gives three. As the power climbs, the lobes multiply and the outline closes in on a circle.
+  - The explorer lets you step the power from 3 to 8 and compare them at the same place on the plane.
+note: d is a whole number. With d = 2 this is the Mandelbrot set.
+power: Power
+places:
+  cube-cleft:
+    name: Cubic cleft
+    note: The gap between the two lobes of the cubic set, lined like Elephant Valley.
+  quartic:
+    name: Fourth power
+    note: Three lobes, each with its own valleys.
+  sextic:
+    name: Sixth power
+    note: Five lobes, already close to a ring.
+  snowdrift:
+    name: Snowdrift
+    note: A many-armed crossing on the cubic coast, dotted with islands.
+  octic:
+    name: Eighth power
+    note: Seven lobes, and an outline close to a circle.
+  cubic-spirals:
+    name: Cubic spirals
+    note: Curling tails around a small lobe of the cubic set.
+questions:
+  - question: What is a Multibrot set?
+    answer: A Multibrot set is a Mandelbrot set with a different power. It repeats z to the power d, plus c, starting from zero. When d is 2 it is the ordinary Mandelbrot set.
+  - question: How many lobes does a Multibrot set have?
+    answer: A Multibrot set of power d has d − 1 main lobes. Power 3 gives two, power 4 gives three, and power 8 gives seven. As the power rises, the outline gets closer to a circle of radius 1.

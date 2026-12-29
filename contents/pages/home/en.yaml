@@ -1,0 +1,32 @@
+version: 1 # raise it when the meaning of a text here changes; the other languages then show as out of date
+title: "Fractal Charts: explore the Mandelbrot set and more"
+description: Chart the Mandelbrot set, Julia sets, the Burning Ship and {fractals-3} more fractals. Read how each works, then zoom in further than ordinary numbers can go.
+imageAlt: The Mandelbrot set drawn as a sea chart, with buff land and blue contoured water.
+heading: "{fractals} endless coastlines"
+intro: These shapes come from short rules, repeated. Zoom in anywhere along the shore and there is more shore.
+open: Open the explorer
+chartAlt: "Chart of the Mandelbrot set: a heart-shaped land with a round island to its left, ringed by contour lines."
+westIsland: West Island
+legend: Reading a chart
+land: Land
+landNote: Points that stay put. Repeat the formula for ever and the numbers never run away.
+water: Water
+waterNote: Points that escape. The colour shows how many steps it took, so it changes fastest near the coast.
+contour: Contour
+contourNote: A line where the count goes up by one step. Close lines mean a small move changes a lot.
+list: The {fractals} fractals
+sights: More coasts to visit
+sightsNote: Each picture opens that exact spot in the explorer.
+gallery: See all {count} places in the gallery
+daily: Place of the day
+dailyOpen: Open this place
+dailyMessage: "Place of the day: {place}, {name}"
+forClass:
+  title: For your class
+  note: Six worksheets about fractals, for ages 9 to 18, with answers. Print them for free.
+  link: See the worksheets
+forSite:
+  title: For your website
+  note: Put a live fractal on your blog or school page. Find a view you like in the explorer, then press “Embed”.
+  link: Choose a view
+questions: Common questions

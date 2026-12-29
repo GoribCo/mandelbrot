@@ -1,0 +1,32 @@
+version: 1 # raise it when the meaning of a text here changes; the other languages then show as out of date
+name: Julia sets
+summary: One constant, one shape. Move the constant slightly and the shape can shatter.
+body:
+  - Julia sets use the same rule as the Mandelbrot set, but the roles swap. The constant c is fixed for the whole picture, and each pixel is a different starting value.
+  - "There is one Julia set for every point on the plane. Some are a single connected piece, others are separate specks. The Mandelbrot set tells you which: c inside it gives a connected set."
+  - Gaston Julia and Pierre Fatou studied these sets around 1918, decades before computers could draw them.
+note: c stays the same across the picture. In the explorer you can change it.
+places:
+  rabbit:
+    name: Douady rabbit
+    note: Three lobes meet at every joint, because c sits in a period-3 bud.
+  dendrite:
+    name: Dendrite
+    note: At c = i the set has no interior at all, only branches.
+  siegel:
+    name: Siegel disc
+    note: Orbits near the centre circle for ever and never settle.
+  basilica:
+    name: Basilica
+    note: At c = −1, round domes shrink along the axis like a church and its reflection.
+  whirlpools:
+    name: Whirlpools
+    note: With c just outside the Mandelbrot set, the pieces curl into spirals.
+  frost-wheels:
+    name: Frost wheels
+    note: At c = −0.4 + 0.6i, every wheel is ringed by smaller wheels.
+questions:
+  - question: What is the difference between the Mandelbrot set and a Julia set?
+    answer: Both repeat z² + c. For the Mandelbrot set, z starts at zero and each pixel is a different c. For a Julia set, c is fixed and each pixel is a different starting z. There is one Mandelbrot set and one Julia set for every value of c.
+  - question: Why are some Julia sets connected and others dust?
+    answer: It depends on what happens to zero. If repeating z² + c from zero stays bounded, the Julia set is one connected piece. If it escapes, the set breaks into separate points. The values of c that stay bounded are exactly the Mandelbrot set.

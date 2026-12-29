@@ -1,0 +1,11 @@
+formula: |-
+  \begin{aligned} &z_{n+1} = \left( \frac{z_n^2 + c - 1}{2 z_n + c - 2} \right)^{2} \\
+  &z_0 = 0 \end{aligned}
+home: { x: 1.2, y: 0, width: 5, height: 4.4 }
+places:
+  headland: { x: 1.62, y: 1, zoom: 12 }
+  narrows: { x: 1.7, y: 0, zoom: 14 }
+  east-gate: { x: 2.95, y: 0, zoom: 20 }
+  pools: { x: 2.6, y: 1.1, zoom: 12 }
+  dark-moon: { x: 0.45, y: 1.25, zoom: 10, colours: night }
+  lagoon: { x: 1.9, y: 0.75, zoom: 10, colours: twilight }

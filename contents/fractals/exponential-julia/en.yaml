@@ -1,0 +1,32 @@
+version: 1 # raise it when the meaning of a text here changes; the other languages then show as out of date
+name: Exponential Julia sets
+summary: Fingers, hairs and pinwheels from the fastest of the everyday functions.
+body:
+  - Take the number e to the power z, multiply by a constant c, and repeat. The constant is fixed for the whole picture, and each pixel is a different starting value. To the right the exponential grows enormously, so that is where points run away.
+  - The picture repeats every 2π upwards, because the exponential does. Fingers of water reach in from the right, each split into thinner fingers, without end.
+  - For a c between 0 and 1/e, about 0.368, the runaway points form endless separate hairs, which Robert Devaney called a Cantor bouquet. Move c just past 1/e and the hairs suddenly spread over the whole plane.
+note: The first view uses c = −2.5 + 1.5i. A point counts as gone once the real part of z passes 50.
+places:
+  pinwheel:
+    name: Pinwheel
+    note: The spiral at the centre of the first view, with smaller ones thrown off all around.
+  bouquet:
+    name: Cantor bouquet
+    note: With c = 0.3, hairs of water reach into solid land.
+  eyes:
+    name: Two eyes
+    note: With c = 0.4, just past the limit, two spirals open where there was land.
+  garden:
+    name: The garden
+    note: With c = 1 + i, fans and flowers fill the whole plane.
+  creepers:
+    name: Creepers
+    note: With c = 1 + 0.5i, thin growth climbs between blocks of land.
+  fingers:
+    name: Fingers
+    note: With c = −2, one great finger and the ever thinner ones beside it.
+questions:
+  - question: What is a Cantor bouquet?
+    answer: It is the name for the Julia set of c times e to the z when c lies between 0 and 1/e. It consists of endless separate curves, called hairs, that all run off to the right. The mathematician Robert Devaney studied it in the 1980s.
+  - question: What happens at c = 1/e?
+    answer: Up to 1/e, about 0.368, most points settle on a single value. As soon as a real c passes that number, nothing settles any more, and the Julia set jumps from a bundle of hairs to the entire plane.

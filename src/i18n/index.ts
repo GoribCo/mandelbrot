@@ -1,24 +1,26 @@
-/** Page text in every language. Import it in server components only, or visitors download all of it. */
-import { FRACTALS, fullName, type FractalInfo } from "../config/fractals.ts";
-import { FRACTAL_QUESTIONS, type Question } from "../config/questions.ts";
+/** Page text in every language, from contents/. Import it in server components only, or visitors download all of it. */
+import { FRACTALS, type FractalInfo, type Place } from "../config/fractals.ts";
+import { TEXTS } from "../generated/texts.ts";
 import type { FractalKind } from "../lib/formulas.ts";
-import { bn } from "./bn.ts";
-import { bnFractals } from "./bn-fractals.ts";
-import { de } from "./de.ts";
-import { deFractals } from "./de-fractals.ts";
-import { en } from "./en.ts";
-import { hi } from "./hi.ts";
-import { hiFractals } from "./hi-fractals.ts";
-import type { Lang } from "./languages.ts";
-import type { FractalTexts, Ui } from "./types.ts";
+import { LANGUAGES, languageInfo, type Lang } from "./languages.ts";
+import type { FractalText, Question, Ui } from "./types.ts";
 
-export const UI: Record<Lang, Ui> = { en, bn, de, hi };
-export const FRACTAL_TEXTS: Record<Exclude<Lang, "en">, FractalTexts> = { bn: bnFractals, de: deFractals, hi: hiFractals };
+function each<T>(pick: (lang: Lang) => T): Record<Lang, T> {
+  return Object.fromEntries(LANGUAGES.map(({ code }) => [code, pick(code)])) as Record<Lang, T>;
+}
 
-export interface LocalFractal extends FractalInfo {
+export const UI = each<Ui>((lang) => TEXTS[lang].ui);
+
+export interface LocalFractal extends Omit<FractalInfo, "power" | "places"> {
+  name: string;
   full: string;
   /** The English name, shown beside names written in another script. */
   english: string | null;
+  summary: string;
+  body: readonly string[];
+  formulaNote: string;
+  power?: FractalInfo["power"] & { label: string };
+  places: readonly (Place & { name: string; note: string })[];
   questions: readonly Question[];
 }
 
@@ -27,24 +29,24 @@ export function fill(text: string, values: Record<string, string>): string {
   return text.replace(/\{(\w+)\}/g, (gap, key) => values[key] ?? gap);
 }
 
+const textOf = (lang: Lang, slug: FractalKind) => (TEXTS[lang].fractals as Record<FractalKind, FractalText>)[slug];
+
 function translate(fractal: FractalInfo, lang: Lang): LocalFractal {
-  if (lang === "en") {
-    return { ...fractal, full: fullName(fractal), english: null, questions: FRACTAL_QUESTIONS[fractal.slug] };
-  }
-  const text = FRACTAL_TEXTS[lang][fractal.slug];
+  const { name, full = name, summary, body, note, power, places, questions } = textOf(lang, fractal.slug);
+  const english = textOf("en", fractal.slug);
   const { tex } = UI[lang];
   return {
     ...fractal,
-    name: text.name,
-    full: text.full ?? text.name,
-    english: lang === "de" ? null : fullName(fractal),
-    summary: text.summary,
-    body: text.body,
+    name,
+    full,
+    english: languageInfo(lang).script === "Latin" ? null : (english.full ?? english.name),
+    summary,
+    body,
     formula: fractal.formula.replace(String.raw`\text{pixel}`, String.raw`\text{${tex.pixel}}`).replace(String.raw`\text{ or }`, String.raw`\text{ ${tex.or} }`),
-    formulaNote: text.note,
-    power: fractal.power && { ...fractal.power, label: text.power ?? fractal.power.label },
-    places: fractal.places.map((place) => ({ ...place, name: text.places[place.id][0], note: text.places[place.id][1] })),
-    questions: text.questions.map(([question, answer]) => ({ question, answer })),
+    formulaNote: note,
+    power: fractal.power && { ...fractal.power, label: power! },
+    places: fractal.places.map((place) => ({ ...place, ...places[place.id] })),
+    questions,
   };
 }
 

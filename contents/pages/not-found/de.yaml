@@ -1,0 +1,5 @@
+version: 1 # the version of en.yaml that this translation follows
+title: Seite nicht gefunden
+heading: Diese Stelle ist nicht auf der Karte
+text: Unter dieser Adresse gibt es keine Seite. Vielleicht ist sie umgezogen, oder im Link steckt ein Tippfehler.
+home: Zur Startseite

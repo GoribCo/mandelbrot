@@ -1,0 +1,34 @@
+version: 1 # raise it when the meaning of a text here changes; the other languages then show as out of date
+name: Nova
+full: Nova fractal
+summary: Newton's method, nudged off course at every step until islands appear.
+body:
+  - Nova takes Newton's method for the equation zⁿ = 1 and adds a constant c after every step. Each pixel is a different c, and every orbit starts from 1, which is already a root.
+  - "With no nudge, nothing moves. With a small one, the orbit settles close by. In some places it never settles at all, and those points are the land: a thin arc of it, a scatter of islands, and many small copies of the Mandelbrot set."
+  - Paul Derbyshire devised the formula and named it in the mid-1990s.
+note: Water is where z settles on one value, and its colour shows how many steps that took.
+power: Power
+places:
+  north-tip:
+    name: North tip
+    note: Where the long arc of land ends, curling over at its point.
+  bubbles:
+    name: Bubbles
+    note: Round pools packed against the largest island on the northern arc.
+  west-gate:
+    name: West gate
+    note: The left end of the main island, facing a field of broken shapes.
+  west-chain:
+    name: Western chain
+    note: Small islands strung along the axis, each inside its own ripples.
+  fourth-power:
+    name: Fourth power
+    note: With a power of 4, forked chains run out from the northern arc.
+  comet:
+    name: The comet
+    note: A bright head on the axis, with a tail of fragments behind it.
+questions:
+  - question: What is the difference between the Nova and Newton fractals?
+    answer: The Newton fractal runs Newton's method from a different starting point at each pixel. The Nova fractal adds a constant c after every step. In the version shown here, each pixel is a different c and every orbit starts from 1.
+  - question: Who invented the Nova fractal?
+    answer: Paul Derbyshire devised the Nova fractal and gave it its name in the mid-1990s. Fractal programs such as Ultra Fractal include it.

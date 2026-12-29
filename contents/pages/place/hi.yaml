@@ -1,0 +1,6 @@
+version: 1 # the version of en.yaml that this translation follows
+title: "{place}: {name}"
+see: तस्वीर और स्थिति के साथ एक जगह, {name}।
+about: "और जानें: {name}"
+more: "और जगहें: {name}"
+all: पूरी गैलरी देखें

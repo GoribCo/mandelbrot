@@ -1,0 +1,32 @@
+version: 1 # raise it when the meaning of a text here changes; the other languages then show as out of date
+name: Mandelbrot teardrop
+summary: The Mandelbrot set turned inside out, with the sea on the inside.
+body:
+  - This is the Mandelbrot set with one change. Each pixel stands for 1 divided by c instead of c. Whatever was near zero moves far away, and whatever was far away moves close to zero.
+  - So the land now lies all around, and the endless sea of the usual picture is squeezed into a drop. Zero, in the middle of the smallest ring, stands for everything infinitely far out.
+  - The coast is the same coast, bent. The notch of the heart, at c = 1/4, becomes the sharp point at 4. The end of the western spike, at c = −2, now points inwards at −1/2.
+note: Each pixel p gives a different c, namely 1/p.
+places:
+  point:
+    name: The point
+    note: The sharp end of the drop, where the notch of the heart has been turned outwards.
+  west-disc:
+    name: West disc
+    note: The large round disc of the usual set, now a headland in the bay.
+  north-disc:
+    name: North disc
+    note: A round bud hangs from the upper shore, fringed with smaller ones.
+  snow-branch:
+    name: Snow branch
+    note: A many-armed star grows down into the water.
+  strait:
+    name: The strait
+    note: Seahorse Valley, bent into a narrow channel between two frayed shores.
+  needle:
+    name: The needle
+    note: A small copy of the whole set, on the spike that points to zero.
+questions:
+  - question: What is the Mandelbrot teardrop?
+    answer: "It is the Mandelbrot set drawn with 1/c in place of c. That turns the picture inside out: the land surrounds the water, and the water has the shape of a drop. It is also called the inverse Mandelbrot set."
+  - question: Is the teardrop a different fractal from the Mandelbrot set?
+    answer: It holds the same information. Every point of one picture matches exactly one point of the other, except zero, which matches infinity. Only the shapes are bent, so familiar places appear in new positions.

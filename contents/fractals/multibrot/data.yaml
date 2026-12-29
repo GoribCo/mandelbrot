@@ -1,0 +1,12 @@
+formula: |-
+  \begin{aligned} &z_{n+1} = z_n^{\,d} + c \\
+  &z_0 = 0 \end{aligned}
+home: { x: 0, y: 0, width: 2.9, height: 2.9 }
+power: { min: 3, max: 8 }
+places:
+  cube-cleft: { x: 0.43, y: 0, zoom: 14, params: { power: 3 } }
+  quartic: { x: 0, y: 0, zoom: 1, params: { power: 4 } }
+  sextic: { x: 0, y: 0, zoom: 1, params: { power: 6 } }
+  snowdrift: { x: -0.40655, y: 0.63941, zoom: 120, params: { power: 3 } }
+  octic: { x: 0, y: 0, zoom: 1, params: { power: 8 } }
+  cubic-spirals: { x: -0.080241, y: -0.782585, zoom: 400, params: { power: 3 }, colours: spectrum }

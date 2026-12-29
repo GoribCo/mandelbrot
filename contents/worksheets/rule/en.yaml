@@ -1,0 +1,19 @@
+version: 1 # raise it when the meaning of a text here changes; the other languages then show as out of date
+title: Stay or run away?
+summary: Repeat one short rule by hand and find out which numbers stay small. The same test draws the Mandelbrot set.
+intro: Choose a number c and start with 0. Multiply the number you have by itself, then add c. Do this again and again. For some values of c, the numbers run away. For others, they stay small for ever.
+table:
+  - Start
+  - Step
+tasks:
+  - task: Fill in the table. The first line is done for you. Round to two decimal places.
+    answer: "Watch the minus signs: −1 times −1 is 1."
+  - task: For which values of c do the numbers run away?
+    answer: For 1 and −3.
+  - task: Describe what happens for the other three values.
+    answer: With −1 the numbers jump between 0 and −1. With −2 they reach 2 and stay there. With 0.2 they settle close to 0.28.
+  - task: Mark all five values of c on this line. Draw a circle if the numbers stay small, and a cross if they run away.
+    answer: Circles at −2, −1 and 0.2. Crosses at −3 and 1.
+  - task: Find the largest c for which the numbers stay small. Try values between 0.2 and 1.
+    answer: It is 0.25. Just above it the numbers still run away, but very slowly at first.
+teacher: The Mandelbrot set asks this question about every point of a plane, not only about the points of a line. Along the line, its land goes from −2 to 0.25. The sheet on complex numbers goes on from here.

@@ -1,0 +1,14 @@
+formula: |-
+  \begin{aligned} &z_{n+1} = c \sin z_n \\
+  &z_0 = \text{pixel} \end{aligned}
+home: { x: 0, y: 0, width: 9, height: 6.6 }
+params: { juliaRe: 1, juliaIm: 0.3 }
+constant: c
+reach: 12
+places:
+  whirlpool: { x: 0, y: 0, zoom: 4.5, params: { juliaRe: 1, juliaIm: 0.1 } }
+  spray: { x: 1.57, y: 1.2, zoom: 5.6, params: { juliaRe: 1, juliaIm: 0.3 } }
+  ice-shelf: { x: 0, y: 0, zoom: 1, params: { juliaRe: 0.8, juliaIm: 0.6 } }
+  beads: { x: 0, y: 0, zoom: 1, params: { juliaRe: 1.6, juliaIm: 0.1 }, colours: night }
+  rose: { x: 0, y: 0, zoom: 3, params: { juliaRe: 1, juliaIm: 0.3 }, colours: twilight }
+  dragons: { x: 0, y: 0, zoom: 1, params: { juliaRe: -1.2, juliaIm: 0.4 }, colours: ember }

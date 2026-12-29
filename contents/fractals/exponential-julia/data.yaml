@@ -1,0 +1,15 @@
+formula: |-
+  \begin{aligned} &z_{n+1} = c\, e^{\,z_n} \\
+  &z_0 = \text{pixel} \end{aligned}
+home: { x: 0, y: 0, width: 12, height: 9 }
+params: { juliaRe: -2.5, juliaIm: 1.5 }
+constant: c
+constantReach: 3
+reach: 20
+places:
+  pinwheel: { x: -1, y: 0, zoom: 3, params: { juliaRe: -2.5, juliaIm: 1.5 } }
+  bouquet: { x: 4, y: 0, zoom: 1.3, params: { juliaRe: 0.3, juliaIm: 0 } }
+  eyes: { x: 1, y: 0, zoom: 3, params: { juliaRe: 0.4, juliaIm: 0 } }
+  garden: { x: 0, y: 0, zoom: 1, params: { juliaRe: 1, juliaIm: 1 }, colours: twilight }
+  creepers: { x: 1, y: 0, zoom: 1.2, params: { juliaRe: 1, juliaIm: 0.5 }, colours: night }
+  fingers: { x: 2.5, y: 3.14, zoom: 2, params: { juliaRe: -2, juliaIm: 0 }, colours: ember }

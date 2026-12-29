@@ -1,0 +1,19 @@
+version: 1 # the version of en.yaml that this translation follows
+title: Schritte mit komplexen Zahlen
+summary: "Quadrieren, addieren, wiederholen: Prüfe drei komplexe Zahlen von Hand und entscheide, ob sie zur Mandelbrot-Menge gehören."
+intro: "Beginne mit z = 0. Quadriere z, addiere die komplexe Zahl c und wiederhole das. Entfernt sich z nie weiter als 2 von null, gehört c zur Mandelbrot-Menge. Denk daran: i² = −1."
+table:
+  - Start
+  - Schritt
+tasks:
+  - task: Fülle die Tabelle aus.
+    answer: Zum Beispiel ist (1 + i)² = 2i, und mit c ergibt das 1 + 3i.
+  - task: Der Abstand von a + bi zu null ist √(a² + b²). In welchen Zeilen überschreitet er 2, und bei welchem Schritt?
+    answer: Bei c = 1 + i in Schritt 2 und bei c = −1 + i in Schritt 3. Beide Male ist der Abstand √10, etwa 3,2.
+  - task: Trage die Zahlen der ersten Zeile in diese Ebene ein und verbinde sie der Reihe nach.
+    answer: Die Linie geht von 0 zu i, dann zu −1 + i, dann zu −i und zurück zu −1 + i.
+  - task: Was passiert bei c = i, wenn du weitermachst? Gehört es zur Menge?
+    answer: Die Zahlen springen für immer zwischen −1 + i und −i hin und her. Sie überschreiten 2 nie, also gehört c = i zur Menge.
+  - task: Berechne die erste Zeile noch einmal mit c = −i. Was sagt das Ergebnis über das Bild der Menge?
+    answer: Jede Zahl ist das Spiegelbild der Zahl bei c = i. Darum sieht die Menge über und unter der reellen Achse gleich aus.
+teacher: "Bei diesen Werten von c kann eine Zahl, die 2 überschritten hat, nie zurückkehren. Einmal genügt also. Der Explorer zeichnet solche Wege: Schalte in den Einstellungen den Weg eines Punktes ein."

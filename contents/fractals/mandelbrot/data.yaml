@@ -1,0 +1,11 @@
+formula: |-
+  \begin{aligned} &z_{n+1} = z_n^2 + c \\
+  &z_0 = 0 \end{aligned}
+home: { x: -0.65, y: 0, width: 3.1, height: 2.6 }
+places:
+  seahorse-valley: { x: -0.7463, y: 0.1102, zoom: 400 }
+  elephant-valley: { x: 0.2865, y: 0.0115, zoom: 130 }
+  spiral-island: { x: -0.743643887037151, y: 0.13182590420533, zoom: 40000 }
+  west-outpost: { x: -1.7549, y: 0, zoom: 55 }
+  snow-star: { x: -0.374004139, y: 0.659792175, zoom: 900, colours: night }
+  great-wheel: { x: -0.748, y: 0.1, zoom: 1200, colours: ember }

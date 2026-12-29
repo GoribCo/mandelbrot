@@ -1,0 +1,33 @@
+version: 1 # the version of en.yaml that this translation follows
+name: Collatz
+full: Collatz-Fraktal
+summary: Ein berühmtes ungelöstes Rätsel über ganze Zahlen, ausgebreitet über die Ebene.
+body:
+  - Nimm eine ganze Zahl. Ist sie gerade, halbiere sie. Ist sie ungerade, verdreifache sie und addiere 1. Wiederhole das. Jede Zahl, die je ausprobiert wurde, landet bei 1, aber niemand hat bewiesen, dass das für alle gilt. Das Rätsel ist nach Lothar Collatz benannt, der es 1937 stellte.
+  - Eine glatte Formel befolgt bei ganzen Zahlen dieselbe Regel und funktioniert auch für alle Zahlen dazwischen und alle komplexen Zahlen. Wiederholt man sie, entsteht dieses Bild.
+  - Land ist dort, wo die Werte klein bleiben. Die ganzen Zahlen liegen auf der Mittellinie, und zwischen ihnen erheben sich Stacheln aus Wasser. Simon Letherman, Dierk Schleicher und Reg Wood untersuchten solche Erweiterungen 1999.
+note: Bei ganzen Zahlen ergibt das genau die Hälfte von z oder 3z + 1.
+places:
+  heartland:
+    name: Kernland
+    note: Die größte Insel, rund um die Null, mit gewelltem Ufer.
+  minus-two:
+    name: Bei minus zwei
+    note: Inseln jeder Größe sammeln sich um −2, das zu einer eigenen Schleife gehört.
+  plus-two:
+    name: Bei zwei
+    note: Die Insel bei 2, Teil der Schleife 4, 2, 1.
+  west-shore:
+    name: Westufer
+    note: Der gewellte Rand der größten Insel, davor aufgereihte Körnchen.
+  four-leaf:
+    name: Vier Blätter
+    note: Die Insel bei 2 aus der Nähe, mit kleineren Inseln an acht Armen.
+  sparks:
+    name: Fäden
+    note: Winzige Inseln wiederholen sich auf Linien, die die Achse kreuzen.
+questions:
+  - question: Was ist das Collatz-Fraktal?
+    answer: Das Collatz-Fraktal überträgt die Regel des Collatz-Rätsels, halbieren oder verdreifachen, mit einer glatten Formel auf komplexe Zahlen. Jeder Punkt ist eine Startzahl, und seine Farbe zeigt, wie schnell die Werte davonlaufen.
+  - question: Löst das Collatz-Fraktal die Collatz-Vermutung?
+    answer: Nein. Die Collatz-Vermutung besagt, dass jede positive ganze Zahl bei 1 landet, und sie ist bis heute unbewiesen. Das Fraktal zeigt, wie sich die Zahlen rund um die ganzen Zahlen verhalten. Das ist eine andere Frage.

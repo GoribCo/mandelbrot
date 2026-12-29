@@ -1,0 +1,12 @@
+formula: |-
+  \begin{aligned} &z_{n+1} = z_n^2 + c \\
+  &z_0 = \text{pixel} \end{aligned}
+home: { x: 0, y: 0, width: 3.4, height: 2.4 }
+constant: c
+places:
+  rabbit: { x: 0, y: 0, zoom: 1, params: { juliaRe: -0.123, juliaIm: 0.745 } }
+  dendrite: { x: 0, y: 0, zoom: 1, params: { juliaRe: 0, juliaIm: 1 } }
+  siegel: { x: 0, y: 0, zoom: 1, params: { juliaRe: -0.390541, juliaIm: -0.586788 } }
+  basilica: { x: 0, y: 0, zoom: 1, params: { juliaRe: -1, juliaIm: 0 } }
+  whirlpools: { x: 0, y: 0, zoom: 1.1, params: { juliaRe: -0.7269, juliaIm: 0.1889 }, colours: night }
+  frost-wheels: { x: 0, y: 0, zoom: 1.1, params: { juliaRe: -0.4, juliaIm: 0.6 }, colours: ember }

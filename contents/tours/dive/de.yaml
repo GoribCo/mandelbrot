@@ -1,0 +1,8 @@
+version: 1 # the version of en.yaml that this translation follows
+title: Der lange Tauchgang
+stops:
+  - Das ist die ganze Mandelbrot-Menge. Der Tauchgang führt zu einem einzigen Punkt an ihrem Rand.
+  - Eine Billion Mal näher gehen gewöhnlichen Zahlen die Stellen aus. Ab hier wird ein Punkt exakt berechnet, und alle anderen werden von ihm aus gemessen.
+  - Wäre die erste Ansicht so breit wie deine Hand, dann wäre die ganze Menge jetzt breiter als das sichtbare Universum. Die Spiralen gehen weiter.
+  - Jetzt drehen sich die Spiralen paarweise um eine neue Mitte. Dort wartet etwas.
+  - Da ist die ganze Mandelbrot-Menge noch einmal. Die Vergrößerung ist eine 3 mit 91 Nullen.

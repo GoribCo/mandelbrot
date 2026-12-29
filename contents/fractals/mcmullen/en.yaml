@@ -1,0 +1,33 @@
+version: 1 # raise it when the meaning of a text here changes; the other languages then show as out of date
+name: McMullen sets
+summary: Rings, holes and necklaces from adding one fraction to a power.
+body:
+  - Take the power rule of a Julia set, but add a constant divided by that power instead of a plain constant. Near zero the fraction becomes huge, so points in the middle are thrown outwards and make a hole.
+  - Every point that later lands in the hole makes another hole, so the picture fills with them. Depending on the constant λ, you get nested rings, a sieve of round holes, or scattered dust.
+  - Curtis McMullen showed in 1988 that formulas of this kind can give a Julia set made of endless separate rings, one inside another.
+note: The first view uses d = 3 and λ = −0.05.
+power: Power d
+places:
+  sieve:
+    name: The sieve
+    note: With a power of 2 and λ = −0.0625, round holes of every size and no land at all.
+  coins:
+    name: Coins
+    note: With λ = 0.13, round islands sit between the holes.
+  spindles:
+    name: Spindles
+    note: Pointed islands in the first view, laid end to end.
+  dust-rings:
+    name: Dust rings
+    note: With λ = −0.25 + 0.1i, the shape breaks into rings of rings.
+  bat:
+    name: The bat
+    note: One ragged island hemmed in by holes, for λ = 0.14 + 0.04i.
+  orbits:
+    name: Nested rings
+    note: With λ = 0.01, the separate rings that McMullen described.
+questions:
+  - question: What is a McMullen set?
+    answer: It is the Julia set of the formula z to the power d, plus λ divided by z to the power d. The division throws points near zero outwards, which fills the picture with holes. The formula is usually called a McMullen map.
+  - question: Why are there so many holes in it?
+    answer: Points near zero are thrown far away in one step, which makes the hole in the middle. Any point that reaches that hole later on also escapes, so there is a smaller copy of the hole around each of them.

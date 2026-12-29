@@ -1,0 +1,34 @@
+version: 1 # the version of en.yaml that this translation follows
+name: Hexaflake
+full: Hexaflake
+summary: Ein Sechseck aus sieben Sechsecken, jedes davon aus sieben weiteren.
+body:
+  - "Nimm ein Sechseck und ersetze es durch sieben kleinere, jedes ein Drittel so breit: eines in jeder Ecke und eines in der Mitte. Mach dasselbe mit jedem davon, für immer."
+  - Übrig bleibt eine Form ohne Fläche, mit einer fraktalen Dimension von etwa 1,77. Sieh dir ihren Umriss und die Lücken im Inneren an, und du findest den Rand der Koch-Schneeflocke.
+  - Es geht auch mit anderen Formen. Im Explorer kannst du fünf bis acht Ecken wählen. Fünf ergeben die Pentaflake, in der ebenfalls eines in die Mitte passt. Bei sieben und acht bleibt dort ein Loch.
+note: "Das gilt für sechs Ecken: Sieben Kopien, jede ein Drittel so groß, ergeben das Ganze."
+power: Ecken
+places:
+  pentaflake:
+    name: Pentaflake
+    note: Sechs Fünfecke in einem Fünfeck, das mittlere auf dem Kopf.
+  seven:
+    name: Sieben Ecken
+    note: Sieben Siebenecke im Ring um ein Loch.
+  crossing:
+    name: Kreuzung
+    note: Zwei Sechsecke berühren sich an einer Ecke, mit Lücken auf beiden Seiten.
+  eight:
+    name: Acht Ecken
+    note: Achterringe, gemacht aus Achterringen.
+  lace:
+    name: Spitze
+    note: Das Herz der Pentaflake, um fünf lange Lücken gewebt.
+  crown:
+    name: Krone
+    note: Der oberste Ring der Form mit acht Ecken.
+questions:
+  - question: Was ist eine Hexaflake?
+    answer: Eine Hexaflake ist ein Fraktal, das entsteht, wenn man ein Sechseck durch sieben Sechsecke ersetzt, die ein Drittel so breit sind, sechs in den Ecken und eines in der Mitte, und das für immer wiederholt. Ihre fraktale Dimension beträgt etwa 1,7712.
+  - question: Was ist eine Pentaflake?
+    answer: Dieselbe Idee mit Fünfecken. Sechs kleinere Fünfecke passen in ein größeres, fünf in die Ecken und eines auf dem Kopf in die Mitte. Stelle im Explorer fünf Ecken ein, um sie zu sehen.

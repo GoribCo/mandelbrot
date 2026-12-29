@@ -118,7 +118,7 @@ export function Controls({
           </>
         )}
         {info.power && (
-          <Slider label={text.fractals.find(({ slug }) => slug === view.kind)?.power ?? info.power.label} value={view.params.power} min={info.power.min} max={info.power.max} step={1}
+          <Slider label={text.fractals.find(({ slug }) => slug === view.kind)?.power ?? ""} value={view.params.power} min={info.power.min} max={info.power.max} step={1}
             onChange={(power) => setParams({ power })} />
         )}
 

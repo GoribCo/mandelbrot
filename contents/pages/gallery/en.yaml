@@ -1,0 +1,7 @@
+version: 1 # raise it when the meaning of a text here changes; the other languages then show as out of date
+title: Gallery of {count} fractal places
+description: Pictures of {count} places in {fractals} fractals, from Seahorse Valley in the Mandelbrot set to the tip of a snowflake. Open any of them and zoom on.
+imageAlt: Twelve fractal pictures side by side.
+intro: "{count} places worth seeing. Pick one to find out what it is, then open it and zoom on."
+filter: Fractal
+all: All fractals

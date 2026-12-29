@@ -1,0 +1,5 @@
+version: 1 # raise it when the meaning of a text here changes; the other languages then show as out of date
+title: Page not found
+heading: This spot is not on the chart
+text: There is no page at this address. It may have moved, or the link may have a typo.
+home: Go to the home page

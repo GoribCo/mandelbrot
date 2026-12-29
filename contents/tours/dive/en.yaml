@@ -1,0 +1,8 @@
+version: 1 # raise it when the meaning of a text here changes; the other languages then show as out of date
+title: The long dive
+stops:
+  - This is the whole Mandelbrot set. The dive heads for a single point on its edge.
+  - A trillion times closer, ordinary numbers run out of digits. From here on, one point is worked out exactly and the others are measured from it.
+  - If the first view were as wide as your hand, the whole set would now be wider than the visible universe. The spirals go on.
+  - Now the spirals come in pairs around a new centre. Something is waiting there.
+  - Here is the whole Mandelbrot set again. You have zoomed in by 3 followed by 91 zeros.

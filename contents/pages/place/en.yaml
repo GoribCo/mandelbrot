@@ -1,0 +1,6 @@
+version: 1 # raise it when the meaning of a text here changes; the other languages then show as out of date
+title: "{place}: {name}"
+see: A place in the {name}, with its picture and position.
+about: More about the {name}
+more: More places in the {name}
+all: See the whole gallery

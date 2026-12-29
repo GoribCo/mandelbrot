@@ -1,0 +1,32 @@
+version: 1 # the version of en.yaml that this translation follows
+name: Exponential-Julia-Mengen
+summary: Finger, Haare und Windräder aus der schnellsten der alltäglichen Funktionen.
+body:
+  - Nimm die Zahl e hoch z, multipliziere mit einer Konstanten c und wiederhole das. Die Konstante gilt für das ganze Bild, und jeder Pixel ist ein anderer Startwert. Nach rechts wächst die Exponentialfunktion gewaltig, dort laufen die Punkte also davon.
+  - Das Bild wiederholt sich nach oben alle 2π, weil die Exponentialfunktion es tut. Von rechts greifen Finger aus Wasser herein, jeder in dünnere Finger gespalten, ohne Ende.
+  - Liegt c zwischen 0 und 1/e, etwa 0,368, bilden die entlaufenden Punkte endlos viele getrennte Haare. Robert Devaney nannte das einen Cantor-Strauß. Schiebe c knapp über 1/e, und die Haare breiten sich plötzlich über die ganze Ebene aus.
+note: Die erste Ansicht nutzt c = −2,5 + 1,5i. Ein Punkt gilt als entkommen, sobald der Realteil von z über 50 steigt.
+places:
+  pinwheel:
+    name: Windrad
+    note: Die Spirale in der Mitte der ersten Ansicht, mit kleineren ringsherum.
+  bouquet:
+    name: Cantor-Strauß
+    note: Bei c = 0,3 greifen Haare aus Wasser in festes Land.
+  eyes:
+    name: Zwei Augen
+    note: Bei c = 0,4, knapp hinter der Grenze, öffnen sich zwei Spiralen, wo eben noch Land war.
+  garden:
+    name: Der Garten
+    note: Bei c = 1 + i füllen Fächer und Blüten die ganze Ebene.
+  creepers:
+    name: Ranken
+    note: Bei c = 1 + 0,5i klettert dünner Bewuchs zwischen Blöcken aus Land.
+  fingers:
+    name: Finger
+    note: Bei c = −2 ein großer Finger und daneben immer dünnere.
+questions:
+  - question: Was ist ein Cantor-Strauß?
+    answer: So heißt die Julia-Menge von c mal e hoch z, wenn c zwischen 0 und 1/e liegt. Sie besteht aus endlos vielen getrennten Kurven, Haare genannt, die alle nach rechts davonlaufen. Der Mathematiker Robert Devaney untersuchte sie in den 1980er-Jahren.
+  - question: Was passiert bei c = 1/e?
+    answer: Bis 1/e, etwa 0,368, pendeln sich die meisten Punkte auf einen einzigen Wert ein. Sobald ein reelles c diese Zahl überschreitet, kommt nichts mehr zur Ruhe, und die Julia-Menge springt von einem Bündel Haare zur ganzen Ebene.

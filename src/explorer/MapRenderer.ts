@@ -254,6 +254,8 @@ export class MapRenderer {
     this.onStatus("drawing");
     const byWorkers = () => {
       job.waiting = bands;
+      // The chip may have drawn some rows before it gave up. They are drawn again.
+      job.unfinished = height;
       for (const worker of this.idle.splice(0)) this.feed(worker);
     };
     const onGpu = this.gpu.draw({ ...this.requestFor(job), width, height }, {

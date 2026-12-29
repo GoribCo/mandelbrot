@@ -1,0 +1,32 @@
+version: 1 # raise it when the meaning of a text here changes; the other languages then show as out of date
+name: Koch snowflake
+summary: A triangle with a bump on every side, and a bump on every side of those.
+body:
+  - Start with a triangle. Replace the middle third of each side with two sides of a smaller triangle that points outwards. Do the same to every new side, for ever.
+  - Each round makes the coast a third longer, so the finished snowflake has an endless shoreline. Yet its area is only eight fifths of the first triangle's.
+  - "Helge von Koch described the curve in 1904, long before the word fractal. It is the purest coastline on this site: the water lines trace points where the shore is three times nearer each time."
+note: A is the area, if the first triangle counts as 1. The shoreline grows by a factor of 4/3 each round, so it has no limit.
+places:
+  peak:
+    name: North peak
+    note: The top point, with a smaller snowflake shape on each shoulder.
+  shoulder:
+    name: North-west shoulder
+    note: The coast steps down from the peak in ever smaller bumps.
+  inlet:
+    name: East inlet
+    note: The deepest point of a bay, up close.
+  headland:
+    name: Headland
+    note: One of the six main points, seen from the side.
+  bay:
+    name: East bay
+    note: A bay between two points, lined with bumps on both sides.
+  tip:
+    name: The very tip
+    note: The peak again, about 15 times closer, with nothing lost.
+questions:
+  - question: Is the perimeter of the Koch snowflake infinite?
+    answer: Yes. Each round replaces every side with four sides a third as long, so the perimeter grows by a factor of 4/3 every time and never stops growing.
+  - question: What is the area of the Koch snowflake?
+    answer: It is 8/5 of the area of the triangle it starts from. The bumps added in each round cover less and less area, so the total settles on a finite number even though the edge is endless.

@@ -1,0 +1,175 @@
+version: 1 # raise it when the meaning of a text here changes; the other languages then show as out of date
+skip: Skip to content
+nav:
+  label: Main
+  home: Home
+  fractals: Fractals
+  gallery: Gallery
+  explorer: Explorer
+  how: How it works
+  classroom: For the classroom
+footer:
+  drawn: Every picture here is drawn from its formula. The explorer runs on your own device.
+  makers: makers of free websites, games and developer tools.
+install:
+  button: Install app
+  before: Tap Share
+  after: in your browser.
+  add: Choose “Add to Home Screen”.
+  result: Fractal Charts then opens like any other app, even offline.
+settings:
+  title: Language and display
+  language: Language
+  theme: Theme
+  device: Device
+  light: Light
+  dark: Dark
+  size: Text size
+  small: Small
+  normal: Normal
+  large: Large
+  colours: Colours
+palettes:
+  chart: Chart
+  night: Night watch
+  ember: Ember
+  spectrum: Spectrum
+  twilight: Twilight
+  graphite: Graphite
+  own: Your own
+tex:
+  pixel: pixel
+  or: or
+  some: for some
+embedded:
+  title: Live fractal
+  hint: Click or tap to zoom and move
+  open: Open in Fractal Charts
+controls:
+  title: Explorer
+  fractal: Fractal
+  zoomOut: Zoom out
+  zoomIn: Zoom in
+  settings: Settings
+  done: Done
+  showAll: Show all
+  copy: Copy link
+  copied: Link copied
+  copyFailed: Copy failed
+  realPart: Constant {name}, real part
+  imaginaryPart: Constant {name}, imaginary part
+  constant: Constant {name}
+  memory: Memory {name}
+  order: Order of A and B
+  colours: Colours
+  centre: Centre
+  zoom: Zoom
+  deepest: This is the deepest zoom. Past here, ordinary numbers run out of digits.
+  deepestExact: This is the deepest zoom, a 1 with a hundred zeros.
+  julia: Show the Julia set for this centre
+  levels: Levels of detail
+  steps: Step limit
+  auto: Set it from the zoom
+  levelsNote: Each level adds smaller pieces. Lower it to see how the shape is built.
+  stepsNote: A higher limit sharpens the coast in deep zooms, and takes longer to draw.
+  averageNote: A higher limit sharpens the coast, and takes longer to draw.
+  keys: Drag to move, scroll or pinch to zoom. With the chart selected, use the arrow keys, + and −, 0 to show all, and F for full screen.
+  about: About the explorer
+  drawing: Drawing…
+  chartOf: Chart of the {name}
+  failed: The chart could not be drawn. Reload the page to try again.
+  surprise: Surprise me
+  share: Share link
+  save: Save picture
+  full: Full screen
+  exitFull: Leave full screen
+  embed: Embed
+  embedTitle: Put this view on your website
+  embedNote: Copy this code and paste it into the HTML of your page. Visitors can move around in the fractal and zoom in.
+  embedHeight: Height
+  embedHeights:
+    small: Small, 320 pixels
+    medium: Medium, 450 pixels
+    large: Large, 640 pixels
+  embedCode: Code
+  embedCopy: Copy code
+  embedCopied: Code copied
+  ownColours: Your colours, from the open sea to the coast
+  ownColour: Colour {number}
+  ownLand: Land
+  ownAdd: Add a colour
+  ownRemove: Remove one
+  ownMix: Random colours
+  ownNote: Press a colour to change it. A copied link carries your colours too.
+  preview: Julia preview
+  previewNote: Each point has its own Julia set. Move over the chart to see it. Click or tap to hold a point.
+  previewOpen: Open this Julia set
+  relief: 3D relief
+  flow: Moving colours
+  flowNote: The colours flow towards the coast. Hold them to save or share a moment you like.
+  flowHold: Hold colours
+  flowGo: Move colours
+  path: Path of a point
+  pathNote: Shows where the formula takes a point, step by step. Move over the chart, and click or tap to hold a point. Compare points on land and in the water.
+  pathDeep: Zoom out to follow a point. This deep, all the paths look the same at first.
+  pathLeaves: "Runs away. Steps taken: {number}"
+  pathSettles: Settles on one point
+  pathLoop: Settles into a loop of {number} points
+  pathStays: Stays close, with no loop in sight
+  sound: Hear it
+  soundOff: Sound off
+  soundNote: Hold a point, then press “Hear it” to turn its path into notes. The further from the centre, the higher the note.
+  places: My places
+  placeAdd: Save this place
+  placesEmpty: Save a spot you like, and it stays here in this browser.
+  placeOpen: Open {name}
+  placeName: Name of the place
+  placeRemove: Remove {name}
+  placeRemoved: "{name} was removed."
+  undo: Undo
+  placesFull: This browser has no room for another place. Remove one first.
+  tours: Guided tours
+  next: Next
+  back: Back
+  end: End tour
+  stop: Stop {number} of {total}
+  picture: Save as picture
+  pictureSize: Size
+  sizes:
+    view: What you see
+    phone: Phone wallpaper
+    desktop: Desktop wallpaper
+    square: Square, for posts
+    a3: Poster A3, 30 × 42 cm
+    a2: Poster A2, 42 × 59 cm
+  pictureTurn: Rotate
+  frameNote: Drag to move. Scroll or pinch to zoom.
+  frameAngle: Angle
+  frameReset: Start again
+  pictureLabel: Add a small “Fractal Charts” label
+  pictureDrawing: Drawing the picture…
+  pictureSave: Save
+  pictureShare: Share picture
+  pictureFailed: The picture could not be drawn. Try another size.
+  posterNote: Drawn in print quality, at 300 dots per inch. This can take a few minutes, and longer for very deep places. The file can be large. Keep this page open.
+  posterMake: Draw poster
+  saveVideo: Save video
+  video: Save as video
+  videoNote: Makes a video that zooms in from the whole fractal to the place you see now. It can take a few minutes, and longer for very deep places. Keep this page open.
+  videoShallow: Zoom in on the chart first. The video then goes from the whole fractal to the place you chose.
+  videoShape: Shape
+  videoShapes:
+    tall: Tall, for stories and reels
+    square: Square, for posts
+    wide: Wide, for YouTube
+  videoLength: Length
+  videoSeconds: "{number} seconds"
+  videoMake: Make video
+  videoMaking: Making the video…
+  videoSoon: Less than a minute left.
+  videoLeft: About {number} min left.
+  videoStop: Stop
+  videoSave: Save video
+  videoShare: Share video
+  videoFailed: The video could not be made. Try another shape or length.
+  close: Close

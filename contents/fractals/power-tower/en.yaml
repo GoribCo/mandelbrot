@@ -1,0 +1,33 @@
+version: 1 # raise it when the meaning of a text here changes; the other languages then show as out of date
+name: Power tower
+full: Power tower fractal
+summary: Raise a number to its own power, again and again.
+body:
+  - Take a number c. Work out c to the power c, then c to the power of that, and keep going. The result is a tower of powers, and each pixel here is a different c.
+  - For ordinary numbers between about 0.066 and 1.445 the tower settles on one value, a result that goes back to Leonhard Euler. For complex numbers it can settle, circle round a loop, or grow beyond all bounds.
+  - Land is where the tower stays bounded. Water is where it blows up, in feathered fans that split again and again. The growth is so violent that the water has only a few shades.
+note: Each pixel is a different c. The power uses the main value of the logarithm of c.
+places:
+  east-fan:
+    name: East fan
+    note: Fingers of water spread from a point on the real axis, near the end of the settled stretch.
+  west-land:
+    name: Western land
+    note: Branching inlets on the far side of zero.
+  palm:
+    name: The palm
+    note: Two fans back to back, just left of zero.
+  heart:
+    name: The heart
+    note: A heart-shaped pool on the negative axis.
+  masks:
+    name: Masks
+    note: Fans face each other across dark gaps.
+  feathers:
+    name: Feathers
+    note: A long plume above the eastern fan, splitting at every scale.
+questions:
+  - question: What is the power tower fractal?
+    answer: The power tower fractal shows what happens when a complex number c is raised to its own power for ever. Points where the tower stays bounded are land, and points where it grows without limit are water. It is also called the tetration fractal.
+  - question: Can an infinite power tower have a finite value?
+    answer: "Yes. For ordinary numbers from about 0.066 to 1.445, the tower settles on one value. The square root of 2 is a good example: its infinite power tower equals 2."

@@ -1,4 +1,4 @@
-import type { Question } from "@/config/questions";
+import type { Question } from "@/i18n/types";
 import { questionsSchema } from "@/lib/schema";
 import { JsonLd } from "./JsonLd";
 import styles from "./Questions.module.css";

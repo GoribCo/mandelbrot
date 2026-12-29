@@ -7,7 +7,7 @@ import { SHEETS, sheetPath } from "@/config/sheets";
 import { absoluteUrl } from "@/config/site";
 import { UI } from "@/i18n";
 import { localPath, type Lang } from "@/i18n/languages";
-import { SHEET_TEXTS } from "@/i18n/sheets";
+import { sheetText } from "@/i18n/sheets";
 import { pageMetadata } from "@/lib/metadata";
 import { breadcrumbSchema } from "@/lib/schema";
 import styles from "./sheet.module.css";
@@ -29,7 +29,7 @@ export function ClassroomView({ lang }: { lang: Lang }) {
           "@type": "ItemList",
           name: classroom.title,
           itemListElement: SHEETS.map(({ id }, i) => ({
-            "@type": "ListItem", position: i + 1, name: SHEET_TEXTS[lang][id].title, url: absoluteUrl(localPath(lang, sheetPath(id))),
+            "@type": "ListItem", position: i + 1, name: sheetText(lang, id).title, url: absoluteUrl(localPath(lang, sheetPath(id))),
           })),
         }}
       />

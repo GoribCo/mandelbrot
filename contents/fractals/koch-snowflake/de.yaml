@@ -1,0 +1,32 @@
+version: 1 # the version of en.yaml that this translation follows
+name: Koch-Schneeflocke
+summary: Ein Dreieck mit einer Zacke auf jeder Seite, und darauf wieder Zacken auf jeder Seite.
+body:
+  - Beginne mit einem Dreieck. Ersetze das mittlere Drittel jeder Seite durch zwei Seiten eines kleineren Dreiecks, das nach außen zeigt. Mach dasselbe mit jeder neuen Seite, für immer.
+  - Jede Runde verlängert die Küste um ein Drittel, die fertige Schneeflocke hat also ein endloses Ufer. Ihre Fläche beträgt trotzdem nur acht Fünftel der Fläche des ersten Dreiecks.
+  - "Helge von Koch beschrieb die Kurve 1904, lange vor dem Wort Fraktal. Sie ist die reinste Küste auf dieser Seite: Jede Linie im Wasser liegt dreimal so nah am Ufer wie die vorige."
+note: A ist die Fläche, wenn das erste Dreieck als 1 zählt. Das Ufer wächst in jeder Runde um den Faktor 4/3 und hat darum keine Grenze.
+places:
+  peak:
+    name: Nordgipfel
+    note: Die oberste Spitze, mit einer kleineren Schneeflockenform auf jeder Schulter.
+  shoulder:
+    name: Nordwestschulter
+    note: Die Küste steigt vom Gipfel in immer kleineren Zacken herab.
+  inlet:
+    name: Ostbucht, innen
+    note: Der tiefste Punkt einer Bucht, ganz nah.
+  headland:
+    name: Landspitze
+    note: Eine der sechs Hauptspitzen, von der Seite gesehen.
+  bay:
+    name: Ostbucht
+    note: Eine Bucht zwischen zwei Spitzen, auf beiden Seiten von Zacken gesäumt.
+  tip:
+    name: Die äußerste Spitze
+    note: Noch einmal der Gipfel, etwa 15-mal näher, und nichts ging verloren.
+questions:
+  - question: Ist der Umfang der Koch-Schneeflocke unendlich?
+    answer: Ja. Jede Runde ersetzt jede Seite durch vier Seiten, die ein Drittel so lang sind. Der Umfang wächst also jedes Mal um den Faktor 4/3 und hört nie auf zu wachsen.
+  - question: Welche Fläche hat die Koch-Schneeflocke?
+    answer: Sie beträgt 8/5 der Fläche des Dreiecks, mit dem sie beginnt. Die neuen Zacken bedecken in jeder Runde weniger Fläche. Darum nähert sich die Summe einer endlichen Zahl, obwohl der Rand endlos ist.

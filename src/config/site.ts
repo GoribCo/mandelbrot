@@ -1,16 +1,10 @@
-/** Change this if the site moves to another account or a custom domain. */
-export const SITE_ORIGIN = "https://goribco.github.io";
-export const SITE_NAME = "Fractal Charts";
-export const SITE_DESCRIPTION =
-  "Free charts of 32 fractals, from the Mandelbrot set to the Koch snowflake, with formulas, pictures and an explorer with very deep zoom.";
+/** From contents/site/data.yaml. */
+import { SITE } from "../generated/site.ts";
 
+export const SITE_ORIGIN = SITE.origin;
+export const SITE_NAME = SITE.name;
 /** Who makes the site. */
-export const MAKER = {
-  name: "GoribCo",
-  url: "https://goribco.github.io/",
-  github: "https://github.com/GoribCo",
-  copyright: "© 2026 GoribCo",
-};
+export const MAKER = SITE.maker;
 
 /** The pages for making a fractal. */
 export const SNOWFLAKE_PATH = "/draw-a-snowflake/";

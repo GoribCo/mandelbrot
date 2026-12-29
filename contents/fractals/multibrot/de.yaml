@@ -1,0 +1,33 @@
+version: 1 # the version of en.yaml that this translation follows
+name: Multibrot-Mengen
+summary: Erhöhe die Potenz, und der Menge wächst ein weiterer Lappen.
+body:
+  - Multibrot-Mengen ersetzen das Quadrat in der Mandelbrot-Regel durch eine höhere Potenz. Bei der Potenz d hat die Menge d − 1 große Lappen, gleichmäßig um die Mitte verteilt.
+  - Die dritte Potenz ergibt zwei Lappen, die vierte drei. Je höher die Potenz, desto mehr Lappen gibt es und desto näher kommt der Umriss einem Kreis.
+  - Im Explorer kannst du die Potenz von 3 bis 8 durchgehen und an derselben Stelle der Ebene vergleichen.
+note: d ist eine ganze Zahl. Mit d = 2 ist das die Mandelbrot-Menge.
+power: Potenz
+places:
+  cube-cleft:
+    name: Kubische Kerbe
+    note: Die Lücke zwischen den beiden Lappen der kubischen Menge, gesäumt wie das Elefantental.
+  quartic:
+    name: Vierte Potenz
+    note: Drei Lappen, jeder mit eigenen Tälern.
+  sextic:
+    name: Sechste Potenz
+    note: Fünf Lappen, schon fast ein Ring.
+  snowdrift:
+    name: Schneewehe
+    note: Eine vielarmige Kreuzung an der kubischen Küste, gesprenkelt mit Inseln.
+  octic:
+    name: Achte Potenz
+    note: Sieben Lappen und ein Umriss, der fast ein Kreis ist.
+  cubic-spirals:
+    name: Kubische Spiralen
+    note: Geringelte Schwänze um einen kleinen Lappen der kubischen Menge.
+questions:
+  - question: Was ist eine Multibrot-Menge?
+    answer: Eine Multibrot-Menge ist eine Mandelbrot-Menge mit einer anderen Potenz. Sie wiederholt z hoch d plus c und beginnt bei null. Ist d gleich 2, ist es die gewöhnliche Mandelbrot-Menge.
+  - question: Wie viele Lappen hat eine Multibrot-Menge?
+    answer: Eine Multibrot-Menge der Potenz d hat d − 1 große Lappen. Potenz 3 ergibt zwei, Potenz 4 drei und Potenz 8 sieben. Mit steigender Potenz nähert sich der Umriss einem Kreis mit Radius 1.

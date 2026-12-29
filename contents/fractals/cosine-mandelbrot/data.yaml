@@ -1,0 +1,12 @@
+formula: |-
+  \begin{aligned} &z_{n+1} = c \cos z_n \\
+  &z_0 = 0 \end{aligned}
+home: { x: 0, y: 0, width: 9, height: 6.6 }
+reach: 12
+places:
+  notch: { x: 0, y: 0.8, zoom: 12 }
+  east-heart: { x: 3.2, y: 0, zoom: 5 }
+  east-bud: { x: 2, y: 0, zoom: 14 }
+  garlands: { x: 1.7, y: 0.9, zoom: 7, colours: spectrum }
+  north-bud: { x: 3.23, y: 0.45, zoom: 18, colours: night }
+  frost: { x: 1.02, y: 0.78, zoom: 24, colours: twilight }

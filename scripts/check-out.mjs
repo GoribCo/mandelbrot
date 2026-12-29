@@ -3,13 +3,14 @@
  * base path, every page has its own metadata, one main heading and valid structured data,
  * the sitemap and llms.txt match the pages, and no KaTeX JavaScript is shipped.
  */
+import { LANGUAGES } from "../src/generated/site.ts";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const files = readdirSync("out", { recursive: true }).map(String).filter((f) => statSync(join("out", f)).isFile());
 const problems = [];
-const LANGS = ["en", "bn", "de", "hi"];
+const LANGS = LANGUAGES.map(({ code }) => code);
 /** The language of a page, from its folder. English has none. */
 const langOf = (page) => LANGS.slice(1).find((lang) => page.startsWith(`${lang}/`)) ?? "en";
 const seen = { title: new Map(), description: new Map(), image: new Map() };
@@ -51,7 +52,8 @@ for (const page of [...pages, "404.html"]) {
   for (const [name, value] of Object.entries(found)) {
     if (!value) problems.push(`${page}: no ${name}`);
     // Pages may share a picture with their translations, but no words.
-    const key = name === "image" ? `${langOf(page)} ${value}` : value;
+    // Only within a language, as a text that is not translated yet is the same in two.
+    const key = `${langOf(page)} ${value}`;
     if (seen[name].has(key)) problems.push(`${page}: same ${name} as ${seen[name].get(key)}`);
     seen[name].set(key, page);
   }

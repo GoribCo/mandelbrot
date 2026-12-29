@@ -1,0 +1,32 @@
+version: 1 # the version of en.yaml that this translation follows
+name: Sierpinski-Dreieck
+summary: Schneide die Mitte aus einem Dreieck, dann aus den dreien, die übrig bleiben.
+body:
+  - Verbinde die Seitenmitten eines Dreiecks, und du erhältst vier kleinere Dreiecke. Entferne das mittlere. Mach dasselbe mit den drei übrigen und immer so weiter.
+  - Jede Runde lässt drei Viertel der Fläche übrig, am Ende also nichts. Was bleibt, ist eine Spitze aus Kanten mit einer fraktalen Dimension von etwa 1,585. Sie besteht aus drei Kopien ihrer selbst, jede halb so breit.
+  - Wacław Sierpiński beschrieb es 1915, doch italienische Bodenleger hatten das Muster schon Jahrhunderte zuvor in Marmor gelegt. Es erscheint auch im Pascalschen Dreieck, wenn man die ungeraden Zahlen färbt.
+note: Drei Kopien, jede halb so groß, ergeben das Ganze.
+places:
+  top:
+    name: Obere Hälfte
+    note: Die obere der drei Kopien, genau wie das Ganze.
+  shoreline:
+    name: Südufer
+    note: Zwei Kopien treffen sich in der Mitte der untersten Seite.
+  east-side:
+    name: Ostseite
+    note: Auf halber Höhe der rechten Seite, wo zwei Kopien sich in einem einzigen Punkt berühren.
+  small-tent:
+    name: Kleines Zelt
+    note: Eine der neun Kopien, die die zweite Runde übrig lässt.
+  summit:
+    name: Gipfel
+    note: Die höchste Ecke sieht 40-mal näher genauso aus wie der Anfang.
+  corner-lights:
+    name: Lichter in der Ecke
+    note: Die linke Ecke, in der jedes Dreieck von denen in seinem Inneren erhellt wird.
+questions:
+  - question: Welche Fläche hat das Sierpinski-Dreieck?
+    answer: Null. Jede Runde entfernt ein Viertel von dem, was noch da ist, die Fläche schrumpft also gegen nichts. Die Gesamtlänge aller Kanten wächst dagegen ohne Grenze.
+  - question: Was hat das Sierpinski-Dreieck mit dem Pascalschen Dreieck zu tun?
+    answer: Schreibe das Pascalsche Dreieck auf und färbe jede ungerade Zahl. Die gefärbten Zahlen bilden das Muster des Sierpinski-Dreiecks, und je mehr Zeilen du ergänzt, desto genauer stimmt es überein.

@@ -1,0 +1,33 @@
+version: 1 # raise it when the meaning of a text here changes; the other languages then show as out of date
+name: Biomorphs
+summary: Julia sets with a twist, which look like creatures under a microscope.
+body:
+  - Clifford Pickover described these in 1986, and is said to have found them through a mistake in his program. They repeat an ordinary Julia set formula, but the test at the end is unusual.
+  - When z finally runs away, the test looks at its two parts separately. If either is still small, the point belongs to the creature. That adds spines, hairs and cell-like bodies to the plain Julia set.
+  - Each choice of power and constant gives a new species. A power of 3 tends to give three-sided bodies, and higher powers give more arms.
+note: The second line is the test, made once z has gone further than 10 from the centre.
+power: Power d
+places:
+  starfish:
+    name: Starfish
+    note: Five arms and a ring of hairs, from a power of 5.
+  amoeba:
+    name: Amoeba
+    note: Four ragged arms around a small star, from a power of 4.
+  rosette:
+    name: Rosette
+    note: Six buds with curled plumes, from a power of 6.
+  trilobite:
+    name: Trilobite
+    note: A shelled, three-cornered body with a fringe.
+  cell:
+    name: Inside a cell
+    note: The centre of the starfish, crowded with smaller stars.
+  fronds:
+    name: Fronds
+    note: Leaves unfurl beside a coiled shoot.
+questions:
+  - question: What is a biomorph?
+    answer: "A biomorph is a fractal that looks like a small living thing. It comes from a Julia set formula with an unusual final test: a point counts as part of the creature if either part of z is still small when z runs away."
+  - question: Who discovered biomorphs?
+    answer: Clifford Pickover described biomorphs in a 1986 paper in Computer Graphics Forum. He is said to have found them by accident, through a mistake in a program for drawing Julia sets.

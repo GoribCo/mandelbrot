@@ -1,0 +1,19 @@
+version: 1 # the version of en.yaml that this translation follows
+title: Bleiben oder weglaufen?
+summary: Wiederhole eine kurze Regel von Hand und finde heraus, welche Zahlen klein bleiben. So entsteht auch die Mandelbrot-Menge.
+intro: Wähle eine Zahl c und beginne mit 0. Nimm deine Zahl mal sich selbst und addiere dann c. Wiederhole das immer wieder. Bei manchen Werten von c laufen die Zahlen weg. Bei anderen bleiben sie für immer klein.
+table:
+  - Start
+  - Schritt
+tasks:
+  - task: Fülle die Tabelle aus. Die erste Zeile ist schon fertig. Runde auf zwei Stellen nach dem Komma.
+    answer: "Achte auf die Minuszeichen: −1 mal −1 ist 1."
+  - task: Bei welchen Werten von c laufen die Zahlen weg?
+    answer: Bei 1 und −3.
+  - task: Beschreibe, was bei den anderen drei Werten passiert.
+    answer: Bei −1 springen die Zahlen zwischen 0 und −1. Bei −2 erreichen sie 2 und bleiben dort. Bei 0,2 pendeln sie sich nahe 0,28 ein.
+  - task: "Trage alle fünf Werte von c auf dieser Linie ein: einen Kreis, wenn die Zahlen klein bleiben, und ein Kreuz, wenn sie weglaufen."
+    answer: Kreise bei −2, −1 und 0,2. Kreuze bei −3 und 1.
+  - task: Finde das größte c, bei dem die Zahlen klein bleiben. Probiere Werte zwischen 0,2 und 1.
+    answer: Es ist 0,25. Knapp darüber laufen die Zahlen auch weg, aber anfangs sehr langsam.
+teacher: Die Mandelbrot-Menge stellt diese Frage für jeden Punkt einer Ebene, nicht nur für die Punkte einer Linie. Auf der Linie reicht ihr Land von −2 bis 0,25. Das Blatt zu komplexen Zahlen macht hier weiter.

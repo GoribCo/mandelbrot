@@ -1,0 +1,47 @@
+# In which order things are shown. A folder that is not named here comes after the others.
+fractals:
+  - mandelbrot
+  - julia
+  - burning-ship
+  - celtic
+  - buffalo
+  - tricorn
+  - multibrot
+  - phoenix
+  - newton
+  - nova
+  - magnet
+  - lyapunov
+  - spider
+  - lambda
+  - perpendicular-ship
+  - magnet-2
+  - sine-julia
+  - collatz
+  - power-tower
+  - biomorph
+  - mcmullen
+  - teardrop
+  - cosine-mandelbrot
+  - exponential-julia
+  - glynn
+  - apollonian-gasket
+  - sierpinski-triangle
+  - sierpinski-carpet
+  - hexaflake
+  - dragon-curve
+  - barnsley-fern
+  - koch-snowflake
+tours:
+  - coast
+  - dive
+  - constants
+  - ships
+  - rules
+worksheets:
+  - carpet
+  - map
+  - koch
+  - rule
+  - zoom
+  - complex

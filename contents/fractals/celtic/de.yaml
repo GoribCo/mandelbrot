@@ -1,0 +1,33 @@
+version: 1 # the version of en.yaml that this translation follows
+name: Celtic
+full: Celtic-Fraktal
+summary: Klappe die eine Hälfte des Ergebnisses um, und aus dem Herzen wird eine Pfeilspitze.
+body:
+  - Die Celtic-Menge quadriert z genau wie die Mandelbrot-Menge und streicht dann das Minuszeichen vom Realteil des Ergebnisses. Der Imaginärteil bleibt, wie er ist.
+  - Dieses eine Umklappen macht aus dem runden Herzen eine breite Pfeilspitze mit einer steilen Klippe im Westen. Vor der Klippe liegen verstreut Kreuze wie aus Raureif, zwischen denen sich kleine Pfeilspitzen verstecken.
+  - Auf der reellen Achse bewirkt das Umklappen nichts, denn das Quadrat einer reellen Zahl ist nie negativ. Auf dieser einen Linie stimmen Celtic- und Mandelbrot-Menge daher genau überein.
+note: Nur der Realteil des Quadrats verliert sein Vorzeichen.
+places:
+  west-arrowhead:
+    name: Westliche Pfeilspitze
+    note: Eine vollständige kleine Kopie auf der reellen Achse, mit Raureif im Kielwasser.
+  frost-field:
+    name: Raureiffeld
+    note: Kreuze, so dicht gepackt, dass sie zu Verwehungen verschwimmen.
+  outer-crosses:
+    name: Äußere Kreuze
+    note: Der letzte Vorposten im Westen, wo die Kreuze einzeln stehen.
+  north-spire:
+    name: Nordspitze
+    note: Das obere Ende der Pfeilspitze, das sich in ein Gitter auflöst.
+  west-gate:
+    name: Westtor
+    note: Die Mitte der westlichen Klippe, wo eine kleine Pfeilspitze in einer Bucht steht.
+  north-cape:
+    name: Nordkap
+    note: Raureif auf der einen Seite der Landspitze, lange Streifen auf der anderen.
+questions:
+  - question: Wie lautet die Formel für das Celtic-Fraktal?
+    answer: Das Celtic-Fraktal quadriert z, macht den Realteil des Ergebnisses positiv, lässt den Imaginärteil unverändert und addiert c. Es beginnt bei z = 0, und jeder Pixel ist ein anderes c.
+  - question: Wie hängt das Celtic-Fraktal mit der Mandelbrot-Menge zusammen?
+    answer: "Das Celtic-Fraktal ist die Mandelbrot-Formel mit einem Zusatz: dem Betrag des Realteils von z². Auf der reellen Achse ändert das nichts, darum stimmen beide Mengen dort genau überein."

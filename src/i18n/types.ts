@@ -1,25 +1,28 @@
-import type { Question } from "../config/questions.ts";
-import type { FractalKind } from "../lib/formulas.ts";
-import type { en } from "./en.ts";
+import type { TEXTS } from "../generated/texts.ts";
 
-/** All interface text and page text, except what belongs to one fractal. */
-export type Ui = typeof en;
+type Texts = (typeof TEXTS)["en"];
 
-/** One fractal's text in a language other than English. Its numbers stay in config/fractals.ts. */
+/** All interface text and page text, except what belongs to one fractal, worksheet or moment of the history. */
+export type Ui = Omit<Texts["ui"], "palettes"> & { palettes: Record<string, string> };
+
+/** One fractal's text. Its numbers are in config/fractals.ts. */
 export interface FractalText {
   name: string;
   /** The name with a word such as "fractal" or "set", if `name` alone is unclear. */
   full?: string;
+  /** One line for lists and page descriptions. */
   summary: string;
+  /** Paragraphs for the fractal's own page. */
   body: readonly string[];
   note: string;
   /** Label of the `power` setting, for fractals that have one. */
   power?: string;
-  /** Name and note of each place, by its id. */
-  places: Readonly<Record<string, readonly [name: string, note: string]>>;
-  /** Question and answer pairs. */
-  questions: readonly (readonly [question: string, answer: string])[];
+  places: Readonly<Record<string, { name: string; note: string }>>;
+  questions: readonly Question[];
 }
 
-export type FractalTexts = Readonly<Record<FractalKind, FractalText>>;
-export type { Question };
+/** Each answer must make sense by itself, because search and AI tools quote it alone. */
+export interface Question {
+  question: string;
+  answer: string;
+}

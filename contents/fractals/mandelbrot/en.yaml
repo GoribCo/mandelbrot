@@ -1,0 +1,32 @@
+version: 1 # raise it when the meaning of a text here changes; the other languages then show as out of date
+name: Mandelbrot set
+summary: The map of every quadratic Julia set, with a coastline that never gets simpler.
+body:
+  - Pick a point c on the plane. Start at zero, square, add c, and repeat. If the numbers stay small for ever, c belongs to the Mandelbrot set. If they run away, it does not.
+  - The large heart shape holds every c whose orbit settles on a single value. The disc to its left holds those that alternate between two. Each smaller bud has its own rhythm, and small copies of the whole set are scattered along the coast.
+  - The set is also an index. Take any c from it as the constant of a Julia set and you get a connected shape. Take one from outside and the Julia set falls to dust.
+note: Each pixel is a different c. It is in the set if |z| never passes 2.
+places:
+  seahorse-valley:
+    name: Seahorse Valley
+    note: The cleft between the heart and the disc, lined with curling tails.
+  elephant-valley:
+    name: Elephant Valley
+    note: The notch on the right of the heart, where trunks march in single file.
+  spiral-island:
+    name: Spiral island
+    note: A small copy of the whole set, wrapped in seahorse spirals.
+  west-outpost:
+    name: West outpost
+    note: The largest of the small copies, far out on the western spike.
+  snow-star:
+    name: Snow star
+    note: A crossing where feathered branches meet, each one tipped with its own star.
+  great-wheel:
+    name: The great wheel
+    note: A beaded spiral deep in Seahorse Valley, turning around a single point.
+questions:
+  - question: Who discovered the Mandelbrot set?
+    answer: Credit is disputed. Robert Brooks and Peter Matelski drew a rough picture of it in a paper they circulated in 1979 and published in 1981. Benoit Mandelbrot, working separately, drew it from late 1979 and made it famous. Adrien Douady and John Hubbard named the set after him.
+  - question: Is the Mandelbrot set infinite?
+    answer: No, but its edge is endlessly detailed. The Mandelbrot set fits inside a circle of radius 2, and its area is estimated at about 1.507. Mitsuhiro Shishikura proved that its boundary has a fractal dimension of 2, the highest possible on a plane.

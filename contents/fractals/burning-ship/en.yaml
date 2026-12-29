@@ -1,0 +1,33 @@
+version: 1 # raise it when the meaning of a text here changes; the other languages then show as out of date
+name: Burning Ship
+full: Burning Ship fractal
+summary: Drop the minus signs before squaring, and a fleet appears.
+body:
+  - "The Burning Ship changes one thing about the Mandelbrot rule: before each squaring, both parts of z lose their sign. That fold breaks the smooth symmetry and leaves masts, rigging and straight edges."
+  - The main hull is the large shape. Sail west along the real axis and you find a smaller ship under way, with more behind it.
+  - Michael Michelitsch and Otto Rössler described it in 1992. It is nearly always shown upside down from its strict definition, because that way the ships float. This site does the same.
+note: The bar over c turns the picture the right way up.
+places:
+  small-ship:
+    name: The small ship
+    note: The best-known vessel, on the line running west from the hull.
+  rigging:
+    name: In the rigging
+    note: Lattices of straight spars above the small ship.
+  broken-water:
+    name: Broken water
+    note: Debris and small wrecks along the upper deck of the main hull.
+  convoy:
+    name: The convoy
+    note: Small ships and their masts, lined up in front of the main hull.
+  watchtower:
+    name: Watchtower
+    note: A lone tower on the far end of the deck, above a sheer drop.
+  sparks:
+    name: Sparks
+    note: Ragged streaks blowing off the edge of the deck.
+questions:
+  - question: Why is it called the Burning Ship fractal?
+    answer: The Burning Ship fractal is named after how it looks. Zoom in along the real axis, to the left of the main shape, and you find what looks like a ship in flames, with tall masts and rigging. Pictures are usually flipped so that the ship floats upright.
+  - question: How does the Burning Ship differ from the Mandelbrot set?
+    answer: The Burning Ship makes the real and imaginary parts of z positive before each squaring. The Mandelbrot set does not. That one change breaks the symmetry and creates straight, mast-like structures.

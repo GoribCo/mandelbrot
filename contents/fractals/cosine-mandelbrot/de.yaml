@@ -1,0 +1,32 @@
+version: 1 # the version of en.yaml that this translation follows
+name: Kosinus-Mandelbrot-Menge
+summary: Die Mandelbrot-Frage, gestellt an eine Welle statt an ein Quadrat.
+body:
+  - Beginne bei null, nimm den Kosinus, multipliziere mit c und wiederhole das. Wie bei der Mandelbrot-Menge ist c Land, wenn die Zahlen beschränkt bleiben, und Wasser, wenn sie davonlaufen.
+  - In der Mitte sind zwei Herzen Rücken an Rücken zusammengewachsen. Weiter draußen auf der Achse liegen weitere Inseln. Viele sehen aus wie die Mandelbrot-Menge selbst, obwohl hier nichts quadriert wird.
+  - Das ist kein Zufall. Nahe an ihrem höchsten Punkt ist eine Kosinuswelle fast eine Parabel, und das ist die Form des Quadrierens. Wo eine Formel einen solchen Wendepunkt hat, tauchen gern kleine Mandelbrot-Mengen auf.
+note: Jeder Pixel ist ein anderes c.
+places:
+  notch:
+    name: Die Kerbe
+    note: Hier treffen sich die beiden Herzen, von Norden gesehen.
+  east-heart:
+    name: Ostherz
+    note: Die nächste Insel auf der Achse, eine Mandelbrot-Menge, die andersherum liegt.
+  east-bud:
+    name: Ostknospe
+    note: Eine runde Knospe mit ihrer Antenne, die zur nächsten Insel reicht.
+  garlands:
+    name: Girlanden
+    note: Wellenrandiges Wasser zwischen Zweigen aus winzigen Inseln.
+  north-bud:
+    name: Nordknospe
+    note: Eine Knospe oben auf dem östlichen Herzen, mit eigener kleiner Krone.
+  frost:
+    name: Frost
+    note: Gefiederter Bewuchs in der Lücke zwischen zwei Knospen.
+questions:
+  - question: Was ist die Kosinus-Mandelbrot-Menge?
+    answer: Es ist die Menge der Konstanten c, für die die Zahlen beschränkt bleiben, wenn man von null aus immer wieder c mal den Kosinus von z berechnet. Sie stellt dieselbe Frage wie die Mandelbrot-Menge, aber mit einer Welle statt eines Quadrats.
+  - question: Warum enthält sie kleine Mandelbrot-Mengen?
+    answer: Nahe am Gipfel seiner Welle ist der Kosinus fast eine Parabel, und eine Parabel entsteht auch beim Quadrieren. Wo nur dieser Teil der Welle zählt, verhält sich die Formel wie die der Mandelbrot-Menge, und dieselbe Form erscheint.

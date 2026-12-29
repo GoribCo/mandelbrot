@@ -1,0 +1,13 @@
+formula: |-
+  \begin{aligned} &z_{n+1} = z_n^{\,1.5} + c \\
+  &z_0 = \text{pixel} \end{aligned}
+home: { x: 0.3, y: 0, width: 2.5, height: 1.75 }
+params: { juliaRe: -0.2, juliaIm: 0 }
+constant: c
+places:
+  west-tree: { x: -0.51, y: 0, zoom: 5 }
+  north-tree: { x: 0.24, y: 0.49, zoom: 5 }
+  splinters: { x: 0.3, y: 0, zoom: 1, params: { juliaRe: -0.2, juliaIm: 0.1 } }
+  coil: { x: 0.315, y: 0.47, zoom: 14, colours: ember }
+  stars: { x: 0, y: 0, zoom: 0.75, params: { juliaRe: -0.1, juliaIm: 0.6 }, colours: twilight }
+  galaxies: { x: 0, y: 0, zoom: 0.72, params: { juliaRe: 0.3, juliaIm: 0.4 }, colours: night }

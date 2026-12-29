@@ -1,0 +1,34 @@
+version: 1 # the version of en.yaml that this translation follows
+name: Nova
+full: Nova-Fraktal
+summary: Das Newton-Verfahren, bei jedem Schritt leicht vom Kurs gestoßen, bis Inseln auftauchen.
+body:
+  - Nova nimmt das Newton-Verfahren für die Gleichung zⁿ = 1 und addiert nach jedem Schritt eine Konstante c. Jeder Pixel ist ein anderes c, und jede Bahn beginnt bei 1, das selbst schon eine Lösung ist.
+  - "Ohne Stoß bewegt sich nichts. Bei einem kleinen Stoß kommt die Bahn in der Nähe zur Ruhe. An manchen Stellen gelingt ihr das nie, und diese Punkte sind das Land: ein schmaler Bogen, verstreute Inseln und viele kleine Kopien der Mandelbrot-Menge."
+  - Paul Derbyshire entwickelte die Formel Mitte der 1990er-Jahre und gab ihr den Namen.
+note: Wasser ist dort, wo z bei einem Wert zur Ruhe kommt. Die Farbe zeigt, wie viele Schritte das dauerte.
+power: Potenz
+places:
+  north-tip:
+    name: Nordspitze
+    note: Hier endet der lange Landbogen und rollt sich an der Spitze ein.
+  bubbles:
+    name: Blasen
+    note: Runde Becken, dicht an der größten Insel des nördlichen Bogens.
+  west-gate:
+    name: Westtor
+    note: Das linke Ende der Hauptinsel, vor einem Feld aus zerbrochenen Formen.
+  west-chain:
+    name: Westkette
+    note: Kleine Inseln, auf der Achse aufgereiht, jede in ihren eigenen Wellen.
+  fourth-power:
+    name: Vierte Potenz
+    note: Bei Potenz 4 laufen gegabelte Ketten vom nördlichen Bogen weg.
+  comet:
+    name: Der Komet
+    note: Ein heller Kopf auf der Achse, dahinter ein Schweif aus Bruchstücken.
+questions:
+  - question: Was ist der Unterschied zwischen dem Nova- und dem Newton-Fraktal?
+    answer: Beim Newton-Fraktal läuft das Newton-Verfahren in jedem Pixel von einem anderen Startpunkt aus. Das Nova-Fraktal addiert nach jedem Schritt eine Konstante c. In der hier gezeigten Fassung ist jeder Pixel ein anderes c, und jede Bahn beginnt bei 1.
+  - question: Wer hat das Nova-Fraktal erfunden?
+    answer: Paul Derbyshire entwickelte das Nova-Fraktal Mitte der 1990er-Jahre und gab ihm seinen Namen. Fraktalprogramme wie Ultra Fractal enthalten es.

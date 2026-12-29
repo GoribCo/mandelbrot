@@ -1,0 +1,11 @@
+formula: |-
+  \begin{aligned} &z_{n+1} = z_n^2 + c + p\,z_{n-1} \\
+  &z_{-1} = 0 \end{aligned}
+home: { x: 0, y: 0, width: 3.2, height: 2.7 }
+places:
+  crest: { x: 0.42, y: 0.58, zoom: 12 }
+  shells: { x: 0, y: 0, zoom: 1.05, params: { phoenixC: 0.1, phoenixP: 0.6 } }
+  crown: { x: 0, y: 0, zoom: 0.8, params: { phoenixC: -0.4, phoenixP: 0.5 } }
+  totem: { x: 0, y: 0, zoom: 0.8, params: { phoenixC: -0.8, phoenixP: 0.2 } }
+  ferns: { x: 0, y: 0, zoom: 1.1, params: { phoenixC: 0.45, phoenixP: -0.2 }, colours: night }
+  plumage: { x: 0.42, y: 0.05, zoom: 8, colours: ember }

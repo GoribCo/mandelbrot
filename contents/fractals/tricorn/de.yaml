@@ -1,0 +1,33 @@
+version: 1 # the version of en.yaml that this translation follows
+name: Tricorn
+full: Tricorn-Fraktal
+summary: Eine Spiegelung bei jedem Schritt gibt der Menge drei Ecken.
+body:
+  - "Das Tricorn spiegelt z an der reellen Achse, bevor es quadriert. Das Ergebnis hat eine dreifache Symmetrie: Drehst du es um ein Drittel des Kreises, liegt es genau auf sich selbst."
+  - Manchmal heißt es auch Mandelbar-Menge, nach dem Strich (englisch „bar“), den man in der Mathematik über eine gespiegelte Zahl setzt. An seinem Rand erscheinen kleine Tricorns ebenso wie kleine Mandelbrot-Mengen.
+  - Seine Küste hat glatte Bögen, die der Mandelbrot-Menge fehlen, und manche seiner Teile lassen sich durch keinen Weg innerhalb der Menge verbinden. Ob es solche Teile auch in der Mandelbrot-Menge gibt, ist bis heute offen.
+note: Der Strich bedeutet Spiegelung an der reellen Achse.
+places:
+  west-horn:
+    name: Westhorn
+    note: Die lange Landzunge auf der reellen Achse, an der sich Inseln aufreihen.
+  west-island:
+    name: Westinsel
+    note: Eine vollständige kleine Kopie nahe der Spitze des Horns.
+  north-horn:
+    name: Nordosthorn
+    note: Dieselbe Küste wie am Westhorn, um ein Drittel des Kreises gedreht.
+  tilted-isle:
+    name: Schiefe Insel
+    note: Ein gestreckter Lappen an der Küste, dessen Zweige aufs Meer hinausreichen.
+  shards:
+    name: Splitter
+    note: Einer der glatten Bögen, an dem die Küste in lange Splitter gezogen ist.
+  sea-smoke:
+    name: Seerauch
+    note: Feine, treibende Details neben einer kleinen Landspitze.
+questions:
+  - question: Ist das Tricorn dasselbe wie die Mandelbar-Menge?
+    answer: Ja. Tricorn und Mandelbar-Menge sind zwei Namen für dasselbe Fraktal. Tricorn beschreibt die drei Ecken, Mandelbar bezieht sich auf den Strich über z, der die Spiegelung anzeigt.
+  - question: Warum hat das Tricorn drei Ecken?
+    answer: Das Tricorn wiederholt das Quadrat des gespiegelten z plus c. Drehst du c um ein Drittel des Kreises, dreht sich jeder Schritt der Bahn um denselben Winkel. Alle drei Positionen verhalten sich also gleich, und die Form wiederholt sich dreimal.

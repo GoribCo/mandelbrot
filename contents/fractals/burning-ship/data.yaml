@@ -1,0 +1,11 @@
+formula: |-
+  \begin{aligned} &z_{n+1} = \bigl(|\operatorname{Re} z_n| + i\,|\operatorname{Im} z_n|\bigr)^2 + \bar{c} \\
+  &z_0 = 0 \end{aligned}
+home: { x: -0.45, y: 0.5, width: 3.6, height: 2.8 }
+places:
+  small-ship: { x: -1.7605, y: 0.0325, zoom: 28 }
+  rigging: { x: -1.7715, y: 0.0415, zoom: 280 }
+  broken-water: { x: -0.95, y: 0.9, zoom: 7 }
+  convoy: { x: -1.5, y: 0.09, zoom: 6 }
+  watchtower: { x: 0.6778, y: 1.0639, zoom: 6 }
+  sparks: { x: 0.741, y: 1.1271, zoom: 40, colours: ember }

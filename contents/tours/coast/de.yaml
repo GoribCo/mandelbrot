@@ -1,0 +1,8 @@
+version: 1 # the version of en.yaml that this translation follows
+title: Die Mandelbrot-Küste entlang
+stops:
+  - Das ist die ganze Mandelbrot-Menge. Land ist jeder Punkt, der bleibt. Spannend ist vor allem der Rand.
+  - Das Seepferdchental liegt zwischen Herz und Scheibe. Seine Schwänze ringeln sich in jeder Größe gleich.
+  - Näher dran drehen sich Perlenspiralen um einzelne Punkte und erreichen nie die Mitte.
+  - Vierzigtausendmal näher als am Anfang taucht die ganze Menge noch einmal auf, in klein.
+  - Auch auf dem westlichen Dorn liegen kleine Kopien. Das ist die größte davon.

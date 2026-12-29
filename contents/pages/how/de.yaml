@@ -1,0 +1,35 @@
+version: 1 # the version of en.yaml that this translation follows
+title: "Wie Fraktale entstehen: Bahn, Flucht und Farbe"
+description: "Wie aus einer kurzen, wiederholten Formel ein Fraktal wird: Bahnen, Flucht, weiche Farben, das Newton-Verfahren und warum der Zoom ein Ende hat."
+imageAlt: Gewundene Rüssel im Elefantental, am Rand der Mandelbrot-Menge.
+subjects:
+  - Fraktal
+  - Mandelbrot-Menge
+  - Newton-Verfahren
+heading: Wie Fraktale entstehen
+lead: Das Bild eines Fraktals ist eine Vermessung. Nimm für jeden Pixel seine Position als Zahl, wiederhole eine Formel und notiere, was passiert.
+follow: Einem Punkt folgen
+followRule: "Jede Position in der Ebene ist eine komplexe Zahl, $c = x + yi$. Für die Mandelbrot-Menge beginnst du bei null und wendest immer wieder diese Regel an:"
+followOrbit: "Die Folge der Werte heißt Bahn des Punktes. Eine Bahn kann verschieden enden:"
+orbits:
+  - Bei c = −0,4 + 0,55i läuft die Bahn spiralförmig auf einen Wert zu. Der Punkt ist Land.
+  - Bei c = −0,12 + 0,75i landet sie in einer Schleife aus drei Werten. Immer noch Land.
+  - Bei c = 0,35 + 0,5i irrt sie umher und verschwindet dann. Der Punkt ist Wasser.
+stop: Wissen, wann Schluss ist
+stopTest: "Sobald sich eine Bahn der Mandelbrot-Menge weiter als 2 von der Mitte entfernt, kann sie nie zurückkehren. Das ist der gestrichelte Kreis oben. Der Test auf Wasser ist also kurz:"
+stopLand: Land ist schwerer zu beweisen, denn die Bahn muss für immer bleiben. Der Computer gibt nach einer festen Zahl von Schritten auf und nennt den Punkt Land. Im Explorer ist diese Zahl die Schrittgrenze. Ist sie zu niedrig, füllen sich schmale Buchten mit falschem Land.
+colour: Das Wasser färben
+colourBlend: "Zählt man nur ganze Schritte, entstehen harte Farbstreifen. Für weiche Übergänge lässt die Seite jede Bahn bis zu einem größeren Radius $R$ weiterlaufen. Wie weit der letzte Wert darüber hinausschießt, ergibt dann den Bruchteil eines Schritts:"
+colourPick: Der Wert $\nu$ bestimmt die Farbe. In den Farben „Seekarte“ liegen die Höhenlinien dort, wo $\nu$ eine ganze Zahl überschreitet.
+newton: Newton ist anders
+newtonText: Beim [Newton-Fraktal](/fractals/newton/) entkommt nichts. Jeder Startpunkt ist eine Vermutung für eine Nullstelle, und die Formel verbessert sie, bis sie nah genug dran ist. Die Farbe zeigt, welche Nullstelle gefunden wurde, und die Helligkeit, wie lange es gedauert hat.
+other: Andere Arten von Land und Wasser
+otherText:
+  - Manche Karten nutzen Land und Wasser auf ihre eigene Art. Bei [Nova](/fractals/nova/) ist Wasser dort, wo die Bahn zur Ruhe kommt, und Land dort, wo sie es nie tut. Bei beiden [Magnet-Fraktalen](/fractals/magnet/) ist Wasser dort, wo sie entkommt oder bei 1 zur Ruhe kommt.
+  - Das [Ljapunow-Fraktal](/fractals/lyapunov/) kommt ganz ohne komplexe Zahlen aus. Es misst, ob kleine Unterschiede verschwinden oder wachsen. Wasser ist Ordnung, Land ist Chaos.
+  - Sieben Formen entstehen durch Schneiden, Falten und Füllen, nicht aus Bahnen. Bei der [apollonischen Kreispackung](/fractals/apollonian-gasket/), beim [Sierpinski-Dreieck](/fractals/sierpinski-triangle/), beim [Sierpinski-Teppich](/fractals/sierpinski-carpet/) und bei der [Hexaflake](/fractals/hexaflake/) zeigt die Helligkeit, nach wie vielen Runden ein Kreis oder ein Loch entstand. Rund um die [Drachenkurve](/fractals/dragon-curve/), den [Barnsley-Farn](/fractals/barnsley-fern/) und die [Koch-Schneeflocke](/fractals/koch-snowflake/) zeigt sie, wie nah die Form ist.
+end: Wo der Zoom endet
+endText:
+  - Die Küste hat kein Ende, gewöhnliche Zahlen schon. Dein Browser speichert jede Koordinate mit rund 16 gültigen Stellen. Bei billionenfachem Zoom unterscheiden sich benachbarte Pixel nur noch in den letzten davon. Noch tiefer würden sie auf dieselbe Zahl gerundet, darum ist bei den meisten Fraktalen dort Schluss.
+  - Bei der Mandelbrot-Menge und den Julia-Mengen geht es weiter. Der Explorer berechnet einen Punkt mit 120 Stellen und verfolgt dann für jedes Pixel nur den winzigen Unterschied dazu. So reichen sie bis 10¹⁰⁰, einer 1 mit hundert Nullen. Das zeigt der [lange Tauchgang](/explorer/?tour=dive).
+endLink: Eine Stelle ansehen, die vierzig Millionen Mal tiefer liegt als die erste Ansicht

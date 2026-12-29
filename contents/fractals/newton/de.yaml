@@ -1,0 +1,33 @@
+version: 1 # the version of en.yaml that this translation follows
+name: Newton-Fraktal
+summary: Ein Verfahren zur Suche nach Nullstellen, gefärbt nach der gefundenen Nullstelle.
+body:
+  - Das Newton-Verfahren löst eine Gleichung, indem es rät und die Vermutung verbessert. Für dieses Bild läuft es von jedem Punkt der Ebene aus für die Gleichung zⁿ = 1 und färbt jeden Punkt nach der Lösung, der Nullstelle von zⁿ − 1, die es erreicht.
+  - "Nahe einer Nullstelle ist die Antwort klar. An den Grenzen nicht: Wo sich zwei Farben treffen, treffen sich auch alle anderen, in jeder Vergrößerung. Eine winzige Änderung am Start kann zu jeder Nullstelle führen."
+  - Hier gibt es kein Innen und kein Außen. Die Helligkeit zeigt, wie viele Schritte das Verfahren brauchte. Die dunklen Nähte sind also die langsamen Stellen.
+note: n ist die Zahl der Nullstellen, gleichmäßig verteilt auf einem Kreis mit Radius 1.
+power: Zahl der Nullstellen
+places:
+  crossing:
+    name: Die Kreuzung
+    note: Die Mitte, in der alle Inselketten zusammenlaufen.
+  chain:
+    name: Inselkette
+    note: Eine Naht aus der Nähe. Jede Perle ist von kleineren Perlen umringt.
+  five-roots:
+    name: Fünf Nullstellen
+    note: Mehr Nullstellen ergeben mehr Nähte und größere langsame Gebiete.
+  four-roots:
+    name: Vier Nullstellen
+    note: Zwei Nähte kreuzen sich in der Mitte, eine auf jeder Diagonale.
+  fan:
+    name: Der Fächer
+    note: Bei fünf Nullstellen öffnet sich eine Perle der Naht zu einem Fächer aus allen fünf Farben.
+  clover:
+    name: Kleeblatt
+    note: Bei vier Nullstellen treffen sich Blätter in allen Farben in einem Punkt.
+questions:
+  - question: Was bedeuten die Farben in einem Newton-Fraktal?
+    answer: Jede Farbe in einem Newton-Fraktal steht für eine Nullstelle. Ein Punkt erhält die Farbe der Nullstelle, die das Newton-Verfahren von dort aus erreicht. Dunklere Töne bedeuten, dass es mehr Schritte brauchte.
+  - question: Warum ergibt ein einfaches Verfahren zur Nullstellensuche ein Fraktal?
+    answer: Nahe der Grenze zwischen zwei Nullstellen kann eine winzige Änderung am Startwert das Newton-Verfahren zu jeder der Nullstellen führen. Gibt es drei oder mehr, berührt jeder Grenzpunkt alle Farben zugleich. Das erzwingt endlos verschachtelte Details.

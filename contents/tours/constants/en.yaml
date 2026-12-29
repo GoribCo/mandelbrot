@@ -1,0 +1,7 @@
+version: 1 # raise it when the meaning of a text here changes; the other languages then show as out of date
+title: One number, many shapes
+stops:
+  - A Julia set comes from one number, c. Here c is −1, and round domes shrink along the line.
+  - Move c, and the shape changes. This is the Douady rabbit, with three lobes at every joint.
+  - At c = i only branches are left. There is no inside at all.
+  - "At c = −0.4 + 0.6i the set breaks into dust: wheels of separate specks, ringed by smaller wheels."

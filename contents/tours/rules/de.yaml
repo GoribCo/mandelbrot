@@ -1,0 +1,7 @@
+version: 1 # the version of en.yaml that this translation follows
+title: Nach Regeln gebaut
+stops:
+  - Schneide aus einem Quadrat die Mitte heraus. Mach dasselbe mit den acht übrigen Quadraten, und immer so weiter. Das ist der Sierpinski-Teppich.
+  - Aus der Nähe tauchen dieselben Löcher wieder auf. Ein kleinstes gibt es nicht.
+  - Bei der Koch-Schneeflocke bekommt jede gerade Seite eine Zacke, immer wieder. Die Küste wächst ohne Ende, die Fläche nicht.
+  - In der apollonischen Kreispackung kommt in jede Lücke zwischen Kreisen der größte Kreis, der hineinpasst.

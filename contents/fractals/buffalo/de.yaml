@@ -1,0 +1,33 @@
+version: 1 # the version of en.yaml that this translation follows
+name: Buffalo
+full: Buffalo-Fraktal
+summary: Klappe beide Hälften des Quadrats um, und ein schweres Tier mit Buckel erhebt sich.
+body:
+  - Buffalo, der Büffel, geht einen Schritt weiter als die Celtic-Menge. Nach dem Quadrieren von z streicht es das Minuszeichen vom Realteil und vom Imaginärteil.
+  - Übrig bleibt eine wuchtige, schiefe Landmasse mit einem zerklüfteten Grat auf dem Rücken. Am flachen Westufer wachsen hohe, verzweigte Türme, ganz ähnlich wie die Masten des Burning Ship.
+  - Wie das Burning Ship ist es hier gegenüber der strengen Definition umgedreht, damit es auf den Füßen steht.
+note: Der Strich über c dreht das Bild richtig herum.
+places:
+  calf:
+    name: Das Kalb
+    note: Eine kleine Kopie des ganzen Tiers unter Türmen aus Gitterwerk.
+  pine-forest:
+    name: Kiefernwald
+    note: Verzweigte Türme in jeder Höhe am Westufer.
+  ridge:
+    name: Zerklüfteter Grat
+    note: Die gebrochene Kante oben auf dem Buckel.
+  twin-islands:
+    name: Zwillingsinseln
+    note: Zwei Inseln, die in der Gischt über dem Nordufer treiben.
+  shallows:
+    name: Die Untiefen
+    note: Sternförmige Inselchen, verstreut unterhalb des Westufers.
+  cliff-climbers:
+    name: Kletterer
+    note: Dickicht, das sich an die steile Westseite klammert.
+questions:
+  - question: Wie lautet die Formel für das Buffalo-Fraktal?
+    answer: Das Buffalo-Fraktal quadriert z, macht Real- und Imaginärteil des Ergebnisses positiv und addiert c. Es beginnt bei z = 0, und jeder Pixel ist ein anderes c. Manche Programme nennen auch andere, verwandte Formeln Buffalo.
+  - question: Was ist der Unterschied zwischen dem Buffalo- und dem Celtic-Fraktal?
+    answer: Das Celtic-Fraktal macht nur den Realteil von z² positiv, das Buffalo-Fraktal beide Teile. Durch das zusätzliche Umklappen verschwindet die Symmetrie zwischen oben und unten, die das Celtic-Fraktal hat.

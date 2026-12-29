@@ -1,0 +1,3 @@
+version: 1 # raise it when the meaning of a text here changes; the other languages then show as out of date
+# Under the name in search results and in llms.txt. {fractals} is the number of fractals.
+description: Free charts of {fractals} fractals, from the Mandelbrot set to the Koch snowflake, with formulas, pictures and an explorer with very deep zoom.

@@ -1,0 +1,10 @@
+version: 1 # raise it when the meaning of a text here changes; the other languages then show as out of date
+nav: History
+title: "A short history of fractals: people and dates"
+description: "Who found the fractals, and when: from circles that touch, through Koch, Julia and Mandelbrot, to a question that is still open."
+heading: A short history of fractals
+lead: For a long time these shapes were odd exceptions that few people looked at. Then computers learned to draw.
+imageAlt: Six fractals, from the Apollonian gasket to the Barnsley fern.
+sources: Sources
+sourcesNote: The dates on this page were checked against these pages. Most are in English.
+more: See who found these shapes, and when

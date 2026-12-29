@@ -1,0 +1,33 @@
+version: 1 # raise it when the meaning of a text here changes; the other languages then show as out of date
+name: Collatz
+full: Collatz fractal
+summary: A famous unsolved puzzle about whole numbers, spread over the plane.
+body:
+  - Take a whole number. If it is even, halve it. If it is odd, triple it and add 1. Repeat. Every number anyone has tried ends up at 1, but nobody has proved that all of them do. The puzzle is named after Lothar Collatz, who posed it in 1937.
+  - One smooth formula follows the same rule on whole numbers, and also works for every number in between and every complex number. Repeating it gives this picture.
+  - Land is where the values stay small. Whole numbers sit along the middle, and spikes of water rise between them. Simon Letherman, Dierk Schleicher and Reg Wood studied extensions like this in 1999.
+note: At whole numbers this gives exactly half of z, or 3z + 1.
+places:
+  heartland:
+    name: Heartland
+    note: The largest island, around zero, with a scalloped shore.
+  minus-two:
+    name: Near minus two
+    note: Islands of every size gather around −2, which belongs to a loop of its own.
+  plus-two:
+    name: Near two
+    note: The island at 2, part of the loop 4, 2, 1.
+  west-shore:
+    name: West shore
+    note: The scalloped edge of the largest island, with specks lined up beyond it.
+  four-leaf:
+    name: Four leaves
+    note: The island at 2 up close, with smaller islands along eight arms.
+  sparks:
+    name: Threads
+    note: Tiny islands repeat along lines that cross the axis.
+questions:
+  - question: What is the Collatz fractal?
+    answer: The Collatz fractal takes the halve-or-triple rule of the Collatz puzzle and extends it to complex numbers with one smooth formula. Each point is a starting number, and its colour shows how quickly the values run away.
+  - question: Does the Collatz fractal solve the Collatz conjecture?
+    answer: No. The Collatz conjecture says that every positive whole number reaches 1, and it is still unproved. The fractal shows how the numbers around the whole numbers behave, which is a different question.

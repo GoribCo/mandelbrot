@@ -1,0 +1,21 @@
+version: 1 # the version of en.yaml that this translation follows
+title: Eine Schneeflocke mit endlosem Rand
+summary: Verfolge den Rand der Koch-Schneeflocke Schritt für Schritt und sieh, wie eine kleine Form einen endlosen Rand hat.
+intro: Beginne mit einem Dreieck, dessen Seiten 9 cm lang sind. Teile jede Seite in drei gleiche Teile und setze auf den mittleren ein kleineres Dreieck. Wiederhole das mit jeder neuen Seite. Helge von Koch beschrieb diese Kurve 1904.
+table:
+  - Bild
+  - Zahl der Seiten
+  - Länge einer Seite (cm)
+  - Ganzer Rand (cm)
+tasks:
+  - task: Fülle die Tabelle aus. Die erste Zeile ist schon fertig.
+    answer: Aus jeder Seite werden vier, jede ein Drittel so lang.
+  - task: Mit welcher Zahl nimmst du den ganzen Rand jedes Mal mal?
+    answer: Mit 4/3. Vier neue Seiten, jede ein Drittel der alten, ergeben vier Drittel.
+  - task: Wie lang ist der Rand in Bild 4? Du darfst einen Taschenrechner benutzen.
+    answer: 64 × 4/3 sind etwa 85,3 cm.
+  - task: Hört der Rand irgendwann auf zu wachsen? Begründe.
+    answer: Nein. Er wird bei jedem Schritt um ein Drittel länger und übertrifft so jede Länge, die du nennen kannst.
+  - task: Würde die fertige Schneeflocke noch auf dieses Blatt passen? Begründe.
+    answer: Ja. Sie verlässt nie den Kreis durch die drei Ecken des ersten Dreiecks. Ein endloser Rand passt um eine kleine Fläche.
+teacher: "Die Fläche hat dagegen eine Grenze: 8/5 des ersten Dreiecks. Echte Küsten verhalten sich ähnlich. Je kürzer das Lineal, desto länger die gemessene Küste."

@@ -1,0 +1,32 @@
+version: 1 # raise it when the meaning of a text here changes; the other languages then show as out of date
+name: Sine Julia sets
+summary: Swap the square for a wave, and the pattern repeats for ever.
+body:
+  - A Julia set repeats z² + c. This one repeats c sin z instead. The constant c is fixed for the whole picture, and each pixel is a different starting value.
+  - "A sine wave repeats, so the picture does too: move sideways by 2π and you are back where you began. Upwards and downwards the sine grows extremely fast, and that is where points escape."
+  - Robert Devaney was among the first to study formulas like this one systematically. Move the constant in the explorer to turn spirals into solid shapes and back.
+note: The first view uses c = 1 + 0.3i.
+places:
+  whirlpool:
+    name: Whirlpool
+    note: With c = 1 + 0.1i, the orbit creeps outwards so slowly that it leaves hundreds of rings.
+  spray:
+    name: Spray
+    note: Small spirals thrown off beside a calm patch of water.
+  ice-shelf:
+    name: Ice shelf
+    note: With c = 0.8 + 0.6i, a band of land runs sideways without end.
+  beads:
+    name: Beads
+    note: With c = 1.6 + 0.1i, dark lozenges sit in a row, each with its own spire.
+  rose:
+    name: The rose
+    note: The spiral at the centre of the first view.
+  dragons:
+    name: Dragons
+    note: With c = −1.2 + 0.4i, curling shapes link up in a chain.
+questions:
+  - question: What is a sine Julia set?
+    answer: A sine Julia set repeats the formula c sin z, where c is one fixed number and each pixel is a different starting z. It is a Julia set built on a wave instead of a square.
+  - question: Why does the sine Julia set repeat sideways?
+    answer: The sine of a number does not change when you add 2π to it. Starting points that are 2π apart give the same next value, so they behave the same way, and the picture repeats every 2π along the real axis.

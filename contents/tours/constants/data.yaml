@@ -1,0 +1,6 @@
+# What each stop shows: a whole fractal, one of its places, or a zoom into the deep place in src/config/tours.ts.
+stops:
+  - { fractal: julia, place: basilica }
+  - { fractal: julia, place: rabbit }
+  - { fractal: julia, place: dendrite }
+  - { fractal: julia, place: frost-wheels }

@@ -1,0 +1,33 @@
+version: 1 # raise it when the meaning of a text here changes; the other languages then show as out of date
+name: Magnet type 2
+full: Magnet type 2 fractal
+summary: The Magnet's bigger relative, with a longer formula and stranger islands.
+body:
+  - "Type 2 comes from the same physics as the Magnet fractal: simplified models of how a material loses its magnetism when it is heated. The formula is longer, with cubes in place of squares."
+  - As in type 1, water is where the orbit runs away or settles on 1, and land is where it does neither. The main island has two halves and a chain of buds that reaches east.
+  - The pools are less regular than in type 1. Many are pinched or three-cornered, and small islands hide between them.
+note: Each pixel is a different c.
+places:
+  north-pools:
+    name: Northern pools
+    note: Rounded and pinched pools fill the shelf, with one small island among them.
+  split-isle:
+    name: Split island
+    note: Rays of water cut into an island from a single point.
+  east-face:
+    name: Eastern face
+    note: The last buds of the main island, facing the open water.
+  arches:
+    name: Arches
+    note: Chains of tiny pools curve around the large ones.
+  summit:
+    name: The summit
+    note: The highest islands, with a spiral on their western side.
+  moon:
+    name: The moon
+    note: One perfectly round pool on the eastern edge.
+questions:
+  - question: What is the difference between Magnet type 1 and type 2?
+    answer: Both formulas come from models of magnets. Type 1 squares a fraction built from z², and type 2 squares a longer one built from z³. Type 2 has more irregular pools and a longer chain of buds.
+  - question: What do the colours mean in the Magnet type 2 fractal?
+    answer: The water colours show how many steps a point took to run away or to settle on 1. Land marks points that do neither, however long the formula is repeated.

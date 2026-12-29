@@ -1,0 +1,33 @@
+version: 1 # the version of en.yaml that this translation follows
+name: McMullen-Mengen
+summary: Ringe, Löcher und Perlenketten, nur weil zu einer Potenz ein Bruch addiert wird.
+body:
+  - Nimm die Potenzregel einer Julia-Menge, aber addiere statt einer einfachen Konstante eine, die durch dieselbe Potenz geteilt ist. Nahe null wird der Bruch riesig. Punkte in der Mitte werden darum nach außen geschleudert und hinterlassen ein Loch.
+  - Jeder Punkt, der später in dem Loch landet, erzeugt ein weiteres, und so füllt sich das Bild mit Löchern. Je nach Konstante λ entstehen verschachtelte Ringe, ein Sieb aus runden Löchern oder verstreuter Staub.
+  - Curtis McMullen zeigte 1988, dass solche Formeln eine Julia-Menge aus endlos vielen getrennten Ringen ergeben können, einer im anderen.
+note: Die erste Ansicht nutzt d = 3 und λ = −0,05.
+power: Potenz d
+places:
+  sieve:
+    name: Das Sieb
+    note: Bei Potenz 2 und λ = −0,0625 gibt es runde Löcher jeder Größe und gar kein Land.
+  coins:
+    name: Münzen
+    note: Bei λ = 0,13 sitzen runde Inseln zwischen den Löchern.
+  spindles:
+    name: Spindeln
+    note: Spitze Inseln der ersten Ansicht, Ende an Ende gelegt.
+  dust-rings:
+    name: Staubringe
+    note: Bei λ = −0,25 + 0,1i zerfällt die Form in Ringe aus Ringen.
+  bat:
+    name: Die Fledermaus
+    note: Eine zerzauste Insel, von Löchern eingezwängt, bei λ = 0,14 + 0,04i.
+  orbits:
+    name: Verschachtelte Ringe
+    note: Bei λ = 0,01 erscheinen die getrennten Ringe, die McMullen beschrieb.
+questions:
+  - question: Was ist eine McMullen-Menge?
+    answer: Es ist die Julia-Menge der Formel z hoch d plus λ geteilt durch z hoch d. Die Division schleudert Punkte nahe null nach außen und füllt das Bild so mit Löchern. Die Formel heißt meist McMullen-Abbildung.
+  - question: Warum gibt es darin so viele Löcher?
+    answer: Punkte nahe null werden in einem Schritt weit weggeschleudert, so entsteht das Loch in der Mitte. Jeder Punkt, der dieses Loch später erreicht, entkommt ebenfalls. Darum liegt um jeden von ihnen eine kleinere Kopie des Lochs.

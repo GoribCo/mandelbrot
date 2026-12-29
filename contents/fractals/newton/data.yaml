@@ -1,0 +1,12 @@
+formula: |-
+  \begin{aligned} &z_{k+1} = z_k - \frac{z_k^{\,n} - 1}{n\, z_k^{\,n-1}} \\
+  &z_0 = \text{pixel} \end{aligned}
+home: { x: 0, y: 0, width: 3.6, height: 3 }
+power: { min: 3, max: 8 }
+places:
+  crossing: { x: 0, y: 0, zoom: 2.5, params: { power: 3 } }
+  chain: { x: -1.35, y: 0, zoom: 5, params: { power: 3 } }
+  five-roots: { x: 0, y: 0, zoom: 1, params: { power: 5 } }
+  four-roots: { x: 0, y: 0, zoom: 1, params: { power: 4 } }
+  fan: { x: 0.53, y: 0.38, zoom: 6, params: { power: 5 } }
+  clover: { x: 0.62, y: 0.62, zoom: 6, params: { power: 4 }, colours: spectrum }

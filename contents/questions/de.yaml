@@ -1,0 +1,10 @@
+version: 1 # the version of en.yaml that this translation follows
+questions:
+  - question: Was ist ein Fraktal?
+    answer: Ein Fraktal ist eine Form, die immer neue Details zeigt, egal wie weit man hineinzoomt. Viele Fraktale, auch die Mandelbrot-Menge, entstehen, indem man eine kurze Formel wiederholt und für jeden Punkt festhält, was passiert.
+  - question: Ist Fractal Charts kostenlos?
+    answer: Ja. Fractal Charts ist kostenlos, braucht kein Konto und keine Installation. Die Seite stammt von GoribCo und läuft in jedem modernen Browser.
+  - question: Wie weit kann ich hineinzoomen?
+    answer: Im Explorer von Fractal Charts lassen sich die Mandelbrot-Menge und die Julia-Mengen bis zu 10¹⁰⁰-fach vergrößern, eine 1 mit hundert Nullen. Die anderen {fractals-2} Fraktale zoomen bis zu billionenfach. Danach reichen die Stellen der gewöhnlichen Zahlen im Browser nicht mehr aus.
+  - question: Welche Fraktale kann ich erkunden?
+    answer: Es sind {fractals}. Dazu gehören die Mandelbrot-Menge, die Julia-Mengen, das Burning Ship, das Tricorn, das Newton-Fraktal, das Ljapunow-Fraktal, das Collatz-Fraktal, die apollonische Kreispackung, der Sierpinski-Teppich und die Koch-Schneeflocke.

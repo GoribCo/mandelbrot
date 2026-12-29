@@ -1,0 +1,32 @@
+version: 1 # the version of en.yaml that this translation follows
+name: Mandelbrot-Menge
+summary: Die Karte aller quadratischen Julia-Mengen, mit einer Küste, die nie einfacher wird.
+body:
+  - Wähle einen Punkt c in der Ebene. Beginne bei null, quadriere, addiere c und wiederhole das. Bleiben die Zahlen für immer klein, gehört c zur Mandelbrot-Menge. Laufen sie davon, gehört c nicht dazu.
+  - In der großen Herzform liegen alle c, deren Bahn sich auf einen einzigen Wert einpendelt. In der Scheibe links davon liegen jene, die zwischen zwei Werten wechseln. Jede kleinere Knospe hat ihren eigenen Rhythmus, und entlang der Küste sind kleine Kopien der ganzen Menge verstreut.
+  - Die Menge ist auch ein Verzeichnis. Nimmst du ein c aus ihrem Inneren als Konstante einer Julia-Menge, erhältst du eine zusammenhängende Form. Nimmst du eines von außerhalb, zerfällt die Julia-Menge zu Staub.
+note: Jeder Pixel ist ein anderes c. Er gehört zur Menge, wenn |z| nie größer als 2 wird.
+places:
+  seahorse-valley:
+    name: Seepferdchental
+    note: Die Kerbe zwischen Herz und Scheibe, gesäumt von geringelten Schwänzen.
+  elephant-valley:
+    name: Elefantental
+    note: Die Kerbe rechts am Herzen, in der Rüssel im Gänsemarsch ziehen.
+  spiral-island:
+    name: Spiralinsel
+    note: Eine kleine Kopie der ganzen Menge, eingehüllt in Seepferdchen-Spiralen.
+  west-outpost:
+    name: Westlicher Vorposten
+    note: Die größte der kleinen Kopien, weit draußen auf dem westlichen Stachel.
+  snow-star:
+    name: Schneestern
+    note: Hier kreuzen sich gefiederte Zweige, jeder mit einem eigenen Stern an der Spitze.
+  great-wheel:
+    name: Das große Rad
+    note: Eine Perlenspirale tief im Seepferdchental, die sich um einen einzigen Punkt dreht.
+questions:
+  - question: Wer hat die Mandelbrot-Menge entdeckt?
+    answer: Das ist umstritten. Robert Brooks und Peter Matelski zeichneten ein grobes Bild davon in einer Arbeit, die 1979 kursierte und 1981 erschien. Benoît Mandelbrot zeichnete sie unabhängig davon ab Ende 1979 und machte sie berühmt. Adrien Douady und John Hubbard benannten die Menge nach ihm.
+  - question: Ist die Mandelbrot-Menge unendlich?
+    answer: Nein, aber ihr Rand ist unendlich fein gegliedert. Die Mandelbrot-Menge passt in einen Kreis mit Radius 2, und ihre Fläche wird auf etwa 1,507 geschätzt. Mitsuhiro Shishikura bewies, dass ihr Rand die fraktale Dimension 2 hat, den höchsten Wert, der in der Ebene möglich ist.

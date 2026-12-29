@@ -1,0 +1,6 @@
+version: 1 # the version of en.yaml that this translation follows
+title: "{place}: {name}"
+see: Ein Ort mit Bild und Position ({name}).
+about: "Mehr erfahren: {name}"
+more: "Weitere Orte: {name}"
+all: Die ganze Galerie ansehen

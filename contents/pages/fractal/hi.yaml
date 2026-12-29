@@ -1,0 +1,10 @@
+version: 1 # the version of en.yaml that this translation follows
+pictures: सूत्र और तस्वीरें
+formula: सूत्र
+see: सूत्र, देखने लायक जगहें और इंटरैक्टिव नक्शा देखें।
+imageAlt: समुद्री नक्शे की तरह बना {name}।
+whole: "{name}, पूरी तस्वीर"
+explore: यह फ़्रैक्टल देखें
+places: देखने लायक जगहें
+placeAlt: "{place}, {name}"
+questions: "{name} के बारे में सवाल"

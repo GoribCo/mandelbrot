@@ -1,0 +1,10 @@
+version: 1 # raise it when the meaning of a text here changes; the other languages then show as out of date
+questions:
+  - question: What is a fractal?
+    answer: A fractal is a shape that keeps showing new detail however far you zoom in. Many fractals, including the Mandelbrot set, come from repeating one short formula and recording what happens at each point.
+  - question: Is Fractal Charts free?
+    answer: Yes. Fractal Charts is free, needs no account and has nothing to install. It is made by GoribCo and runs in any modern web browser.
+  - question: How far can I zoom in?
+    answer: In the Fractal Charts explorer, the Mandelbrot set and Julia sets zoom up to 10 to the power of 100, a 1 with a hundred zeros. The other {fractals-2} fractals zoom up to a trillion times, where the ordinary numbers a browser uses run out of digits.
+  - question: Which fractals can I explore?
+    answer: There are {fractals}. They include the Mandelbrot set, Julia sets, the Burning Ship, the Tricorn, the Newton fractal, the Lyapunov fractal, the Collatz fractal, the Sierpinski triangle, the Dragon curve, the Barnsley fern and the Koch snowflake.

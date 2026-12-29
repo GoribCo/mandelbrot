@@ -5,7 +5,7 @@ import { RichText } from "@/components/RichText";
 import { SiteFooter } from "@/components/SiteFooter";
 import { HISTORY_PATH, HISTORY_SOURCES, MOMENTS } from "@/config/history";
 import { UI } from "@/i18n";
-import { HISTORY_TEXTS } from "@/i18n/history";
+import { momentText } from "@/i18n/history";
 import type { Lang } from "@/i18n/languages";
 import { pageMetadata } from "@/lib/metadata";
 import { articleSchema, breadcrumbSchema } from "@/lib/schema";
@@ -33,7 +33,7 @@ export function HistoryView({ lang }: { lang: Lang }) {
         </header>
         <ol>
           {MOMENTS.map((moment) => {
-            const [when, name, text] = HISTORY_TEXTS[lang][moment.id];
+            const { when, title: name, text } = momentText(lang, moment.id);
             return (
               <li key={moment.id}>
                 <p className={styles.when}>{when}</p>
@@ -50,7 +50,7 @@ export function HistoryView({ lang }: { lang: Lang }) {
           <h2 id="sources">{history.sources}</h2>
           <p>{history.sourcesNote}</p>
           <ul lang="en">
-            {HISTORY_SOURCES.map(([name, url]) => <li key={url}><a href={url}>{name}</a></li>)}
+            {HISTORY_SOURCES.map(({ name, url }) => <li key={url}><a href={url}>{name}</a></li>)}
           </ul>
         </section>
       </article>

@@ -1,8 +1,8 @@
 /** schema.org descriptions of the site and its pages. */
-import type { Question } from "@/config/questions";
 import { MAKER, SITE_NAME, absoluteUrl } from "@/config/site";
 import { UI } from "@/i18n";
 import { LANGUAGES, localPath, type Lang } from "@/i18n/languages";
+import type { Question } from "@/i18n/types";
 
 const MAKER_ID = `${MAKER.url}#org`;
 const SITE_ID = absoluteUrl("/#site");

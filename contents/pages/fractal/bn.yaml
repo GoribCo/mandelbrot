@@ -1,0 +1,10 @@
+version: 1 # the version of en.yaml that this translation follows
+pictures: সূত্র ও ছবি
+formula: সূত্র
+see: সূত্র, দেখার মতো জায়গা ও ইন্টারঅ্যাকটিভ মানচিত্র দেখুন।
+imageAlt: সমুদ্রের মানচিত্রের মতো আঁকা {name}।
+whole: "{name}, পুরো ছবি"
+explore: এই ফ্র্যাক্টাল ঘুরে দেখুন
+places: দেখার মতো জায়গা
+placeAlt: "{place}, {name}"
+questions: "{name} নিয়ে প্রশ্ন"

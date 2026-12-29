@@ -1,0 +1,18 @@
+version: 1 # the version of en.yaml that this translation follows
+title: Wie tief ist ein tiefer Zoom?
+summary: Verwandle Zoomzahlen mit Zehnerpotenzen in echte Größen, bis das Bild breiter ist als das Universum.
+intro: Stell dir vor, das erste Bild ist 10 cm breit gedruckt. Bei Zoom 400 füllt ein winziger Teil davon vergrößert denselben Platz. Wie breit wäre das ganze erste Bild, wenn du es genauso stark vergrößerst?
+table:
+  - Zoom
+  - Breite in Metern
+  - Als Zehnerpotenz
+tasks:
+  - task: Fülle die Tabelle aus. Die erste Zeile ist schon fertig.
+    answer: Die Breite ist der Zoom mal 0,1 m.
+  - task: Der Mount Everest ist 8,8 km hoch. Welche Zeile der Tabelle kommt dem am nächsten?
+    answer: Zoom 40 000. Das Bild wäre 4 km breit.
+  - task: Bei welchem Zoom wäre das Bild so breit wie die Erde, etwa 12 700 km?
+    answer: 12 700 km sind 1,27 × 10⁷ m. Geteilt durch 0,1 m ergibt das einen Zoom von etwa 1,3 × 10⁸, also 130 Millionen.
+  - task: Der Explorer zoomt bis 10¹⁰⁰. Wie breit wäre das Bild dann? Das sichtbare Universum ist etwa 10²⁷ m breit. Wievielmal so breit ist das Bild?
+    answer: Das Bild wäre 10⁹⁹ m breit. Das ist 10⁷²-mal so breit wie das sichtbare Universum.
+teacher: Der Code öffnet einen geführten Tauchgang, der bei Zoom 3 × 10⁹¹ endet. Am besten wirkt er auf einem großen Bildschirm vor der Klasse.

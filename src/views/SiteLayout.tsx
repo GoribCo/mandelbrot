@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { Alegreya_Sans, Anek_Bangla, Anek_Devanagari } from "next/font/google";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { EarlyScript } from "@/components/EarlyScript";
@@ -11,24 +10,10 @@ import { SettingsButton, SettingsMenu } from "@/components/SettingsMenu";
 import { TabBar, TopNav } from "@/components/SiteNav";
 import { BASE_PATH, MAKER, SITE_NAME, SITE_ORIGIN } from "@/config/site";
 import { UI, fractalsIn } from "@/i18n";
-import { localPath, type Lang } from "@/i18n/languages";
+import { htmlAttributes, localPath, type Lang } from "@/i18n/languages";
+import { fontClasses } from "@/lib/fonts";
 import { siteSchema } from "@/lib/schema";
 import "@/app/globals.css";
-
-const latin = Alegreya_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "700", "800"],
-  style: ["normal", "italic"],
-  variable: "--font-latin",
-});
-// One family in two scripts. Not preloaded, or every page would fetch both.
-const bangla = Anek_Bangla({ subsets: ["bengali"], variable: "--font-indic", preload: false });
-const devanagari = Anek_Devanagari({ subsets: ["devanagari"], variable: "--font-indic", preload: false });
-
-export function fontClasses(lang: Lang): string {
-  const indic = lang === "bn" ? bangla.variable : lang === "hi" ? devanagari.variable : "";
-  return `${latin.variable} ${indic}`.trim();
-}
 
 export function siteMetadata(lang: Lang): Metadata {
   return {
@@ -58,7 +43,7 @@ export function SiteLayout({ lang, children }: { lang: Lang; children: ReactNode
   const ui = UI[lang];
   return (
     // The early script adds attributes to <html> that React does not know about, and some browser extensions add some to <body>.
-    <html lang={lang} className={fontClasses(lang)} data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html {...htmlAttributes(lang)} className={fontClasses(lang)} data-scroll-behavior="smooth" suppressHydrationWarning>
       <body suppressHydrationWarning>
         <EarlyScript />
         <JsonLd data={siteSchema(lang)} />

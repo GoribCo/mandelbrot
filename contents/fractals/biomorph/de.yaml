@@ -1,0 +1,33 @@
+version: 1 # the version of en.yaml that this translation follows
+name: Biomorphe
+summary: Julia-Mengen mit einem Dreh, die wie Lebewesen unter dem Mikroskop aussehen.
+body:
+  - Clifford Pickover beschrieb sie 1986 und soll durch einen Fehler in seinem Programm auf sie gestoßen sein. Sie wiederholen eine gewöhnliche Julia-Formel, aber der Test am Ende ist ungewöhnlich.
+  - Läuft z schließlich davon, betrachtet der Test seine beiden Teile getrennt. Ist einer davon noch klein, gehört der Punkt zum Lebewesen. So kommen zur schlichten Julia-Menge Stacheln, Haare und zellartige Körper hinzu.
+  - Jede Wahl von Potenz und Konstante ergibt eine neue Art. Die Potenz 3 führt meist zu dreiseitigen Körpern, höhere Potenzen zu mehr Armen.
+note: Die zweite Zeile ist der Test. Er folgt, sobald z weiter als 10 von der Mitte entfernt ist.
+power: Potenz d
+places:
+  starfish:
+    name: Seestern
+    note: Fünf Arme und ein Kranz aus Haaren, bei Potenz 5.
+  amoeba:
+    name: Amöbe
+    note: Vier zerzauste Arme um einen kleinen Stern, bei Potenz 4.
+  rosette:
+    name: Rosette
+    note: Sechs Knospen mit gekräuselten Federn, bei Potenz 6.
+  trilobite:
+    name: Trilobit
+    note: Ein gepanzerter, dreieckiger Körper mit Fransen.
+  cell:
+    name: In einer Zelle
+    note: Die Mitte des Seesterns, voll mit kleineren Sternen.
+  fronds:
+    name: Wedel
+    note: Blätter entfalten sich neben einem eingerollten Trieb.
+questions:
+  - question: Was ist ein Biomorph?
+    answer: "Ein Biomorph ist ein Fraktal, das wie ein kleines Lebewesen aussieht. Es entsteht aus einer Julia-Formel mit einem ungewöhnlichen Test am Ende: Ein Punkt zählt zum Lebewesen, wenn einer der beiden Teile von z noch klein ist, während z davonläuft."
+  - question: Wer hat die Biomorphe entdeckt?
+    answer: Clifford Pickover beschrieb Biomorphe 1986 in einem Artikel in Computer Graphics Forum. Er soll sie zufällig gefunden haben, durch einen Fehler in einem Programm zum Zeichnen von Julia-Mengen.

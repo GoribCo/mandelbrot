@@ -1,0 +1,7 @@
+version: 1 # the version of en.yaml that this translation follows
+title: Eine Zahl, viele Formen
+stops:
+  - Eine Julia-Menge entsteht aus einer einzigen Zahl, c. Hier ist c gleich −1, und runde Kuppeln werden entlang der Linie immer kleiner.
+  - Verschiebt man c, ändert sich die Form. Das ist das Douady-Kaninchen, mit drei Lappen an jedem Gelenk.
+  - Bei c = i bleiben nur Äste übrig. Ein Inneres gibt es nicht.
+  - "Bei c = −0.4 + 0.6i zerfällt die Menge zu Staub: Räder aus einzelnen Körnchen, umringt von kleineren Rädern."

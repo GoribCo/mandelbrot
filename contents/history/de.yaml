@@ -1,0 +1,70 @@
+version: 1 # the version of en.yaml that this translation follows
+moments:
+  circles:
+    when: 3. Jahrhundert v. Chr.
+    title: Kreise, die sich berühren
+    text: Der griechische Mathematiker Apollonios von Perge schreibt ein ganzes Buch über Kreise, die sich berühren. Füllt man jede Lücke zwischen solchen Kreisen immer weiter mit einem neuen Kreis, entsteht die [Apollonische Kreispackung](/fractals/apollonian-gasket/), die nach ihm benannt ist.
+  corners:
+    when: "1872"
+    title: Nichts als Ecken
+    text: Karl Weierstraß stellt der Akademie in Berlin eine Kurve vor. Sie hat keine Lücken und doch an keinem Punkt eine Richtung, als bestünde sie nur aus Ecken. Bis dahin hielten es die meisten für selbstverständlich, dass eine Kurve fast überall glatt ist.
+  roots:
+    when: "1879"
+    title: Welche Lösung gewinnt?
+    text: "Arthur Cayley fragt, zu welcher Lösung einer Gleichung das Newton-Verfahren von jedem Startpunkt aus führt. Bei zwei Lösungen findet er die Antwort, bei drei nicht. Das Bild zeigt, warum: Es ist das [Newton-Fraktal](/fractals/newton/)."
+  dust:
+    when: "1883"
+    title: Was von einer Linie bleibt
+    text: Georg Cantor beschreibt eine seltsame Menge von Punkten. Man nimmt das mittlere Drittel einer Linie weg, dann das mittlere Drittel jedes Teils, und hört nie auf. Der [Sierpinski-Teppich](/fractals/sierpinski-carpet/) macht dasselbe mit einem Quadrat.
+  snowflake:
+    when: "1904"
+    title: Eine Kurve zum Selberzeichnen
+    text: "Helge von Koch ist die Kurve von Weierstraß zu abstrakt. Er gibt eine an, die jeder zu zeichnen beginnen kann: eine Linie mit einer Zacke, und auf jedem Teil wieder eine Zacke. Drei davon ergeben die [Koch-Schneeflocke](/fractals/koch-snowflake/)."
+  triangle:
+    when: "1915"
+    title: Löcher in Löchern
+    text: Wacław Sierpiński beschreibt sein [Dreieck](/fractals/sierpinski-triangle/) und ein Jahr später den [Teppich](/fractals/sierpinski-carpet/). Italienische Bodenleger hatten das Dreieck schon Jahrhunderte zuvor in Marmor gelegt.
+  julia:
+    when: "1918"
+    title: Bilder, die niemand sehen konnte
+    text: Gaston Julia, im Ersten Weltkrieg schwer verwundet, arbeitet im Krankenhausbett weiter. Seine 199 Seiten lange Arbeit über wiederholte Formeln gewinnt einen Preis der französischen Akademie der Wissenschaften. Pierre Fatou untersucht dieselbe Frage unabhängig von ihm. Ohne Computer kann keiner der beiden [Julia-Mengen](/fractals/julia/) so sehen wie wir.
+  coast:
+    when: "1967"
+    title: Wie lang ist eine Küste?
+    text: "Benoît Mandelbrot fragt, wie lang die Küste Großbritanniens ist. Mit Messungen von Lewis Fry Richardson zeigt er, dass es keine eindeutige Antwort gibt: Je kürzer das Lineal, desto länger die Küste. Das Ufer der [Koch-Schneeflocke](/fractals/koch-snowflake/) wächst genauso."
+  dragon:
+    when: "1967"
+    title: Ein Drache aus Papier
+    text: Martin Gardner zeigt den Lesern des Scientific American die [Drachenkurve](/fractals/dragon-curve/). Die Physiker John Heighway, Bruce Banks und William Harter hatten sie bei der NASA untersucht. Aus einem Papierstreifen lässt sie sich falten.
+  word:
+    when: "1975"
+    title: Das Wort „Fraktal“
+    text: Mandelbrot braucht einen Namen für all diese rauen Formen. Er bildet ihn aus dem lateinischen Wort fractus, das gebrochen bedeutet, und veröffentlicht das Buch Les objets fractals.
+  set:
+    when: "1979"
+    title: Die Mandelbrot-Menge taucht auf
+    text: Robert Brooks und Peter Matelski geben eine Arbeit mit einem groben Bild der [Mandelbrot-Menge](/fractals/mandelbrot/) weiter. Unabhängig davon beginnt Mandelbrot Ende desselben Jahres, sie zu zeichnen, und macht sie berühmt. Wem das Verdienst gebührt, ist bis heute umstritten.
+  joined:
+    when: "1982"
+    title: Alles aus einem Stück
+    text: "Adrien Douady und John Hubbard beweisen, dass die Mandelbrot-Menge zusammenhängt. Die kleinen Inseln um sie herum wirken nur getrennt: Fäden, zu fein zum Sehen, verbinden sie mit dem Rest. Die beiden benennen die Menge auch nach Mandelbrot."
+  cover:
+    when: "1985"
+    title: Auf dem Titelblatt
+    text: Im August ist die Mandelbrot-Menge auf dem Titelblatt des Scientific American. Im Heft erklärt A. K. Dewdney, wie ein kurzes Programm den Computer zum Mikroskop für ihren Rand macht. Nun können die Leser sie selbst zeichnen.
+  fern:
+    when: "1988"
+    title: Eine Pflanze aus 24 Zahlen
+    text: "Michael Barnsley veröffentlicht das Buch Fractals Everywhere. Darin steht der [Barnsley-Farn](/fractals/barnsley-fern/): vier Regeln, 24 Zahlen und eine Pflanze, die echt aussieht."
+  rough:
+    when: "1991"
+    title: So rau, wie eine Linie sein kann
+    text: Mitsuhiro Shishikura beweist, dass der Rand der Mandelbrot-Menge die Dimension 2 hat. Eine einfache Linie hat die Dimension 1, eine Fläche 2. Zerklüfteter kann ein Rand also nicht sein. Die vollständige Arbeit erscheint 1998.
+  ship:
+    when: "1992"
+    title: Ein Schiff in Flammen
+    text: Michael Michelitsch und Otto Rössler machen bei jedem Schritt beide Teile der Zahl positiv. Diese kleine Änderung der Formel macht aus der Mandelbrot-Menge das [Burning Ship](/fractals/burning-ship/).
+  open:
+    when: Heute
+    title: Noch offen
+    text: Hängt die Mandelbrot-Menge um jeden ihrer Punkte herum ordentlich zusammen, egal wie genau man hinsieht? Die Vermutung, dass es so ist, heißt MLC. Für viele Punkte ist sie bewiesen, aber nicht für alle.

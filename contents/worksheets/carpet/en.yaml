@@ -1,0 +1,19 @@
+version: 1 # raise it when the meaning of a text here changes; the other languages then show as out of date
+title: Cut holes in a carpet
+summary: Count the squares of the Sierpinski carpet, find the rule and shade the next picture.
+intro: Start with a square. Cut it into nine equal squares and take out the middle one. Then do the same to every square that is left, again and again. This shape is called the Sierpinski carpet.
+table:
+  - Picture
+  - Dark squares
+tasks:
+  - task: Count the dark squares in pictures 1 and 2. Work out the number for picture 3 without counting.
+    answer: 8, 64 and 512.
+  - task: What do you do to each number to get the next one?
+    answer: Multiply by 8. Every dark square leaves eight smaller ones.
+  - task: Shade this grid so that it looks like picture 2.
+    answer: The big middle block stays white, and so does the middle square of each of the other blocks.
+  - task: What fraction of the first square is still dark in picture 1? And in picture 2?
+    answer: 8/9 in picture 1. In picture 2 it is 8/9 of that, which is 64/81.
+  - task: Imagine going on for ever. What happens to the dark area? What happens to the number of squares?
+    answer: The dark area shrinks towards nothing, as each step leaves only 8/9 of it. The number of squares grows without end.
+teacher: Quick pupils can go on to picture 4. It has 4096 dark squares, and they cover about 62% of the first square.

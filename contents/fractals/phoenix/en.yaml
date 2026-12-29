@@ -1,0 +1,33 @@
+version: 1 # raise it when the meaning of a text here changes; the other languages then show as out of date
+name: Phoenix
+full: Phoenix fractal
+summary: Give the formula a memory, and it grows feathers.
+body:
+  - Most fractals here look only at the current value of z. The Phoenix also adds in a share of the value before it, set by a second constant, p.
+  - "It is a kind of Julia set: both constants are fixed for the whole picture, and each pixel is a different starting value. With p at zero, it is exactly an ordinary Julia set."
+  - Shigehiro Ushiki described it in 1988. The first view uses his constants, c = 0.5667 and p = −0.5, which give two crested birds facing each other.
+note: The plane is turned on its side here, so that the birds stand upright.
+places:
+  crest:
+    name: The crest
+    note: Curling plumes on the head of the right-hand bird.
+  shells:
+    name: Twin shells
+    note: With c = 0.1 and p = 0.6, the feathers wind up into beaded spirals.
+  crown:
+    name: The crown
+    note: With c = −0.4 and p = 0.5, the pieces join into one crowned figure.
+  totem:
+    name: The totem
+    note: With c = −0.8 and p = 0.2, diamonds stack up on the vertical axis.
+  ferns:
+    name: Four ferns
+    note: With c = 0.45 and p = −0.2, the birds fall apart into curled fronds.
+  plumage:
+    name: Plumage
+    note: Hooked feathers along the inner edge of the right-hand bird.
+questions:
+  - question: What is the formula for the Phoenix fractal?
+    answer: The Phoenix fractal repeats z² + c + p times the previous value of z. The best-known version uses c = 0.5667 and p = −0.5, and each pixel is a different starting z.
+  - question: What makes the Phoenix fractal different from a Julia set?
+    answer: A Julia set uses only the current value of z at each step. The Phoenix fractal also uses the value from one step earlier. If that memory, p, is set to zero, the Phoenix becomes an ordinary Julia set.

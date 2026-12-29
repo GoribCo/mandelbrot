@@ -1,0 +1,32 @@
+version: 1 # the version of en.yaml that this translation follows
+name: Drachenkurve
+summary: Falte einen Papierstreifen immer wieder in der Mitte und öffne dann jeden Knick zum rechten Winkel.
+body:
+  - Falte einen Papierstreifen in der Mitte, immer in dieselbe Richtung, so oft du kannst. Öffne ihn dann so, dass jeder Knick ein rechter Winkel ist. Von der Seite gesehen bildet das Papier den Anfang eines Drachen.
+  - Falte immer weiter, und die Linie füllt eine Fläche, ohne sich je zu kreuzen. So wird sie zu dieser Insel. Liegen ihre Enden 1 auseinander, beträgt ihre Fläche genau ein Halb, ihre Küste aber ist endlos, mit einer Dimension von etwa 1,52.
+  - John Heighway, Bruce Banks und William Harter, Physiker bei der NASA, untersuchten sie in den 1960er-Jahren. Martin Gardner machte sie 1967 in seiner Kolumne im Scientific American berühmt, und später schmückte sie die Kapitel des Romans Jurassic Park.
+note: Der Drache besteht aus zwei kleineren Drachen. Diese zwei Regeln sagen, wohin jeder von ihnen kommt.
+places:
+  first-end:
+    name: Erstes Ende
+    note: Hier beginnt die Linie, in einer Locke.
+  last-end:
+    name: Letztes Ende
+    note: Das andere Ende der Linie, in einer Locke von derselben Form.
+  west-coast:
+    name: Westküste
+    note: Locken in jeder Größe, alle in dieselbe Richtung gedreht.
+  dragon-bay:
+    name: Drachenbucht
+    note: Wasser windet sich zwischen zwei großen Locken hinein.
+  inlet:
+    name: Der Meeresarm
+    note: Tief in der Biegung unter dem Körper, 60-mal näher.
+  hatchling:
+    name: Drachenjunges
+    note: Eine kleine Locke bei 200-facher Vergrößerung, nicht einfacher als das Ganze.
+questions:
+  - question: Wie macht man eine Drachenkurve aus Papier?
+    answer: Falte einen langen Papierstreifen mehrmals in der Mitte, immer in dieselbe Richtung. Öffne ihn dann so, dass jeder Knick einen rechten Winkel bildet, und stelle ihn auf die Kante. Vier oder fünf Faltungen genügen, um den Drachen zu erkennen.
+  - question: Kreuzt sich die Drachenkurve selbst?
+    answer: Nein. Sie berührt sich an vielen Ecken, kreuzt sich aber nie. Darum kann sie eine Fläche vollständig füllen, und darum passen mehrere Drachen lückenlos zusammen.

@@ -1,0 +1,10 @@
+version: 1 # the version of en.yaml that this translation follows
+pictures: Formel und Bilder
+formula: Formel
+see: Mit Formel, Ausflugszielen und interaktiver Karte.
+imageAlt: "{name}, gezeichnet als Seekarte."
+whole: "{name}, Gesamtansicht"
+explore: Dieses Fraktal erkunden
+places: Sehenswerte Orte
+placeAlt: "{place} ({name})"
+questions: "Häufige Fragen: {name}"

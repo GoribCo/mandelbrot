@@ -1,0 +1,34 @@
+version: 1 # raise it when the meaning of a text here changes; the other languages then show as out of date
+name: Hexaflake
+full: Hexaflake fractal
+summary: A hexagon made of seven hexagons, each made of seven more.
+body:
+  - "Take a hexagon and replace it with seven smaller ones, each a third as wide: one in every corner and one in the middle. Do the same to each of those, for ever."
+  - What is left has no area, and a fractal dimension of about 1.77. Look at its outline and at the gaps inside, and you will find the edge of the Koch snowflake.
+  - Other shapes work too. In the explorer you can choose from five to eight corners. Five gives the pentaflake, which also has room for one in the middle. Seven and eight leave a hole there.
+note: "This is for six corners: seven copies, each a third of the size, make up the whole."
+power: Corners
+places:
+  pentaflake:
+    name: Pentaflake
+    note: Six pentagons in a pentagon, the middle one upside down.
+  seven:
+    name: Seven corners
+    note: Seven heptagons in a ring, around a hole.
+  crossing:
+    name: Crossing
+    note: Two hexagons touch at a corner, with gaps on either side.
+  eight:
+    name: Eight corners
+    note: Rings of eight, made of rings of eight.
+  lace:
+    name: Lace
+    note: The heart of the pentaflake, woven around five long gaps.
+  crown:
+    name: Crown
+    note: The top ring of the shape with eight corners.
+questions:
+  - question: What is a hexaflake?
+    answer: A hexaflake is a fractal made by replacing a hexagon with seven hexagons a third as wide, six in the corners and one in the middle, and repeating that for ever. Its fractal dimension is about 1.7712.
+  - question: What is a pentaflake?
+    answer: It is the same idea with pentagons. Six smaller pentagons fit into a larger one, five in the corners and one upside down in the middle. Set the corners to five in the explorer to see it.

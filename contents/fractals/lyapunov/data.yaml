@@ -1,0 +1,13 @@
+formula: |-
+  \begin{aligned} &x_{n+1} = r_n x_n (1 - x_n) \\
+  &\lambda = \lim_{N \to \infty} \frac{1}{N} \sum_{n=1}^{N} \ln \lvert r_n (1 - 2 x_n) \rvert \end{aligned}
+home: { x: 2.8, y: 3.1, width: 2.4, height: 1.8 }
+sequences: [ AB, AAB, AABB, AABAB, BBBBBBAAAAAA ]
+realAxes: true
+places:
+  swallows: { x: 3.2, y: 3.75, zoom: 6 }
+  pairs: { x: 3.1, y: 3.4, zoom: 2, params: { sequence: AABB } }
+  sails: { x: 3.3, y: 3.4, zoom: 5, params: { sequence: AABAB } }
+  crossing-bands: { x: 3.55, y: 3.05, zoom: 8, params: { sequence: AABAB } }
+  night-bloom: { x: 3.6, y: 3.25, zoom: 8, params: { sequence: BBBBBBAAAAAA }, colours: night }
+  forge: { x: 3.45, y: 3.5, zoom: 8, params: { sequence: AAB }, colours: ember }

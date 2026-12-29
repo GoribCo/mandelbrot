@@ -1,0 +1,10 @@
+formula: \dim = \frac{\log 8}{\log 3} \approx 1.8928
+home: { x: 0, y: 0, width: 2.3, height: 2.2 }
+levels: { start: 6, perDoubling: 0.63, max: 40 }
+places:
+  corner: { x: 0.667, y: 0.667, zoom: 4.2 }
+  small-corner: { x: 0.889, y: 0.889, zoom: 12 }
+  window: { x: 0.33, y: 0.33, zoom: 5.9, colours: night }
+  quilt: { x: 0.667, y: 0, zoom: 3.3, colours: twilight }
+  frame: { x: -0.3, y: 0.3, zoom: 24, colours: spectrum }
+  lights: { x: -0.963, y: -0.963, zoom: 37, colours: ember }

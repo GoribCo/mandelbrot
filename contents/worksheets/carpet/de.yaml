@@ -1,0 +1,19 @@
+version: 1 # the version of en.yaml that this translation follows
+title: Löcher in den Teppich schneiden
+summary: Zähle die Quadrate des Sierpinski-Teppichs, finde die Regel und male das nächste Bild aus.
+intro: Beginne mit einem Quadrat. Teile es in neun gleiche Quadrate und nimm das mittlere heraus. Mach dann mit jedem übrigen Quadrat dasselbe, immer wieder. Diese Form heißt Sierpinski-Teppich.
+table:
+  - Bild
+  - Dunkle Quadrate
+tasks:
+  - task: Zähle die dunklen Quadrate in Bild 1 und 2. Berechne die Zahl für Bild 3, ohne zu zählen.
+    answer: 8, 64 und 512.
+  - task: Was machst du mit jeder Zahl, um die nächste zu erhalten?
+    answer: Mal 8 nehmen. Aus jedem dunklen Quadrat werden acht kleinere.
+  - task: Male dieses Gitter so aus, dass es wie Bild 2 aussieht.
+    answer: Der große Block in der Mitte bleibt weiß, ebenso das mittlere Kästchen in jedem anderen Block.
+  - task: Welcher Bruchteil des ersten Quadrats ist in Bild 1 noch dunkel? Und in Bild 2?
+    answer: In Bild 1 sind es 8/9. In Bild 2 sind es 8/9 davon, also 64/81.
+  - task: Stell dir vor, es geht immer so weiter. Was passiert mit der dunklen Fläche? Und mit der Zahl der Quadrate?
+    answer: Die dunkle Fläche schrumpft gegen null, denn jeder Schritt lässt nur 8/9 davon übrig. Die Zahl der Quadrate wächst ohne Ende.
+teacher: Wer schnell fertig ist, kann mit Bild 4 weitermachen. Es hat 4096 dunkle Quadrate, die etwa 62 % des ersten Quadrats bedecken.

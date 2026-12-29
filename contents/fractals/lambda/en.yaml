@@ -1,0 +1,33 @@
+version: 1 # raise it when the meaning of a text here changes; the other languages then show as out of date
+name: Lambda
+full: Lambda fractal
+summary: The Mandelbrot set in disguise, drawn from a formula for population growth.
+body:
+  - This is the population rule behind the Lyapunov fractal, with one growth rate instead of two, and with complex numbers allowed. The rate is written λ, the Greek letter lambda, and each pixel is a different λ.
+  - Two equal discs touch at λ = 1, and each is ringed with buds. The buds are the same as those of the Mandelbrot set, because one formula can be turned into the other. Two values of λ lead to each c, which is why everything here appears twice.
+  - Benoit Mandelbrot published a study of this formula in 1980. The part along the real axis from 1 to 4 is the logistic map, one of the best-known examples of chaos.
+note: It matches the Mandelbrot set at c = λ/2 − λ²/4.
+places:
+  east-bud:
+    name: East bud
+    note: "The way to chaos along the axis: each disc is smaller than the last."
+  strait:
+    name: The strait
+    note: A round bud meets the eastern disc, with fringed water on both sides.
+  north-bud:
+    name: North bud
+    note: A bud on top of the eastern disc, wreathed in branches.
+  west-bud:
+    name: West bud
+    note: The mirror image of the eastern bud, on the other disc.
+  cove:
+    name: The cove
+    note: Coral-like branches close in on a narrow gap.
+  reef:
+    name: The reef
+    note: Buds climb the eastern shore, each with its own spray.
+questions:
+  - question: What is the Lambda fractal?
+    answer: The Lambda fractal is a map of the formula λz(1 − z). Each pixel is a different λ, and it counts as inside if the values stay small when the formula is repeated from one half.
+  - question: How is the Lambda fractal related to the Mandelbrot set?
+    answer: They are two views of the same thing. Setting c = λ/2 − λ²/4 turns one formula into the other. Each c comes from two values of λ, so the Lambda fractal shows the Mandelbrot set's details twice.

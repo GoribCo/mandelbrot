@@ -1,0 +1,32 @@
+version: 1 # raise it when the meaning of a text here changes; the other languages then show as out of date
+name: Glynn set
+summary: A ring of round trees, from a power halfway between 1 and 2.
+body:
+  - Ordinary Julia sets repeat z² + c. Here the power is 1.5 instead of 2. That means taking a square root along the way, and a square root always has two answers to choose from.
+  - For the constant −0.2, the coast curls up into round trees with branches of white water, arranged in a ring. Each crown holds two more coiled crowns. This picture is usually called the Glynn set.
+  - Choosing one of the two square roots leaves a seam along the negative axis. With other constants it shows as straight cuts through the picture, and the trees give way to stars, spirals and splinters.
+note: The first view uses c = −0.2.
+places:
+  west-tree:
+    name: West tree
+    note: The tree at the western end, lying on its side.
+  north-tree:
+    name: North tree
+    note: The largest crown on the northern shore, with two coils inside.
+  splinters:
+    name: Splinters
+    note: With c = −0.2 + 0.1i, the ring of trees breaks into shards.
+  coil:
+    name: The coil
+    note: One of the two spirals inside the northern crown.
+  stars:
+    name: Stars
+    note: With c = −0.1 + 0.6i, five-pointed stars, cut off where the seam runs.
+  galaxies:
+    name: Galaxies
+    note: With c = 0.3 + 0.4i, spirals of spirals on both sides of the seam.
+questions:
+  - question: What is the Glynn set?
+    answer: It is the Julia set of the formula z to the power 1.5, plus c, with c = −0.2. It is known for its ring of round shapes that look like trees with coiled crowns.
+  - question: Why are there straight cuts in some of the pictures?
+    answer: A power of 1.5 involves a square root, and every number has two square roots. The computer always picks the same one, and the choice jumps along the negative axis. That jump, and its later echoes, show up as cuts.

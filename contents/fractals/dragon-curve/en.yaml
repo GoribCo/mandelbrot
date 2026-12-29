@@ -1,0 +1,32 @@
+version: 1 # raise it when the meaning of a text here changes; the other languages then show as out of date
+name: Dragon curve
+summary: Fold a strip of paper in half again and again, then open every fold to a right angle.
+body:
+  - Fold a strip of paper in half, always in the same direction, as often as you can. Then unfold it so that every crease is a right angle. Seen from the side, the paper forms the start of a dragon.
+  - Keep folding for ever and the line fills an area without ever crossing itself. It turns into this island. If its two ends are 1 apart, its area is exactly one half, while its coast is endless, with a dimension of about 1.52.
+  - John Heighway, Bruce Banks and William Harter, physicists at NASA, studied it in the 1960s. Martin Gardner made it famous in his Scientific American column in 1967, and it later decorated the chapters of the novel Jurassic Park.
+note: The dragon is made of two smaller dragons. These two rules say where each of them goes.
+places:
+  first-end:
+    name: First end
+    note: The line starts here, inside a curl.
+  last-end:
+    name: Last end
+    note: The other end of the line, in a curl of the same shape.
+  west-coast:
+    name: West coast
+    note: Curls of every size, each turning the same way.
+  dragon-bay:
+    name: Dragon bay
+    note: Water winds in between two large curls.
+  inlet:
+    name: The inlet
+    note: Deep in the bend below the body, 60 times closer.
+  hatchling:
+    name: Hatchling
+    note: A small curl at 200 times, no simpler than the whole.
+questions:
+  - question: How do you make a dragon curve with paper?
+    answer: Fold a long strip of paper in half several times, always in the same direction. Then open it so that every crease makes a right angle, and stand it on its edge. Four or five folds are enough to see the dragon.
+  - question: Does the dragon curve cross itself?
+    answer: No. It touches itself at many corners, but it never crosses. That is why it can fill an area completely, and why several dragons fit together without gaps.

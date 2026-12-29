@@ -1,0 +1,33 @@
+version: 1 # the version of en.yaml that this translation follows
+name: Spider
+full: Spider-Fraktal
+summary: Eine Mandelbrot-Regel, deren Konstante nicht stillhält.
+body:
+  - "Spider, die Spinne, beginnt wie die Mandelbrot-Menge: z quadrieren und c addieren. Dann ändert sie auch c, indem sie es halbiert und das neue z addiert. Der nächste Schritt rechnet mit diesem neuen c."
+  - Die bewegliche Konstante zieht die runden Knospen der Mandelbrot-Menge zu langen, gebogenen Beinen. Sie gehen von einem Punkt rechts aus, und an jedem Bein sitzen kleinere Büschel von Beinen.
+  - Spider ist ein Liebling älterer Fraktalprogramme und eine der wenigen Formeln hier, bei denen sich in jedem Schritt zwei Zahlen ändern.
+note: Am Anfang ist z₀ = 0 und c₀ = der Pixel. Land ist dort, wo z für immer klein bleibt.
+places:
+  hub:
+    name: Die Nabe
+    note: Jedes Bein beginnt in diesem Punkt, in immer engeren Bögen.
+  legs:
+    name: Beine
+    note: Lange, gebogene Landstreifen mit tiefen Rinnen dazwischen.
+  west-notch:
+    name: Westkerbe
+    note: Rinnen schnüren den westlichen Arm ein, bis er fast bricht.
+  west-ribs:
+    name: Westrippen
+    note: Weiter draußen am selben Arm wiederholen sich die Einschnürungen.
+  south-bay:
+    name: Südbucht
+    note: Offenes Wasser zwischen zwei Beinen, beide gesäumt von winzigen Spinnen.
+  ridge:
+    name: Der Grat
+    note: Kleine Kopien der ganzen Nabe stehen am Nordufer.
+questions:
+  - question: Wie lautet die Formel für das Spider-Fraktal?
+    answer: Das Spider-Fraktal quadriert z und addiert c, wie die Mandelbrot-Menge. Danach ersetzt es c durch die Hälfte von c plus das neue z. Jeder Pixel legt das erste c fest, und z beginnt bei null.
+  - question: Warum heißt das Spider-Fraktal so?
+    answer: Das Spider-Fraktal ist nach seinem Aussehen benannt, denn „Spider“ heißt Spinne. Gebogene Beine gehen von einem Punkt aus, und an den Rändern der größeren wachsen kleinere Büschel von Beinen.

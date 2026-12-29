@@ -1,0 +1,21 @@
+version: 1 # raise it when the meaning of a text here changes; the other languages then show as out of date
+title: A snowflake with an endless edge
+summary: Follow the edge of the Koch snowflake step by step, and see how a small shape can have an edge without end.
+intro: Start with a triangle whose sides are 9 cm long. Cut every side into three equal parts and put a smaller triangle on the middle part. Repeat this with every new side. Helge von Koch described this curve in 1904.
+table:
+  - Picture
+  - Number of sides
+  - Length of one side (cm)
+  - Whole edge (cm)
+tasks:
+  - task: Fill in the table. The first line is done for you.
+    answer: Each side turns into four sides, each a third as long.
+  - task: By what number do you multiply the whole edge each time?
+    answer: By 4/3. Four new sides, each a third of the old one, make four thirds.
+  - task: How long is the edge in picture 4? You can use a calculator.
+    answer: 64 × 4/3 is about 85.3 cm.
+  - task: Does the edge ever stop growing? Explain your answer.
+    answer: No. It gets a third longer at every step, so it passes any length you can name.
+  - task: Would the finished snowflake still fit on this page? Explain your answer.
+    answer: Yes. It never leaves the circle through the three corners of the first triangle. An endless edge fits around a small area.
+teacher: "The area does have a limit: 8/5 of the first triangle. Real coastlines behave in a similar way. The shorter your ruler, the longer the coast you measure."

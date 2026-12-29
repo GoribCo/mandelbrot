@@ -1,0 +1,12 @@
+formula: \dim = \frac{\log 7}{\log 3} \approx 1.7712
+home: { x: 0, y: 0, width: 2.6, height: 2.3 }
+params: { power: 6 }
+power: { min: 5, max: 8 }
+levels: { start: 5, perDoubling: 0.7, max: 45 }
+places:
+  pentaflake: { x: 0, y: 0, zoom: 1.1, params: { power: 5 } }
+  seven: { x: 0, y: 0, zoom: 1.1, params: { power: 7 } }
+  crossing: { x: 0.29, y: 0.5, zoom: 9, params: { power: 6 } }
+  eight: { x: 0, y: 0, zoom: 1.1, params: { power: 8 }, colours: spectrum }
+  lace: { x: 0, y: 0, zoom: 3, params: { power: 5 }, colours: twilight }
+  crown: { x: 0, y: 0.7, zoom: 3.4, params: { power: 8 }, colours: ember }

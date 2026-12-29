@@ -1,0 +1,32 @@
+version: 1 # the version of en.yaml that this translation follows
+name: Sinus-Julia-Mengen
+summary: Ersetze das Quadrat durch eine Welle, und das Muster wiederholt sich für immer.
+body:
+  - Eine Julia-Menge wiederholt z² + c. Diese hier wiederholt stattdessen c sin z. Die Konstante c gilt für das ganze Bild, und jeder Pixel ist ein anderer Startwert.
+  - "Eine Sinuswelle wiederholt sich, also tut es auch das Bild: Rücke um 2π zur Seite, und du bist wieder am Ausgangspunkt. Nach oben und unten wächst der Sinus extrem schnell, und dort entkommen die Punkte."
+  - Robert Devaney gehörte zu den Ersten, die solche Formeln systematisch untersuchten. Verschiebe die Konstante im Explorer, und aus Spiralen werden feste Formen und umgekehrt.
+note: Die erste Ansicht nutzt c = 1 + 0,3i.
+places:
+  whirlpool:
+    name: Strudel
+    note: Bei c = 1 + 0,1i kriecht die Bahn so langsam nach außen, dass sie Hunderte von Ringen hinterlässt.
+  spray:
+    name: Gischt
+    note: Kleine Spiralen, weggeschleudert neben einer ruhigen Wasserfläche.
+  ice-shelf:
+    name: Schelfeis
+    note: Bei c = 0,8 + 0,6i zieht sich ein Landstreifen endlos zur Seite.
+  beads:
+    name: Perlen
+    note: Bei c = 1,6 + 0,1i sitzen dunkle Rauten in einer Reihe, jede mit eigener Spitze.
+  rose:
+    name: Die Rose
+    note: Die Spirale in der Mitte der ersten Ansicht.
+  dragons:
+    name: Drachen
+    note: Bei c = −1,2 + 0,4i verbinden sich gewundene Formen zu einer Kette.
+questions:
+  - question: Was ist eine Sinus-Julia-Menge?
+    answer: Eine Sinus-Julia-Menge wiederholt die Formel c sin z. Dabei ist c eine feste Zahl, und jeder Pixel ist ein anderer Startwert z. Es ist eine Julia-Menge, die auf einer Welle statt auf einem Quadrat beruht.
+  - question: Warum wiederholt sich die Sinus-Julia-Menge zur Seite hin?
+    answer: Der Sinus einer Zahl ändert sich nicht, wenn man 2π addiert. Startpunkte im Abstand 2π ergeben denselben nächsten Wert und verhalten sich darum gleich. So wiederholt sich das Bild entlang der reellen Achse alle 2π.

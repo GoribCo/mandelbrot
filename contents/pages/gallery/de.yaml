@@ -1,0 +1,7 @@
+version: 1 # the version of en.yaml that this translation follows
+title: Galerie mit {count} Fraktal-Orten
+description: Bilder von {count} Orten in {fractals} Fraktalen, von der Mandelbrot-Menge bis zur Schneeflocke. Öffne einen davon und zoome weiter.
+imageAlt: Zwölf Fraktalbilder nebeneinander.
+intro: "{count} sehenswerte Orte. Wähle einen aus, erfahre, was er zeigt, und zoome dann weiter."
+filter: Fraktal
+all: Alle Fraktale

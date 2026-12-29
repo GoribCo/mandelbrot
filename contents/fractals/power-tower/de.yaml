@@ -1,0 +1,33 @@
+version: 1 # the version of en.yaml that this translation follows
+name: Potenzturm
+full: Potenzturm-Fraktal
+summary: Erhebe eine Zahl zu ihrer eigenen Potenz, wieder und wieder.
+body:
+  - Nimm eine Zahl c. Berechne c hoch c, dann c hoch dieses Ergebnis und immer so weiter. So entsteht ein Turm aus Potenzen, und jeder Pixel hier ist ein anderes c.
+  - Bei gewöhnlichen Zahlen zwischen etwa 0,066 und 1,445 pendelt sich der Turm auf einen Wert ein. Das geht auf Leonhard Euler zurück. Bei komplexen Zahlen kann er zur Ruhe kommen, in einer Schleife kreisen oder über alle Grenzen wachsen.
+  - Land ist dort, wo der Turm beschränkt bleibt. Wasser ist dort, wo er explodiert, in gefiederten Fächern, die sich immer wieder teilen. Das Wachstum ist so heftig, dass das Wasser nur wenige Farbtöne hat.
+note: Jeder Pixel ist ein anderes c. Die Potenz nutzt den Hauptwert des Logarithmus von c.
+places:
+  east-fan:
+    name: Ostfächer
+    note: Finger aus Wasser spreizen sich von einem Punkt der reellen Achse, nahe dem Ende des ruhigen Abschnitts.
+  west-land:
+    name: Westland
+    note: Verzweigte Buchten jenseits der Null.
+  palm:
+    name: Die Palme
+    note: Zwei Fächer Rücken an Rücken, knapp links von der Null.
+  heart:
+    name: Das Herz
+    note: Ein herzförmiges Becken auf der negativen Achse.
+  masks:
+    name: Masken
+    note: Fächer stehen sich über dunklen Lücken gegenüber.
+  feathers:
+    name: Federn
+    note: Eine lange Feder über dem Ostfächer, die sich in jeder Größe weiter teilt.
+questions:
+  - question: Was ist das Potenzturm-Fraktal?
+    answer: Das Potenzturm-Fraktal zeigt, was passiert, wenn man eine komplexe Zahl c immer weiter zu ihrer eigenen Potenz erhebt. Land sind die Punkte, an denen der Turm beschränkt bleibt, Wasser die, an denen er grenzenlos wächst. Es heißt auch Tetrationsfraktal.
+  - question: Kann ein unendlicher Potenzturm einen endlichen Wert haben?
+    answer: "Ja. Bei gewöhnlichen Zahlen von etwa 0,066 bis 1,445 pendelt sich der Turm auf einen Wert ein. Ein gutes Beispiel ist die Wurzel aus 2: Ihr unendlicher Potenzturm ist gleich 2."

@@ -1,0 +1,33 @@
+version: 1 # raise it when the meaning of a text here changes; the other languages then show as out of date
+name: Lyapunov
+full: Lyapunov fractal
+summary: A map of order and chaos in a simple model of a growing population.
+body:
+  - Start with a rule for a population that grows, then runs short of food. How it behaves depends on its growth rate. A Lyapunov fractal switches between two rates, A and B, in a fixed order. A runs across the chart and B runs up it.
+  - Some pairs of rates settle into a steady pattern. Those are the water, and the curves running through it are where the pattern settles fastest. Other pairs never settle, and a tiny difference at the start grows until nothing can be predicted. That chaos is the land.
+  - Mario Markus and Benno Hess published the idea in 1989. It is named after Aleksandr Lyapunov, whose exponent measures how quickly small differences grow or fade.
+note: r takes the values A and B in turn. Water is where λ is below zero. Both axes are ordinary numbers.
+places:
+  swallows:
+    name: Swallows
+    note: Small winged patches of order, repeating as they shrink into chaos.
+  pairs:
+    name: In pairs
+    note: With the order AABB, wide basins meet at a crossing.
+  sails:
+    name: Sails
+    note: Tall smooth shapes lean together, for the order AABAB.
+  crossing-bands:
+    name: Crossing bands
+    note: Bands of order cut straight across the chaos and pass over each other.
+  night-bloom:
+    name: Night bloom
+    note: Curves fan out from one point, for six Bs followed by six As.
+  forge:
+    name: The forge
+    note: Glowing curves cross and part again, for the order AAB.
+questions:
+  - question: What does a Lyapunov fractal show?
+    answer: A Lyapunov fractal shows where a simple population model settles down and where it turns chaotic. The model switches between two growth rates, A and B, and each point on the picture is a different pair of rates.
+  - question: Who discovered the Lyapunov fractal?
+    answer: Mario Markus, a physicist at the Max Planck Institute of Molecular Physiology, discovered Lyapunov fractals in the late 1980s and published them with Benno Hess in 1989. A 1991 article in Scientific American probably made them popular.

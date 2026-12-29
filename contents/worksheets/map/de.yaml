@@ -1,0 +1,16 @@
+version: 1 # the version of en.yaml that this translation follows
+title: Eine Karte aus Zahlen lesen
+summary: Lies auf einer Karte der Mandelbrot-Menge Positionen ab, miss eine runde Insel und finde ein verstecktes Tal.
+intro: Das ist eine Karte der Mandelbrot-Menge. Die große einfarbige Form ist Land, der Rest ist Wasser. Die Zahlen am Rand sagen dir, wo du bist. Lies zuerst nach rechts, dann nach oben. Zahlen links von 0 oder unter 0 haben ein Minuszeichen.
+tasks:
+  - task: Schreibe die Positionen von A, B, C und D auf.
+    answer: A (−1 | 0), B (0,5 | 0,5), C (0 | 0,5), D (−1,5 | −0,5).
+  - task: Welche dieser Punkte liegen auf Land?
+    answer: A und C.
+  - task: Die Karte sieht über und unter der Linie bei 0 gleich aus. Wo liegt das Spiegelbild von C? Liegt es auf Land?
+    answer: Bei (0 | −0,5). Es liegt auf Land, genau wie C.
+  - task: Wie breit ist der runde Teil links neben dem großen Herz? Miss mit den Zahlen am Rand.
+    answer: Etwa 0,5. Er reicht von −1,25 bis −0,75.
+  - task: Scanne den Code, um die Karte zu öffnen. Geh zu −0,75 nach rechts und 0,1 nach oben und zoome hinein, bis du geringelte Schwänze siehst. Zeichne, was du findest.
+    answer: Das ist das Seepferdchental. Die Zeichnung sollte Spiralen oder geringelte Schwänze zeigen.
+teacher: Der Explorer zeigt Mitte und Zoom in den Einstellungen. So können alle prüfen, wo sie sind. Ohne Geräte lässt du Aufgabe 5 einfach weg.

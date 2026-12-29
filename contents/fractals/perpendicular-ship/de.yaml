@@ -1,0 +1,33 @@
+version: 1 # the version of en.yaml that this translation follows
+name: Perpendicular Burning Ship
+full: Perpendicular Burning Ship
+summary: Das Burning Ship, aber nur zur Hälfte umgeklappt.
+body:
+  - Das Burning Ship macht vor jedem Quadrieren beide Teile von z positiv. Dieser Verwandte tut das nur mit dem Imaginärteil und lässt den Realteil in Ruhe.
+  - Das genügt für gerade Masten und zerfetzte Kanten, aber der Rumpf verändert sich völlig. Er hat einen runden Rücken und einen langen Schweif, der nach rechts unten schwingt.
+  - Auf dem westlichen Stachel liegen kleine Schiffe mit Takelage, ganz ähnlich wie beim Original.
+note: Jeder Pixel ist ein anderes c. Manche Programme zeichnen es auf dem Kopf.
+places:
+  torn-coast:
+    name: Zerrissene Küste
+    note: Wo der Rücken des Rumpfs ans Wasser stößt, zerfällt das Land in Fetzen.
+  west-fleet:
+    name: Westflotte
+    note: Kleine Schiffe, am Stachel aufgereiht, zum Rumpf hin immer größer.
+  tail:
+    name: Der Schweif
+    note: Der lange Schweif wird dünn wie ein Faden, dahinter liegt eine letzte Insel.
+  arch:
+    name: Der Bogen
+    note: Ein gefranster Bogen hängt über der Bucht am Nordufer.
+  tall-ship:
+    name: Großsegler
+    note: Ein Schiff mit gestaffelten Masten, das sich in den Wind legt.
+  smoulder:
+    name: Schwelbrand
+    note: Eingerollte Bruchstücke treiben von einer dunklen Landspitze weg.
+questions:
+  - question: Wie lautet die Formel für das Perpendicular Burning Ship?
+    answer: Das Perpendicular Burning Ship macht nur den Imaginärteil von z positiv, quadriert dann z und addiert c. Es beginnt bei null, und jeder Pixel ist ein anderes c.
+  - question: Was unterscheidet es vom Burning-Ship-Fraktal?
+    answer: Das Burning Ship macht vor dem Quadrieren Real- und Imaginärteil von z positiv. Das Perpendicular Burning Ship tut das nur mit dem Imaginärteil. So entstehen ein runder Rumpf und ein langer Schweif.

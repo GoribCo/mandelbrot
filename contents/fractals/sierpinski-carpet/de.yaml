@@ -1,0 +1,32 @@
+version: 1 # the version of en.yaml that this translation follows
+name: Sierpinski-Teppich
+summary: Schneide die Mitte aus einem Quadrat, dann aus jedem Quadrat, das übrig bleibt.
+body:
+  - Teile ein Quadrat in neun gleiche Quadrate und entferne das mittlere. Mach dasselbe mit jedem der acht übrigen und immer so weiter. Was überlebt, ist der Teppich.
+  - Jede Runde lässt acht Neuntel der Fläche übrig, am Ende also gar nichts. Trotzdem hängt der Teppich in einem Stück zusammen. Seine fraktale Dimension beträgt etwa 1,89.
+  - Wacław Sierpiński beschrieb ihn 1916. Hier sind die Löcher Wasser und der Teppich Land, gezeichnet bis zu den kleinsten Löchern, die dein Bildschirm zeigen kann.
+note: Acht Kopien, jede ein Drittel so groß, ergeben das Ganze.
+places:
+  corner:
+    name: Obere Ecke
+    note: Ein Eckquadrat ist eine kleinere Kopie des ganzen Teppichs.
+  small-corner:
+    name: Kleinere Ecke
+    note: Die Ecke dieser Ecke, und wieder ist es dasselbe.
+  window:
+    name: Fensterbank
+    note: Der Rand des größten Lochs, gesäumt von kleineren.
+  quilt:
+    name: Steppdecke
+    note: Das Quadrat rechts neben dem größten Loch.
+  frame:
+    name: Rahmen
+    note: Eine Ecke des größten Lochs, so nah, dass sie das Bild füllt.
+  lights:
+    name: Lichter der Stadt
+    note: Tief unten in der linken Ecke hat sich das Muster nicht verändert.
+questions:
+  - question: Welche Fläche hat der Sierpinski-Teppich?
+    answer: Null. Jede Runde entfernt ein Neuntel von dem, was noch da ist. Die Fläche schrumpft also immer um denselben Anteil, und am Ende bleibt nichts. Trotzdem hängt der Teppich in einem Stück zusammen.
+  - question: Welche Dimension hat der Sierpinski-Teppich?
+    answer: Etwa 1,8928, das ist log 8 geteilt durch log 3. Der Teppich besteht aus acht Kopien seiner selbst, jede ein Drittel so groß, und daraus ergibt sich die Zahl.

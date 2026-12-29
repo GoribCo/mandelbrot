@@ -1,0 +1,14 @@
+formula: |-
+  \begin{aligned} &z_{n+1} = z_n^{\,d} + \frac{\lambda}{z_n^{\,d}} \\
+  &z_0 = \text{pixel} \end{aligned}
+home: { x: 0, y: 0, width: 2.8, height: 2.4 }
+params: { juliaRe: -0.05, juliaIm: 0 }
+power: { min: 2, max: 8 }
+constant: λ
+places:
+  sieve: { x: 0, y: 0, zoom: 1, params: { juliaRe: -0.0625, juliaIm: 0, power: 2 } }
+  coins: { x: 0, y: 0, zoom: 1, params: { juliaRe: 0.13, juliaIm: 0, power: 3 } }
+  spindles: { x: 0.6, y: 0.45, zoom: 5.3, params: { juliaRe: -0.05, juliaIm: 0, power: 3 } }
+  dust-rings: { x: 0, y: 0, zoom: 1, params: { juliaRe: -0.25, juliaIm: 0.1, power: 3 }, colours: night }
+  bat: { x: 0.7, y: 0, zoom: 4.6, params: { juliaRe: 0.14, juliaIm: 0.04, power: 3 }, colours: ember }
+  orbits: { x: 0, y: 0, zoom: 1, params: { juliaRe: 0.01, juliaIm: 0, power: 3 }, colours: twilight }

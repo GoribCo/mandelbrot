@@ -1,0 +1,8 @@
+version: 1 # raise it when the meaning of a text here changes; the other languages then show as out of date
+title: Down the Mandelbrot coast
+stops:
+  - This is the whole Mandelbrot set. The land is every point that stays put. The interesting part is its edge.
+  - Seahorse Valley lies between the heart and the disc. Its tails curl the same way at every size.
+  - Closer in, beaded spirals turn around single points, and never reach the middle.
+  - Forty thousand times closer than the start, here is the whole set again, in miniature.
+  - Small copies lie along the western spike too. This is the largest of them.

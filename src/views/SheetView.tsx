@@ -10,8 +10,8 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { SHEETS, sheetPath, type AnswerSpace } from "@/config/sheets";
 import { MAKER, SITE_NAME, absoluteUrl } from "@/config/site";
 import { UI, fill } from "@/i18n";
-import { localPath, type Lang } from "@/i18n/languages";
-import { SHEET_TEXTS } from "@/i18n/sheets";
+import { languageInfo, localPath, type Lang } from "@/i18n/languages";
+import { sheetText } from "@/i18n/sheets";
 import { pageMetadata } from "@/lib/metadata";
 import { breadcrumbSchema, worksheetSchema } from "@/lib/schema";
 import styles from "./sheet.module.css";
@@ -19,7 +19,7 @@ import styles from "./sheet.module.css";
 function find(lang: Lang, id: string) {
   const sheet = SHEETS.find((other) => other.id === id);
   if (!sheet) notFound();
-  return { sheet, text: SHEET_TEXTS[lang][sheet.id] };
+  return { sheet, text: sheetText(lang, sheet.id) };
 }
 
 /** Shared by the page's metadata and its structured data. */
@@ -66,7 +66,7 @@ export function SheetView({ lang, id }: { lang: Lang; id: string }) {
           </header>
           {sheet.figure && <SheetFigure lang={lang} figure={sheet.figure} />}
           <ol className={styles.tasks}>
-            {text.tasks.map(([task], i) => (
+            {text.tasks.map(({ task }, i) => (
               <li key={task}>
                 <p>{task}</p>
                 <Space lang={lang} space={sheet.tasks[i]} words={text.table} />
@@ -79,7 +79,7 @@ export function SheetView({ lang, id }: { lang: Lang; id: string }) {
         <section className={`${styles.paper} ${styles.answers}`} aria-labelledby="answers">
           <h2 id="answers">{classroom.answers}: {text.title}</h2>
           <ol className={styles.tasks}>
-            {text.tasks.map(([task, answer], i) => (
+            {text.tasks.map(({ task, answer }, i) => (
               <li key={task}>
                 <p>{answer}</p>
                 <Space lang={lang} space={sheet.tasks[i]} words={text.table} solved />
@@ -103,9 +103,10 @@ export function SheetView({ lang, id }: { lang: Lang; id: string }) {
 function Space({ lang, space, words = [], solved = false }: { lang: Lang; space: AnswerSpace; words?: readonly string[]; solved?: boolean }) {
   if ("drawing" in space) return <DrawingSpace kind={space.drawing} solved={solved} />;
   if ("lines" in space) return solved ? null : <div className={styles.lines}>{Array.from({ length: space.lines }, (_, i) => <i key={i} />)}</div>;
+  const { decimal } = languageInfo(lang);
   const cell = (value: string) => {
     const word = value.replace(/^@(\d)/, (_, i) => words[Number(i)]);
-    return lang === "de" ? word.replace(/(\d)\.(\d)/g, "$1,$2") : word;
+    return decimal ? word.replace(/(\d)\.(\d)/g, `$1${decimal}$2`) : word;
   };
   return (
     <div className={styles.scroll}>

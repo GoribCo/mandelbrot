@@ -7,7 +7,7 @@ export interface GpuJob {
 
 /** Some rows from `rowStart` on, or word that it cannot draw this picture as it should be. */
 export type GpuResult =
-  | { id: number; rowStart: number; values: Float32Array<ArrayBuffer> }
+  | { id: number; width: number; rowStart: number; values: Float32Array<ArrayBuffer> }
   | { id: number; refused: true };
 
 // The project is typed for pages, so describe the two worker features used here.
@@ -47,7 +47,7 @@ scope.onmessage = async ({ data: { id, picture } }) => {
     const took = performance.now() - startedAt;
     if (took < LONG_MS / 2) rows = Math.min(MOST_ROWS, rows * 2);
     else if (took > LONG_MS) rows = Math.max(4, rows >> 1);
-    scope.postMessage({ id, rowStart, values }, [values.buffer]);
+    scope.postMessage({ id, width: picture.width, rowStart, values }, [values.buffer]);
     rowStart = rowEnd;
     await pause();
     if (newest !== id) return;

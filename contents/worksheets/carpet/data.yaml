@@ -1,0 +1,15 @@
+# tasks: where pupils write or draw each answer. "@0" is the first of the `table:` words in the language files.
+ages: [ 9, 12 ]
+minutes: 30
+picture: sierpinski-carpet
+live: /fractals/sierpinski-carpet/
+figure: carpet
+tasks:
+  - header: [ "@0", "0", "1", "2", "3" ]
+    rows:
+      - [ "@1", "1", "8", "64", "512" ]
+    given: [ 1 ]
+  - { lines: 1 }
+  - { drawing: grid }
+  - { lines: 2 }
+  - { lines: 2 }

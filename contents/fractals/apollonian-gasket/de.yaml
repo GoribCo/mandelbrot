@@ -1,0 +1,33 @@
+version: 1 # the version of en.yaml that this translation follows
+name: Apollonische Kreispackung
+summary: Kreise, dicht gepackt in einem Kreis, mit einem kleineren in jeder Lücke.
+body:
+  - Setze drei gleich große Kreise so in einen größeren, dass sich alle berühren. Jede verbleibende Lücke hat drei gebogene Seiten, und genau ein Kreis passt hinein, der alle drei berührt. Füge ihn ein, und es gibt drei kleinere Lücken. Wiederhole das für immer.
+  - Die Form ist nach Apollonios von Perge benannt, der vor mehr als 2.000 Jahren sich berührende Kreise untersuchte. Entfernt man alle Kreise, bleibt ein feines Netz ohne Fläche, mit einer fraktalen Dimension von etwa 1,3057.
+  - Im Explorer kannst du bis zu acht Kreise in den Ring setzen. Die Lücken werden dann gefüllt, indem das ganze Bild in jede von ihnen hineingestülpt wird.
+note: Jedes k ist 1 geteilt durch den Radius eines von vier sich berührenden Kreisen. Beim äußeren Kreis ist es negativ.
+power: Kreise im Ring
+places:
+  centre:
+    name: Die Mitte
+    note: Der kleine Kreis zwischen den ersten dreien und die Lücken um ihn herum.
+  south-gap:
+    name: Südlücke
+    note: Die größte Lücke ganz unten, wieder und wieder gefüllt.
+  four:
+    name: Vier im Ring
+    note: Vier gleich große Kreise mit einem kleineren in der Mitte.
+  eight:
+    name: Acht im Ring
+    note: Acht gleich große Kreise um einen, der größer ist als jeder von ihnen.
+  bubbles:
+    name: Blasen
+    note: Kreise drängen sich in den Ecken, bei vieren im Ring.
+  five:
+    name: Fünf im Ring
+    note: Fünf gleich große Kreise, glühend, wo die Lücken am feinsten sind.
+questions:
+  - question: Was ist eine apollonische Kreispackung?
+    answer: Eine apollonische Kreispackung ist ein Fraktal, das entsteht, wenn man die Lücken zwischen sich berührenden Kreisen immer weiter mit kleineren berührenden Kreisen füllt. Benannt ist sie nach dem griechischen Mathematiker Apollonios von Perge.
+  - question: Welche Dimension hat die apollonische Kreispackung?
+    answer: Etwa 1,3057. Damit liegt sie zwischen einer Linie mit Dimension 1 und einer gefüllten Fläche mit Dimension 2. Das Netz selbst hat keine Fläche, denn die Kreise bedecken alles andere.

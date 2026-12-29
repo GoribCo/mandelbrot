@@ -1,0 +1,33 @@
+version: 1 # raise it when the meaning of a text here changes; the other languages then show as out of date
+name: Magnet
+full: Magnet fractal
+summary: A formula from the physics of magnets, full of round pools and hidden Mandelbrot sets.
+body:
+  - Heat a magnet far enough and it stops being one. That change can be studied with simplified models, and one of them leads to this formula. The physicists Derrida, De Seze and Itzykson showed in 1983 that repeating it draws a Julia set.
+  - This is the map version, where each pixel is a different c and every orbit starts from zero. An orbit can run away, or it can settle on 1. In the model those two endings stand for a magnet and for a material too hot to be one.
+  - Both endings are drawn as water. Land is where the orbit does neither, and its coast looks strikingly like that of the Mandelbrot set.
+note: This is the type 1 Magnet. A second, longer formula is called type 2.
+places:
+  headland:
+    name: The headland
+    note: A round bud on the main island, much like those of the Mandelbrot set.
+  narrows:
+    name: The narrows
+    note: Two pools touch at a single point on the axis.
+  east-gate:
+    name: East gate
+    note: The thin wall between the largest pool and the open water outside.
+  pools:
+    name: Four pools
+    note: Smooth pools crowd together, with smaller ones in every gap.
+  dark-moon:
+    name: Dark moon
+    note: The round bud on top of the main island, ringed by smaller ones.
+  lagoon:
+    name: The lagoon
+    note: Pools between the main island and the great eastern one, with specks of land among them.
+questions:
+  - question: Why is it called the Magnet fractal?
+    answer: The Magnet fractal's formula comes from physics models of how magnets lose their magnetism when heated. The value c stands for the number of directions each tiny magnet in the model can point, though the fractal lets it be any complex number.
+  - question: Does the Magnet fractal contain the Mandelbrot set?
+    answer: It contains shapes that look like it. Small, slightly bent copies of the Mandelbrot set are scattered between the round pools of the Magnet fractal, and its main island has similar buds.

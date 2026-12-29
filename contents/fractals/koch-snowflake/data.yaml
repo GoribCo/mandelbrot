@@ -1,0 +1,10 @@
+formula: A = 1 + \frac{1}{3} \sum_{k=0}^{\infty} \left( \frac{4}{9} \right)^{k} = \frac{8}{5}
+home: { x: 0, y: 0, width: 2.8, height: 2.5 }
+levels: { start: 9, perDoubling: 0.63, max: 45 }
+places:
+  peak: { x: 0, y: 0.95, zoom: 7.4 }
+  shoulder: { x: -0.29, y: 0.83, zoom: 13 }
+  inlet: { x: 0.577, y: 0, zoom: 83 }
+  headland: { x: 0.866, y: 0.5, zoom: 9.5, colours: night }
+  bay: { x: 0.62, y: 0, zoom: 8.3, colours: spectrum }
+  tip: { x: 0, y: 0.99, zoom: 110, colours: ember }

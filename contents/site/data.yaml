@@ -1,0 +1,27 @@
+# Name and settings of the site.
+name: Fractal Charts
+# Change this if the site moves to another account or a domain of its own.
+origin: https://goribco.github.io
+
+# Who makes the site.
+maker:
+  name: GoribCo
+  url: https://goribco.github.io/
+  github: https://github.com/GoribCo
+  copyright: © 2026 GoribCo
+
+# Languages of the site. Every folder in contents/ has a file of texts for each: en.yaml, bn.yaml …
+# English comes first: its pages have no language in their address, and its texts show where a translation is missing.
+# A new language: add it here, then copy the en.yaml files and translate them, a few at a time (README, "Add a language").
+#   short     on the settings button of phones
+#   og        language and country, for links shared on social networks
+#   script    Latin, Bengali or Devanagari. Any other also needs a font in src/lib/fonts.ts
+#   numbers   how the explorer writes numbers, if not as usual in this language
+#   decimal   the decimal sign on the worksheets, if not a point
+#   hyphens   true if long words may be split at the end of a line
+languages:
+  en: { name: English, short: EN, og: en_US, script: Latin }
+  # Coordinates and formulas use 0 to 9 everywhere, so the explorer's other numbers do too.
+  bn: { name: বাংলা, short: বাং, og: bn_BD, script: Bengali, numbers: bn-u-nu-latn }
+  de: { name: Deutsch, short: DE, og: de_DE, script: Latin, decimal: ",", hyphens: true }
+  hi: { name: हिन्दी, short: हिं, og: hi_IN, script: Devanagari, numbers: hi-u-nu-latn }

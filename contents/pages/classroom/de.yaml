@@ -1,0 +1,21 @@
+version: 1 # the version of en.yaml that this translation follows
+title: Arbeitsblätter über Fraktale, kostenlos
+description: "Sechs kostenlose Mathe-Arbeitsblätter über Fraktale für 9 bis 18 Jahre, mit Lösungen: Muster, Koordinaten, Zehnerpotenzen und komplexe Zahlen."
+imageAlt: Sechs Fraktalbilder nebeneinander.
+intro: Sechs Arbeitsblätter, vom Zählen von Quadraten bis zu komplexen Zahlen. Jedes hat eine Seite mit Aufgaben, eine Seite mit Lösungen und einen Code, der das Fraktal auf dem Handy öffnet. Du darfst sie kostenlos drucken und kopieren.
+how: Lies, wie Fraktale funktionieren
+sheetTitle: "{title}: Arbeitsblatt"
+ages: "{from} bis {to} Jahre"
+time: "{minutes} Minuten"
+all: Alle Arbeitsblätter
+others: Weitere Arbeitsblätter
+withAnswers: Lösungen mitdrucken
+print: Drucken oder als PDF sichern
+name: Name
+date: Datum
+live: Live ansehen
+code: Code, der dieses Fraktal auf dem Handy öffnet
+picture: Bild {number}
+answers: Lösungen
+teacher: Für die Lehrkraft
+free: Für den Unterricht frei zum Drucken und Kopieren.

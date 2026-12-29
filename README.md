@@ -7,12 +7,62 @@ Built with Next.js as a static export for GitHub Pages.
 | Command | What it does |
 | --- | --- |
 | `pnpm dev` | Development server at http://localhost:3000 |
+| `pnpm contents` | Looks for mistakes in `contents/`. `dev`, `test` and `build` do this first by themselves. |
 | `pnpm test` | Unit tests for the formulas, links and axes |
 | `pnpm typecheck`, `pnpm lint` | Static checks |
 | `pnpm images` | Redraws the picture files. Add names to redraw only some. |
 | `pnpm build` | Writes the site to `out/` |
 | `pnpm check:out` | Checks links, metadata and scripts in `out/`. Set the same base path as the build. |
 | `pnpm preview` | Serves `out/` as GitHub Pages would |
+
+## Contents
+
+Every text and fact is in `contents/`, in YAML files that need no knowledge of the code. Each part is a folder with one file per language, so a new language only adds files:
+
+```
+contents/fractals/julia/
+  data.yaml   the same in every language: formula, first view, position of each place
+  en.yaml     name, summary, text, places, questions in English
+  bn.yaml     the same texts in Bangla
+  de.yaml     … in German
+  hi.yaml     … in Hindi
+```
+
+| Folder or file | What it is |
+| --- | --- |
+| `site/` | Name, address, maker, **languages** and the description for search engines |
+| `ui/` | Menu, footer, settings and the buttons of the explorer |
+| `pages/<page>/` | The texts of one page |
+| `fractals/<name>/` | One fractal. The folder name is its address. |
+| `tours/<name>/` | A guided tour of the explorer |
+| `worksheets/<name>/` | A worksheet for school |
+| `history/` | The moments of the history page and their sources |
+| `questions/` | The common questions on the home page |
+| `order.yaml` | In which order fractals, tours and worksheets are shown |
+
+- `{fractals}` is the number of fractals, and `{fractals-2}` two fewer. `[words](/path/)` is a link, `$…$` is TeX. Other `{gaps}` are filled in by the page. Translations need the same links, formulas and other gaps.
+- A text with a colon and a space, or one that starts with `{`, `[` or a quotation mark, needs quotes around it.
+- `en.yaml` starts with `version: 1`. Raise it when the meaning of a text changes. Translations that still have the old number are then named as out of date. Update them and give them the new number. A corrected typo needs no new version.
+- A text or file that is missing in a translation shows in English, with a warning. A mistake, such as a line that `en.yaml` does not have, stops the build and is named with its file.
+- While `pnpm dev` runs, a saved file shows on the site at once.
+
+`scripts/contents.mjs` checks the folder and writes `src/generated/`, which is not in git. The code reads that, because the explorer needs the numbers in the browser.
+
+### Add a language
+
+1. Add a line to `languages:` in `contents/site/data.yaml`. The site then has all its pages in that language, with English texts.
+2. Copy each `en.yaml` to, for example, `fr.yaml` and translate it, a few at a time. Start with `ui/` and `pages/`. Better publish it once those are done, as search engines dislike the same page twice.
+3. A new alphabet also needs a font in `src/lib/fonts.ts` and one of its letters in `scripts/write-offline-list.mjs`; both say so if you forget. Languages in Latin, Bengali or Devanagari letters need nothing.
+
+Languages written from right to left, such as Arabic, would need changes to the layout first.
+
+### Add a fractal
+
+1. Add its formula to `src/lib/formulas.ts` with tests, and to `src/lib/gpuFormulas.ts` if the graphics chip can draw it.
+2. Copy a folder in `contents/fractals/` that is like it, and change the files.
+3. Run `pnpm images <name>`.
+
+Menus, gallery, search engines' files and counts follow by themselves. A tour, a worksheet or a place is only a new folder or a new line in `contents/`.
 
 ## Base path
 
@@ -22,7 +72,7 @@ Built with Next.js as a static export for GitHub Pages.
 NEXT_PUBLIC_BASE_PATH=/mandelbrot pnpm build && NEXT_PUBLIC_BASE_PATH=/mandelbrot pnpm preview
 ```
 
-The workflow sets it from the repository's Pages settings. If the site moves to another account or domain, change `SITE_ORIGIN` in `src/config/site.ts` too.
+The workflow sets it from the repository's Pages settings. If the site moves to another account or domain, change `origin:` in `contents/site/data.yaml` too.
 
 ## Deploying
 
@@ -30,19 +80,19 @@ In the repository's Settings, under Pages, set the source to GitHub Actions. Eve
 
 ## Search and AI tools
 
-The build writes `sitemap.xml`, `robots.txt` and `llms.txt`, plus the titles, descriptions and structured data of every page. The questions and answers are in `src/config/questions.ts`.
+The build writes `sitemap.xml`, `robots.txt` and `llms.txt`, plus the titles, descriptions and structured data of every page. The questions and answers are in the `questions:` of `contents/fractals/` and in `contents/questions/`.
 
 Crawlers read `robots.txt` only at the root of a domain, so the one under `/mandelbrot/` has no effect. Submit `https://goribco.github.io/mandelbrot/sitemap.xml` in Google Search Console and Bing Webmaster Tools instead.
 
 ## Gallery and places
 
-`/gallery/` shows every place, and `/fractals/<fractal>/<place>/` is a page for each one. Both come from `src/config/fractals.ts`. Links that people have shared depend on the `id` of a place, so do not change one after it is published.
+`/gallery/` shows every place, and `/fractals/<fractal>/<place>/` is a page for each one. Both come from `contents/fractals/`. Links that people have shared depend on the id of a place, such as `seahorse-valley`, so do not change one after it is published.
 
 After each build, `scripts/make-share-pictures.mts` draws the 1200 × 630 pictures that chats and social sites show beside a link to a place. The first build takes a minute or more for this; later ones reuse what has not changed (`node_modules/.cache/share-pictures`, which the workflow keeps too). They exist only in `out/og/places/`, not in the repository, so the development server does not have them.
 
 ## Classroom sheets
 
-`/classroom/` lists worksheets to print. `src/config/sheets.ts` holds what does not depend on the language, such as the tables with their answers, and `src/i18n/*-sheets.ts` the words. Each sheet must fit on one page for pupils and one for the answers, on both A4 and US Letter, so print it after a change. The code on a sheet leads to the live site.
+`/classroom/` lists worksheets to print. They come from `contents/worksheets/`: `data.yaml` has the tables with their answers. Each sheet must fit on one page for pupils and one for the answers, on both A4 and US Letter, so print it after a change. The code on a sheet leads to the live site.
 
 ## Making a snowflake or a plant
 
@@ -66,7 +116,7 @@ The explorer and the pictures on the pages ask the graphics chip first (`src/exp
 
 ## History page
 
-`src/config/history.ts` lists the moments and the sources, and `src/i18n/history.ts` has the words in every language. Check a new fact against a source and add the source to the list.
+`contents/history/data.yaml` lists the moments and the sources. Check a new fact against a source and add the source to the list.
 
 ## Installing and offline use
 
@@ -76,13 +126,7 @@ The first visit saves the pages in that language and the explorer, so they work 
 
 ## Languages
 
-English pages have no prefix. The others are under `/bn/`, `/de/` and `/hi/`, each with its own titles, descriptions and manifest, and every page points search engines to its translations. The pages themselves are in `src/views/`; `src/app/(en)` and `src/app/[lang]` only choose the language.
-
-- `src/i18n/en.ts` holds the text of the pages and controls. `bn.ts`, `de.ts` and `hi.ts` translate it.
-- The English text about each fractal is in `src/config/`. The `*-fractals.ts` files in `src/i18n/` translate it.
-- `pnpm typecheck` and `pnpm test` fail if a translation is missing, or if a link, gap or formula in it differs from the English.
-
-To add a language, add it to `src/i18n/languages.ts` and `src/i18n/index.ts`, write its two files, and add it to `LANGS` in `scripts/check-out.mjs`. If it needs another alphabet, add the font in `src/views/SiteLayout.tsx` and a letter to `SCRIPTS` in `scripts/write-offline-list.mjs`.
+English pages have no prefix. The others are under their code, such as `/bn/`, each with its own titles, descriptions and manifest, and every page points search engines to its translations. The pages themselves are in `src/views/`; `src/app/(en)` and `src/app/[lang]` only choose the language.
 
 ## Display settings
 
@@ -94,7 +138,7 @@ People can mix colours of their own in the explorer. The id of such a set spells
 
 ## Explorer extras
 
-- **Tours:** the stops are in `src/config/tours.ts` and their words in `src/i18n/`. `/explorer/?tour=coast` starts one.
+- **Tours:** they come from `contents/tours/`. `/explorer/?tour=coast` starts one.
 - **Deep zoom:** past 1e10, `src/lib/deep.ts` draws the Mandelbrot set and Julia sets. It works out one orbit exactly (`src/lib/fixed.ts`) and follows each pixel's difference from it. A view's centre is therefore a `Fixed`, not a number.
 - **Save picture:** `src/explorer/paintPicture.ts` draws the view again at the chosen size, in workers.
 - **Picture editor:** in Save picture, the view can be moved, zoomed and turned to any angle inside the frame. `src/lib/framing.ts` has the maths and `src/explorer/FrameEditor.tsx` the frame. The points are turned before drawing, so the light and the label stay as they are.
@@ -102,13 +146,5 @@ People can mix colours of their own in the explorer. The id of such a set spells
 - **Save video:** `src/lib/zoomPath.ts` plans the zoom from the whole fractal to the view, `src/explorer/makeVideo.ts` draws a picture for each step and encodes the frames with WebCodecs, and `src/lib/mp4.ts` packs them. Browsers without WebCodecs do not show the button.
 - **3D relief:** `colourise` in `src/lib/palettes.ts` lights each pixel by the direction of its slope. `r=1` in the address turns it on, and pictures and videos follow it.
 - **Path of a point:** `src/lib/pointPath.ts` has the rule of each fractal once more, for one point. Its tests compare every rule with the chart's.
-- **Place of the day:** the home page picks one of the places in `src/config/fractals.ts` by the visitor's date (`src/lib/dailyPlace.ts`). New places join in by themselves.
+- **Place of the day:** the home page picks one of all the places by the visitor's date (`src/lib/dailyPlace.ts`). New places join in by themselves.
 - **My places:** kept in the browser's storage under `fractal-charts-places`, with small pictures.
-
-## Adding a fractal
-
-1. Add its formula to `src/lib/formulas.ts`, with tests.
-2. Describe it in `src/config/fractals.ts`.
-3. Add questions and answers for it in `src/config/questions.ts`.
-4. Translate both in `src/i18n/bn-fractals.ts`, `de-fractals.ts` and `hi-fractals.ts`.
-5. Run `pnpm images`.

@@ -1,0 +1,14 @@
+formula: |-
+  \begin{aligned} &z_{n+1} = z_n^{\,d} + c \\
+  &\lvert \operatorname{Re} z \rvert < 10 \;\text{ or }\; \lvert \operatorname{Im} z \rvert < 10 \end{aligned}
+home: { x: 0, y: 0, width: 3.2, height: 2.7 }
+params: { juliaRe: 0.5, juliaIm: 0 }
+power: { min: 3, max: 8 }
+constant: c
+places:
+  starfish: { x: 0, y: 0, zoom: 1.2, params: { juliaRe: 0.1, juliaIm: 0.7, power: 5 } }
+  amoeba: { x: 0, y: 0, zoom: 1, params: { juliaRe: -0.78, juliaIm: 0.2, power: 4 } }
+  rosette: { x: 0, y: 0, zoom: 1.2, params: { juliaRe: 0.78, juliaIm: -0.05, power: 6 } }
+  trilobite: { x: 0, y: 0, zoom: 1, params: { juliaRe: 0, juliaIm: 1.05, power: 3 }, colours: night }
+  cell: { x: 0, y: 0, zoom: 3.3, params: { juliaRe: 0.1, juliaIm: 0.7, power: 5 }, colours: twilight }
+  fronds: { x: 0.35, y: 0.55, zoom: 4.5, params: { juliaRe: 0.5, juliaIm: 0, power: 3 }, colours: ember }

@@ -1,0 +1,12 @@
+formula: |-
+  \begin{aligned} &z_{n+1} = \tfrac{1}{4} ( 2 + 7 z_n - w_n ) \\
+  &w_n = (2 + 5 z_n) \cos \pi z_n \end{aligned}
+home: { x: 0, y: 0, width: 6, height: 4.4 }
+reach: 12
+places:
+  heartland: { x: 0, y: 0, zoom: 3.3 }
+  minus-two: { x: -1.8, y: 0, zoom: 7.5 }
+  plus-two: { x: 2.35, y: 0, zoom: 6 }
+  west-shore: { x: -0.5, y: 0, zoom: 12, colours: night }
+  four-leaf: { x: 2.02, y: 0, zoom: 24, colours: spectrum }
+  sparks: { x: -1.8, y: 0, zoom: 43, colours: ember }

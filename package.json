@@ -3,12 +3,13 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build && node --import ./scripts/alias.mjs scripts/make-share-pictures.mts && node scripts/write-offline-list.mjs",
-    "lint": "eslint",
-    "images": "node --import ./scripts/alias.mjs scripts/generate-images.mts",
-    "test": "vitest run",
-    "typecheck": "next typegen && tsc --noEmit",
+    "dev": "node scripts/contents.mjs --watch next dev",
+    "contents": "node scripts/contents.mjs",
+    "build": "pnpm -s contents && next build && node --import ./scripts/alias.mjs scripts/make-share-pictures.mts && node scripts/write-offline-list.mjs",
+    "lint": "pnpm -s contents && eslint",
+    "images": "pnpm -s contents && node --import ./scripts/alias.mjs scripts/generate-images.mts",
+    "test": "pnpm -s contents && vitest run",
+    "typecheck": "pnpm -s contents && next typegen && tsc --noEmit",
     "preview": "node scripts/serve-out.mjs",
     "check:out": "node scripts/check-out.mjs"
   },
@@ -27,7 +28,8 @@
     "eslint-config-next": "16.5.3",
     "sharp": "^0.35.6",
     "typescript": "^5",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "yaml": "^2.9.1"
   },
   "type": "module",
   "packageManager": "pnpm@12.15.0"

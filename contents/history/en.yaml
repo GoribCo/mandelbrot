@@ -1,0 +1,70 @@
+version: 1 # raise it when the meaning of a text here changes; the other languages then show as out of date
+moments:
+  circles:
+    when: 3rd century BC
+    title: Circles that touch
+    text: Apollonius of Perga, a Greek mathematician, writes a whole book about circles that touch. Fill every gap between touching circles with another circle, for ever, and you get the [Apollonian gasket](/fractals/apollonian-gasket/), which is named after him.
+  corners:
+    when: "1872"
+    title: All corners
+    text: Karl Weierstrass presents a curve to the academy in Berlin. It has no gaps, yet it has no direction at any point, as if it were made of nothing but corners. Until then, most people took it for granted that a curve is smooth nearly everywhere.
+  roots:
+    when: "1879"
+    title: Which root wins?
+    text: "Arthur Cayley asks which solution of an equation Newton’s method will reach from each starting point. For two solutions he finds the answer. For three he does not, and the picture shows why: it is the [Newton fractal](/fractals/newton/)."
+  dust:
+    when: "1883"
+    title: What is left of a line
+    text: Georg Cantor describes a strange set of points. Take away the middle third of a line, then the middle third of each part, and never stop. The [Sierpinski carpet](/fractals/sierpinski-carpet/) does the same to a square.
+  snowflake:
+    when: "1904"
+    title: A curve to draw by hand
+    text: "Helge von Koch finds the curve of Weierstrass too abstract. He gives one that anybody can start to draw: a line with a bump, with a bump on every part of it. Three of them make the [Koch snowflake](/fractals/koch-snowflake/)."
+  triangle:
+    when: "1915"
+    title: Holes in holes
+    text: Wacław Sierpiński describes his [triangle](/fractals/sierpinski-triangle/), and the [carpet](/fractals/sierpinski-carpet/) a year later. Italian floor makers had laid the triangle in marble centuries before.
+  julia:
+    when: "1918"
+    title: Pictures nobody could see
+    text: Gaston Julia, badly wounded in the First World War, goes on working in his hospital bed. His paper of 199 pages on repeated formulas wins a prize of the French Academy of Sciences. Pierre Fatou studies the same question on his own. Without computers, neither can see [Julia sets](/fractals/julia/) as we do.
+  coast:
+    when: "1967"
+    title: How long is a coast?
+    text: "Benoit Mandelbrot asks how long the coast of Britain is. He uses measurements by Lewis Fry Richardson to show that there is no single answer: the shorter your ruler, the longer the coast. The shore of the [Koch snowflake](/fractals/koch-snowflake/) grows in the same way."
+  dragon:
+    when: "1967"
+    title: A dragon made of paper
+    text: Martin Gardner shows the [dragon curve](/fractals/dragon-curve/) to the readers of Scientific American. The physicists John Heighway, Bruce Banks and William Harter had studied it at NASA. You can fold one from a strip of paper.
+  word:
+    when: "1975"
+    title: The word “fractal”
+    text: Mandelbrot needs a name for all these rough shapes. He makes one from the Latin word fractus, which means broken, and publishes the book Les objets fractals.
+  set:
+    when: "1979"
+    title: The Mandelbrot set appears
+    text: Robert Brooks and Peter Matelski pass around a paper with a rough picture of the [Mandelbrot set](/fractals/mandelbrot/). Mandelbrot, working separately, starts to draw it late in the same year and makes it famous. Who should get the credit is still disputed.
+  joined:
+    when: "1982"
+    title: All in one piece
+    text: "Adrien Douady and John Hubbard prove that the Mandelbrot set is connected. The small islands around it only look separate: threads too fine to see tie them to the rest. The two also name the set after Mandelbrot."
+  cover:
+    when: "1985"
+    title: On the cover
+    text: The Mandelbrot set is on the cover of Scientific American in August. Inside, A. K. Dewdney explains how a short program turns a computer into a microscope for its edge. Readers can now draw it themselves.
+  fern:
+    when: "1988"
+    title: A plant from 24 numbers
+    text: "Michael Barnsley publishes the book Fractals Everywhere. In it is the [Barnsley fern](/fractals/barnsley-fern/): four rules, 24 numbers and a plant that looks real."
+  rough:
+    when: "1991"
+    title: As rough as a line can be
+    text: Mitsuhiro Shishikura proves that the edge of the Mandelbrot set has dimension 2. A plain line has dimension 1 and a surface has 2, so this edge is as crinkled as an edge can be. The full paper is published in 1998.
+  ship:
+    when: "1992"
+    title: A ship on fire
+    text: Michael Michelitsch and Otto Rössler make both parts of the number positive at every step. That small change to the formula turns the Mandelbrot set into the [Burning Ship](/fractals/burning-ship/).
+  open:
+    when: Today
+    title: Still open
+    text: Does the Mandelbrot set hold together neatly around every one of its points, however closely you look? The guess that it does is known as MLC. It has been proved for many points, but not for all of them.

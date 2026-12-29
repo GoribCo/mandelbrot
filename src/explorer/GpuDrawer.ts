@@ -1,5 +1,5 @@
-import type { DeepRequest } from "@/lib/deep";
-import { suitsGpu } from "@/lib/gpuFormulas";
+import type { DeepRequest } from "../lib/deep";
+import { suitsGpu } from "../lib/gpuFormulas";
 import type { Picture } from "./gpu";
 import type { GpuJob, GpuResult } from "./gpu.worker";
 
@@ -19,6 +19,8 @@ export class GpuDrawer {
   private worker: Worker | null = null;
   private answers: Answers | null = null;
   private id = 0;
+  /** Rows still to come. */
+  private unfinished = 0;
   private timer: ReturnType<typeof setTimeout> | undefined;
 
   /** Starts a picture and drops the one before. False if it is no picture for a chip. */
@@ -31,6 +33,7 @@ export class GpuDrawer {
       return false;
     }
     this.answers = answers;
+    this.unfinished = picture.height;
     this.worker.postMessage({ id: ++this.id, picture } satisfies GpuJob);
     this.wait();
     return true;
@@ -58,7 +61,10 @@ export class GpuDrawer {
         this.cancel();
         answers.onRefused();
       } else {
-        this.wait();
+        this.unfinished -= data.values.length / data.width;
+        // Once all rows are here, there is nothing left to wait for.
+        if (this.unfinished > 0) this.wait();
+        else this.cancel();
         answers.onRows(data.rowStart, data.values);
       }
     };

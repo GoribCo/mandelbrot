@@ -1,0 +1,12 @@
+# tasks: where pupils write or draw each answer. "@0" is the first of the `table:` words in the language files.
+ages: [ 10, 13 ]
+minutes: 40
+picture: mandelbrot
+live: /explorer/?f=mandelbrot
+figure: map
+tasks:
+  - { lines: 1 }
+  - { lines: 1 }
+  - { lines: 1 }
+  - { lines: 1 }
+  - { drawing: box }

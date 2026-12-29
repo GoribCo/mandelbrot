@@ -1,0 +1,33 @@
+version: 1 # raise it when the meaning of a text here changes; the other languages then show as out of date
+name: Celtic
+full: Celtic fractal
+summary: Fold one half of the sum, and the heart sharpens to an arrowhead.
+body:
+  - The Celtic set squares z just as the Mandelbrot set does, then takes the minus sign off the real part of the result. The imaginary part is left alone.
+  - That single fold turns the round heart into a broad arrowhead with a sheer western cliff. Off the cliff lies a scatter of frost-like crosses, with small arrowheads hidden among them.
+  - On the real axis the fold does nothing, because the square of a real number is never negative. So along that one line, the Celtic and Mandelbrot sets agree exactly.
+note: Only the real part of the square loses its sign.
+places:
+  west-arrowhead:
+    name: West arrowhead
+    note: A complete small copy on the real axis, with frost in its wake.
+  frost-field:
+    name: Frost field
+    note: Crosses packed so tightly that they blur into drifts.
+  outer-crosses:
+    name: Outer crosses
+    note: The last outpost to the west, where the crosses stand apart.
+  north-spire:
+    name: North spire
+    note: The upper tip of the arrowhead, breaking up into lattice.
+  west-gate:
+    name: West gate
+    note: The middle of the western cliff, where a small arrowhead stands in a cove.
+  north-cape:
+    name: North cape
+    note: Frost on one side of the point, long streaks on the other.
+questions:
+  - question: What is the formula for the Celtic fractal?
+    answer: The Celtic fractal squares z, makes the real part of the result positive, leaves the imaginary part alone and adds c. It starts from z = 0, and each pixel is a different c.
+  - question: How is the Celtic fractal related to the Mandelbrot set?
+    answer: The Celtic fractal is the Mandelbrot formula with one extra step, an absolute value on the real part of z². On the real axis that step changes nothing, so the two sets match exactly there.

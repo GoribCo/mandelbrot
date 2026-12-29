@@ -1,0 +1,33 @@
+version: 1 # raise it when the meaning of a text here changes; the other languages then show as out of date
+name: Apollonian gasket
+summary: Circles packed inside a circle, with a smaller one in every gap.
+body:
+  - Put three equal circles inside a larger one so that they all touch. Each gap that is left has three curved sides, and exactly one circle fits in it touching all three. Add it, and there are three smaller gaps. Repeat for ever.
+  - The shape is named after Apollonius of Perga, who studied touching circles more than 2,000 years ago. What is left when every circle has been removed is a fine net with no area, and a fractal dimension of about 1.3057.
+  - In the explorer you can put up to eight circles in the ring. The gaps are then filled by turning the whole picture inside out into each of them.
+note: Each k is 1 divided by the radius of one of four touching circles, and is negative for the outer circle.
+power: Circles in the ring
+places:
+  centre:
+    name: The centre
+    note: The small circle between the first three, and the gaps around it.
+  south-gap:
+    name: South gap
+    note: The largest gap at the bottom, filled again and again.
+  four:
+    name: Four in the ring
+    note: Four equal circles, with a smaller one in the middle.
+  eight:
+    name: Eight in the ring
+    note: Eight equal circles around one that is larger than any of them.
+  bubbles:
+    name: Bubbles
+    note: Circles crowd into the corners, for four in the ring.
+  five:
+    name: Five in the ring
+    note: Five equal circles, glowing where the gaps are finest.
+questions:
+  - question: What is an Apollonian gasket?
+    answer: An Apollonian gasket is a fractal made by filling the gaps between touching circles with smaller touching circles, for ever. It is named after the Greek mathematician Apollonius of Perga.
+  - question: What is the dimension of the Apollonian gasket?
+    answer: About 1.3057. That puts it between a line, which has dimension 1, and a filled area, which has dimension 2. The gasket itself has no area, because the circles cover everything else.

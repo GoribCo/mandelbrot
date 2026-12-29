@@ -1,0 +1,33 @@
+version: 1 # the version of en.yaml that this translation follows
+name: Magnet
+full: Magnet-Fraktal
+summary: Eine Formel aus der Physik der Magnete, voller runder Becken und versteckter Mandelbrot-Mengen.
+body:
+  - Erhitzt man einen Magneten stark genug, ist er keiner mehr. Diesen Wandel kann man mit vereinfachten Modellen untersuchen, und eines davon führt zu dieser Formel. Die Physiker Derrida, De Seze und Itzykson zeigten 1983, dass ihre Wiederholung eine Julia-Menge zeichnet.
+  - "Dies ist die Kartenfassung: Jeder Pixel ist ein anderes c, und jede Bahn beginnt bei null. Eine Bahn kann davonlaufen oder bei 1 zur Ruhe kommen. Im Modell stehen diese beiden Enden für einen Magneten und für ein Material, das zu heiß ist, um einer zu sein."
+  - Beide Enden sind als Wasser gezeichnet. Land ist dort, wo die Bahn keines von beiden tut, und seine Küste ähnelt verblüffend der Mandelbrot-Menge.
+note: Das ist der Magnet vom Typ 1. Eine zweite, längere Formel heißt Typ 2.
+places:
+  headland:
+    name: Die Landspitze
+    note: Eine runde Knospe an der Hauptinsel, ganz ähnlich wie bei der Mandelbrot-Menge.
+  narrows:
+    name: Die Enge
+    note: Zwei Becken berühren sich in einem einzigen Punkt auf der Achse.
+  east-gate:
+    name: Osttor
+    note: Die dünne Wand zwischen dem größten Becken und dem offenen Wasser.
+  pools:
+    name: Vier Becken
+    note: Glatte Becken drängen sich, mit kleineren in jeder Lücke.
+  dark-moon:
+    name: Dunkler Mond
+    note: Die runde Knospe oben auf der Hauptinsel, umringt von kleineren.
+  lagoon:
+    name: Die Lagune
+    note: Becken zwischen der Hauptinsel und der großen östlichen, dazwischen Landkrümel.
+questions:
+  - question: Warum heißt das Magnet-Fraktal so?
+    answer: Die Formel des Magnet-Fraktals stammt aus physikalischen Modellen dafür, wie Magnete beim Erhitzen ihren Magnetismus verlieren. Der Wert c steht für die Zahl der Richtungen, in die jeder winzige Magnet im Modell zeigen kann. Im Fraktal darf c aber jede komplexe Zahl sein.
+  - question: Enthält das Magnet-Fraktal die Mandelbrot-Menge?
+    answer: Es enthält Formen, die so aussehen. Kleine, leicht verbogene Kopien der Mandelbrot-Menge liegen verstreut zwischen den runden Becken des Magnet-Fraktals, und seine Hauptinsel hat ähnliche Knospen.

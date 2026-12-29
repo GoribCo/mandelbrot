@@ -1,0 +1,32 @@
+version: 1 # raise it when the meaning of a text here changes; the other languages then show as out of date
+name: Cosine Mandelbrot set
+summary: The Mandelbrot question, asked of a wave instead of a square.
+body:
+  - Start at zero, take the cosine, multiply by c, and repeat. As in the Mandelbrot set, c is land if the numbers stay bounded and water if they run away.
+  - In the middle, two hearts have grown together back to back. Further out along the axis lie more islands. Many look like the Mandelbrot set itself, although no squaring takes place.
+  - That is no accident. Close to its highest point, a cosine wave is almost a parabola, which is the shape of a square. Wherever a formula has such a turning point, small Mandelbrot sets tend to appear.
+note: Each pixel is a different c.
+places:
+  notch:
+    name: The notch
+    note: Where the two hearts meet, seen from the north.
+  east-heart:
+    name: East heart
+    note: The next island along the axis, a Mandelbrot set lying the other way round.
+  east-bud:
+    name: East bud
+    note: A round bud and its antenna, reaching for the next island.
+  garlands:
+    name: Garlands
+    note: Scalloped water between branches of tiny islands.
+  north-bud:
+    name: North bud
+    note: A bud on top of the eastern heart, with its own small crown.
+  frost:
+    name: Frost
+    note: Feathered growth in the gap between two buds.
+questions:
+  - question: What is the cosine Mandelbrot set?
+    answer: It is the set of constants c for which repeating c times the cosine of z, starting from zero, stays bounded. It asks the same question as the Mandelbrot set, but with a wave in place of a square.
+  - question: Why does it contain small Mandelbrot sets?
+    answer: Near the top of its wave, the cosine is almost a parabola, and a parabola is what squaring draws. In places where only that part of the wave matters, the formula acts like the one for the Mandelbrot set, and the same shape appears.

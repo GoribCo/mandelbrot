@@ -1,0 +1,32 @@
+version: 1 # the version of en.yaml that this translation follows
+name: Julia-Mengen
+summary: Eine Konstante, eine Form. Verschiebst du die Konstante ein wenig, kann die Form zerspringen.
+body:
+  - Julia-Mengen folgen derselben Regel wie die Mandelbrot-Menge, aber mit vertauschten Rollen. Die Konstante c gilt für das ganze Bild, und jeder Pixel ist ein anderer Startwert.
+  - "Zu jedem Punkt der Ebene gehört eine Julia-Menge. Manche bestehen aus einem Stück, andere aus einzelnen Körnchen. Welche es ist, verrät die Mandelbrot-Menge: Liegt c in ihr, hängt die Julia-Menge zusammen."
+  - Gaston Julia und Pierre Fatou untersuchten diese Mengen um 1918, Jahrzehnte bevor Computer sie zeichnen konnten.
+note: c ist im ganzen Bild gleich. Im Explorer kannst du es ändern.
+places:
+  rabbit:
+    name: Douady-Kaninchen
+    note: An jedem Gelenk treffen sich drei Lappen, weil c in einer Knospe mit Periode 3 liegt.
+  dendrite:
+    name: Dendrit
+    note: Bei c = i hat die Menge gar kein Inneres, nur Zweige.
+  siegel:
+    name: Siegel-Scheibe
+    note: Bahnen nahe der Mitte kreisen für immer und kommen nie zur Ruhe.
+  basilica:
+    name: Basilika
+    note: Bei c = −1 werden runde Kuppeln entlang der Achse kleiner, wie eine Kirche mit ihrem Spiegelbild.
+  whirlpools:
+    name: Strudel
+    note: Liegt c knapp außerhalb der Mandelbrot-Menge, rollen sich die Teile zu Spiralen ein.
+  frost-wheels:
+    name: Eisräder
+    note: Bei c = −0,4 + 0,6i ist jedes Rad von kleineren Rädern umringt.
+questions:
+  - question: Was ist der Unterschied zwischen der Mandelbrot-Menge und einer Julia-Menge?
+    answer: Beide wiederholen z² + c. Bei der Mandelbrot-Menge beginnt z bei null, und jeder Pixel ist ein anderes c. Bei einer Julia-Menge ist c fest, und jeder Pixel ist ein anderer Startwert z. Es gibt eine Mandelbrot-Menge und für jedes c eine Julia-Menge.
+  - question: Warum hängen manche Julia-Mengen zusammen und andere sind Staub?
+    answer: Das hängt davon ab, was mit der Null passiert. Bleibt z² + c, von null aus wiederholt, beschränkt, besteht die Julia-Menge aus einem Stück. Entkommt es, zerfällt die Menge in einzelne Punkte. Die Werte von c, bei denen es beschränkt bleibt, sind genau die Mandelbrot-Menge.

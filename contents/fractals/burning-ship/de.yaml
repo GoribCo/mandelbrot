@@ -1,0 +1,33 @@
+version: 1 # the version of en.yaml that this translation follows
+name: Burning Ship
+full: Burning-Ship-Fraktal
+summary: Lass vor dem Quadrieren die Minuszeichen weg, und eine Flotte erscheint.
+body:
+  - "Das Burning Ship, also das brennende Schiff, ändert nur eine Sache an der Mandelbrot-Regel: Vor jedem Quadrieren verlieren beide Teile von z ihr Vorzeichen. Dieser Knick zerstört die glatte Symmetrie und hinterlässt Masten, Takelage und gerade Kanten."
+  - Der Hauptrumpf ist die große Form. Segle auf der reellen Achse nach Westen, und du triffst auf ein kleineres Schiff in voller Fahrt, mit weiteren dahinter.
+  - Michael Michelitsch und Otto Rössler beschrieben es 1992. Streng nach der Definition stünde es auf dem Kopf. Fast immer wird es umgedreht gezeigt, damit die Schiffe schwimmen, so auch hier.
+note: Der Strich über c dreht das Bild richtig herum.
+places:
+  small-ship:
+    name: Das kleine Schiff
+    note: Das bekannteste Schiff, auf der Linie, die vom Rumpf nach Westen führt.
+  rigging:
+    name: In der Takelage
+    note: Gitter aus geraden Sparren über dem kleinen Schiff.
+  broken-water:
+    name: Bewegte See
+    note: Trümmer und kleine Wracks entlang des Oberdecks am Hauptrumpf.
+  convoy:
+    name: Der Geleitzug
+    note: Kleine Schiffe mit ihren Masten, aufgereiht vor dem Hauptrumpf.
+  watchtower:
+    name: Wachturm
+    note: Ein einsamer Turm am Ende des Decks, über einem steilen Abgrund.
+  sparks:
+    name: Funken
+    note: Zerfetzte Streifen, die von der Deckkante wehen.
+questions:
+  - question: Warum heißt das Burning-Ship-Fraktal so?
+    answer: Das Burning-Ship-Fraktal ist nach seinem Aussehen benannt. Zoomst du links von der Hauptform auf der reellen Achse hinein, siehst du etwas wie ein brennendes Schiff mit hohen Masten und Takelage. Meist wird das Bild umgedreht, damit das Schiff aufrecht schwimmt.
+  - question: Was unterscheidet das Burning Ship von der Mandelbrot-Menge?
+    answer: Beim Burning Ship werden Real- und Imaginärteil von z vor jedem Quadrieren positiv gemacht, bei der Mandelbrot-Menge nicht. Diese eine Änderung zerstört die Symmetrie und lässt gerade, mastartige Strukturen entstehen.

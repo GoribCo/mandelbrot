@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { SITE_NAME, SITE_ORIGIN } from "@/config/site";
 import { UI } from "@/i18n";
-import { LANGUAGES, type Lang } from "@/i18n/languages";
-import { fontClasses } from "@/views/SiteLayout";
+import { LANGUAGES, htmlAttributes, type Lang } from "@/i18n/languages";
+import { fontClasses } from "@/lib/fonts";
 
 export const dynamicParams = false;
 
@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 export default async function EmbedLayout({ children, params }: Params & { children: React.ReactNode }) {
   const { lang } = await params;
   return (
-    <html lang={lang} className={fontClasses(lang as Lang)} suppressHydrationWarning>
+    <html {...htmlAttributes(lang as Lang)} className={fontClasses(lang as Lang)} suppressHydrationWarning>
       <body suppressHydrationWarning>{children}</body>
     </html>
   );

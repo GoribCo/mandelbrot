@@ -1,0 +1,11 @@
+formula: |-
+  \begin{aligned} &z_{n+1} = |\operatorname{Re} z_n^2| + i\,|\operatorname{Im} z_n^2| + \bar{c} \\
+  &z_0 = 0 \end{aligned}
+home: { x: -0.4, y: 0.65, width: 3.6, height: 2.9 }
+places:
+  calf: { x: -1.765, y: 0.02, zoom: 38 }
+  pine-forest: { x: -1.62, y: 0.06, zoom: 24 }
+  ridge: { x: -0.1, y: 1.2, zoom: 4 }
+  twin-islands: { x: -1.0042, y: 1.5361, zoom: 6 }
+  shallows: { x: -1.19045, y: -0.04983, zoom: 40 }
+  cliff-climbers: { x: -1.51267, y: 0.09618, zoom: 40, colours: ember }

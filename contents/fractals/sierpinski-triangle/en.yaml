@@ -1,0 +1,32 @@
+version: 1 # raise it when the meaning of a text here changes; the other languages then show as out of date
+name: Sierpinski triangle
+summary: Cut the middle out of a triangle, then out of the three that are left.
+body:
+  - Join the midpoints of a triangle's sides and you get four smaller triangles. Remove the middle one. Do the same to the three that remain, and keep going.
+  - Each round keeps three quarters of the area, so in the end none is left. What survives is a lace of edges with a fractal dimension of about 1.585. It is made of three copies of itself, each half as wide.
+  - Wacław Sierpiński described it in 1915, but Italian floor makers had laid the pattern in marble centuries before. It also turns up in Pascal's triangle, if you colour in the odd numbers.
+note: Three copies, each half the size, make up the whole.
+places:
+  top:
+    name: Top half
+    note: The upper of the three copies, identical to the whole.
+  shoreline:
+    name: South shore
+    note: Two copies meet at the middle of the lowest side.
+  east-side:
+    name: East side
+    note: Half way down the right side, where two copies touch in a single point.
+  small-tent:
+    name: Small tent
+    note: One of the nine copies that the second round leaves.
+  summit:
+    name: Summit
+    note: The highest corner, 40 times closer, looks just like the start.
+  corner-lights:
+    name: Corner lights
+    note: The left corner, where each triangle is lit from the ones inside it.
+questions:
+  - question: What is the area of the Sierpinski triangle?
+    answer: Zero. Each round removes a quarter of what is left, so the area shrinks towards nothing. The total length of all the edges, on the other hand, grows without limit.
+  - question: How is the Sierpinski triangle linked to Pascal's triangle?
+    answer: Write out Pascal's triangle and colour every odd number. The coloured numbers form the pattern of the Sierpinski triangle, and the more rows you add, the closer the match.

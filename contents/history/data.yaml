@@ -1,0 +1,50 @@
+# In order of time. `picture:` is a fractal, or fractal-place.
+moments:
+  circles: { picture: apollonian-gasket }
+  corners: {}
+  roots: { picture: newton }
+  dust: { picture: sierpinski-carpet }
+  snowflake: { picture: koch-snowflake }
+  triangle: { picture: sierpinski-triangle }
+  julia: { picture: julia-rabbit }
+  coast: { picture: koch-snowflake-headland }
+  dragon: { picture: dragon-curve }
+  word: {}
+  set: { picture: mandelbrot }
+  joined: { picture: mandelbrot-west-outpost }
+  cover: { picture: mandelbrot-seahorse-valley }
+  fern: { picture: barnsley-fern }
+  rough: { picture: mandelbrot-great-wheel }
+  ship: { picture: burning-ship }
+  open: { picture: mandelbrot-spiral-island }
+
+# Where the facts were checked.
+sources:
+  - name: "MacTutor: A history of fractal geometry"
+    url: https://mathshistory.st-andrews.ac.uk/HistTopics/fractals
+  - name: "MacTutor: Gaston Julia"
+    url: https://mathshistory.st-andrews.ac.uk/Biographies/Julia/
+  - name: "American Scientist: The princess and the philosopher"
+    url: https://www.americanscientist.org/node/5067
+  - name: "Yale: Newton basins"
+    url: https://gauss.math.yale.edu/public_html/People/frame/Fractals/MandelSet/ComplexNewton/NewtonBasins/Basins3.html
+  - name: "Julia: Mémoire sur l’itération des fonctions rationnelles, 1918"
+    url: https://www.numdam.org/item/JMPA_1918_8_1__47_0
+  - name: "Mandelbrot: How long is the coast of Britain? 1967"
+    url: https://ui.adsabs.harvard.edu/abs/1967Sci...156..636M/abstract
+  - name: "IBM: Fractal geometry"
+    url: https://www.ibm.com/history/fractal-geometry
+  - name: "Wikipedia: Dragon curve"
+    url: https://en.wikipedia.org/wiki/Dragon_curve
+  - name: "Mu-Ency: Brooks and Matelski"
+    url: https://mrob.com/pub/muency/brooksandmatelski.html
+  - name: "Kahn: The Mandelbrot set is connected"
+    url: https://www.math.brown.edu/jk17/mconn.pdf
+  - name: "Scientific American: Computer Recreations, August 1985"
+    url: https://www.scientificamerican.com/article/mandelbrot-set/
+  - name: "Shishikura: The Hausdorff dimension of the boundary of the Mandelbrot set"
+    url: https://arxiv.org/abs/math/9201282
+  - name: "MathWorld: Burning Ship fractal"
+    url: https://mathworld.wolfram.com/BurningShipFractal.html
+  - name: "Dudko: On the MLC conjecture, 2025"
+    url: https://arxiv.org/abs/2512.24171

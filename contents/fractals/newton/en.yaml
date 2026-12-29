@@ -1,0 +1,33 @@
+version: 1 # raise it when the meaning of a text here changes; the other languages then show as out of date
+name: Newton fractal
+summary: A method for finding roots, coloured by which root it finds.
+body:
+  - Newton's method finds the roots of an equation by guessing and improving the guess. This picture runs it from every point on the plane, on the equation zⁿ = 1, and colours each point by the root it reaches.
+  - "Near a root the answer is obvious. On the borders it is not: wherever two colours meet, all the others meet there too, at every scale. A tiny change to the first guess can send it to any root."
+  - Here there is no inside or outside. The shade shows how many steps the method took, so the dark seams are the slow places.
+note: n is the number of roots, evenly spaced on a circle of radius 1.
+power: Number of roots
+places:
+  crossing:
+    name: The crossing
+    note: The centre, where every chain of islands meets.
+  chain:
+    name: Island chain
+    note: One seam up close. Each bead is ringed by smaller beads.
+  five-roots:
+    name: Five roots
+    note: More roots give more seams and larger slow regions.
+  four-roots:
+    name: Four roots
+    note: Two seams cross at the centre, one on each diagonal.
+  fan:
+    name: The fan
+    note: With five roots, a bead on a seam opens into a fan of all five colours.
+  clover:
+    name: Clover
+    note: With four roots, leaves of every colour meet at a single point.
+questions:
+  - question: What do the colours in a Newton fractal mean?
+    answer: Each colour in a Newton fractal stands for one root of an equation. A point takes the colour of the root that Newton's method reaches from there, and darker shades mean it needed more steps.
+  - question: Why does a simple method for finding roots make a fractal?
+    answer: Near a border between two roots, a tiny change in the starting guess can send Newton's method to any of the roots. With three or more roots, every border point touches all the colours at once, which forces endlessly nested detail.

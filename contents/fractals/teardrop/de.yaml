@@ -1,0 +1,32 @@
+version: 1 # the version of en.yaml that this translation follows
+name: Mandelbrot-Tropfen
+summary: Die Mandelbrot-Menge, von innen nach außen gekehrt, mit dem Meer im Inneren.
+body:
+  - "Das ist die Mandelbrot-Menge mit einer Änderung: Jeder Pixel steht für 1 geteilt durch c statt für c. Was nahe bei null lag, rückt weit weg, und was weit weg war, rückt nahe an die Null."
+  - Das Land liegt nun also ringsum, und das endlose Meer des gewohnten Bildes ist in einen Tropfen gepresst. Die Null, in der Mitte des kleinsten Rings, steht für alles, was unendlich weit draußen liegt.
+  - Die Küste ist dieselbe, nur verbogen. Die Kerbe des Herzens bei c = 1/4 wird zur scharfen Spitze bei 4. Das Ende des westlichen Stachels bei c = −2 zeigt jetzt bei −1/2 nach innen.
+note: Jeder Pixel p ergibt ein anderes c, nämlich 1/p.
+places:
+  point:
+    name: Die Spitze
+    note: Das scharfe Ende des Tropfens, wo die Kerbe des Herzens nach außen gekehrt ist.
+  west-disc:
+    name: Westscheibe
+    note: Die große runde Scheibe der gewohnten Menge, jetzt eine Landzunge in der Bucht.
+  north-disc:
+    name: Nordscheibe
+    note: Eine runde Knospe hängt am oberen Ufer, von kleineren gesäumt.
+  snow-branch:
+    name: Schneezweig
+    note: Ein vielarmiger Stern wächst ins Wasser hinab.
+  strait:
+    name: Die Meerenge
+    note: Das Seepferdchental, zu einem schmalen Kanal zwischen zwei ausgefransten Ufern gebogen.
+  needle:
+    name: Die Nadel
+    note: Eine kleine Kopie der ganzen Menge, auf dem Stachel, der zur Null zeigt.
+questions:
+  - question: Was ist der Mandelbrot-Tropfen?
+    answer: "Es ist die Mandelbrot-Menge, gezeichnet mit 1/c statt c. Das kehrt das Bild von innen nach außen: Das Land umgibt das Wasser, und das Wasser hat die Form eines Tropfens. Man nennt ihn auch die inverse Mandelbrot-Menge."
+  - question: Ist der Tropfen ein anderes Fraktal als die Mandelbrot-Menge?
+    answer: Er enthält dieselbe Information. Jeder Punkt des einen Bildes entspricht genau einem Punkt des anderen, außer der Null, die dem Unendlichen entspricht. Nur die Formen sind verbogen, darum tauchen bekannte Orte an neuen Stellen auf.

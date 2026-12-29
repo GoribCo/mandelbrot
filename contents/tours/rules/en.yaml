@@ -1,0 +1,7 @@
+version: 1 # raise it when the meaning of a text here changes; the other languages then show as out of date
+title: Built by rules
+stops:
+  - Cut the middle out of a square. Do the same to the eight squares left, and carry on. This is the Sierpinski carpet.
+  - Go closer and the same holes appear again. There is no smallest one.
+  - In the Koch snowflake every straight side gets a bump, again and again. The coast grows without end, but the area does not.
+  - In the Apollonian gasket, every gap between circles gets the largest circle that fits.

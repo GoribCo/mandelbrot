@@ -1,0 +1,33 @@
+version: 1 # the version of en.yaml that this translation follows
+name: Ljapunow
+full: Ljapunow-Fraktal
+summary: Eine Karte von Ordnung und Chaos in einem einfachen Modell für wachsende Bestände.
+body:
+  - Am Anfang steht eine Regel für einen Tierbestand, der wächst und dem dann das Futter ausgeht. Wie er sich verhält, hängt von seiner Wachstumsrate ab. Ein Ljapunow-Fraktal wechselt in fester Reihenfolge zwischen zwei Raten, A und B. A verläuft waagerecht über die Karte, B senkrecht.
+  - Manche Ratenpaare finden zu einem festen Muster. Sie sind das Wasser, und die Kurven darin zeigen, wo sich das Muster am schnellsten einstellt. Andere Paare kommen nie zur Ruhe, und ein winziger Unterschied am Anfang wächst, bis sich nichts mehr vorhersagen lässt. Dieses Chaos ist das Land.
+  - Mario Markus und Benno Hess veröffentlichten die Idee 1989. Benannt ist sie nach Alexander Ljapunow, dessen Exponent misst, wie schnell kleine Unterschiede wachsen oder verschwinden.
+note: r nimmt abwechselnd die Werte A und B an. Wasser ist dort, wo λ unter null liegt. Beide Achsen zeigen gewöhnliche Zahlen.
+places:
+  swallows:
+    name: Schwalben
+    note: Kleine geflügelte Flecken der Ordnung, die immer kleiner im Chaos wiederkehren.
+  pairs:
+    name: Paarweise
+    note: Bei der Reihenfolge AABB treffen sich breite Becken an einer Kreuzung.
+  sails:
+    name: Segel
+    note: Hohe, glatte Formen lehnen sich aneinander, bei der Reihenfolge AABAB.
+  crossing-bands:
+    name: Gekreuzte Bänder
+    note: Bänder der Ordnung schneiden gerade durch das Chaos und laufen übereinander hinweg.
+  night-bloom:
+    name: Nachtblüte
+    note: Kurven fächern sich von einem Punkt auf, bei sechs B gefolgt von sechs A.
+  forge:
+    name: Die Schmiede
+    note: Glühende Kurven kreuzen und trennen sich wieder, bei der Reihenfolge AAB.
+questions:
+  - question: Was zeigt ein Ljapunow-Fraktal?
+    answer: Ein Ljapunow-Fraktal zeigt, wo ein einfaches Bestandsmodell zur Ruhe kommt und wo es chaotisch wird. Das Modell wechselt zwischen zwei Wachstumsraten, A und B, und jeder Punkt im Bild ist ein anderes Ratenpaar.
+  - question: Wer hat das Ljapunow-Fraktal entdeckt?
+    answer: Mario Markus, Physiker am Max-Planck-Institut für molekulare Physiologie, entdeckte die Ljapunow-Fraktale Ende der 1980er-Jahre und veröffentlichte sie 1989 mit Benno Hess. Bekannt wurden sie wahrscheinlich durch einen Artikel im Scientific American von 1991.

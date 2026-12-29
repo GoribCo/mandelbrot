@@ -1,0 +1,6 @@
+version: 1 # the version of en.yaml that this translation follows
+title: "{place}: {name}"
+see: ছবি ও অবস্থানসহ একটি জায়গা, {name}।
+about: "আরও জানুন: {name}"
+more: "আরও জায়গা: {name}"
+all: পুরো গ্যালারি দেখুন

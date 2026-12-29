@@ -107,6 +107,8 @@ function feedGpu(): void {
   const byWorkers = () => {
     onGpu = null;
     if (job.wanted > 0) {
+      // The chip may have drawn some rows before it gave up. They are drawn again.
+      job.unfinished = job.result.values.length / job.result.width;
       queue.push(job);
       startWorkers();
     }

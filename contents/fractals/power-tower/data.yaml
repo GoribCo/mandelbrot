@@ -1,0 +1,12 @@
+formula: |-
+  \begin{aligned} &z_{n+1} = c^{\,z_n} \\
+  &z_0 = 1 \end{aligned}
+home: { x: 0, y: 0, width: 9, height: 6.6 }
+reach: 12
+places:
+  east-fan: { x: 2.7, y: 0, zoom: 4.1 }
+  west-land: { x: -1.9, y: 0, zoom: 4.5 }
+  palm: { x: -0.9, y: 0, zoom: 10 }
+  heart: { x: -2.36, y: 0, zoom: 50 }
+  masks: { x: -2.35, y: 0, zoom: 13, colours: night }
+  feathers: { x: 2.1, y: 2.75, zoom: 5.6, colours: twilight }

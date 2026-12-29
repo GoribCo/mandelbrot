@@ -1,0 +1,32 @@
+version: 1 # the version of en.yaml that this translation follows
+name: Barnsley-Farn
+summary: Ein ganzer Farn aus vier kurzen Regeln, mit einem kleineren Farn in jedem Blatt.
+body:
+  - Dieser Farn besteht aus Kopien seiner selbst. Eine Regel verkleinert den ganzen Farn ein wenig und schiebt ihn nach oben, das ergibt alles über den untersten Blättern. Zwei weitere ergeben das unterste Blatt auf jeder Seite. Die letzte drückt den Farn flach zu einem Stiel.
+  - Michael Barnsley stellte ihn 1988 in seinem Buch Fractals Everywhere vor. Er wählte die Zahlen so, dass er wie eine echte Pflanze aussieht, der Schwarze Streifenfarn. Nur 24 Zahlen enthalten die ganze Zeichnung.
+  - "Die meisten Programme zeichnen ihn mit Zufall: irgendwo beginnen, eine Regel auslosen, den Punkt setzen, wiederholen. Diese Karte verfolgt stattdessen jeden Pixel durch die Regeln zurück. So bleiben die Blätter scharf, egal wie weit du hineinzoomst."
+note: Jede Regel sagt, wohin ein Punkt (x, y) des Farns kommt. Alle vier Ergebnisse gehören ebenfalls zum Farn.
+places:
+  tip:
+    name: Die Spitze
+    note: Oben neigt er sich nach rechts und endet nie ganz.
+  west-leaves:
+    name: Westblätter
+    note: Jedes Blatt auf dieser Seite ist ein kleinerer Farn.
+  stem:
+    name: Der Stiel
+    note: Der kahle Stiel am Fuß, bis zu den untersten Blättern.
+  canopy:
+    name: Blätterdach
+    note: Blätter auf beiden Seiten der Mittelrippe, in der oberen Hälfte.
+  undergrowth:
+    name: Unterholz
+    note: Blätter in Blättern, gleich über der ersten Gabelung.
+  forest:
+    name: Der Wald
+    note: Tausendmal näher an der Spitze drängen sich ganze Farne im Bild.
+questions:
+  - question: Was ist der Barnsley-Farn?
+    answer: Es ist ein Fraktal, das wie ein Farn aussieht. Es entsteht aus vier einfachen Regeln, die das ganze Bild verschieben, drehen und verkleinern. Michael Barnsley veröffentlichte es 1988 in seinem Buch Fractals Everywhere.
+  - question: Wie können vier Regeln einen ganzen Farn zeichnen?
+    answer: Die Regeln sagen, dass der Farn aus kleineren Kopien seiner selbst besteht. Eine Regel deckt alles über den untersten Blättern ab, zwei ergeben die untersten Blätter, und eine ergibt den Stiel. Immer wieder angewandt, legen sie jedes Detail fest.

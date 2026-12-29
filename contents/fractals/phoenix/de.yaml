@@ -1,0 +1,33 @@
+version: 1 # the version of en.yaml that this translation follows
+name: Phönix
+full: Phönix-Fraktal
+summary: Gib der Formel ein Gedächtnis, und ihr wachsen Federn.
+body:
+  - Die meisten Fraktale hier sehen nur auf den aktuellen Wert von z. Der Phönix addiert auch einen Anteil des vorherigen Werts, festgelegt durch eine zweite Konstante, p.
+  - "Er ist eine Art Julia-Menge: Beide Konstanten gelten für das ganze Bild, und jeder Pixel ist ein anderer Startwert. Ist p null, ist er genau eine gewöhnliche Julia-Menge."
+  - Shigehiro Ushiki beschrieb ihn 1988. Die erste Ansicht nutzt seine Konstanten c = 0,5667 und p = −0,5. Sie ergeben zwei Vögel mit Federhaube, die einander ansehen.
+note: Die Ebene ist hier auf die Seite gedreht, damit die Vögel aufrecht stehen.
+places:
+  crest:
+    name: Die Haube
+    note: Gekräuselte Federn auf dem Kopf des rechten Vogels.
+  shells:
+    name: Zwillingsmuscheln
+    note: Bei c = 0,1 und p = 0,6 rollen sich die Federn zu Perlenspiralen auf.
+  crown:
+    name: Die Krone
+    note: Bei c = −0,4 und p = 0,5 verbinden sich die Teile zu einer gekrönten Gestalt.
+  totem:
+    name: Das Totem
+    note: Bei c = −0,8 und p = 0,2 stapeln sich Rauten auf der senkrechten Achse.
+  ferns:
+    name: Vier Farne
+    note: Bei c = 0,45 und p = −0,2 zerfallen die Vögel in eingerollte Wedel.
+  plumage:
+    name: Gefieder
+    note: Hakenförmige Federn an der Innenkante des rechten Vogels.
+questions:
+  - question: Wie lautet die Formel für das Phönix-Fraktal?
+    answer: Das Phönix-Fraktal wiederholt z² + c + p mal den vorherigen Wert von z. Die bekannteste Fassung nutzt c = 0,5667 und p = −0,5, und jeder Pixel ist ein anderer Startwert z.
+  - question: Was unterscheidet das Phönix-Fraktal von einer Julia-Menge?
+    answer: Eine Julia-Menge nutzt bei jedem Schritt nur den aktuellen Wert von z. Das Phönix-Fraktal nutzt auch den Wert vom Schritt davor. Setzt man dieses Gedächtnis p auf null, wird der Phönix zu einer gewöhnlichen Julia-Menge.

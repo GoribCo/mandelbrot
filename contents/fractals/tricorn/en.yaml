@@ -1,0 +1,33 @@
+version: 1 # raise it when the meaning of a text here changes; the other languages then show as out of date
+name: Tricorn
+full: Tricorn fractal
+summary: A mirror flip at every step gives the set three corners.
+body:
+  - "The Tricorn reflects z across the real axis before squaring it. The result has threefold symmetry: turn it by a third of a full circle and it lands on itself."
+  - It is sometimes called the Mandelbar set, after the bar that mathematicians write over a reflected number. Small Tricorns and small Mandelbrot sets both appear along its edge.
+  - Its coast has smooth arcs that the Mandelbrot set lacks, and some of its parts cannot be joined by any path inside the set. Whether the Mandelbrot set has such parts is still an open question.
+note: The bar means reflection across the real axis.
+places:
+  west-horn:
+    name: West horn
+    note: The long spit on the real axis, with islands strung along it.
+  west-island:
+    name: West island
+    note: A complete small copy near the tip of the horn.
+  north-horn:
+    name: North-east horn
+    note: The same coast as the west horn, turned by a third of a circle.
+  tilted-isle:
+    name: Tilted isle
+    note: A stretched lobe on the coast, with branches reaching out to sea.
+  shards:
+    name: Shards
+    note: One of the smooth arcs, where the coast is pulled into long splinters.
+  sea-smoke:
+    name: Sea smoke
+    note: Fine, drifting detail beside a small headland.
+questions:
+  - question: Is the Tricorn the same as the Mandelbar set?
+    answer: Yes. Tricorn and Mandelbar set are two names for the same fractal. Tricorn describes its three corners, and Mandelbar refers to the bar written over z to show that it is reflected.
+  - question: Why does the Tricorn have three corners?
+    answer: The Tricorn repeats the square of the reflected z, plus c. Turning c by a third of a circle turns every step of its orbit by the same amount, so all three positions behave alike and the shape repeats three times.

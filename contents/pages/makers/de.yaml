@@ -1,0 +1,73 @@
+version: 1 # the version of en.yaml that this translation follows
+noScript: Diese Seite braucht JavaScript. Der Rest der Website funktioniert auch ohne.
+home:
+  title: Mach dein eigenes Fraktal
+  note: Zwei Regeln zum Spielen. Das Bild kannst du speichern oder als Link teilen.
+grow: Wachsen lassen
+stop: Anhalten
+surprise: Überrasch mich
+save: Bild speichern
+sharePicture: Bild teilen
+failed: Das Bild konnte nicht gespeichert werden. Versuch es noch einmal.
+startFrom: Vorlage
+steps: Schritte
+colours: Farben
+how: So geht’s
+snowflake:
+  title: Zeichne deine eigene Fraktal-Schneeflocke
+  description: Zeichne eine kurze Linie und sieh zu, wie daraus eine fraktale Schneeflocke wächst. Ändere Form und Farben, speichere das Bild oder teile den Link. Kostenlos.
+  imageAlt: Schneeflocken, die aus verschiedenen Linien gewachsen sind.
+  heading: Zeichne deine eigene Schneeflocke
+  intro: Zeichne eine Linie in das Feld. Jede Seite der Form wird zu deiner Linie, immer wieder.
+  picture: Deine Schneeflocke nach {number} Schritten
+  line: Deine Linie
+  lineNote: Zeichne von einem Ende zum anderen oder zieh an einer Ecke. Oben ist außen. Eine ausgewählte Ecke lässt sich auch mit den Pfeiltasten bewegen.
+  corner: Ecke {number}
+  add: Ecke hinzufügen
+  remove: Ecke entfernen
+  lines:
+    koch: Koch
+    spikes: Stacheln
+    blocks: Blöcke
+    waves: Wellen
+    curls: Locken
+  base: Erste Form
+  bases:
+    line: Linie
+    triangle: Dreieck
+    square: Quadrat
+    hexagon: Sechseck
+  inwards: Linie nach innen drehen
+  about:
+    - Nimm die erste Form und setze an die Stelle jeder Seite eine kleine Kopie deiner Linie. Jetzt gibt es mehr Seiten, und alle sind kürzer. Mach mit ihnen dasselbe, immer weiter.
+    - Mit einem Dreieck und der Linie namens Koch entsteht die [Koch-Schneeflocke](/fractals/koch-snowflake/). Sie heißt nach Helge von Koch, der ihre Kurve 1904 beschrieb. Ihr Rand wird mit jedem Schritt länger, ohne Ende, und doch passt sie immer auf die Seite. Dazu gibt es auch ein [Arbeitsblatt](/classroom/koch/).
+    - Kleine Änderungen wirken stark, weil jeder Schritt sie wiederholt. Ist die Spitze etwas höher, berührt die Form sich bald selbst. Wenn du gern etwas wachsen lässt, probier es mit [einer Pflanze](/grow-a-plant/).
+plant:
+  title: Lass einen Fraktalbaum oder Farn wachsen
+  description: Lass Bäume, Farne und Büsche aus einer einzigen Regel wachsen. Ändere Winkel, Äste und Neigung, speichere das Bild oder teile den Link. Kostenlos im Browser.
+  imageAlt: Ein fraktaler Baum, ein Farn und ein Busch.
+  heading: Lass eine Fraktalpflanze wachsen
+  intro: Ein Stamm teilt sich in kleinere Äste, und jeder Ast macht dasselbe. Ändere die Regel und sieh, was wächst.
+  picture: "Deine Pflanze: {name}"
+  plants:
+    tree: Baum
+    fern: Farn
+    bush: Busch
+    flower: Blütendolde
+    pine: Kiefer
+    windy: Baum im Wind
+  kind: Wuchsform
+  kinds:
+    tree: Teilt sich an jeder Spitze
+    fern: Blätter am Stiel
+  branches: Äste an jeder Gabel
+  leaves: Blattpaare
+  angle: Winkel
+  size: Größe des nächsten Teils
+  bend: Neigung
+  wild: Wildwuchs
+  another: Noch so eine
+  about:
+    - "Eine Pflanze braucht keinen Plan für ihre ganze Form. Eine kleine Regel genügt: ein Stück wachsen, sich teilen und mit jedem neuen Stück dasselbe tun, nur kleiner. Darum sieht ein Ast aus wie ein kleiner Baum und ein Farnblatt wie ein kleiner Farn."
+    - 1968 beschrieb der Biologe Aristid Lindenmayer mit solchen Regeln, wie Pflanzen wachsen. Heute heißen sie L-Systeme, und Filme und Spiele zeichnen damit ganze Wälder.
+    - Echte Pflanzen sind nie genau gleich. Der Wildwuchs verändert jeden Winkel und jede Länge ein wenig, so gleicht kein Baum dem anderen. Formen ganz ohne Zufall bekommst du, wenn du [eine Schneeflocke zeichnest](/draw-a-snowflake/). Oder lies, [wie Fraktale entstehen](/how-it-works/).

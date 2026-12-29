@@ -1,0 +1,32 @@
+version: 1 # raise it when the meaning of a text here changes; the other languages then show as out of date
+name: Sierpinski carpet
+summary: Cut the middle out of a square, then out of every square that is left.
+body:
+  - Divide a square into nine equal squares and remove the middle one. Do the same to each of the eight that remain, and keep going. What survives is the carpet.
+  - Each round leaves eight ninths of the area, so in the end none is left, yet the carpet still holds together in one piece. Its fractal dimension is about 1.89.
+  - Wacław Sierpiński described it in 1916. Here the holes are water and the carpet is land, drawn down to the smallest holes that your screen can show.
+note: Eight copies, each a third of the size, make up the whole.
+places:
+  corner:
+    name: Top corner
+    note: One corner square is a smaller copy of the whole carpet.
+  small-corner:
+    name: Smaller corner
+    note: The corner of that corner, and it is the same again.
+  window:
+    name: Window sill
+    note: The edge of the largest hole, lined with smaller ones.
+  quilt:
+    name: Quilt
+    note: The square to the right of the largest hole.
+  frame:
+    name: Frame
+    note: A corner of the largest hole, close enough to fill the view.
+  lights:
+    name: City lights
+    note: Far down in the bottom left corner, the pattern has not changed.
+questions:
+  - question: What is the area of the Sierpinski carpet?
+    answer: Zero. Each round removes one ninth of what is left, so the area keeps shrinking by the same share and has no final amount except nothing. The carpet is still one connected piece.
+  - question: What is the dimension of the Sierpinski carpet?
+    answer: About 1.8928, which is log 8 divided by log 3. The carpet is made of eight copies of itself, each a third of the size, and that is what sets the number.

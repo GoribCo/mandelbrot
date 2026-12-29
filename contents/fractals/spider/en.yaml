@@ -1,0 +1,33 @@
+version: 1 # raise it when the meaning of a text here changes; the other languages then show as out of date
+name: Spider
+full: Spider fractal
+summary: A Mandelbrot rule whose constant will not sit still.
+body:
+  - "The Spider starts like the Mandelbrot set: square z and add c. Then it changes c as well, halving it and adding the new z. The next step uses that new c."
+  - The moving constant pulls the round buds of the Mandelbrot set into long curved legs. They spread from one point on the right, and each leg carries smaller sets of legs along its edge.
+  - It is a favourite of older fractal programs, and one of the few formulas here where two numbers change at every step.
+note: Both z₀ = 0 and c₀ = the pixel. Land is where z stays small for ever.
+places:
+  hub:
+    name: The hub
+    note: Every leg starts from this point, in tighter and tighter arches.
+  legs:
+    name: Legs
+    note: Long curved bars of land with deep channels between them.
+  west-notch:
+    name: West notch
+    note: Channels pinch the western arm until it almost breaks.
+  west-ribs:
+    name: Western ribs
+    note: Further out along the same arm, the pinches repeat.
+  south-bay:
+    name: South bay
+    note: Open water between two legs, both fringed with tiny spiders.
+  ridge:
+    name: The ridge
+    note: Small copies of the whole hub stand along the northern shore.
+questions:
+  - question: What is the formula for the Spider fractal?
+    answer: The Spider fractal squares z and adds c, like the Mandelbrot set. It then replaces c with half of c plus the new z. Each pixel sets the first c, and z starts from zero.
+  - question: Why is it called the Spider fractal?
+    answer: The Spider fractal is named after how it looks. Curved legs spread out from one point, and smaller sets of legs grow along the edges of the larger ones.

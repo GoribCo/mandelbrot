@@ -1,0 +1,32 @@
+version: 1 # raise it when the meaning of a text here changes; the other languages then show as out of date
+name: Barnsley fern
+summary: A whole fern from four short rules, with a smaller fern in every leaf.
+body:
+  - This fern is made of copies of itself. One rule shrinks the whole fern a little and moves it up, which gives everything above the lowest leaves. Two more rules make the lowest leaf on each side. The last one squeezes the fern flat into a stem.
+  - Michael Barnsley presented it in his book Fractals Everywhere in 1988. He chose the numbers so that it would look like a real plant, the black spleenwort. Just 24 numbers hold the whole drawing.
+  - "Most programs draw it with chance: start anywhere, pick a rule at random, plot the point, repeat. This chart instead follows each pixel back through the rules, so the leaves stay sharp however far you zoom."
+note: Each rule says where a point (x, y) of the fern goes. All four results belong to the fern too.
+places:
+  tip:
+    name: The tip
+    note: The top bends over to the right, and never quite ends.
+  west-leaves:
+    name: Western leaves
+    note: Each leaf on this side is a smaller fern.
+  stem:
+    name: The stem
+    note: The bare stem at the foot, up to the lowest leaves.
+  canopy:
+    name: Canopy
+    note: Leaves on both sides of the midrib, in the upper half.
+  undergrowth:
+    name: Undergrowth
+    note: Leaves within leaves, just above the first fork.
+  forest:
+    name: The forest
+    note: A thousand times closer to the tip, whole ferns crowd the view.
+questions:
+  - question: What is the Barnsley fern?
+    answer: It is a fractal that looks like a fern, made by four simple rules that move, turn and shrink the whole picture. Michael Barnsley published it in his book Fractals Everywhere in 1988.
+  - question: How can four rules draw a whole fern?
+    answer: The rules say that the fern is made of smaller copies of itself. One rule covers everything above the lowest leaves, two make the lowest leaves, and one makes the stem. Applied again and again, they settle every detail.

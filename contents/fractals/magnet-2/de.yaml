@@ -1,0 +1,33 @@
+version: 1 # the version of en.yaml that this translation follows
+name: Magnet Typ 2
+full: Magnet-Fraktal Typ 2
+summary: Der größere Verwandte des Magneten, mit längerer Formel und seltsameren Inseln.
+body:
+  - "Typ 2 stammt aus derselben Physik wie das Magnet-Fraktal: aus vereinfachten Modellen dafür, wie ein Material beim Erhitzen seinen Magnetismus verliert. Die Formel ist länger, mit dritten Potenzen statt Quadraten."
+  - Wie bei Typ 1 ist Wasser dort, wo die Bahn davonläuft oder bei 1 zur Ruhe kommt, und Land dort, wo sie keines von beiden tut. Die Hauptinsel hat zwei Hälften und eine Kette von Knospen, die nach Osten reicht.
+  - Die Becken sind weniger regelmäßig als bei Typ 1. Viele sind eingeschnürt oder dreieckig, und zwischen ihnen verstecken sich kleine Inseln.
+note: Jeder Pixel ist ein anderes c.
+places:
+  north-pools:
+    name: Nördliche Becken
+    note: Runde und eingeschnürte Becken füllen den Sockel, mit einer kleinen Insel dazwischen.
+  split-isle:
+    name: Gespaltene Insel
+    note: Strahlen aus Wasser schneiden von einem Punkt aus in die Insel.
+  east-face:
+    name: Ostseite
+    note: Die letzten Knospen der Hauptinsel, dem offenen Wasser zugewandt.
+  arches:
+    name: Bögen
+    note: Ketten winziger Becken schwingen sich um die großen.
+  summit:
+    name: Der Gipfel
+    note: Die höchsten Inseln, mit einer Spirale auf der Westseite.
+  moon:
+    name: Der Mond
+    note: Ein vollkommen rundes Becken am östlichen Rand.
+questions:
+  - question: Was ist der Unterschied zwischen Magnet Typ 1 und Typ 2?
+    answer: Beide Formeln stammen aus Modellen von Magneten. Typ 1 quadriert einen Bruch aus z², Typ 2 einen längeren aus z³. Typ 2 hat unregelmäßigere Becken und eine längere Kette von Knospen.
+  - question: Was bedeuten die Farben im Magnet-Fraktal Typ 2?
+    answer: Die Wasserfarben zeigen, wie viele Schritte ein Punkt brauchte, um davonzulaufen oder bei 1 zur Ruhe zu kommen. Land markiert Punkte, die keines von beiden tun, egal wie lange man die Formel wiederholt.

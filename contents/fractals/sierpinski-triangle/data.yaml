@@ -1,0 +1,10 @@
+formula: \dim = \frac{\log 3}{\log 2} \approx 1.5850
+home: { x: 0, y: 0.25, width: 2.3, height: 1.9 }
+levels: { start: 9, perDoubling: 1, max: 60 }
+places:
+  top: { x: 0, y: 0.6, zoom: 2.3 }
+  shoreline: { x: 0, y: -0.36, zoom: 5 }
+  east-side: { x: 0.4, y: 0.25, zoom: 7 }
+  small-tent: { x: -0.65, y: -0.34, zoom: 5.5, colours: night }
+  summit: { x: 0, y: 0.98, zoom: 40, colours: twilight }
+  corner-lights: { x: -0.8, y: -0.465, zoom: 18, colours: ember }

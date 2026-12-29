@@ -1,0 +1,35 @@
+version: 1 # raise it when the meaning of a text here changes; the other languages then show as out of date
+title: "How fractals work: orbits, escape and colour"
+description: "How repeating a short formula makes a fractal: orbits, escape, smooth colour, Newton's method, and why the zoom has a floor."
+imageAlt: Curling trunks in Elephant Valley, on the edge of the Mandelbrot set.
+subjects:
+  - Fractal
+  - Mandelbrot set
+  - Newton's method
+heading: How fractals work
+lead: A picture of a fractal is a survey. For every pixel, take its position as a number, repeat a formula, and write down what happens.
+follow: Follow one point
+followRule: "Each position on the plane is a complex number, $c = x + yi$. For the Mandelbrot set, start with zero and keep applying this rule:"
+followOrbit: "The trail of values is called the orbit of the point. Orbits do one of a few things:"
+orbits:
+  - With c = −0.4 + 0.55i, the orbit spirals in to one value. The point is land.
+  - With c = −0.12 + 0.75i, it settles into a loop of three values. Still land.
+  - With c = 0.35 + 0.5i, it wanders, then leaves. The point is water.
+stop: Know when to stop
+stopTest: "Once an orbit of the Mandelbrot set goes further than 2 from the centre, it can never come back. That is the dashed circle above. So the test for water is short:"
+stopLand: Land is harder to prove, because the orbit has to stay for ever. The computer gives up after a set number of steps and calls the point land. In the explorer that number is the step limit. If it is too low, narrow inlets fill in with false land.
+colour: Colour the water
+colourBlend: "Counting whole steps gives flat bands of colour. To blend them, the site lets each orbit run on to a larger radius $R$, then uses how far past it the last value landed to work out a fraction of a step:"
+colourPick: The value $\nu$ picks the colour. The contour lines on the Chart colours sit where $\nu$ passes a whole number.
+newton: Newton is different
+newtonText: The [Newton fractal](/fractals/newton/) has no escape. Every starting point is a guess at a root, and the formula improves the guess until it is close enough. The colour records which root it found, and the shade records how long it took.
+other: Other kinds of land and water
+otherText:
+  - Some charts use land and water in their own way. In [Nova](/fractals/nova/), water is where the orbit settles down and land is where it never does. In both [Magnet](/fractals/magnet/) fractals, water is where it either escapes or settles on 1.
+  - The [Lyapunov fractal](/fractals/lyapunov/) has no complex numbers at all. It measures whether small differences fade or grow. Water is order, and land is chaos.
+  - Seven shapes come from cutting, folding and filling, not from orbits. In the [Apollonian gasket](/fractals/apollonian-gasket/), the [Sierpinski triangle](/fractals/sierpinski-triangle/), the [Sierpinski carpet](/fractals/sierpinski-carpet/) and the [Hexaflake](/fractals/hexaflake/), the shade shows how many rounds passed before a circle or a hole appeared. Around the [Dragon curve](/fractals/dragon-curve/), the [Barnsley fern](/fractals/barnsley-fern/) and the [Koch snowflake](/fractals/koch-snowflake/), it shows how near the shape is.
+end: Where the zoom ends
+endText:
+  - The coast has no end, but ordinary numbers do. Your browser stores each coordinate with about 16 significant digits. At a zoom of a trillion, neighbouring pixels differ only in the last few of them. Any deeper and they would round to the same number, so most fractals here stop there.
+  - The Mandelbrot set and Julia sets go on. The explorer works out one point with 120 digits, then follows only the tiny difference between that point and each pixel. That takes them to 10¹⁰⁰, a 1 with a hundred zeros. See it in the [long dive](/explorer/?tour=dive).
+endLink: See a spot forty million times deeper than the first view

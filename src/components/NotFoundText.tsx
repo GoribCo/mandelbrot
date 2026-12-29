@@ -2,7 +2,7 @@
 
 import { useEffect, useSyncExternalStore } from "react";
 import { BASE_PATH, SITE_NAME } from "@/config/site";
-import { localPath, splitPath, type Lang } from "@/i18n/languages";
+import { languageInfo, localPath, splitPath, type Lang } from "@/i18n/languages";
 import type { Ui } from "@/i18n/types";
 
 /** The language comes from the address that was asked for, which only the browser knows. */
@@ -15,6 +15,7 @@ export function NotFoundText({ texts }: { texts: Record<Lang, Ui["notFound"]> })
   const text = texts[lang];
   useEffect(() => {
     document.documentElement.lang = lang;
+    document.documentElement.dataset.script = languageInfo(lang).script;
   }, [lang]);
   // Plain links: this page is outside the site's layouts.
   const home = `${BASE_PATH}${localPath(lang, "/")}`;
