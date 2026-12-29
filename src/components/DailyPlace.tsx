@@ -39,7 +39,7 @@ export function DailyPlace({ choices, numbers, text }: {
   const words = (template: string) => template.replace("{place}", choice!.name).replace("{name}", choice!.fractal);
 
   return (
-    <section className={styles.daily} aria-labelledby="daily">
+    <section className={`band ${styles.daily}`} data-depth="2" aria-labelledby="daily">
       <div className={styles.view}>
         {choice && <RecolouredImage key={choice.picture} name={choice.picture} own={choice.paletteId} width={800} height={600} alt={words(text.alt)} />}
       </div>
@@ -49,7 +49,7 @@ export function DailyPlace({ choices, numbers, text }: {
           <>
             <p className={styles.date}>{new Date().toLocaleDateString(numbers, { day: "numeric", month: "long", year: "numeric" })}</p>
             <h3>{choice.name}</h3>
-            <p>{choice.fractal}</p>
+            <p className={styles.fractal}>{choice.fractal}</p>
             <p>{choice.note}</p>
             <div className={styles.actions}>
               <SpotLink href={choice.href} className="button">{text.open}</SpotLink>

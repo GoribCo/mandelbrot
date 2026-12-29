@@ -1,3 +1,4 @@
+family: ships
 formula: |-
   \begin{aligned} &z_{n+1} = \left( \operatorname{Re} z_n + i\,\lvert \operatorname{Im} z_n \rvert \right)^2 + c \\
   &z_0 = 0 \end{aligned}

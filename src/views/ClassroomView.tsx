@@ -21,7 +21,7 @@ export function classroomMetadata(lang: Lang): Metadata {
 
 /** All the sheets to print. */
 export function ClassroomView({ lang }: { lang: Lang }) {
-  const { classroom, nav, home } = UI[lang];
+  const { classroom, nav } = UI[lang];
   return (
     <>
       <JsonLd
@@ -33,14 +33,15 @@ export function ClassroomView({ lang }: { lang: Lang }) {
           })),
         }}
       />
-      <JsonLd data={breadcrumbSchema(lang, nav.home, [[nav.classroom, PATH]])} />
-      <header className={styles.intro}>
-        <h1>{nav.classroom}</h1>
-        <p>{classroom.intro}</p>
-      </header>
-      <SheetList lang={lang} />
-      <p className={styles.after}><Link href={localPath(lang, "/how-it-works/")}>{classroom.how}</Link></p>
-      <p className={styles.after}><Link href={localPath(lang, "/explorer/")}>{home.open}</Link></p>
+      <JsonLd data={breadcrumbSchema(lang, nav.home, [[nav.learn, "/learn/"], [nav.classroom, PATH]])} />
+      <div className="page">
+        <header className={styles.intro}>
+          <h1>{nav.classroom}</h1>
+          <p className="lead">{classroom.intro}</p>
+        </header>
+        <SheetList lang={lang} />
+        <p><Link href={localPath(lang, "/how-it-works/")}>{classroom.how}</Link></p>
+      </div>
       <SiteFooter lang={lang} />
     </>
   );

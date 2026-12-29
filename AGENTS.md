@@ -1,6 +1,6 @@
 ## Contents
 
-Everything an editor may change is in `contents/` (see README, "Contents"): no page texts, names or language codes in the code. Each part is a folder with `data.yaml` and one file per language. `scripts/contents.mjs` writes `src/generated/`; never edit that. Every text exists in all languages of `contents/site/data.yaml`. Raise `version:` in `en.yaml` when a meaning changes, and set it in the translations once they follow. Add a rule to `scripts/contents.mjs` when a new mistake becomes possible.
+Everything an editor may change is in `contents/` (see README, "Contents"): no page texts, names or language codes in the code. Each part is a folder with `data.yaml` and one file per language. `scripts/contents.mjs` writes `src/generated/`; never edit that. Every text exists in all languages of `contents/site/data.yaml`. Raise `version:` in `en.yaml` when a meaning changes, and set it in the translations once they follow. `/privacy/` must stay true: change it when the site stores, sends or loads something new. Add a rule to `scripts/contents.mjs` when a new mistake becomes possible.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

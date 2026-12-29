@@ -1,4 +1,4 @@
-version: 1 # the version of en.yaml that this translation follows
+version: 2 # the version of en.yaml that this translation follows
 questions:
   - question: Was ist ein Fraktal?
     answer: Ein Fraktal ist eine Form, die immer neue Details zeigt, egal wie weit man hineinzoomt. Viele Fraktale, auch die Mandelbrot-Menge, entstehen, indem man eine kurze Formel wiederholt und für jeden Punkt festhält, was passiert.
@@ -8,3 +8,13 @@ questions:
     answer: Im Explorer von Fractal Charts lassen sich die Mandelbrot-Menge und die Julia-Mengen bis zu 10¹⁰⁰-fach vergrößern, eine 1 mit hundert Nullen. Die anderen {fractals-2} Fraktale zoomen bis zu billionenfach. Danach reichen die Stellen der gewöhnlichen Zahlen im Browser nicht mehr aus.
   - question: Welche Fraktale kann ich erkunden?
     answer: Es sind {fractals}. Dazu gehören die Mandelbrot-Menge, die Julia-Mengen, das Burning Ship, das Tricorn, das Newton-Fraktal, das Ljapunow-Fraktal, das Collatz-Fraktal, die apollonische Kreispackung, der Sierpinski-Teppich und die Koch-Schneeflocke.
+  - question: Darf ich meine Bilder verwenden?
+    answer: Ja. Bilder, Poster und Videos, die du mit Fractal Charts machst, darfst du verwenden, auch gedruckt und in Dingen, die du verkaufst. Über eine Erwähnung freuen wir uns, nötig ist sie nicht.
+  - question: Geht das auch ohne Internet?
+    answer: Ja, nach dem ersten Besuch. Die Seiten in deiner Sprache und der Explorer werden auf deinem Gerät gespeichert. Bilder und die Seiten einzelner Orte gehen offline, sobald du sie einmal gesehen hast.
+  - question: Warum dauert das Zeichnen manchmal?
+    answer: Dein eigenes Gerät berechnet jeden Pixel. Tiefe Zooms brauchen für jeden davon Tausende Schritte, deshalb dauert es auf dem Handy länger als am Computer.
+  - question: Kann ich ein Fraktal auf meine Website setzen?
+    answer: Ja. Öffne den Explorer, wähle „Sichern“ und dann „Einbetten“, und füge den Code in deine Seite ein. Deine Besucher können das Fraktal dann bewegen und zoomen.
+  - question: Sammelt Fractal Charts Daten über mich?
+    answer: Nein. Es gibt keine Cookies, Konten, Werbung oder Besucherstatistik. Deine Einstellungen und gespeicherten Orte bleiben in deinem Browser. Unser Host GitHub protokolliert zur Sicherheit IP-Adressen.

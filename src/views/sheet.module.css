@@ -1,20 +1,15 @@
-.intro { padding: 1.5rem var(--gutter) 0; }
-.intro p { margin-top: 0.6rem; max-width: 42rem; }
-.after { padding: 0 var(--gutter); margin-top: 1rem; }
-.list { list-style: none; margin: 0; padding: 2rem var(--gutter) 1.5rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem 2rem; }
+.list { list-style: none; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem 2rem; }
 .list li { position: relative; }
 .list img { width: 100%; aspect-ratio: 5 / 3; object-fit: cover; }
 .list h3 { margin: 0.8rem 0 0.25rem; }
 .list h3 a::after { content: ""; position: absolute; inset: 0; }
 .list .facts { margin-top: 0.3rem; color: var(--ink-soft); }
-.others { padding-top: 4rem; }
-.others h2 { padding: 0 var(--gutter); }
+.intro + .list { margin-block: 2.5rem; }
 
-.sheet { max-width: 56rem; margin: 0 auto; padding: 1.5rem var(--gutter) 0; }
+.sheet { max-width: 56rem; margin: 0 auto; padding: 1.5rem var(--gutter) clamp(3rem, 6vw, 5rem); }
 .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.8rem 1.5rem; }
 .bar label { display: flex; align-items: center; gap: 0.6rem; min-height: 2.6rem; margin-left: auto; cursor: pointer; }
 .bar input { width: 1.05rem; height: 1.05rem; margin: 0; accent-color: var(--magenta); }
-.bar button { font: inherit; font-weight: 700; border: 0; cursor: pointer; touch-action: manipulation; }
 
 /* Paper stays white in the dark theme, as it will be when printed. The build settles the page colours on the root element, so a colour scheme alone does not reset them here. */
 .paper { color-scheme: light; --paper: #f7fbfa; --surface: #fff; --ink: #14313d; --ink-soft: #456470; --line: #a9bfc6; --magenta: #a11d68; --chart-light: 1; margin-top: 1.5rem; padding: clamp(1rem, 5vw, 3rem); background: #fff; color: var(--ink); border: 1px solid var(--line); font-size: 1.0625rem; line-height: 1.4; font-variant-numeric: lining-nums; }

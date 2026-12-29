@@ -1,8 +1,8 @@
 .button {
-  min-height: 2.5rem;
+  min-height: 2.75rem;
   padding: 0.25rem 0.8rem;
   border: 1px solid var(--ink);
-  border-radius: 3px;
+  border-radius: 4px;
   background: var(--land);
   color: var(--ink);
   font: 700 1rem/1.2 var(--font-sans);
@@ -18,7 +18,7 @@
   margin: 0;
   padding: 1rem 1.1rem;
   border: 1px solid var(--ink);
-  border-radius: 3px;
+  border-radius: 4px;
   background: var(--paper);
   color: var(--ink);
 }

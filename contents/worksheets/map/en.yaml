@@ -1,4 +1,4 @@
-version: 1 # raise it when the meaning of a text here changes; the other languages then show as out of date
+version: 2 # raise it when the meaning of a text here changes; the other languages then show as out of date
 title: Read a map of numbers
 summary: Use the scale on a map of the Mandelbrot set to read positions, measure a round island and find a hidden valley.
 intro: This is a map of the Mandelbrot set. The large plain shape is land, and the rest is water. The numbers along the edges tell you where you are. Read across first, then up. Numbers to the left of 0 or below 0 have a minus sign.
@@ -13,4 +13,4 @@ tasks:
     answer: About 0.5. It goes from −1.25 to −0.75.
   - task: Scan the code to open the map. Go to −0.75 across and 0.1 up, and zoom in until you see curling tails. Draw what you find.
     answer: This is Seahorse Valley. The drawing should show spirals or curling tails.
-teacher: The explorer shows the centre and the zoom in its settings, so pupils can check where they are. If you have no devices, leave out question 5.
+teacher: The explorer shows the centre and the zoom under “Go”, in “Position and detail”, so pupils can check where they are. If you have no devices, leave out question 5.

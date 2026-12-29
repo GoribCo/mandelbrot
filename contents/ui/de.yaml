@@ -5,12 +5,20 @@ nav:
   home: Start
   fractals: Fraktale
   gallery: Galerie
-  explorer: Explorer
+  explore: Erkunden
+  make: Gestalten
+  learn: Verstehen
   how: So geht’s
   classroom: Für den Unterricht
+search:
+  label: Fraktal oder Ort suchen
+  short: Suchen
+  none: Nichts heißt so. Versuch es mit „Ship“ oder „Spirale“.
+  failed: Die Liste konnte nicht geladen werden. Prüfe die Verbindung und versuch es noch einmal.
+  close: Schließen
 footer:
   drawn: Jedes Bild hier ist aus seiner Formel gezeichnet. Der Explorer läuft auf deinem eigenen Gerät.
-  makers: macht kostenlose Websites, Spiele und Entwicklertools.
+  more: Mehr kostenlose Seiten und Spiele
 install:
   button: App installieren
   before: Tippe im Browser auf
@@ -46,12 +54,17 @@ embedded:
   hint: Klicken oder tippen zum Zoomen und Bewegen
   open: In Fractal Charts öffnen
 controls:
+  tabs:
+    go: Los
+    colours: Farben
+    save: Sichern
+  change: Fraktal wechseln
+  follow: Einem Punkt folgen
+  detail: Position und Details
+  poster: Poster machen
   title: Explorer
-  fractal: Fraktal
   zoomOut: Verkleinern
   zoomIn: Vergrößern
-  settings: Optionen
-  done: Fertig
   showAll: Alles zeigen
   copy: Link kopieren
   copied: Link kopiert

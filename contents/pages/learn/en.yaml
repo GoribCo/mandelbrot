@@ -1,0 +1,22 @@
+version: 1 # raise it when the meaning of a text here changes; the other languages then show as out of date
+title: "Learn about fractals: rules, history, worksheets"
+description: How to read a fractal picture, how the rules work, who found these shapes, and free worksheets for school.
+imageAlt: A Julia set, circles inside a circle, and the Sierpinski triangle.
+heading: Learn how it works
+intro: What the pictures mean, who found them, and how to teach them.
+how:
+  title: How it works
+  note: Follow one point and see why it stays or escapes.
+history:
+  title: A short history
+  note: From Greek circles to a question that is still open.
+classroom:
+  title: For the classroom
+  note: Six worksheets about fractals, for ages 9 to 18, with answers. Print them for free.
+legend: Reading a chart
+land: Land
+landNote: Points that stay put. Repeat the formula for ever and the numbers never run away.
+water: Water
+waterNote: Points that escape. The colour shows how many steps it took, so it changes fastest near the coast.
+contour: Contour
+contourNote: A line where the count goes up by one step. Close lines mean a small move changes a lot.

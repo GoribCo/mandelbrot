@@ -1,0 +1,25 @@
+version: 1
+title: "Datenschutz: keine Cookies, kein Tracking"
+description: Fractal Charts hat keine Cookies, Konten, Werbung oder Besucherstatistik. Was in deinem Browser bleibt und was GitHub als Host protokolliert.
+heading: Datenschutz
+intro: Fractal Charts hat keine Konten, keine Cookies, keine Werbung und keine Besucherstatistik. GoribCo sammelt nichts über dich.
+changed: Zuletzt geändert am 29. Dezember 2026
+sections:
+  - heading: Was in deinem Browser bleibt
+    text:
+      - Dein Browser merkt sich Sprache, Design, Schriftgröße und Farben, die du wählst, deine gespeicherten Orte und Kopien der Seiten, damit sie offline aufgehen. Nichts davon wird an uns gesendet. Zum Löschen entfernst du in den Einstellungen deines Browsers die Daten dieser Website.
+  - heading: Wo die Karten gezeichnet werden
+    text:
+      - Karten, Bilder, Poster und Videos zeichnet dein eigenes Gerät. Sie werden nicht hochgeladen. Ein Link, den du kopierst oder teilst, enthält die Stelle und die Farben der Karte und nichts über dich.
+  - heading: Unser Host GitHub
+    text:
+      - Diese Seite liegt bei GitHub Pages. Wenn du eine Seite öffnest, protokolliert GitHub zur Sicherheit deine IP-Adresse. GoribCo bekommt diese Protokolle nicht zu sehen. Was GitHub damit macht, steht in der [Datenschutzerklärung von GitHub](https://docs.github.com/site-policy/privacy-policies/github-privacy-statement).
+  - heading: Links, Teilen und andere Websites
+    text:
+      - Wenn du einem Link zu einer anderen Website folgst oder etwas mit einer App auf deinem Gerät teilst, gelten die Regeln dieser Website oder App. Andere Websites können ein bewegliches Fraktal von hier zeigen. Dein Browser lädt es dann ebenfalls von GitHub Pages.
+  - heading: Wenn du uns schreibst
+    text:
+      - Du kannst uns auf GitHub [schreiben](/contact/). Deine Nachricht und dein GitHub-Name sind dort öffentlich. Lass Privates also bitte weg.
+  - heading: Änderungen
+    text:
+      - Wenn sich diese Seite ändert, ändert sich auch das Datum oben.

@@ -8,3 +8,7 @@ explore: Dieses Fraktal erkunden
 places: Sehenswerte Orte
 placeAlt: "{place} ({name})"
 questions: "Häufige Fragen: {name}"
+rule: Die Regel
+family: Mehr aus dieser Familie
+previous: "Zurück: {name}"
+next: "Weiter: {name}"

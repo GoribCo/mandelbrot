@@ -1,3 +1,4 @@
+family: magnets
 formula: |-
   \begin{aligned} &z_{n+1} = \left( \frac{z_n^3 + 3 a z_n + ab}{3 z_n^2 + 3 b z_n + ab + 1} \right)^{2} \\
   &a = c - 1, \quad b = c - 2, \quad z_0 = 0 \end{aligned}\;

@@ -1,0 +1,21 @@
+version: 1
+title: Contact GoribCo about Fractal Charts
+description: Report a problem, suggest an idea or ask a question about Fractal Charts, and find more sites by its maker, GoribCo.
+heading: Contact
+intro: Fractal Charts is made by GoribCo. If something is wrong or missing, we would like to know.
+ways:
+  issue:
+    title: Report a problem or suggest an idea
+    note: Opens a form on GitHub, where you need a free account. Everybody can read what you write there, so leave out private details.
+    link: Write on GitHub
+  site:
+    title: More by GoribCo
+    note: Our other free sites and games.
+    link: Visit GoribCo
+sections:
+  - heading: Before you write
+    text:
+      - The answer may already be on the [help page](/help/) or among the [common questions](/faq/).
+  - heading: When you report a problem
+    text:
+      - Tell us the address of the page, your device and browser, and what you did just before. In the explorer, “Copy link” gives the exact spot, which helps us see the same thing.

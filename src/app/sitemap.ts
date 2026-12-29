@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { FRACTALS } from "@/config/fractals";
 import { HISTORY_PATH } from "@/config/history";
+import { INFO_IDS, INFO } from "@/config/info";
 import { PLACES, placePath } from "@/config/places";
 import { SHEETS, sheetPath } from "@/config/sheets";
 import { PLANT_PATH, SNOWFLAKE_PATH, absoluteUrl, shareImageOf } from "@/config/site";
@@ -19,13 +20,17 @@ const imageUrl = (name: string) => {
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages: { path: string; images?: string[] }[] = [
     { path: "/", images: ["hero"] },
+    { path: "/fractals/" },
     { path: "/gallery/" },
     { path: "/explorer/" },
+    { path: "/make/" },
+    { path: "/learn/" },
     { path: "/how-it-works/" },
     { path: SNOWFLAKE_PATH },
     { path: PLANT_PATH },
     { path: HISTORY_PATH },
     { path: "/classroom/" },
+    ...INFO_IDS.map((id) => ({ path: INFO[id].path })),
     ...SHEETS.map(({ id }) => ({ path: sheetPath(id) })),
     ...FRACTALS.map(({ slug, places }) => ({
       path: `/fractals/${slug}/`,

@@ -1,3 +1,4 @@
+family: julia
 formula: |-
   \begin{aligned} &z_{n+1} = z_n^{\,d} + \frac{\lambda}{z_n^{\,d}} \\
   &z_0 = \text{pixel} \end{aligned}

@@ -1,32 +1,14 @@
-version: 1 # the version of en.yaml that this translation follows
+version: 2 # the version of en.yaml that this translation follows
 title: "Fractal Charts: Mandelbrot-Menge und mehr erkunden"
 description: Karten der Mandelbrot-Menge, der Julia-Mengen, des Burning Ship und {fractals-3} weiterer Fraktale. Lies, wie sie entstehen, und zoome extrem tief hinein.
 imageAlt: Die Mandelbrot-Menge als Seekarte, mit gelbem Land und blauem Wasser voller Höhenlinien.
 heading: "{fractals} endlose Küsten"
-intro: Diese Formen entstehen aus kurzen Regeln, die sich wiederholen. Zoome irgendwo ans Ufer, und es kommt immer mehr Ufer.
-open: Explorer öffnen
+intro: Zieh die Karte und zoome hinein. So weit du auch gehst, es kommt immer mehr Ufer.
+open: Groß öffnen
+go: Bring mich irgendwohin
 chartAlt: "Karte der Mandelbrot-Menge: ein herzförmiges Land mit einer runden Insel links davon, umgeben von Höhenlinien."
-westIsland: Westinsel
-legend: So liest du die Karten
-land: Land
-landNote: Punkte, die bleiben. Auch wenn du die Formel ewig wiederholst, laufen die Zahlen nie davon.
-water: Wasser
-waterNote: Punkte, die entkommen. Die Farbe zeigt, nach wie vielen Schritten. Darum wechselt sie an der Küste am schnellsten.
-contour: Höhenlinie
-contourNote: "Hier steigt die Zahl der Schritte um eins. Dichte Linien heißen: Eine kleine Bewegung ändert viel."
-list: Die {fractals} Fraktale
-sights: Noch mehr Küsten
-sightsNote: Jedes Bild öffnet genau diese Stelle im Explorer.
-gallery: Alle {count} Orte in der Galerie ansehen
+choose: Wähle eine Küste
+all: Alle {fractals} Fraktale ansehen
 daily: Ort des Tages
 dailyOpen: Diesen Ort öffnen
 dailyMessage: "Ort des Tages: {place}, {name}"
-forClass:
-  title: Für deine Klasse
-  note: Sechs Arbeitsblätter über Fraktale für 9 bis 18 Jahre, mit Lösungen. Kostenlos zum Ausdrucken.
-  link: Arbeitsblätter ansehen
-forSite:
-  title: Für deine Website
-  note: Zeig ein lebendiges Fraktal in deinem Blog oder auf der Schulseite. Such im Explorer eine schöne Ansicht und drücke dann „Einbetten“.
-  link: Ansicht aussuchen
-questions: Häufige Fragen

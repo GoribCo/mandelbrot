@@ -1,8 +1,5 @@
 version: 1 # the version of en.yaml that this translation follows
 noScript: Diese Seite braucht JavaScript. Der Rest der Website funktioniert auch ohne.
-home:
-  title: Mach dein eigenes Fraktal
-  note: Zwei Regeln zum Spielen. Das Bild kannst du speichern oder als Link teilen.
 grow: Wachsen lassen
 stop: Anhalten
 surprise: Überrasch mich

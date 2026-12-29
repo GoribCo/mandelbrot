@@ -1,3 +1,4 @@
+family: mandelbrot
 formula: |-
   \begin{aligned} &z_{n+1} = z_n^{\,d} + c \\
   &z_0 = 0 \end{aligned}

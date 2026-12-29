@@ -1,4 +1,4 @@
-version: 1 # raise it when the meaning of a text here changes; the other languages then show as out of date
+version: 2 # raise it when the meaning of a text here changes; the other languages then show as out of date
 questions:
   - question: What is a fractal?
     answer: A fractal is a shape that keeps showing new detail however far you zoom in. Many fractals, including the Mandelbrot set, come from repeating one short formula and recording what happens at each point.
@@ -8,3 +8,13 @@ questions:
     answer: In the Fractal Charts explorer, the Mandelbrot set and Julia sets zoom up to 10 to the power of 100, a 1 with a hundred zeros. The other {fractals-2} fractals zoom up to a trillion times, where the ordinary numbers a browser uses run out of digits.
   - question: Which fractals can I explore?
     answer: There are {fractals}. They include the Mandelbrot set, Julia sets, the Burning Ship, the Tricorn, the Newton fractal, the Lyapunov fractal, the Collatz fractal, the Sierpinski triangle, the Dragon curve, the Barnsley fern and the Koch snowflake.
+  - question: Can I use the pictures I make?
+    answer: Yes. Pictures, posters and videos that you make with Fractal Charts are yours to use, also in print and in things you sell. A mention is welcome, but not required.
+  - question: Does it work without an internet connection?
+    answer: Yes, after your first visit. The pages in your language and the explorer are saved on your device. Pictures and the pages of single places open offline once you have seen them.
+  - question: Why do some charts take a while to draw?
+    answer: Your own device works out every pixel. Deep zooms need thousands of steps for each one, so a phone needs longer than a computer.
+  - question: Can I put a fractal on my own website?
+    answer: Yes. Open the explorer, choose “Save” and then “Embed”, and paste the code into your page. Your visitors can then move and zoom the fractal.
+  - question: Does Fractal Charts collect data about me?
+    answer: No. There are no cookies, accounts, ads or visitor statistics. Your settings and saved places stay in your browser. Our host, GitHub, logs IP addresses for security.

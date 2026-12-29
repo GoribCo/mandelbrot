@@ -22,22 +22,22 @@ export function explorerMetadata(lang: Lang): Metadata {
 export function ExplorerView({ lang }: { lang: Lang }) {
   const { explorer, controls, nav, tours } = UI[lang];
   const waiting = (
-    <div className={`${styles.explorer} ${styles.waiting}`}>
-      <h1 className={styles.title}>{controls.title}</h1>
+    <div className={`${styles.explorer} ${styles.waiting}`} data-panel="">
+      <h1 className={styles.hidden}>{controls.title}</h1>
       <noscript><p>{explorer.noScript}</p></noscript>
     </div>
   );
   return (
     <>
       <JsonLd data={appSchema({ lang, name: explorer.appName, description: explorer.description, path: "/explorer/", image: "explorer.png" })} />
-      <JsonLd data={breadcrumbSchema(lang, nav.home, [[nav.explorer, "/explorer/"]])} />
+      <JsonLd data={breadcrumbSchema(lang, nav.home, [[nav.explore, "/explorer/"]])} />
       {/* The view comes from the address bar and saved preferences, so it can only be read in the browser. */}
       <Suspense fallback={waiting}>
         <BrowserOnly fallback={waiting}>
           <Explorer lang={lang} text={explorerText(lang)} numbers={languageInfo(lang).numbers} />
         </BrowserOnly>
       </Suspense>
-      <section className={styles.about} aria-labelledby="about">
+      <section className={`band ${styles.about}`} data-depth="1" aria-labelledby="about">
         <h2 id="about">{explorer.about}</h2>
         <div>
           {explorer.aboutText.map((text) => <p key={text}><RichText lang={lang}>{text}</RichText></p>)}

@@ -3,7 +3,7 @@
 .chart canvas:active { cursor: grabbing; }
 .chart canvas[data-active="true"] { touch-action: none; }
 .chart canvas:focus-visible { outline: 3px solid var(--magenta); outline-offset: -3px; }
-.hint, .open, .buttons button { background: var(--paper); color: var(--ink); border-radius: 3px; }
+.hint, .open, .buttons button { background: var(--paper); color: var(--ink); border-radius: 4px; }
 .hint { position: absolute; top: 0.6rem; left: 50%; translate: -50%; width: max-content; max-width: calc(100% - 1.2rem); padding: 0.25rem 0.7rem; text-align: center; pointer-events: none; }
 .buttons { position: absolute; left: 0.6rem; bottom: 0.6rem; display: flex; gap: 0.35rem; }
 .buttons button { min-width: 2.6rem; min-height: 2.6rem; padding: 0 0.7rem; border: 1px solid var(--ink); font: 700 1rem/1.2 var(--font-sans); cursor: pointer; touch-action: manipulation; }

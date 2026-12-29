@@ -1,4 +1,5 @@
 import { HISTORY_PATH, MOMENTS } from "@/config/history";
+import { INFO, INFO_IDS } from "@/config/info";
 import { PLACES, placePath } from "@/config/places";
 import { SHEETS, sheetPath } from "@/config/sheets";
 import { UI, fractalsIn } from "@/i18n";
@@ -29,12 +30,16 @@ export function GET() {
     "",
     "## Main pages",
     "",
-    `- [Home](${absoluteUrl("/")}): all ${fractals.length} fractals, and how to read a chart.`,
+    `- [Home](${absoluteUrl("/")}): a live chart, the families of fractals and the place of the day.`,
+    `- [Fractals](${absoluteUrl("/fractals/")}): all ${fractals.length} fractals, in families.`,
     `- [Gallery](${absoluteUrl("/gallery/")}): ${PLACES.length} places worth seeing, each with a page of its own.`,
     `- [Explorer](${absoluteUrl("/explorer/")}): pan, zoom and recolour any of the fractals. The address keeps the view, so a link opens the same spot.`,
+    `- [Make something](${absoluteUrl("/make/")}): snowflakes, plants, posters, zoom videos and live fractals for other websites.`,
+    `- [Learn how it works](${absoluteUrl("/learn/")}): the way in to the pages below, and how to read a chart.`,
     `- [How it works](${absoluteUrl("/how-it-works/")}): orbits, escape, smooth colouring, Newton's method and the limits of zooming.`,
     `- [Draw your own snowflake](${absoluteUrl(SNOWFLAKE_PATH)}): draw a line and watch it grow into a fractal like the Koch snowflake.`,
     `- [Grow a fractal plant](${absoluteUrl(PLANT_PATH)}): make trees and ferns from one repeated rule.`,
+    ...INFO_IDS.map((id) => `- [${UI.en[id].heading}](${absoluteUrl(INFO[id].path)}): ${UI.en[id].intro}`),
     "",
     "## A short history of fractals",
     "",

@@ -64,7 +64,7 @@ export function PlaceView({ lang, slug, id }: { lang: Lang; slug: string; id: st
   return (
     <>
       <JsonLd data={pictureSchema(describe(lang, slug, id))} />
-      <JsonLd data={breadcrumbSchema(lang, nav.home, [[full, `/fractals/${slug}/`], [place.name, placePath(slug, id)]])} />
+      <JsonLd data={breadcrumbSchema(lang, nav.home, [[nav.fractals, "/fractals/"], [full, `/fractals/${slug}/`], [place.name, placePath(slug, id)]])} />
       <article className={styles.article}>
         <div className={styles.words}>
           <div>
@@ -89,7 +89,7 @@ export function PlaceView({ lang, slug, id }: { lang: Lang; slug: string; id: st
         </dl>
       </article>
 
-      <section className={styles.about} aria-labelledby="about">
+      <section className={`band ${styles.about}`} data-depth="1" aria-labelledby="about">
         <h2 id="about">{full}</h2>
         <div>
           <p>{fractal.summary}</p>
@@ -98,7 +98,7 @@ export function PlaceView({ lang, slug, id }: { lang: Lang; slug: string; id: st
         </div>
       </section>
 
-      <section className={styles.more} aria-labelledby="more">
+      <section className={`band ${styles.more}`} data-depth="2" aria-labelledby="more">
         <h2 id="more">{fill(text.more, names)}</h2>
         <ul>
           {fractal.places.filter((other) => other.id !== id).map((other) => (

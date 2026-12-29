@@ -1,0 +1,21 @@
+version: 1
+title: Kontakt zu GoribCo und Fractal Charts
+description: Melde einen Fehler, schlag eine Idee vor oder stell eine Frage zu Fractal Charts, und finde weitere Seiten von GoribCo.
+heading: Kontakt
+intro: Fractal Charts kommt von GoribCo. Wenn etwas falsch ist oder fehlt, möchten wir das wissen.
+ways:
+  issue:
+    title: Fehler melden oder Idee vorschlagen
+    note: Öffnet ein Formular auf GitHub. Dafür brauchst du ein kostenloses Konto. Was du dort schreibst, können alle lesen. Lass Privates also weg.
+    link: Auf GitHub schreiben
+  site:
+    title: Mehr von GoribCo
+    note: Unsere anderen kostenlosen Seiten und Spiele.
+    link: GoribCo besuchen
+sections:
+  - heading: Bevor du schreibst
+    text:
+      - Vielleicht steht die Antwort schon in der [Hilfe](/help/) oder bei den [häufigen Fragen](/faq/).
+  - heading: Wenn du einen Fehler meldest
+    text:
+      - Nenn uns die Adresse der Seite, dein Gerät und deinen Browser und was du kurz davor gemacht hast. Im Explorer gibt dir „Link kopieren“ die genaue Stelle. So sehen wir dasselbe wie du.

@@ -37,10 +37,11 @@ contents/fractals/julia/
 | `tours/<name>/` | A guided tour of the explorer |
 | `worksheets/<name>/` | A worksheet for school |
 | `history/` | The moments of the history page and their sources |
-| `questions/` | The common questions on the home page |
+| `questions/` | The common questions, at `/faq/` |
+| `families/` | The families that fractals belong to. `family:` in the `data.yaml` of a fractal names one |
 | `order.yaml` | In which order fractals, tours and worksheets are shown |
 
-- `{fractals}` is the number of fractals, and `{fractals-2}` two fewer. `[words](/path/)` is a link, `$…$` is TeX. Other `{gaps}` are filled in by the page. Translations need the same links, formulas and other gaps.
+- `{fractals}` is the number of fractals, and `{fractals-2}` two fewer. `[words](/path/)` or `[words](https://…)` is a link, `$…$` is TeX. Other `{gaps}` are filled in by the page. Translations need the same links, formulas and other gaps.
 - A text with a colon and a space, or one that starts with `{`, `[` or a quotation mark, needs quotes around it.
 - `en.yaml` starts with `version: 1`. Raise it when the meaning of a text changes. Translations that still have the old number are then named as out of date. Update them and give them the new number. A corrected typo needs no new version.
 - A text or file that is missing in a translation shows in English, with a warning. A mistake, such as a line that `en.yaml` does not have, stops the build and is named with its file.
@@ -82,6 +83,10 @@ In the repository's Settings, under Pages, set the source to GitHub Actions. Eve
 
 The build writes `sitemap.xml`, `robots.txt` and `llms.txt`, plus the titles, descriptions and structured data of every page. The questions and answers are in the `questions:` of `contents/fractals/` and in `contents/questions/`.
 
+The menu has four parts, Fractals, Explore, Make and Learn, and `src/config/pages.ts` says which pages belong to each. `src/config/info.ts` lists the pages about the site itself: help, common questions, contact, privacy and terms. Their texts are in `contents/pages/`. The privacy page says what the site stores and who hosts it, so change it together with the code, and change the date on it and on the terms.
+
+The search reads `search.json`, one per language, which the build makes from the names in `contents/`.
+
 Crawlers read `robots.txt` only at the root of a domain, so the one under `/mandelbrot/` has no effect. Submit `https://goribco.github.io/mandelbrot/sitemap.xml` in Google Search Console and Bing Webmaster Tools instead.
 
 ## Gallery and places
@@ -96,7 +101,7 @@ After each build, `scripts/make-share-pictures.mts` draws the 1200 × 630 pictur
 
 ## Making a snowflake or a plant
 
-`/draw-a-snowflake/` and `/grow-a-plant/` draw on a canvas in the browser (`src/makers`). The shapes come from plain modules, `src/lib/snowflake.ts` and `src/lib/plant.ts`, which the build also uses for the pictures on the home page and for shared links. The address holds every setting, so keep old addresses working.
+`/draw-a-snowflake/` and `/grow-a-plant/` draw on a canvas in the browser (`src/makers`). The shapes come from plain modules, `src/lib/snowflake.ts` and `src/lib/plant.ts`, which the build also uses for the pictures on the home page and at `/make/` and for shared links. The address holds every setting, so keep old addresses working.
 
 ## Moving colours and sound
 

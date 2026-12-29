@@ -8,3 +8,7 @@ explore: Explore this fractal
 places: Places to visit
 placeAlt: "{place} in the {name}"
 questions: Questions about the {name}
+rule: The rule
+family: More from this family
+previous: "Previous: {name}"
+next: "Next: {name}"

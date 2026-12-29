@@ -1,0 +1,6 @@
+version: 1 # raise it when the meaning of a text here changes; the other languages then show as out of date
+title: All {fractals} fractals, sorted into families
+description: "{fractals} fractals in six families, from the Mandelbrot set to the Koch snowflake. Each has its formula, six places to visit and a live chart."
+imageAlt: Twelve fractals side by side, each drawn as a sea chart.
+intro: "{fractals} shapes in six families. Each has six places picked out to visit."
+gallery: See all {count} places in the gallery

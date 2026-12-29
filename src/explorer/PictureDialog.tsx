@@ -45,12 +45,19 @@ function usualSize(id: SizeId, shown: Size): Size {
 let last: { view: ViewState; framing: Framing; sizeId: SizeId; sideways: boolean | null } | null = null;
 
 /** Lets people frame the view as a picture to keep, and draws it afresh in full size. */
-export function PictureDialog({ text, view, shown, onClose }: { text: ExplorerText; view: ViewState; shown: Size; onClose: () => void }) {
+export function PictureDialog({ text, view, shown, poster, onClose }: {
+  text: ExplorerText;
+  view: ViewState;
+  shown: Size;
+  /** Opens with a paper size. */
+  poster: boolean;
+  onClose: () => void;
+}) {
   const dialog = useRef<HTMLDialogElement>(null);
   const sizes = useRef<HTMLSelectElement>(null);
   /** The chart can be resized behind the dialog. The picture keeps the size it started with. */
   const [first] = useState({ view, shown });
-  const [sizeId, setSizeId] = useState<SizeId>(last?.sizeId ?? "view");
+  const [sizeId, setSizeId] = useState<SizeId>(last && poster === last.sizeId in POSTERS ? last.sizeId : poster ? "a3" : "view");
   const [label, setLabel] = useState(true);
   /** Null as long as nobody has turned the picture. */
   const [sideways, setSideways] = useState<boolean | null>(last?.sideways ?? null);

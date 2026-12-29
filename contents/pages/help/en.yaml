@@ -1,0 +1,30 @@
+version: 1
+title: "Help: move, zoom, colour and save"
+description: How to move around a fractal, find a place, change the colours, save a picture, poster or video, and use Fractal Charts offline.
+heading: Help
+intro: Everything you can do with a chart, and what to do when something does not work.
+sections:
+  - heading: Move and zoom
+    text:
+      - Drag a chart to move it. Pinch with two fingers, or press + and −. In the [explorer](/explorer/) you can also scroll to zoom. On other pages, scrolling moves the page.
+      - A double-click zooms in on that point. With the chart selected, the arrow keys, + and − work too. 0 shows the whole fractal again, and F fills the screen in the explorer.
+  - heading: Find a fractal or place
+    text:
+      - Press the magnifying glass at the top of any page, or the / key, and type a name. In the explorer, “Change fractal” does the same but stays on the chart.
+      - To look around without a name, open [all fractals](/fractals/) or the [gallery](/gallery/). “Surprise me” in the explorer picks a place for you.
+  - heading: Change the colours
+    text:
+      - In the explorer, open “Colours”. “Your own” lets you mix a set. The button for language and display at the top of every page has the colours of all the other pictures, the dark theme and the size of the text.
+  - heading: Save a picture, poster or video
+    text:
+      - Open “Save” in the explorer. A picture can have the shape of your screen, a phone or a square. A poster is drawn at print quality, which can take a few minutes. A video zooms from the whole fractal to the place on your chart, so zoom in first.
+  - heading: Keep or share a place
+    text:
+      - “Copy link” in the explorer gives an address that opens the same spot in the same colours. “My places” keeps places in this browser. They are lost if you clear the browser’s data for this site, so copy the link of a place you care about.
+  - heading: Use it offline
+    text:
+      - After your first visit, the pages in your language and the explorer also open without a connection. Pictures and the pages of single places open offline once you have seen them. “Install app” in the menu for language and display adds an icon to your device.
+  - heading: If something goes wrong
+    text:
+      - If a chart draws slowly, zoom out a little or lower “Step limit” under “Position and detail”. Deep zooms are real work for your device.
+      - If a chart stays empty, reload the page and check that your browser is up to date. If that does not help, [tell us](/contact/).

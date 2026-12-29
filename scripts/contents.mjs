@@ -19,10 +19,10 @@ const CONTENTS = join(ROOT, "contents");
 const GENERATED = join(ROOT, "src/generated");
 const FIRST = "en";
 /** The pages whose texts are in contents/pages/, one folder each. */
-const PAGES = ["home", "gallery", "place", "fractal", "explorer", "how", "classroom", "makers", "history", "not-found"];
+const PAGES = ["home", "fractals", "gallery", "place", "fractal", "explorer", "make", "learn", "how", "classroom", "makers", "history", "help", "faq", "contact", "privacy", "terms", "not-found"];
 /** What contents/site/data.yaml may say about a language. */
 const LANGUAGE_KEYS = ["name", "short", "og", "script", "numbers", "decimal", "hyphens"];
-const FRACTAL_KEYS = ["formula", "home", "params", "power", "constant", "constantReach", "levels", "reach", "sequences", "realAxes", "places"];
+const FRACTAL_KEYS = ["family", "formula", "home", "params", "power", "constant", "constantReach", "levels", "reach", "sequences", "realAxes", "places"];
 const PLACE_KEYS = ["x", "y", "zoom", "params", "colours"];
 
 const isObject = (value) => typeof value === "object" && value !== null && !Array.isArray(value);
@@ -56,6 +56,7 @@ function build() {
   const site = need("site/data.yaml");
   const languages = Object.entries(site.languages ?? {}).map(([code, info]) => ({ code, ...info }));
   const codes = languages.map(({ code }) => code);
+  for (const key of ["url", "github", "contact"]) if (!/^https:\/\//.test(site.maker?.[key] ?? "")) errors.push(`contents/site/data.yaml: maker: needs ${key}: with an address that starts with https://`);
   if (codes[0] !== FIRST) errors.push(`contents/site/data.yaml: "${FIRST}" must be the first of the languages`);
   for (const { code, ...info } of languages) {
     unknown("site/data.yaml", info, LANGUAGE_KEYS);
@@ -141,10 +142,12 @@ function build() {
     for (const key of Object.keys(own ?? {})) if (!wanted.includes(key)) errors.push(`${where} has ${key}, which is not in data.yaml`);
   };
 
+  const families = sorted("families");
   const fractals = sorted("fractals").map((slug) => {
     const file = `fractals/${slug}/data.yaml`;
     const data = need(file);
     unknown(file, data, FRACTAL_KEYS);
+    if (!families.includes(data.family)) errors.push(`contents/${file}: family: must be one of ${families.join(", ")}`);
     if (!data.formula) errors.push(`contents/${file}: needs formula:`);
     for (const key of ["x", "y", "width", "height"]) if (typeof data.home?.[key] !== "number") errors.push(`contents/${file}: home: needs a number for ${key}`);
     const places = Object.entries(data.places ?? {}).map(([id, place]) => {
@@ -160,6 +163,8 @@ function build() {
     const all = names.map((name) => [name, texts(`${part}/${name}`)]);
     return Object.fromEntries(codes.map((code) => [code, Object.fromEntries(all.map(([name, own]) => [name, own[code]]))]));
   };
+  for (const id of families) if (!fractals.some(({ family }) => family === id)) errors.push(`contents/families/${id}/: no fractal is in this family`);
+  const familyTexts = byLanguage(families, "families");
   const fractalTexts = byLanguage(fractals.map(({ slug }) => slug), "fractals");
   for (const { slug, places, power } of fractals) {
     const english = fractalTexts[FIRST]?.[slug] ?? {};
@@ -214,7 +219,7 @@ function build() {
   const json = (value) => JSON.stringify(value, null, 1);
   const files = {
     "site.ts": `${note}export const SITE = ${json({ name: site.name, origin: site.origin, maker: site.maker })};\nexport const LANGUAGES = ${json(languages)} as const;\n`,
-    "fractals.ts": `${note}export const FRACTALS = ${json(fractals)};\nexport const SLUGS = ${json(fractals.map(({ slug }) => slug))} as const;\n`,
+    "fractals.ts": `${note}export const FRACTALS = ${json(fractals)};\nexport const SLUGS = ${json(fractals.map(({ slug }) => slug))} as const;\nexport const FAMILIES = ${json(families)} as const;\n`,
     "tours.ts": `${note}export const TOURS = ${json(Object.fromEntries(tours))} as const;\n`,
     "worksheets.ts": `${note}export const WORKSHEETS = ${json(worksheets)} as const;\n`,
     "history.ts": `${note}export const MOMENTS = ${json(Object.entries(moments).map(([id, moment]) => ({ id, ...moment })))} as const;\nexport const SOURCES = ${json(sources)};\n`,
@@ -223,6 +228,7 @@ function build() {
   for (const code of codes) {
     const own = {
       ui: { ...siteTexts[code], ...ui[code], ...Object.fromEntries(pages.map(([key, all]) => [key, all[code]])), tours: tourTexts[code], questions: questions[code].questions },
+      families: familyTexts[code],
       fractals: fractalTexts[code],
       worksheets: worksheetTexts[code],
       moments: historyTexts[code].moments,

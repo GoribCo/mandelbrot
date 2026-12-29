@@ -8,3 +8,7 @@ explore: यह फ़्रैक्टल देखें
 places: देखने लायक जगहें
 placeAlt: "{place}, {name}"
 questions: "{name} के बारे में सवाल"
+rule: नियम
+family: इसी परिवार से और
+previous: "पिछला: {name}"
+next: "अगला: {name}"

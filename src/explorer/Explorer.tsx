@@ -2,18 +2,21 @@
 
 import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { ChartFrame } from "@/components/ChartFrame";
+import { RecolouredImage } from "@/components/Recoloured";
+import { openSearch } from "@/components/Search";
 import { FRACTALS } from "@/config/fractals";
 import { findTour, tourView } from "@/config/tours";
 import { planFlight } from "@/lib/flight";
 import { fixed, toNumber, type Fixed } from "@/lib/fixed";
 import { followPoint, hasPath } from "@/lib/pointPath";
-import { DEEP_FROM, homeView, infoFor, iterationsFor, parseView, pixelSizeFor, serialiseView, type ViewState } from "@/lib/view";
+import { DEEP_FROM, MIN_ZOOM, homeView, iterationsFor, maxZoomFor, parseView, pixelSizeFor, serialiseView, zoomAt, type ViewState } from "@/lib/view";
 import type { ExplorerText } from "@/i18n";
+import { IMAGES } from "@/images";
+import type { FractalKind } from "@/lib/formulas";
 import type { Lang } from "@/i18n/languages";
 import { onPreferenceChange, readPreference } from "@/lib/preferences";
 import { DEFAULT_PALETTE, movedPaletteId, stillPaletteId } from "@/lib/palettes";
-import { Controls } from "./Controls";
+import { Controls, type Panel } from "./Controls";
 import { EmbedDialog } from "./EmbedDialog";
 import { JuliaPreview } from "./JuliaPreview";
 import { MapRenderer, type RenderStatus } from "./MapRenderer";
@@ -41,6 +44,12 @@ export type ColourFlow = "off" | "moving" | "held";
 /** The colours chosen in the site's settings, for addresses that name none. */
 const preferredColours = () => readPreference("colours") || DEFAULT_PALETTE.id;
 
+/** From this width on there is room for the panel beside the chart. */
+const isWide = () => window.matchMedia("(width >= 64rem)").matches;
+
+/** An address can ask for the panel for saving, as the page "Make" does. */
+const askedPanel = (query: URLSearchParams): Panel | null => (query.get("open") === "save" ? "save" : null);
+
 /** An address can name a view, or a tour to start. */
 function readAddress(query: URLSearchParams): { view: ViewState; tour: TourStop | null } {
   const id = findTour(query.get("tour"));
@@ -55,7 +64,8 @@ export function Explorer({ lang, text, numbers }: { lang: Lang; text: ExplorerTe
   const [view, setView] = useState(start.view);
   const [tour, setTour] = useState(start.tour);
   const [toast, setToast] = useState("");
-  const [picture, setPicture] = useState(false);
+  const [panel, setPanel] = useState<Panel | null>(() => askedPanel(searchParams) ?? (isWide() ? "go" : null));
+  const [picture, setPicture] = useState<"picture" | "poster" | null>(null);
   const [video, setVideo] = useState(false);
   const [embed, setEmbed] = useState(false);
   const [full, setFull] = useState(false);
@@ -88,6 +98,7 @@ export function Explorer({ lang, text, numbers }: { lang: Lang; text: ExplorerTe
       const next = readAddress(searchParams);
       setView(next.view);
       setTour(next.tour);
+      setPanel(askedPanel(searchParams) ?? panel);
     }
   }
 
@@ -118,13 +129,19 @@ export function Explorer({ lang, text, numbers }: { lang: Lang; text: ExplorerTe
     flyTo({ ...tourView(next.id, next.stop, view.paletteId), relief: view.relief });
   }
 
+  /** Jumps to a place, or to a whole fractal. */
+  function visit(kind: FractalKind, id: string) {
+    const place = FRACTALS.find(({ slug }) => slug === kind)!.places.find((other) => other.id === id);
+    const home = homeView(kind, place?.paletteId ?? view.paletteId);
+    setTour(null);
+    move({ ...home, relief: view.relief, ...(place && { x: fixed(place.x), y: fixed(place.y), zoom: place.zoom, params: { ...home.params, ...place.params } }) });
+  }
+
   function surprise() {
     const places = FRACTALS.flatMap(({ slug, places }, f) => places.map((place, i) => ({ slug, place, f, i })))
       .filter(({ slug, place }) => slug !== view.kind || fixed(place.x) !== view.x || fixed(place.y) !== view.y);
     const { slug, place, f, i } = places[Math.floor(Math.random() * places.length)];
-    const home = homeView(slug, place.paletteId ?? view.paletteId);
-    setTour(null);
-    move({ ...home, relief: view.relief, x: fixed(place.x), y: fixed(place.y), zoom: place.zoom, params: { ...home.params, ...place.params } });
+    visit(slug, place.id);
     setToast(`${text.fractals[f].places[i]}, ${text.fractals[f].name}`);
   }
 
@@ -311,7 +328,6 @@ export function Explorer({ lang, text, numbers }: { lang: Lang; text: ExplorerTe
   const previewing = probing === "julia" && view.kind === "mandelbrot";
   const { x: probeX, y: probeY } = probe ?? view;
   const pixel = pixelSizeFor(view, size.width, size.height);
-  const area = { x: view.x, y: view.y, width: size.width * pixel, height: size.height * pixel };
   const pointX = toNumber(probeX);
   const pointY = toNumber(probeY);
   const path = pathing ? followPoint(view.kind, pointX, pointY, view.params, iterationsFor(view)) : null;
@@ -319,22 +335,18 @@ export function Explorer({ lang, text, numbers }: { lang: Lang; text: ExplorerTe
   const pathKey = probe?.held ? `${pointX} ${pointY}` : "";
   const pathOnChart = view.zoom <= PATH_ON_CHART;
 
+  const current = text.fractals.find(({ slug }) => slug === view.kind)!;
+
   return (
-    <div ref={frameRef} className={styles.explorer} data-full={full} data-quiet={quiet}>
+    <div ref={frameRef} className={styles.explorer} data-full={full} data-panel={panel ?? ""} data-quiet={quiet}>
       <div className={styles.stage}>
-        <ChartFrame
-          area={area}
-          columns={Math.max(3, size.width / 130)}
-          rows={Math.max(3, size.height / 110)}
-          realAxes={infoFor(view.kind).realAxes}
-          className={styles.chart}
-        >
+        <div className={styles.chart}>
           <canvas
             ref={canvasRef}
             className={styles.canvas}
             tabIndex={0}
             role="application"
-            aria-label={text.chartOf.replace("{name}", text.fractals.find(({ slug }) => slug === view.kind)!.full)}
+            aria-label={text.chartOf.replace("{name}", current.full)}
             aria-describedby="map-keys"
             onPointerDown={onPointerDown}
             onPointerMove={onPointerMove}
@@ -362,31 +374,47 @@ export function Explorer({ lang, text, numbers }: { lang: Lang; text: ExplorerTe
           {(previewing || pathing) && (
             <>
               <i className={styles.probe} style={{
-                left: `${50 + (toNumber(probeX - area.x) / area.width) * 100}%`,
-                top: `${50 - (toNumber(probeY - area.y) / area.height) * 100}%`,
+                left: `${50 + (toNumber(probeX - view.x) / pixel / size.width) * 100}%`,
+                top: `${50 - (toNumber(probeY - view.y) / pixel / size.height) * 100}%`,
               }} />
               {previewing && <JuliaPreview text={text} x={pointX} y={pointY} paletteId={view.paletteId} relief={view.relief} onOpen={move} />}
               {path && <PathPanel key={pathKey} text={text} x={pointX} y={pointY} path={path} plot={!pathOnChart} playing={probe?.held ?? false}
                 sounding={sound.point} soundOn={sound.on} onSound={() => sound.toggle(path)} />}
             </>
           )}
-          <p className={styles.toast} role="status">{toast && <b>{toast}</b>}</p>
+          <div className={styles.corner}>
+            {full ? <button type="button" className={styles.over} onClick={leaveFull}>{text.exitFull}</button> : (
+              <button type="button" className={styles.pick} aria-haspopup="dialog" onClick={() => openSearch(({ slug, id }) => visit(slug as FractalKind, id))}>
+                <RecolouredImage key={view.kind} name={view.kind} src={IMAGES[view.kind]!.src} own={DEFAULT_PALETTE.id} width={800} height={600} alt="" />
+                <span><b>{current.name}</b>{text.change}</span>
+              </button>
+            )}
+            <p className={styles.toast} role="status">{toast && <b>{toast}</b>}</p>
+            {status === "drawing" && <p className={styles.drawing}>{text.drawing}</p>}
+          </div>
+          <div className={styles.zoom}>
+            <button type="button" aria-label={text.zoomIn} title={text.zoomIn} disabled={view.zoom >= maxZoomFor(view.kind)}
+              onClick={() => move((now) => zoomAt(now, 2, 0, 0))}>+</button>
+            <button type="button" aria-label={text.zoomOut} title={text.zoomOut} disabled={view.zoom <= MIN_ZOOM}
+              onClick={() => move((now) => zoomAt(now, 0.5, 0, 0))}>−</button>
+          </div>
           {flow !== "off" && (
-            <button type="button" className={styles.flow} onClick={() => setColourFlow(flow === "moving" ? "held" : "moving")}>
+            <button type="button" className={`${styles.over} ${styles.flow}`} onClick={() => setColourFlow(flow === "moving" ? "held" : "moving")}>
               {flow === "moving" ? text.flowHold : text.flowGo}
             </button>
           )}
-          {full && <button type="button" className={styles.leave} onClick={leaveFull}>{text.exitFull}</button>}
-        </ChartFrame>
+        </div>
         {tour && <TourPanel text={text} at={tour} onGo={(stop) => goTo({ ...tour, stop })} onEnd={() => setTour(null)} />}
       </div>
-      <Controls text={text} numbers={numbers} view={view} drawing={status === "drawing"} onChange={move} onReset={() => move(resetPlace)}
+      <Controls text={text} numbers={numbers} view={view} panel={panel} onPanel={setPanel} onUncover={() => {
+        if (!isWide()) setPanel(null);
+      }} onChange={move} onReset={() => move(resetPlace)}
         onSurprise={surprise}
         flow={flow}
         onFlow={setColourFlow}
-        onPicture={() => {
+        onPicture={(what) => {
           holdColours();
-          setPicture(true);
+          setPicture(what);
         }}
         onVideo={() => {
           holdColours();
@@ -405,7 +433,7 @@ export function Explorer({ lang, text, numbers }: { lang: Lang; text: ExplorerTe
           setProbe(null);
         }}
         takeThumbnail={takeThumbnail} />
-      {picture && <PictureDialog text={text} view={view} shown={size} onClose={() => setPicture(false)} />}
+      {picture && <PictureDialog text={text} view={view} shown={size} poster={picture === "poster"} onClose={() => setPicture(null)} />}
       {embed && <EmbedDialog text={text} lang={lang} view={view} onClose={() => setEmbed(false)} />}
       {video && <VideoDialog text={text} view={view} shown={size} onClose={() => setVideo(false)} />}
     </div>

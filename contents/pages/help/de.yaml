@@ -1,0 +1,30 @@
+version: 1
+title: "Hilfe: bewegen, zoomen, färben, speichern"
+description: So bewegst du dich in einem Fraktal, findest einen Ort, änderst die Farben, speicherst Bild, Poster oder Video und nutzt Fractal Charts offline.
+heading: Hilfe
+intro: Alles, was du mit einer Karte machen kannst, und was hilft, wenn etwas nicht klappt.
+sections:
+  - heading: Bewegen und zoomen
+    text:
+      - Zieh an einer Karte, um sie zu verschieben. Zoome mit zwei Fingern oder mit + und −. Im [Explorer](/explorer/) zoomt auch das Mausrad. Auf den anderen Seiten bewegt es die Seite.
+      - Ein Doppelklick zoomt auf den Punkt. Ist die Karte ausgewählt, gehen auch die Pfeiltasten, + und −. Mit 0 siehst du wieder das ganze Fraktal, und mit F füllt der Explorer den Bildschirm.
+  - heading: Ein Fraktal oder einen Ort finden
+    text:
+      - Drück auf die Lupe oben auf jeder Seite oder auf die Taste / und tipp einen Namen ein. Im Explorer macht „Fraktal wechseln“ dasselbe, bleibt aber auf der Karte.
+      - Zum Stöbern ohne Namen gibt es [alle Fraktale](/fractals/) und die [Galerie](/gallery/). „Überrasch mich“ im Explorer sucht einen Ort für dich aus.
+  - heading: Farben ändern
+    text:
+      - Öffne im Explorer „Farben“. Dort kannst du auch eigene mischen. Der Knopf für Sprache und Anzeige oben auf jeder Seite hat die Farben aller anderen Bilder, das dunkle Design und die Schriftgröße.
+  - heading: Bild, Poster oder Video speichern
+    text:
+      - Öffne im Explorer „Sichern“. Ein Bild kann die Form deines Bildschirms, eines Handys oder eines Quadrats haben. Ein Poster wird in Druckqualität gezeichnet, das kann ein paar Minuten dauern. Ein Video zoomt vom ganzen Fraktal zum Ort auf deiner Karte. Zoome also erst hinein.
+  - heading: Einen Ort behalten oder teilen
+    text:
+      - „Link kopieren“ im Explorer gibt dir eine Adresse, die dieselbe Stelle in denselben Farben öffnet. „Meine Orte“ behält Orte in diesem Browser. Sie gehen verloren, wenn du die Browserdaten dieser Website löschst. Kopiere also den Link zu Orten, die dir wichtig sind.
+  - heading: Ohne Internet nutzen
+    text:
+      - Nach dem ersten Besuch öffnen sich die Seiten in deiner Sprache und der Explorer auch ohne Verbindung. Bilder und die Seiten einzelner Orte gehen offline, sobald du sie einmal gesehen hast. „App installieren“ im Menü für Sprache und Anzeige legt ein Symbol auf deinem Gerät an.
+  - heading: Wenn etwas nicht klappt
+    text:
+      - Zeichnet eine Karte langsam, zoome etwas heraus oder senke die „Schrittgrenze“ unter „Position und Details“. Tiefe Zooms sind für dein Gerät echte Arbeit.
+      - Bleibt eine Karte leer, lade die Seite neu und prüfe, ob dein Browser aktuell ist. Hilft das nicht, [sag uns Bescheid](/contact/).

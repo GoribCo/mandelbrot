@@ -37,11 +37,11 @@ export function GalleryView({ lang }: { lang: Lang }) {
           })),
         }}
       />
-      <JsonLd data={breadcrumbSchema(lang, nav.home, [[nav.gallery, PATH]])} />
+      <JsonLd data={breadcrumbSchema(lang, nav.home, [[nav.fractals, "/fractals/"], [nav.gallery, PATH]])} />
       <header className={styles.top}>
         <div>
           <h1>{nav.gallery}</h1>
-          <p>{fill(gallery.intro, { count })}</p>
+          <p className="lead">{fill(gallery.intro, { count })}</p>
         </div>
         <Suspense fallback={<GalleryFilterField {...filter} />}><GalleryFilter {...filter} /></Suspense>
       </header>
@@ -61,6 +61,7 @@ export function GalleryView({ lang }: { lang: Lang }) {
           </ul>
         </section>
       ))}
+      <div className={styles.end} />
       <SiteFooter lang={lang} />
     </>
   );

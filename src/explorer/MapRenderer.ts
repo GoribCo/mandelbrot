@@ -145,10 +145,20 @@ export class MapRenderer {
     // Hidden, or squeezed out by an open keyboard. A canvas without a size cannot be copied, so keep the last one.
     if (width < 1 || height < 1) return;
     if (this.canvas.width === width && this.canvas.height === height) return;
-    this.canvas.width = width;
-    this.canvas.height = height;
-    if (this.view) {
+    const { view, canvas, scratch } = this;
+    // Setting the size empties the canvas, so carry the old picture over until the new one is drawn.
+    if (view) {
+      scratch.width = canvas.width;
+      scratch.height = canvas.height;
+      scratch.getContext("2d")?.drawImage(canvas, 0, 0);
+    }
+    const before = view && this.pixelSize(view);
+    canvas.width = width;
+    canvas.height = height;
+    if (view && before) {
+      const scale = before / this.pixelSize(view);
       this.fillBackground();
+      this.context.drawImage(scratch, (width - scratch.width * scale) / 2, (height - scratch.height * scale) / 2, scratch.width * scale, scratch.height * scale);
       this.start();
     }
   }

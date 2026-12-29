@@ -1,3 +1,4 @@
+family: magnets
 formula: |-
   \begin{aligned} &z_{k+1} = z_k - \frac{z_k^{\,n} - 1}{n\, z_k^{\,n-1}} \\
   &z_0 = \text{pixel} \end{aligned}

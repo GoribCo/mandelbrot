@@ -1,8 +1,5 @@
 version: 1 # raise it when the meaning of a text here changes; the other languages then show as out of date
 noScript: This page needs JavaScript. The rest of the site works without it.
-home:
-  title: Make your own fractal
-  note: Two rules to play with. You can save the picture or share a link to it.
 grow: Watch it grow
 stop: Stop
 surprise: Surprise me

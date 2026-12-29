@@ -1,4 +1,11 @@
 # In which order things are shown. A folder that is not named here comes after the others.
+families:
+  - mandelbrot
+  - ships
+  - julia
+  - magnets
+  - rules
+  - steps
 fractals:
   - mandelbrot
   - julia

@@ -1,3 +1,4 @@
+family: steps
 formula: |-
   \begin{aligned} &f_1 = \begin{pmatrix} 0.85x + 0.04y \\
   -0.04x + 0.85y + 1.6 \end{pmatrix} \\

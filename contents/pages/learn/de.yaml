@@ -1,0 +1,22 @@
+version: 1 # the version of en.yaml that this translation follows
+title: "Fraktale verstehen: Regeln, Geschichte, Übungen"
+description: Wie man Fraktalbilder liest, wie die Regeln funktionieren, wer die Formen fand, und kostenlose Arbeitsblätter.
+imageAlt: Eine Julia-Menge, Kreise in einem Kreis und das Sierpinski-Dreieck.
+heading: Verstehen, wie es geht
+intro: Was die Bilder bedeuten, wer sie fand und wie man sie im Unterricht nutzt.
+how:
+  title: So funktioniert es
+  note: Folge einem Punkt und sieh, warum er bleibt oder entkommt.
+history:
+  title: Eine kurze Geschichte
+  note: Von griechischen Kreisen bis zu einer Frage, die noch offen ist.
+classroom:
+  title: Für den Unterricht
+  note: Sechs Arbeitsblätter über Fraktale für 9 bis 18 Jahre, mit Lösungen. Kostenlos zum Ausdrucken.
+legend: So liest du die Karten
+land: Land
+landNote: Punkte, die bleiben. Auch wenn du die Formel ewig wiederholst, laufen die Zahlen nie davon.
+water: Wasser
+waterNote: Punkte, die entkommen. Die Farbe zeigt, nach wie vielen Schritten. Darum wechselt sie an der Küste am schnellsten.
+contour: Höhenlinie
+contourNote: "Hier steigt die Zahl der Schritte um eins. Dichte Linien heißen: Eine kleine Bewegung ändert viel."

@@ -1,5 +1,5 @@
 /** Page text in every language, from contents/. Import it in server components only, or visitors download all of it. */
-import { FRACTALS, type FractalInfo, type Place } from "../config/fractals.ts";
+import { FAMILIES, FRACTALS, type FamilyId, type FractalInfo, type Place } from "../config/fractals.ts";
 import { TEXTS } from "../generated/texts.ts";
 import type { FractalKind } from "../lib/formulas.ts";
 import { LANGUAGES, languageInfo, type Lang } from "./languages.ts";
@@ -56,6 +56,17 @@ export function fractalsIn(lang: Lang): readonly LocalFractal[] {
   const list = translated.get(lang) ?? FRACTALS.map((fractal) => translate(fractal, lang));
   translated.set(lang, list);
   return list;
+}
+
+export interface LocalFamily {
+  id: FamilyId;
+  name: string;
+  note: string;
+  fractals: readonly LocalFractal[];
+}
+
+export function familiesIn(lang: Lang): readonly LocalFamily[] {
+  return FAMILIES.map((id) => ({ id, ...TEXTS[lang].families[id], fractals: fractalsIn(lang).filter(({ family }) => family === id) }));
 }
 
 export function fractalIn(lang: Lang, slug: string): LocalFractal | undefined {

@@ -1,8 +1,5 @@
 version: 1 # the version of en.yaml that this translation follows
 noScript: এই পাতার জন্য জাভাস্ক্রিপ্ট দরকার। সাইটের বাকি অংশ এটি ছাড়াই চলে।
-home:
-  title: নিজের ফ্র্যাক্টাল বানান
-  note: দুটি নিয়ম নিয়ে খেলুন। ছবি সেভ করা যায়, লিংকও শেয়ার করা যায়।
 grow: বেড়ে ওঠা দেখুন
 stop: থামান
 surprise: চমকে দিন

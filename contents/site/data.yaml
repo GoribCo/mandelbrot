@@ -8,6 +8,8 @@ maker:
   name: GoribCo
   url: https://goribco.github.io/
   github: https://github.com/GoribCo
+  # Where visitors can write to you: the form for a new issue of the repository.
+  contact: https://github.com/GoribCo/mandelbrot/issues/new
   copyright: © 2026 GoribCo
 
 # Languages of the site. Every folder in contents/ has a file of texts for each: en.yaml, bn.yaml …

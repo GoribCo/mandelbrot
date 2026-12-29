@@ -8,6 +8,7 @@ import { createHash } from "node:crypto";
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync } from "node:fs";
 import { availableParallelism } from "node:os";
 import sharp from "sharp";
+import { INFO, INFO_IDS } from "../src/config/info.ts";
 import { SHEETS } from "../src/config/sheets.ts";
 import { PLACES } from "../src/config/places.ts";
 import { shareImageOf } from "../src/config/site.ts";
@@ -65,6 +66,9 @@ async function mosaic(file: string, names: string[], columns: number): Promise<v
     .composite(tiles).jpeg({ quality: 84 }).toFile(`out/og/${file}`);
 }
 await mosaic("gallery.jpg", PLACES.filter((_, i) => i % 12 === 5).slice(0, 12).map(({ slug, id }) => `${slug}-${id}`), 4);
+await mosaic("fractals.jpg", ["mandelbrot", "burning-ship", "julia", "newton", "collatz", "apollonian-gasket"], 3);
+await mosaic("learn.jpg", ["julia", "apollonian-gasket", "sierpinski-triangle"], 3);
+await Promise.all(INFO_IDS.map((id) => sharp(picture(INFO[id].picture)).resize(WIDTH, HEIGHT).jpeg({ quality: 84 }).toFile(`out/og/${id}.jpg`)));
 await mosaic("history.jpg", ["apollonian-gasket", "newton", "koch-snowflake", "julia-rabbit", "mandelbrot", "barnsley-fern"], 3);
 await mosaic("classroom.jpg", SHEETS.map(({ picture: name }) => name), 3);
 
@@ -77,4 +81,5 @@ async function row(file: string, drawings: string[]): Promise<void> {
 await row("snowflakes.jpg", (["koch", "spikes", "blocks"] as const).map((line, i) =>
   snowflakeSvg({ base: (["hexagon", "triangle", "square"] as const)[i], line: LINES[line], inwards: false, steps: 4, colours: ["night", "ember", "chart"][i] }, WIDTH / 3, HEIGHT)));
 await row("plants.jpg", (["tree", "fern", "bush"] as const).map((plant, i) => plantSvg({ ...PLANTS[plant], colours: ["chart", "night", "ember"][i] }, WIDTH / 3, HEIGHT)));
-console.log(`Made ${places.length + SHEETS.length + 5} pictures for shared links. Drew ${missing.length} places; the others were kept from the last build.`);
+await row("make.jpg", [snowflakeSvg({ base: "hexagon", line: LINES.koch, inwards: false, steps: 4, colours: "night" }, WIDTH / 2, HEIGHT), plantSvg({ ...PLANTS.tree, colours: "chart" }, WIDTH / 2, HEIGHT)]);
+console.log(`Made ${places.length + SHEETS.length + INFO_IDS.length + 8} pictures for shared links. Drew ${missing.length} places; the others were kept from the last build.`);

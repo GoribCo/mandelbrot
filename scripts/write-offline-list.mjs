@@ -53,7 +53,7 @@ const files = [
   ...all.filter(
     (file) =>
       /^_next\/static\/.+\.(js|css)$/.test(file) || isNeededFont(file) ||
-      /^(([a-z]{2}\/)?manifest\.webmanifest|icon\.svg)$/.test(file) ||
+      /^(([a-z]{2}\/)?(?:manifest\.webmanifest|search\.json)|icon\.svg)$/.test(file) ||
       // What the router loads instead of a whole page when a link is followed.
       (/(^|\/)(index|__next\..+)\.txt$/.test(file) && !/^(404|_not-found|embed)\//.test(file)),
   ),

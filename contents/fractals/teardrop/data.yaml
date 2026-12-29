@@ -1,3 +1,4 @@
+family: mandelbrot
 formula: |-
   \begin{aligned} &z_{n+1} = z_n^2 + \frac{1}{p} \\
   &z_0 = 0, \quad p = \text{pixel} \end{aligned}

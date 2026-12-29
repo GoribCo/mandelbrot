@@ -28,11 +28,11 @@ export function HowView({ lang }: { lang: Lang }) {
   return (
     <>
       <JsonLd data={articleSchema({ lang, title, description, path: PATH, image: "how-it-works.png", about: subjects.map((name) => ({ name })) })} />
-      <JsonLd data={breadcrumbSchema(lang, nav.home, [[nav.how, PATH]])} />
+      <JsonLd data={breadcrumbSchema(lang, nav.home, [[nav.learn, "/learn/"], [nav.how, PATH]])} />
       <article className={styles.article}>
         <header>
           <h1>{how.heading}</h1>
-          <p className={styles.lead}>{how.lead}</p>
+          <p className="lead">{how.lead}</p>
         </header>
 
         <section>

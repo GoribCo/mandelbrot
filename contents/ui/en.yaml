@@ -5,12 +5,20 @@ nav:
   home: Home
   fractals: Fractals
   gallery: Gallery
-  explorer: Explorer
+  explore: Explore
+  make: Make
+  learn: Learn
   how: How it works
   classroom: For the classroom
+search:
+  label: Find a fractal or place
+  short: Search
+  none: Nothing has that name. Try “ship” or “spiral”.
+  failed: The list could not be loaded. Check your connection and try again.
+  close: Close
 footer:
   drawn: Every picture here is drawn from its formula. The explorer runs on your own device.
-  makers: makers of free websites, games and developer tools.
+  more: More free sites and games
 install:
   button: Install app
   before: Tap Share
@@ -46,12 +54,17 @@ embedded:
   hint: Click or tap to zoom and move
   open: Open in Fractal Charts
 controls:
+  tabs:
+    go: Go
+    colours: Colours
+    save: Save
+  change: Change fractal
+  follow: Follow a point
+  detail: Position and detail
+  poster: Make a poster
   title: Explorer
-  fractal: Fractal
   zoomOut: Zoom out
   zoomIn: Zoom in
-  settings: Settings
-  done: Done
   showAll: Show all
   copy: Copy link
   copied: Link copied

@@ -1,0 +1,15 @@
+version: 1 # raise it when the meaning of a text here changes; the other languages then show as out of date
+title: Make a fractal, a poster or a zoom video
+description: Draw your own snowflake, grow a fractal plant, print a poster, record a zoom video or put a live fractal on your website. Free, in your browser.
+imageAlt: A snowflake, a tree and a fern, each grown from one short rule.
+heading: Make something
+intro: Draw a fractal of your own, or take a view home as a picture, poster or video.
+poster:
+  title: Make a poster
+  note: Any view of the explorer, sharp enough to print at A2. Smaller sizes fit a phone or desktop.
+video:
+  title: Record a zoom video
+  note: Zoom in on a place you like, and save the way there as a video.
+embed:
+  title: Put a live fractal on your website
+  note: For a blog or a school page. Choose a view, then copy a few lines of code.

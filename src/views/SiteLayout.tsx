@@ -2,14 +2,14 @@ import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { EarlyScript } from "@/components/EarlyScript";
-import { Picture } from "@/components/Picture";
 import { InstallButton } from "@/components/InstallButton";
 import { JsonLd } from "@/components/JsonLd";
 import { OfflineSupport } from "@/components/OfflineSupport";
+import { SearchButton, SearchDialog } from "@/components/Search";
 import { SettingsButton, SettingsMenu } from "@/components/SettingsMenu";
 import { TabBar, TopNav } from "@/components/SiteNav";
 import { BASE_PATH, MAKER, SITE_NAME, SITE_ORIGIN } from "@/config/site";
-import { UI, fractalsIn } from "@/i18n";
+import { UI } from "@/i18n";
 import { htmlAttributes, localPath, type Lang } from "@/i18n/languages";
 import { fontClasses } from "@/lib/fonts";
 import { siteSchema } from "@/lib/schema";
@@ -50,22 +50,16 @@ export function SiteLayout({ lang, children }: { lang: Lang; children: ReactNode
         <a className="skip" href="#main">{ui.skip}</a>
         <header className="site-header">
           <Link href={localPath(lang, "/")} className="site-name">{SITE_NAME}</Link>
+          <TopNav lang={lang} text={ui.nav} />
           <div>
-            <TopNav lang={lang} text={ui.nav} />
+            <SearchButton text={ui.search} />
             <InstallButton text={ui.install} />
             <SettingsButton lang={lang} label={ui.settings.title} />
           </div>
         </header>
         <main id="main">{children}</main>
-        <TabBar lang={lang} text={ui.nav} settings={ui.settings.title}>
-          <ul>
-            {fractalsIn(lang).map(({ slug, name }) => (
-              <li key={slug}>
-                <Link href={localPath(lang, `/fractals/${slug}/`)}><Picture name={slug} alt="" sizes="33vw" />{name}</Link>
-              </li>
-            ))}
-          </ul>
-        </TabBar>
+        <TabBar lang={lang} text={ui.nav} search={ui.search} settings={ui.settings.title} />
+        <SearchDialog lang={lang} text={ui.search} />
         <SettingsMenu lang={lang} text={ui.settings} palettes={ui.palettes} />
         <OfflineSupport />
       </body>

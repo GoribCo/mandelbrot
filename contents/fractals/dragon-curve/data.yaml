@@ -1,3 +1,4 @@
+family: steps
 formula: |-
   \begin{aligned} &f_1(z) = \tfrac{1}{2}(1 + i)\, z \\
   &f_2(z) = 1 - \tfrac{1}{2}(1 - i)\, z \end{aligned}

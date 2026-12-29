@@ -44,7 +44,7 @@ export function SheetView({ lang, id }: { lang: Lang; id: string }) {
   return (
     <>
       <JsonLd data={worksheetSchema({ ...describe(lang, id), ages: sheet.ages, minutes: sheet.minutes })} />
-      <JsonLd data={breadcrumbSchema(lang, nav.home, [[nav.classroom, "/classroom/"], [text.title, sheetPath(id)]])} />
+      <JsonLd data={breadcrumbSchema(lang, nav.home, [[nav.learn, "/learn/"], [nav.classroom, "/classroom/"], [text.title, sheetPath(id)]])} />
       <div className={styles.sheet}>
         <div className={`${styles.bar} screen-only`}>
           <p><Link href={localPath(lang, "/classroom/")}>{classroom.all}</Link><br />{sheetFacts(lang, sheet)}</p>
@@ -91,8 +91,8 @@ export function SheetView({ lang, id }: { lang: Lang; id: string }) {
           {source}
         </section>
       </div>
-      <section className={`${styles.others} screen-only`} aria-labelledby="others">
-        <h2 id="others">{classroom.others}</h2>
+      <section className="band screen-only" data-depth="1" aria-labelledby="others">
+        <div className="band-top"><h2 id="others">{classroom.others}</h2></div>
         <SheetList lang={lang} except={id} />
       </section>
       <SiteFooter lang={lang} />

@@ -25,11 +25,11 @@ export function HistoryView({ lang }: { lang: Lang }) {
   return (
     <>
       <JsonLd data={articleSchema({ lang, title, description, path: HISTORY_PATH, image: IMAGE, about: how.subjects.map((name) => ({ name })) })} />
-      <JsonLd data={breadcrumbSchema(lang, nav.home, [[history.nav, HISTORY_PATH]])} />
+      <JsonLd data={breadcrumbSchema(lang, nav.home, [[nav.learn, "/learn/"], [history.nav, HISTORY_PATH]])} />
       <article className={styles.article}>
         <header>
           <h1>{history.heading}</h1>
-          <p>{history.lead}</p>
+          <p className="lead">{history.lead}</p>
         </header>
         <ol>
           {MOMENTS.map((moment) => {

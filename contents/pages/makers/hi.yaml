@@ -1,8 +1,5 @@
 version: 1 # the version of en.yaml that this translation follows
 noScript: इस पेज के लिए जावास्क्रिप्ट चाहिए। बाकी साइट इसके बिना भी चलती है।
-home:
-  title: अपना फ़्रैक्टल बनाएँ
-  note: दो नियम, जिनसे आप खेल सकते हैं। तस्वीर सहेजें या उसका लिंक शेयर करें।
 grow: बढ़ते हुए देखें
 stop: रोकें
 surprise: कुछ नया दिखाएँ

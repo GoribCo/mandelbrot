@@ -3,15 +3,12 @@
 import { useEffect, useState } from "react";
 import type { ExplorerText } from "@/i18n";
 import { toNumber } from "@/lib/fixed";
-import type { FractalKind, FractalParams } from "@/lib/formulas";
+import type { FractalParams } from "@/lib/formulas";
 import type { TourId } from "@/config/tours";
 import { hasPath } from "@/lib/pointPath";
 import { PALETTES, isOwnPalette, ownPaletteId, stillPaletteId } from "@/lib/palettes";
 import { readPreference } from "@/lib/preferences";
-import {
-  DEEP_FROM, DEEP_MAX_ZOOM, MIN_ZOOM,
-  homeView, infoFor, iterationRange, iterationsFor, maxZoomFor, serialiseView, zoomAt, type ViewState,
-} from "@/lib/view";
+import { DEEP_FROM, DEEP_MAX_ZOOM, homeView, infoFor, iterationRange, iterationsFor, maxZoomFor, serialiseView, type ViewState } from "@/lib/view";
 import type { ColourFlow, Probing } from "./Explorer";
 import { formatCentre, formatZoom } from "./format";
 import { canMakeVideo } from "./makeVideo";
@@ -22,18 +19,25 @@ import styles from "./Explorer.module.css";
 
 type Change = (next: ViewState | ((current: ViewState) => ViewState)) => void;
 
+const PANELS = ["go", "colours", "save"] as const;
+export type Panel = (typeof PANELS)[number];
+
+/** Three buttons, each with a panel of its own. Pressing the open one puts it away. */
 export function Controls({
-  text, numbers, view, drawing, onChange, onReset, onSurprise, onPicture, onVideo, onEmbed, onFull, onTour, flow, onFlow, probing, onProbing, takeThumbnail,
+  text, numbers, view, panel, onPanel, onUncover, onChange, onReset, onSurprise, onPicture, onVideo, onEmbed, onFull, onTour, flow, onFlow, probing, onProbing, takeThumbnail,
 }: {
   text: ExplorerText;
   /** The locale to write numbers in. */
   numbers: string;
   view: ViewState;
-  drawing: boolean;
+  panel: Panel | null;
+  onPanel: (next: Panel | null) => void;
+  /** Gives the chart its room back, where the panel takes much of it. */
+  onUncover: () => void;
   onChange: Change;
   onReset: () => void;
   onSurprise: () => void;
-  onPicture: () => void;
+  onPicture: (what: "picture" | "poster") => void;
   onVideo: () => void;
   onEmbed: () => void;
   onFull: () => void;
@@ -46,11 +50,9 @@ export function Controls({
 }) {
   const info = infoFor(view.kind);
   const { constantReach = 2 } = info;
-  /** Phones and tablets keep everything but the basics in a sheet. */
-  const [open, setOpen] = useState(false);
-  /** Runs something that happens on the chart, so uncover it. */
-  const close = (action: () => void) => () => {
-    setOpen(false);
+  /** Runs something that happens on the chart. */
+  const uncover = (action: () => void) => () => {
+    onUncover();
     action();
   };
   const paletteId = stillPaletteId(view.paletteId);
@@ -63,42 +65,24 @@ export function Controls({
       className={styles.controls}
       onSubmit={(event) => event.preventDefault()}
       onKeyDown={(event) => {
-        if (event.key === "Escape") setOpen(false);
+        if (event.key !== "Escape" || !panel) return;
+        onPanel(null);
+        event.currentTarget.querySelector<HTMLElement>('[aria-expanded="true"]')?.focus();
       }}
     >
-      <h1 className={styles.title}>{text.title}</h1>
-
-      <label className={`${styles.field} ${styles.fractal}`}>
-        <span>{text.fractal}</span>
-        <select
-          value={view.kind}
-          onChange={(event) => onChange({ ...homeView(event.target.value as FractalKind, view.paletteId), relief: view.relief })}
-        >
-          {text.fractals.map(({ slug, name }) => <option key={slug} value={slug}>{name}</option>)}
-        </select>
-      </label>
-      {/* Like the list above, this goes to another fractal. Small screens have it at the top of the sheet. */}
-      <button type="button" className={`${styles.wide} ${styles.besideList}`} onClick={onSurprise}>{text.surprise}</button>
-
-      <div className={styles.zoom}>
-        <button type="button" disabled={view.zoom <= MIN_ZOOM}
-          onClick={() => onChange((current) => zoomAt(current, 0.5, 0, 0))}><b aria-hidden="true">−</b><span>{text.zoomOut}</span></button>
-        <button type="button" disabled={view.zoom >= maxZoomFor(view.kind)}
-          onClick={() => onChange((current) => zoomAt(current, 2, 0, 0))}><b aria-hidden="true">+</b><span>{text.zoomIn}</span></button>
+      <h1 className={styles.hidden}>{text.title}</h1>
+      <div className={styles.tabs}>
+        {PANELS.map((id) => (
+          <button key={id} type="button" aria-expanded={panel === id} aria-controls={`panel-${id}`}
+            onClick={() => onPanel(panel === id ? null : id)}>{text.tabs[id]}</button>
+        ))}
       </div>
-      <button type="button" className={styles.toggle} aria-expanded={open} aria-controls="settings"
-        onClick={() => setOpen(!open)}>{open ? text.done : text.settings}</button>
 
-      <div id="settings" className={styles.settings} data-open={open}>
-        <button type="button" className={`${styles.wide} ${styles.inSheet}`} onClick={close(onSurprise)}>{text.surprise}</button>
+      <div id="panel-go" className={styles.panel} hidden={panel !== "go"}>
         <div className={styles.buttons}>
+          <button type="button" onClick={uncover(onSurprise)}>{text.surprise}</button>
           <button type="button" onClick={onReset}>{text.showAll}</button>
-          <button type="button" onClick={close(onFull)}>{text.full}</button>
-          <button type="button" onClick={close(onPicture)}>{text.save}</button>
-          {canMakeVideo() && <button type="button" onClick={close(onVideo)}>{text.saveVideo}</button>}
-          <CopyLink text={text} view={view} />
-          <ShareLink text={text} view={view} />
-          <button type="button" onClick={close(onEmbed)}>{text.embed}</button>
+          <button type="button" onClick={uncover(onFull)}>{text.full}</button>
         </div>
 
         {info.constant && (
@@ -131,6 +115,78 @@ export function Controls({
           </label>
         )}
 
+        <details className={styles.more}>
+          <summary>{text.tours}</summary>
+          <TourList text={text} onStart={(id) => uncover(() => onTour(id))()} />
+        </details>
+        <SavedPlaces text={text} numbers={numbers} view={view} takeThumbnail={takeThumbnail} onOpen={(next) => uncover(() => onChange(next))()} />
+
+        {(view.kind === "mandelbrot" || hasPath(view.kind)) && (
+          <details className={styles.more}>
+            <summary>{text.follow}</summary>
+            <div className={styles.group}>
+              {hasPath(view.kind) && (
+                <>
+                  <label className={styles.check}>
+                    <input type="checkbox" checked={probing === "path"} onChange={(event) => onProbing(event.target.checked ? "path" : null)} />
+                    <b>{text.path}</b>
+                  </label>
+                  <p className={styles.note}>{view.zoom < DEEP_FROM ? text.pathNote : text.pathDeep}</p>
+                  {probing === "path" && view.zoom < DEEP_FROM && <p className={styles.note}>{text.soundNote}</p>}
+                </>
+              )}
+              {view.kind === "mandelbrot" && (
+                <>
+                  <label className={styles.check}>
+                    <input type="checkbox" checked={probing === "julia"} onChange={(event) => onProbing(event.target.checked ? "julia" : null)} />
+                    <b>{text.preview}</b>
+                  </label>
+                  <p className={styles.note}>{text.previewNote}</p>
+                  <button type="button" className={styles.wide} onClick={() => onChange(juliaOf(toNumber(view.x), toNumber(view.y), view))}>{text.julia}</button>
+                </>
+              )}
+            </div>
+          </details>
+        )}
+        <details className={styles.more}>
+          <summary>{text.detail}</summary>
+          <div className={styles.group}>
+          <dl className={styles.position}>
+            <dt>{text.centre}</dt>
+            <dd>
+              {formatCentre(view.x, view.zoom)}<br />
+              {formatCentre(view.y, view.zoom, info.realAxes ? "" : "i")}
+            </dd>
+            <dt>{text.zoom}</dt>
+            <dd>{formatZoom(view.zoom, numbers)}×</dd>
+          </dl>
+          {view.zoom >= maxZoomFor(view.kind) && (
+            <p className={styles.note}>{view.zoom >= DEEP_MAX_ZOOM ? text.deepestExact : text.deepest}</p>
+          )}
+          <div className={styles.iterations}>
+            <Slider label={info.levels ? text.levels : text.steps} value={iterationsFor(view)} {...iterationRange(view.kind, view.zoom)} step={info.levels ? 1 : 10}
+              onChange={(iterations) => onChange((current) => ({ ...current, iterations }))} />
+            <label className={styles.check}>
+              <input type="checkbox" checked={view.iterations === null}
+                onChange={(event) => {
+                  const iterations = event.target.checked ? null : iterationsFor(view);
+                  onChange((current) => ({ ...current, iterations }));
+                }} />
+              <span>{text.auto}</span>
+            </label>
+            <p className={styles.note}>
+              {info.levels ? text.levelsNote : info.sequences ? text.averageNote : text.stepsNote}
+            </p>
+          </div>
+
+          <p id="map-keys" className={styles.note}>
+            {text.keys}
+          </p>
+          </div>
+        </details>
+      </div>
+
+      <div id="panel-colours" className={styles.panel} hidden={panel !== "colours"}>
         <fieldset className={styles.palettes}>
           <legend>{text.colours}</legend>
           {PALETTES.map(({ id, stops, inside }) => (
@@ -171,73 +227,18 @@ export function Controls({
           </label>
           {flow !== "off" && <p className={styles.note}>{text.flowNote}</p>}
         </div>
-
-        <details className={styles.more}>
-          <summary>{text.tours}</summary>
-          <TourList text={text} onStart={(id) => close(() => onTour(id))()} />
-        </details>
-        <SavedPlaces text={text} numbers={numbers} view={view} takeThumbnail={takeThumbnail} onOpen={(next) => close(() => onChange(next))()} />
-
-        <dl className={styles.position}>
-          <dt>{text.centre}</dt>
-          <dd>
-            {formatCentre(view.x, view.zoom)}<br />
-            {formatCentre(view.y, view.zoom, info.realAxes ? "" : "i")}
-          </dd>
-          <dt>{text.zoom}</dt>
-          <dd>{formatZoom(view.zoom, numbers)}×</dd>
-        </dl>
-        {view.zoom >= maxZoomFor(view.kind) && (
-          <p className={styles.note}>{view.zoom >= DEEP_MAX_ZOOM ? text.deepestExact : text.deepest}</p>
-        )}
-
-        {(view.kind === "mandelbrot" || hasPath(view.kind)) && (
-          <div className={styles.iterations}>
-            {hasPath(view.kind) && (
-              <>
-                <label className={styles.check}>
-                  <input type="checkbox" checked={probing === "path"} onChange={(event) => onProbing(event.target.checked ? "path" : null)} />
-                  <b>{text.path}</b>
-                </label>
-                <p className={styles.note}>{view.zoom < DEEP_FROM ? text.pathNote : text.pathDeep}</p>
-                {probing === "path" && view.zoom < DEEP_FROM && <p className={styles.note}>{text.soundNote}</p>}
-              </>
-            )}
-            {view.kind === "mandelbrot" && (
-              <>
-                <label className={styles.check}>
-                  <input type="checkbox" checked={probing === "julia"} onChange={(event) => onProbing(event.target.checked ? "julia" : null)} />
-                  <b>{text.preview}</b>
-                </label>
-                <p className={styles.note}>{text.previewNote}</p>
-                <button type="button" className={styles.wide} onClick={() => onChange(juliaOf(toNumber(view.x), toNumber(view.y), view))}>{text.julia}</button>
-              </>
-            )}
-          </div>
-        )}
-
-        <div className={styles.iterations}>
-          <Slider label={info.levels ? text.levels : text.steps} value={iterationsFor(view)} {...iterationRange(view.kind, view.zoom)} step={info.levels ? 1 : 10}
-            onChange={(iterations) => onChange((current) => ({ ...current, iterations }))} />
-          <label className={styles.check}>
-            <input type="checkbox" checked={view.iterations === null}
-              onChange={(event) => {
-                const iterations = event.target.checked ? null : iterationsFor(view);
-                onChange((current) => ({ ...current, iterations }));
-              }} />
-            <span>{text.auto}</span>
-          </label>
-          <p className={styles.note}>
-            {info.levels ? text.levelsNote : info.sequences ? text.averageNote : text.stepsNote}
-          </p>
-        </div>
-
-        <p id="map-keys" className={styles.note}>
-          {text.keys}
-        </p>
-        <a href="#about" className={styles.aboutLink} onClick={() => setOpen(false)}>{text.about}</a>
       </div>
-      <p className={styles.status}>{drawing ? text.drawing : ""}</p>
+
+      <div id="panel-save" className={styles.panel} hidden={panel !== "save"}>
+        <div className={styles.buttons}>
+          <button type="button" onClick={() => onPicture("picture")}>{text.save}</button>
+          <button type="button" onClick={() => onPicture("poster")}>{text.poster}</button>
+          {canMakeVideo() && <button type="button" onClick={onVideo}>{text.saveVideo}</button>}
+          <CopyLink text={text} view={view} />
+          <ShareLink text={text} view={view} />
+          <button type="button" onClick={onEmbed}>{text.embed}</button>
+        </div>
+      </div>
     </form>
   );
 }

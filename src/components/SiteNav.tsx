@@ -2,82 +2,58 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useRef, type ReactNode } from "react";
+import type { ReactNode } from "react";
+import { SECTIONS, SECTION_IDS, sectionOf, type Section } from "@/config/pages";
 import { localPath, splitPath, type Lang } from "@/i18n/languages";
 import type { Ui } from "@/i18n/types";
+import { SearchButton } from "./Search";
 import { SettingsButton } from "./SettingsMenu";
 import styles from "./SiteNav.module.css";
 
-/** Which part of the site is open. The export adds a trailing slash, so compare beginnings. */
-function useSection() {
-  const { path } = splitPath(usePathname());
-  if (path.startsWith("/fractals")) return "fractals";
-  if (path.startsWith("/gallery")) return "gallery";
-  if (path.startsWith("/explorer")) return "explorer";
-  if (path.startsWith("/how-it-works")) return "how";
-  return path === "/" ? "home" : null;
-}
+const ICONS: Record<Section, ReactNode> = {
+  fractals: <path d="M4 4h6.500v6.500H4zM13.500 4H20v6.500h-6.500zM4 13.500h6.500V20H4zM13.500 13.500H20V20h-6.500z" />,
+  explore: <><circle cx="12" cy="12" r="8.500" /><path d="m15.800 8.200-2.300 5.300-5.300 2.300 2.300-5.300z" /></>,
+  make: <path d="m4 20 1-4L16.500 4.500l3 3L8 19zM14 7l3 3" />,
+  learn: <path d="M12 6.500C10 5 7 4.500 3.500 4.500V18c3.500 0 6.500.5 8.500 2 2-1.500 5-2 8.500-2V4.500C17 4.500 14 5 12 6.500zM12 6.500V20" />,
+};
 
 type Text = Ui["nav"];
 
+/** The open part of the site, and whether its own page is open or one that belongs to it. */
+function useCurrent() {
+  const { path } = splitPath(usePathname());
+  const section = sectionOf(path);
+  return { isHome: path === "/", mark: (id: Section) => (id !== section ? undefined : path === SECTIONS[id][0] ? "page" : "true") } as const;
+}
+
 /** Links in the header, on laptops and larger. */
 export function TopNav({ lang, text }: { lang: Lang; text: Text }) {
-  const section = useSection();
-  const current = (name: string) => (section === name ? "page" : undefined);
+  const { mark } = useCurrent();
   return (
     <nav aria-label={text.label} className={styles.top}>
-      <Link href={localPath(lang, "/#fractals")} aria-current={section === "fractals" ? "true" : undefined}>{text.fractals}</Link>
-      <Link href={localPath(lang, "/gallery/")} aria-current={current("gallery")}>{text.gallery}</Link>
-      <Link href={localPath(lang, "/explorer/")} aria-current={current("explorer")}>{text.explorer}</Link>
-      <Link href={localPath(lang, "/how-it-works/")} aria-current={current("how")}>{text.how}</Link>
+      {SECTION_IDS.map((id) => <Link key={id} href={localPath(lang, SECTIONS[id][0])} aria-current={mark(id)}>{text[id]}</Link>)}
     </nav>
   );
 }
 
-/** Tabs along the bottom of phones and tablets. `children` is the list of fractals in the pop-up sheet. */
-export function TabBar({ lang, text, settings, children }: { lang: Lang; text: Text; settings: string; children: ReactNode }) {
-  const section = useSection();
-  const sheet = useRef<HTMLDivElement>(null);
-  const current = (name: string) => (section === name ? "page" : undefined);
+/** Tabs along the bottom of phones and tablets. */
+export function TabBar({ lang, text, search, settings }: { lang: Lang; text: Text; search: Ui["search"]; settings: string }) {
+  const { isHome, mark } = useCurrent();
   return (
-    <>
-      <nav aria-label={text.label} className={styles.tabs}>
-        <Link href={localPath(lang, "/")} aria-current={current("home")}>
-          <Icon><path d="M4 11.5 12 4l8 7.500V20h-5.500v-5h-5v5H4z" /></Icon>
-          {text.home}
+    <nav aria-label={text.label} className={styles.tabs}>
+      <Link href={localPath(lang, "/")} aria-current={isHome ? "page" : undefined}>
+        <Icon><path d="M4 11.500 12 4l8 7.500V20h-5.500v-5h-5v5H4z" /></Icon>
+        {text.home}
+      </Link>
+      {SECTION_IDS.map((id) => (
+        <Link key={id} href={localPath(lang, SECTIONS[id][0])} aria-current={mark(id)}>
+          <Icon>{ICONS[id]}</Icon>
+          {text[id]}
         </Link>
-        <button type="button" popoverTarget="fractal-sheet" aria-current={section === "fractals" ? "true" : undefined}>
-          <Icon><path d="M4 4h6.500v6.500H4zM13.500 4H20v6.500h-6.500zM4 13.500h6.500V20H4zM13.500 13.500H20V20h-6.500z" /></Icon>
-          {text.fractals}
-        </button>
-        <Link href={localPath(lang, "/gallery/")} aria-current={current("gallery")}>
-          <Icon><path d="M3.500 5h17v14h-17zM3.500 16l5-5 4 4 3-3 5 4.500" /><circle cx="15.500" cy="8.700" r="1.300" /></Icon>
-          {text.gallery}
-        </Link>
-        <Link href={localPath(lang, "/explorer/")} aria-current={current("explorer")}>
-          <Icon><circle cx="12" cy="12" r="8.500" /><path d="m15.800 8.200-2.300 5.300-5.300 2.300 2.300-5.300z" /></Icon>
-          {text.explorer}
-        </Link>
-        <Link href={localPath(lang, "/how-it-works/")} aria-current={current("how")}>
-          <Icon><path d="M12 6.500C10 5 7 4.500 3.500 4.500v13.500c3.500 0 6.500.5 8.500 2 2-1.500 5-2 8.500-2V4.500C17 4.500 14 5 12 6.500zM12 6.500V20" /></Icon>
-          {text.how}
-        </Link>
-        <SettingsButton lang={lang} label={settings} className={styles.railOnly} />
-      </nav>
-      <div
-        ref={sheet}
-        id="fractal-sheet"
-        popover="auto"
-        role="dialog"
-        aria-label={text.fractals}
-        className={styles.sheet}
-        onClick={(event) => {
-          if ((event.target as Element).closest("a")) sheet.current?.hidePopover();
-        }}
-      >
-        {children}
-      </div>
-    </>
+      ))}
+      <SearchButton text={search} className={styles.railOnly} />
+      <SettingsButton lang={lang} label={settings} className={styles.railOnly} />
+    </nav>
   );
 }
 

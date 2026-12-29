@@ -9,6 +9,11 @@
   --shoal: light-dark(#b5dbe5, #28495a);
   --deep: light-dark(#4796b3, #5fa9c4);
   --land: light-dark(#f2d68a, #4d4326);
+  /* The water under a page gets deeper on the way down. */
+  --band-1: light-dark(#d9ebef, #10293a);
+  --band-2: light-dark(#a9d0dc, #14384a);
+  --band-3: #0f4257;
+  --floor: #0a2a38;
   /* For links and lines. Behind white text, use --fill. */
   --magenta: light-dark(#a11d68, #f294c5);
   --fill: #a11d68;
@@ -17,7 +22,8 @@
   --font-sans: var(--font-latin), var(--font-indic, "Gill Sans"), sans-serif;
   --size: 100%;
   --gutter: clamp(1rem, 3.5vw, 3rem);
-  --header: 4rem;
+  --strip: 7px;
+  --header: calc(4.25rem + var(--strip));
   /* Space kept free for the tabs of phones and tablets: along the bottom, or down the left edge. */
   --tabs: 0px;
   --rail: 0px;
@@ -36,7 +42,8 @@ html { font-size: calc(var(--size) * var(--scale, 1)); }
 @media (width >= 150rem) { :root { --size: 131.25%; } }
 @media (width < 64rem) {
   :root {
-    --header: calc(3.25rem + env(safe-area-inset-top));
+    --strip: 0px;
+    --header: calc(3.5rem + env(safe-area-inset-top));
     --tabs: calc(4.25rem + env(safe-area-inset-bottom));
   }
 }
@@ -45,7 +52,7 @@ html { font-size: calc(var(--size) * var(--scale, 1)); }
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header) + 1rem); -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 body {
@@ -53,12 +60,13 @@ body {
   padding: 0 0 var(--tabs) var(--rail);
   background: var(--paper);
   color: var(--ink);
-  font: 400 1.1875rem/1.5 var(--font-sans);
+  font: 400 1.0625rem/1.5 var(--font-sans);
+  font-synthesis: none;
 }
 h1, h2, h3 { font-weight: 800; line-height: 1.08; text-wrap: balance; margin: 0; }
-h1 { font-size: clamp(2.5rem, 5.2vw, 4rem); letter-spacing: -0.015em; }
-h2 { font-size: clamp(1.75rem, 3vw, 2.25rem); letter-spacing: -0.01em; }
-h3 { font-size: 1.375rem; }
+h1 { font-size: clamp(2.6rem, 5.4vw, 4.5rem); line-height: 1; letter-spacing: -0.025em; }
+h2 { font-size: clamp(1.7rem, 3.2vw, 2.5rem); letter-spacing: -0.015em; }
+h3 { font-size: 1.25rem; font-weight: 700; line-height: 1.2; }
 p { margin: 0; text-wrap: pretty; }
 a { color: var(--magenta); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 2px; }
@@ -69,15 +77,15 @@ img { display: block; max-width: 100%; height: auto; filter: brightness(var(--ch
 /* Without scripts nothing draws, so the stand-in takes the place of the empty chart. */
 noscript:has(img) + img { display: none; }
 
-/* Bangla and Hindi letters have marks above and below, and no italics. */
+/* Bangla and Hindi letters have marks above and below. */
 html:not([data-script="Latin"]) body {
   /* The space comes from the Latin font, which is narrow beside these letters. */
   word-spacing: 0.1em;
+  font-size: 1.125rem;
   line-height: 1.65;
-  font-synthesis: none;
 }
 html:not([data-script="Latin"]) :is(h1, h2, h3) { line-height: 1.3; letter-spacing: 0; }
-html:not([data-script="Latin"]) h1 { font-size: clamp(2.1rem, 4.4vw, 3.4rem); }
+html:not([data-script="Latin"]) h1 { font-size: clamp(2.1rem, 4.4vw, 3.6rem); }
 h3 { overflow-wrap: anywhere; }
 [data-hyphens] :is(h1, h2, h3, p) { hyphens: auto; overflow-wrap: break-word; }
 .katex .brahmic_fallback { font-family: var(--font-indic), sans-serif; }
@@ -86,39 +94,56 @@ h3 { overflow-wrap: anywhere; }
 .skip:focus { left: 1rem; top: 0.5rem; }
 
 .site-header {
-  min-height: var(--header);
-  padding: 0 var(--gutter);
+  position: sticky;
+  z-index: 6;
+  top: 0;
+  height: var(--header);
+  padding: 0 var(--gutter) var(--strip);
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 0 1.5rem;
+  gap: clamp(1rem, 2.2vw, 2rem);
+  background: var(--paper);
 }
-.site-header a { color: var(--ink); text-decoration: none; }
-.site-header a:hover { text-decoration: underline; }
-.site-header > div { display: flex; align-items: center; gap: 0.6rem; }
-.site-header nav { margin-right: 0.9rem; }
-.site-name { font-weight: 800; font-size: 1.375rem; padding: 0.4rem 0; }
+/* The scaled edge of a chart runs under the header. The menu marks where you are on it. */
+.site-header::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--strip);
+  border-block: 1px solid var(--ink);
+  background: repeating-linear-gradient(90deg, var(--ink) 0 4rem, var(--surface) 4rem 8rem);
+}
+.site-header > div { margin-left: auto; display: flex; align-items: center; gap: 0.5rem; }
+.site-name { font-weight: 800; font-size: 1.375rem; letter-spacing: -0.01em; padding: 0.4rem 0; white-space: nowrap; color: var(--ink); text-decoration: none; }
 
-.site-footer {
-  margin-top: 6rem;
-  padding: 2rem var(--gutter) 2.5rem;
-  background: var(--land);
-  display: grid;
-  gap: 1rem;
-}
-.site-footer nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
-.site-footer a { color: var(--ink); padding: 0.3rem 0; }
+/* Pages are made of these. Bands with a depth are filled, and run from edge to edge. */
+.page { padding: clamp(1.75rem, 4vw, 3rem) var(--gutter) clamp(3rem, 6vw, 5rem); }
+.lead { margin-top: 0.9rem; max-width: 42rem; font-size: 1.25rem; line-height: 1.45; color: var(--ink-soft); }
+.band { padding: clamp(2.75rem, 6vw, 4.5rem) var(--gutter); }
+.band[data-depth="1"] { background: var(--band-1); }
+.band[data-depth="2"] { background: var(--band-2); --ink-soft: var(--ink); }
+.band[data-depth="3"] { background: var(--band-3); color: #e8f3f5; --ink: #e8f3f5; --ink-soft: #c3d8de; --line: #4d7f92; --magenta: #f2d68a; }
+.band-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 0.75rem 2rem; margin-bottom: 1.75rem; }
+.band-top a { font-weight: 600; }
 
 .button {
-  display: inline-block;
-  padding: 0.65rem 1.2rem;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.9rem;
+  padding: 0.4rem 1.2rem;
+  border: 0;
   background: var(--fill);
   color: #fff;
+  font: inherit;
   font-weight: 700;
+  line-height: 1.2;
   text-decoration: none;
-  border-radius: 3px;
+  border-radius: 4px;
+  cursor: pointer;
+  touch-action: manipulation;
 }
+.button[data-quiet] { background: var(--surface); color: var(--ink); }
+.button[data-quiet]:hover { background: var(--land); }
 .button:hover { background: #7f124f; }
 
 /* Wide formulas scroll by themselves instead of widening the page. */
@@ -127,19 +152,10 @@ h3 { overflow-wrap: anywhere; }
 .formula .katex-display > .katex { text-align: left; padding-right: 0.2em; }
 @media (max-width: 30rem) { .formula .katex { font-size: 1.02em; } }
 
-/* Phones and tablets: the name stays in view at the top, like an app's title bar. */
+/* Phones and tablets have the scaled edge on their tabs. */
 @media (width < 64rem) {
-  html { scroll-padding-top: calc(var(--header) + 1rem); }
-  .site-header {
-    position: sticky;
-    top: 0;
-    z-index: 4;
-    height: var(--header);
-    padding-top: env(safe-area-inset-top);
-    background: var(--paper);
-    border-bottom: 1px solid var(--shoal);
-  }
-  .site-footer { margin-top: 4rem; }
+  .site-header { padding-top: env(safe-area-inset-top); border-bottom: 1px solid var(--line); }
+  .site-header::after { display: none; }
 }
 @media (width < 64rem) and (height < 30rem) and (orientation: landscape) {
   /* The rail already leads home, and the pictures need the height. */

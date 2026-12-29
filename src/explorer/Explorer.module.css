@@ -1,14 +1,9 @@
-.explorer {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 18.5rem;
-  gap: 1.75rem;
-  height: calc(100dvh - var(--header));
-  min-height: 34rem;
-  padding: 0 var(--gutter) 1.25rem;
-}
+/* The chart fills the window below the header. An open panel stands beside it, and a closed one leaves its three buttons on it. */
+.explorer { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); height: calc(100dvh - var(--header)); min-height: 30rem; }
+.explorer:not([data-panel=""]) { grid-template-columns: minmax(0, 1fr) 20.5rem; }
 /* The chart, with the words of a tour under it. */
-.stage { min-width: 0; min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; }
-.chart { min-width: 0; min-height: 0; }
+.stage { min-width: 0; min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; background: var(--paper); }
+.chart { position: relative; min-width: 0; min-height: 0; overflow: hidden; background: var(--shoal); }
 .canvas {
   position: absolute;
   inset: 0;
@@ -18,7 +13,7 @@
   cursor: grab;
 }
 .canvas:active { cursor: grabbing; }
-.canvas:focus-visible { outline: 3px solid var(--magenta); outline-offset: -3px; }
+.canvas:focus-visible { outline: 3px solid var(--fill); outline-offset: -3px; }
 .failure {
   position: absolute;
   inset: auto 1rem 1rem;
@@ -26,13 +21,23 @@
   background: var(--surface);
   border: 2px solid var(--magenta);
 }
-.about { padding: 3.5rem var(--gutter) 0; display: grid; grid-template-columns: minmax(12rem, 1fr) 3fr; gap: 1rem 3rem; }
-.about > div { display: grid; gap: 1rem; max-width: 40rem; }
+.about { display: grid; grid-template-columns: minmax(12rem, 1fr) 3fr; gap: 1rem 3rem; }
+.about > div { display: grid; gap: 1rem; max-width: 44rem; }
 .about ul { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; }
-.waiting { display: grid; place-items: center; }
+.waiting { place-items: center; background: var(--shoal); }
+.hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-.controls { overflow-y: auto; padding: 0 0.5rem 1rem 0.25rem; display: grid; gap: 1.1rem; align-content: start; }
-.title { font-size: 1.75rem; line-height: 1.35rem; margin: 0; }
+.controls { position: relative; min-height: 0; display: flex; flex-direction: column; background: var(--surface); border-left: 1px solid var(--ink); }
+.tabs { flex: none; display: flex; }
+.tabs button { flex: 1; min-width: 0; min-height: 3.25rem; padding: 0.25rem 0.9rem; border: 0; border-bottom: 1px solid var(--line); background: none; color: var(--ink); font: 700 1.0625rem/1.2 var(--font-sans); cursor: pointer; touch-action: manipulation; }
+.tabs button:hover { color: var(--magenta); }
+.tabs button[aria-expanded="true"] { box-shadow: inset 0 -4px var(--fill); }
+.tabs :focus-visible { outline-offset: -4px; }
+.explorer[data-panel=""] .controls { position: absolute; z-index: 1; top: 1rem; right: 1rem; border: 1px solid var(--ink); border-radius: 4px; overflow: hidden; }
+.explorer[data-panel=""] .tabs button { flex: none; min-height: 2.9rem; border: 0; }
+.panel { min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 1.1rem 1.1rem 1.5rem; display: grid; gap: 0.9rem; align-content: start; }
+.panel[hidden] { display: none; }
+.group { display: grid; gap: 1.1rem; }
 .field { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.3rem; }
 .field > span { display: flex; justify-content: space-between; font-weight: 700; }
 .field output { font-weight: 400; font-variant-numeric: tabular-nums lining-nums; }
@@ -44,26 +49,27 @@
   color: inherit;
   background: var(--surface);
   border: 1px solid var(--ink);
-  border-radius: 3px;
+  border-radius: 4px;
 }
 .field input[type="range"] { width: 100%; height: 1.5rem; margin: 0; accent-color: var(--magenta); }
-.buttons, .zoom { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
-.buttons button, .zoom button, .toggle, .wide {
+.buttons { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
+.own .buttons { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.buttons button, .wide {
   font: inherit;
-  font-weight: 500;
-  min-height: 2.6rem;
-  padding: 0.35rem 0.6rem;
+  font-weight: 600;
+  line-height: 1.2;
+  min-height: 2.8rem;
+  padding: 0.35rem 0.9rem;
+  text-align: left;
+  touch-action: manipulation;
   color: var(--ink);
-  background: var(--surface);
-  border: 1px solid var(--ink);
-  border-radius: 3px;
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: 4px;
   cursor: pointer;
 }
 .buttons button { overflow-wrap: anywhere; hyphens: auto; }
-.buttons button:last-child:nth-child(odd) { grid-column: 1 / -1; }
-.besideList { margin-top: -0.6rem; }
-.buttons button:hover, .zoom button:hover:not(:disabled), .toggle:hover, .wide:hover { background: var(--land); }
-.zoom button:disabled { opacity: 0.45; cursor: default; }
+.buttons button:hover:not(:disabled), .wide:hover { border-color: var(--ink); }
 .position {
   display: grid;
   grid-template-columns: 4rem 1fr;
@@ -74,17 +80,16 @@
 .position dt { font-weight: 700; }
 .position dd { margin: 0; overflow-wrap: anywhere; }
 .palettes { border: 0; padding: 0; margin: 0; display: grid; gap: 0.15rem; }
-.palettes legend { font-weight: 700; padding: 0 0 0.3rem; }
-.palettes label { display: grid; grid-template-columns: auto 5.5rem 1fr; align-items: center; gap: 0.6rem; min-height: 2rem; cursor: pointer; }
+.palettes legend { padding: 0; }
+.palettes label { display: grid; grid-template-columns: auto 5.5rem 1fr; align-items: center; gap: 0.6rem; min-height: 2.5rem; cursor: pointer; }
 .palettes input, .check input { accent-color: var(--magenta); width: 1.05rem; height: 1.05rem; margin: 0; flex: none; }
 .swatch { height: 1.1rem; border: 1px solid var(--ink); }
 .iterations { display: grid; gap: 0.4rem; }
 .check { display: flex; align-items: center; gap: 0.6rem; min-height: 2rem; cursor: pointer; }
 .note { margin: 0; font-size: 0.9375rem; line-height: 1.35; color: var(--ink-soft); }
-.status { margin: 0; min-height: 1.5em; font-style: italic; }
 
-.more { display: grid; gap: 0.6rem; border-top: 1px solid var(--line); padding-top: 0.7rem; }
-.more summary { font-weight: 700; min-height: 2rem; cursor: pointer; touch-action: manipulation; }
+.more { border-top: 1px solid var(--line); padding-top: 0.7rem; }
+.more summary { padding: 0.35rem 0; font-weight: 700; cursor: pointer; touch-action: manipulation; }
 .more[open] summary { margin-bottom: 0.5rem; }
 .more > * + .note, .more > * + ul { margin-top: 0.6rem; }
 .more .wide, .iterations .wide, .own .wide { width: 100%; }
@@ -93,7 +98,7 @@
 .places li { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr) 2.6rem; align-items: center; gap: 0.5rem; }
 .places button { padding: 0; border: 1px solid var(--ink); border-radius: 0; background: none; color: inherit; cursor: pointer; }
 .places img { width: 100%; }
-.places input { font: inherit; width: 100%; min-height: 2.6rem; padding: 0.25rem 0.4rem; color: inherit; background: none; border: 1px solid transparent; border-radius: 3px; text-overflow: ellipsis; }
+.places input { font: inherit; width: 100%; min-height: 2.6rem; padding: 0.25rem 0.4rem; color: inherit; background: none; border: 1px solid transparent; border-radius: 4px; text-overflow: ellipsis; }
 .places input:hover, .places input:focus { border-color: var(--line); background: var(--surface); }
 .places .remove { min-height: 2.6rem; border-color: transparent; font: 1.5rem/1 var(--font-sans); }
 .places .remove:hover { background: var(--land); }
@@ -108,11 +113,25 @@
 .own button:disabled { opacity: 0.45; cursor: default; }
 
 /* Over the chart. */
-.toast { position: absolute; left: 0.75rem; top: 0.75rem; margin: 0; pointer-events: none; }
-.toast b, .preview, .leave, .flow { background: var(--paper); color: var(--ink); border-radius: 2px; }
-.toast b { display: block; padding: 0.3rem 0.7rem; font-style: italic; }
+.corner { position: absolute; left: 1rem; top: 1rem; max-width: calc(100% - 2rem); display: grid; gap: 0.5rem; justify-items: start; pointer-events: none; }
+.corner button { pointer-events: auto; }
+.pick { display: flex; align-items: center; gap: 0.8rem; padding: 0.4rem 1rem 0.4rem 0.4rem; border: 1px solid var(--ink); border-radius: 4px; background: var(--surface); color: var(--ink-soft); font: 400 1rem/1.25 var(--font-sans); text-align: left; cursor: pointer; touch-action: manipulation; }
+.pick:hover { background: var(--land); color: var(--ink); }
+.pick img { flex: none; width: 3.5rem; height: auto; }
+.pick b { display: block; color: var(--ink); font-size: 1.0625rem; }
+.zoom { position: absolute; left: 1rem; bottom: 1rem; display: grid; overflow: hidden; border: 1px solid var(--ink); border-radius: 4px; background: var(--surface); }
+.zoom button { width: 2.9rem; height: 2.9rem; padding: 0; border: 0; background: none; color: var(--ink); font: 500 1.6rem/1 var(--font-sans); cursor: pointer; touch-action: manipulation; }
+.zoom button + button { border-top: 1px solid var(--ink); }
+.zoom button:hover:not(:disabled) { background: var(--land); }
+.zoom button:disabled { opacity: 0.45; cursor: default; }
+.zoom button:focus-visible { outline-offset: -4px; }
+.drawing { padding: 0 0.5rem; background: var(--paper); border-radius: 2px; }
+.toast:empty { display: none; }
+.toast b, .preview, .over { background: var(--paper); color: var(--ink); border-radius: 2px; }
+.toast b { display: block; padding: 0.3rem 0.7rem; }
 .probe { position: absolute; width: 0.9rem; height: 0.9rem; margin: -0.45rem; border: 2px solid var(--fill); border-radius: 50%; background: #fff; pointer-events: none; }
-.preview { position: absolute; right: 0.75rem; top: 0.75rem; width: min(17rem, 42%); margin: 0; padding: 0.4rem; display: grid; gap: 0.3rem; }
+.explorer[data-panel=""] .preview { top: 5rem; }
+.preview { position: absolute; right: 1rem; top: 1rem; width: min(17rem, 42%); margin: 0; padding: 0.4rem; display: grid; gap: 0.3rem; }
 .preview canvas { width: 100%; aspect-ratio: 4 / 3; }
 .preview figcaption { font-size: 0.9375rem; line-height: 1.3; font-variant-numeric: tabular-nums lining-nums; }
 .pathOnChart { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
@@ -137,19 +156,19 @@
   .pathLine[data-playing="true"] { stroke-dasharray: 1; animation: follow 4s ease-out; }
 }
 @keyframes follow { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-.preview button, .tour button, .leave, .flow, .actions > *, .frameTools > * {
+.preview button, .tour button, .over, .actions > *, .frameTools > * {
   font: 500 1rem/1.2 var(--font-sans);
   min-height: 2.6rem;
   padding: 0.35rem 0.8rem;
   color: var(--ink);
   background: var(--surface);
   border: 1px solid var(--ink);
-  border-radius: 3px;
+  border-radius: 4px;
   cursor: pointer;
   touch-action: manipulation;
 }
-.preview button:hover, .tour button:hover:not(:disabled), .leave:hover, .flow:hover, .actions > *:hover:not(:disabled), .frameTools > *:hover { background: var(--land); }
-.tour { padding: 0.8rem 0.5rem 0.4rem 1.9rem; display: grid; gap: 0.6rem; align-content: start; }
+.preview button:hover, .tour button:hover:not(:disabled), .over:hover, .actions > *:hover:not(:disabled), .frameTools > *:hover { background: var(--land); }
+.tour { padding: 0.9rem 1rem 1rem; display: grid; gap: 0.6rem; align-content: start; }
 .tour > p { max-width: 44rem; }
 /* Long words in large text scroll, so that the chart keeps most of the room. */
 .stage > .tour { max-height: 38dvh; overflow-y: auto; }
@@ -159,21 +178,21 @@
 .tour button:last-child:not(.main) { margin-left: auto; }
 .tour button:disabled, .actions button:disabled { opacity: 0.45; cursor: default; }
 .tour .main, .actions .main, .tour .main:hover:not(:disabled), .actions .main:hover { background: var(--fill); border-color: var(--fill); color: #fff; font-weight: 700; }
-.leave { position: absolute; left: 0.75rem; top: calc(0.75rem + env(safe-area-inset-top)); transition: opacity 0.3s; }
 
-/* Full screen: the chart covers everything, without its border. */
-.explorer[data-full="true"] .stage { position: fixed; z-index: 10; inset: 0; background: var(--paper); }
-.explorer[data-full="true"] .chart { position: relative; display: block; }
-.explorer[data-full="true"] .chart > [aria-hidden] { display: none; }
-.explorer[data-full="true"] .chart > :last-child { position: absolute; inset: 0; }
-.explorer[data-full="true"] .toast { top: calc(4rem + env(safe-area-inset-top)); }
+/* Beside the zoom buttons. */
+.flow { position: absolute; left: 4.75rem; bottom: 1rem; }
+.over, .zoom { transition: opacity 0.3s; }
+
+/* Full screen: the chart covers everything. */
+.explorer[data-full="true"] .stage { position: fixed; z-index: 10; inset: 0; }
+.explorer[data-full="true"] .corner { top: calc(1rem + env(safe-area-inset-top)); left: calc(1rem + env(safe-area-inset-left)); }
+.explorer[data-full="true"] :is(.zoom, .flow) { bottom: calc(1rem + env(safe-area-inset-bottom)); }
+.explorer[data-full="true"] .preview { top: 1rem; }
 .explorer[data-full="true"] .tour { padding: 0.8rem 1.25rem calc(1rem + env(safe-area-inset-bottom)); }
-.flow { position: absolute; left: 0.75rem; bottom: 0.75rem; transition: opacity 0.3s; }
-.explorer[data-full="true"] .flow { bottom: calc(0.75rem + env(safe-area-inset-bottom)); }
-.explorer[data-quiet="true"] :is(.leave, .flow):not(:focus-visible) { opacity: 0; }
+.explorer[data-quiet="true"] :is(.over, .zoom):not(:focus-visible, :focus-within) { opacity: 0; }
 .explorer[data-quiet="true"] .canvas { cursor: none; }
 
-.dialog { width: min(34rem, 100vw - 1.5rem); max-height: calc(100dvh - 1.5rem); padding: 0; border: 1px solid var(--ink); border-radius: 3px; background: var(--paper); color: var(--ink); overscroll-behavior: contain; }
+.dialog { width: min(34rem, 100vw - 1.5rem); max-height: calc(100dvh - 1.5rem); padding: 0; border: 1px solid var(--ink); border-radius: 4px; background: var(--paper); color: var(--ink); overscroll-behavior: contain; }
 .dialog::backdrop { background: rgb(12 28 37 / 0.6); }
 .dialog > div { display: grid; gap: 1rem; padding: 1.2rem 1.3rem 1.4rem; }
 .picture { justify-self: center; max-width: 100%; width: 100%; max-height: 45dvh; display: grid; place-items: center; background: var(--surface); outline: 1px solid var(--line); }
@@ -182,7 +201,7 @@
 .picture label { display: grid; gap: 0.5rem; padding: 1rem; text-align: center; }
 .picture p { padding: 1rem; }
 .dialog p { margin: 0; }
-.code { width: 100%; padding: 0.5rem 0.6rem; font: 0.875rem/1.4 ui-monospace, monospace; overflow-wrap: anywhere; color: inherit; background: var(--surface); border: 1px solid var(--ink); border-radius: 3px; resize: vertical; }
+.code { width: 100%; padding: 0.5rem 0.6rem; font: 0.875rem/1.4 ui-monospace, monospace; overflow-wrap: anywhere; color: inherit; background: var(--surface); border: 1px solid var(--ink); border-radius: 4px; resize: vertical; }
 .making { display: grid; gap: 0.5rem; }
 .making progress { width: 100%; }
 /* The picture to save. Its shape is that of the file. */
@@ -200,98 +219,38 @@
 .picture progress { width: 100%; accent-color: var(--fill); }
 .actions a { display: inline-flex; align-items: center; text-decoration: none; }
 
-.zoom b, .toggle, .aboutLink, .inSheet { display: none; }
-.settings { display: grid; gap: 1.1rem; }
-
-/* Phones and tablets: the chart fills the screen, with one row of controls and the rest in a sheet. */
+/* Phones and tablets: the panel stands under the chart and takes its height from it, so that the whole
+   shape stays in view while its colours change. On a phone on its side it stays beside the chart. */
 @media (width < 64rem) {
-  .explorer {
-    grid-template: minmax(0, 1fr) auto / minmax(0, 1fr);
-    gap: 0;
-    height: calc(100dvh - var(--header) - var(--tabs));
-    min-height: 0;
-    padding: 0.25rem 0.5rem 0;
-  }
+  .explorer { height: calc(100dvh - var(--header) - var(--tabs)); min-height: 0; }
   .about { grid-template-columns: minmax(0, 1fr); }
-  .controls {
-    position: relative;
-    grid-template-columns: minmax(0, 1fr) auto auto;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.5rem 0;
-    overflow: visible;
-  }
-  .title, .fractal > span, .zoom span {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-  .fractal select, .zoom button, .toggle, .buttons button, .wide { min-height: 2.9rem; touch-action: manipulation; }
-  .zoom { grid-template-columns: 2.9rem 2.9rem; }
-  .zoom b { display: block; font-size: 1.5rem; line-height: 1; }
-  .toggle { display: block; min-width: 5.5rem; font-weight: 700; }
-  .toggle[aria-expanded="true"] { background: var(--fill); border-color: var(--fill); color: #fff; }
-  /* The sheet takes its height from the chart, so the whole shape stays in view while its colours change. */
-  .settings { display: none; }
-  .settings[data-open="true"] {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    order: -1;
-    grid-column: 1 / -1;
-    align-items: start;
-    max-height: 44dvh;
-    margin: 0 -0.5rem;
-    padding: 1rem var(--gutter) 1.25rem;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    align-content: start;
-    border-block: 1px solid var(--ink);
-  }
   .field input[type="range"] { height: 2rem; }
-  .palettes label, .check { min-height: 2.6rem; }
+  .palettes label, .check { min-height: 2.75rem; }
+}
+@media (width < 64rem) and (not ((height < 30rem) and (orientation: landscape))) {
+  .explorer, .explorer:not([data-panel=""]) { grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); }
+  .controls, .explorer[data-panel=""] .controls { position: static; border: 0; border-top: 1px solid var(--ink); border-radius: 0; }
+  .tabs button, .explorer[data-panel=""] .tabs button { flex: 1; min-height: 3rem; }
+  .panel { max-height: 40dvh; padding: 1rem var(--gutter) 1.25rem; }
+  .buttons { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .palettes { grid-template-columns: repeat(auto-fill, minmax(min(9.6rem, 100%), 1fr)); column-gap: 0.75rem; }
-  .palettes legend { grid-column: 1 / -1; }
   .palettes label { grid-template-columns: auto 1.75rem minmax(0, 1fr); gap: 0.4rem; }
-  .aboutLink, .inSheet { display: block; }
-  .inSheet { grid-column: 1 / -1; }
-  .besideList { display: none; }
-  .tour { padding: 0.7rem 0.5rem 0.2rem; }
-  /* The open sheet needs the room. */
-  .stage:has(+ .controls .settings[data-open="true"]) .tour { display: none; }
-  /* The words of a tour are where this would be. */
-  .stage:has(.tour) + .controls .status { visibility: hidden; }
-  .status {
-    position: absolute;
-    right: 1rem;
-    bottom: calc(100% + 0.9rem);
-    min-height: 0;
-    padding: 0 0.5rem;
-    background: var(--paper);
-    border-radius: 2px;
-    pointer-events: none;
-  }
+  .corner { left: 0.75rem; top: 0.75rem; max-width: calc(100% - 5.5rem); }
+  .zoom { left: auto; right: 0.75rem; bottom: auto; top: 0.75rem; }
+  .explorer[data-full="true"] .zoom { bottom: auto; top: calc(1rem + env(safe-area-inset-top)); }
+  .flow { left: 0.75rem; bottom: 0.75rem; }
+  .preview, .explorer[data-panel=""] .preview, .explorer[data-full="true"] .preview { top: auto; right: 0.75rem; bottom: 0.75rem; }
+  /* The open panel needs the room. */
+  .explorer:not([data-panel=""], [data-full="true"]) .tour { display: none; }
 }
 @media (40rem <= width < 64rem) and (height >= 30rem) {
-  .settings[data-open="true"] { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem 2.5rem; }
+  .buttons { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
-/* A phone on its side: the settings open over the right of the chart, which has no height to give. */
 @media (width < 64rem) and (height < 30rem) and (orientation: landscape) {
   .explorer { height: 100dvh; }
+  .explorer:not([data-panel=""]) { grid-template-columns: minmax(0, 1fr) 17rem; }
   .stage:has(.tour) { grid-template: minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 17rem); }
   .stage > .tour { max-height: none; }
-  .tour { font-size: 1.0625rem; line-height: 1.4; }
-  .settings[data-open="true"] {
-    position: absolute;
-    z-index: 3;
-    inset: auto -0.5rem 100% auto;
-    width: 21rem;
-    max-height: calc(100dvh - 4rem);
-    margin: 0;
-    padding-inline: 1.1rem;
-    background: var(--paper);
-    border-left: 1px solid var(--ink);
-  }
+  .tour { font-size: 1rem; line-height: 1.4; }
+  .pick img { width: 2.75rem; }
 }

@@ -2,18 +2,18 @@
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  min-height: 2.5rem;
-  padding: 0.25rem 0.7rem;
-  border: 1px solid var(--ink);
-  border-radius: 3px;
+  min-height: 2.75rem;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
   background: var(--surface);
   color: var(--ink);
-  font: 700 1rem/1.2 var(--font-sans);
+  font: 600 1rem/1.2 var(--font-sans);
   white-space: nowrap;
   cursor: pointer;
   touch-action: manipulation;
 }
-.button:hover { background: var(--land); }
+.button:hover { border-color: var(--ink); }
 .button svg { flex: none; width: 1.4rem; height: 1.4rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
 .short { display: none; }
 @media (width < 40rem) {
@@ -32,7 +32,7 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   border: 1px solid var(--ink);
-  border-radius: 3px;
+  border-radius: 4px;
   background: var(--paper);
   color: var(--ink);
 }
@@ -50,7 +50,7 @@
   min-height: 2.6rem;
   padding: 0.2rem 0.5rem;
   border: 1px solid var(--line);
-  border-radius: 3px;
+  border-radius: 4px;
   background: var(--surface);
   color: var(--ink);
   font-size: 1.0625rem;

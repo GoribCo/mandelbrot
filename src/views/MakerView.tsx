@@ -33,10 +33,10 @@ export function MakerView({ lang, id }: { lang: Lang; id: MakerId }) {
   return (
     <>
       <JsonLd data={appSchema({ lang, name: title, description, path, image })} />
-      <JsonLd data={breadcrumbSchema(lang, nav.home, [[heading, path]])} />
+      <JsonLd data={breadcrumbSchema(lang, nav.home, [[nav.make, "/make/"], [heading, path]])} />
       <header className={styles.intro}>
         <h1>{heading}</h1>
-        <p>{intro}</p>
+        <p className="lead">{intro}</p>
       </header>
       {/* What to show is in the address, which only the browser knows. */}
       <Suspense fallback={waiting}>
@@ -44,7 +44,7 @@ export function MakerView({ lang, id }: { lang: Lang; id: MakerId }) {
           <Maker words={{ text: makers, palettes, share, copy, copied }} path={localPath(lang, path)} />
         </BrowserOnly>
       </Suspense>
-      <section className={styles.about} aria-labelledby="about">
+      <section className={`band ${styles.about}`} data-depth="1" aria-labelledby="about">
         <h2 id="about">{makers.how}</h2>
         <div>{about.map((words) => <p key={words}><RichText lang={lang}>{words}</RichText></p>)}</div>
       </section>

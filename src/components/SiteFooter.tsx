@@ -1,27 +1,44 @@
 import Link from "next/link";
 import { HISTORY_PATH } from "@/config/history";
-import { MAKER, PLANT_PATH, SNOWFLAKE_PATH } from "@/config/site";
-import { UI, fractalsIn } from "@/i18n";
+import { INFO, type InfoId } from "@/config/info";
+import { MAKER, PLANT_PATH, SITE_NAME, SNOWFLAKE_PATH } from "@/config/site";
+import { UI, familiesIn } from "@/i18n";
 import { localPath, type Lang } from "@/i18n/languages";
+import styles from "./SiteFooter.module.css";
 
 export function SiteFooter({ lang }: { lang: Lang }) {
-  const { footer, nav, makers, history } = UI[lang];
+  const ui = UI[lang];
+  const { footer, nav, makers, make, learn } = ui;
+  const about = (ids: readonly InfoId[]) => ids.map((id): [string, string] => [ui[id].heading, INFO[id].path]);
+  const columns: [title: string, links: [name: string, path: string][]][] = [
+    [nav.fractals, [...familiesIn(lang).map(({ id, name }): [string, string] => [name, `/fractals/#${id}`]), [nav.gallery, "/gallery/"]]],
+    [nav.make, [
+      [makers.snowflake.heading, SNOWFLAKE_PATH], [makers.plant.heading, PLANT_PATH],
+      [make.poster.title, "/make/#poster"], [make.video.title, "/make/#video"], [make.embed.title, "/make/#embed"],
+    ]],
+    [nav.learn, [
+      [learn.how.title, "/how-it-works/"], [learn.history.title, HISTORY_PATH], [learn.classroom.title, "/classroom/"],
+      [learn.legend, "/learn/#legend"],
+    ]],
+    [ui.help.heading, about(["help", "faq", "contact"])],
+  ];
   return (
-    <footer className="site-footer">
-      <nav aria-label={nav.fractals}>
-        {fractalsIn(lang).map(({ slug, name }) => <Link key={slug} href={localPath(lang, `/fractals/${slug}/`)}>{name}</Link>)}
-      </nav>
-      <nav aria-label={nav.label}>
-        <Link href={localPath(lang, "/gallery/")}>{nav.gallery}</Link>
-        <Link href={localPath(lang, "/classroom/")}>{nav.classroom}</Link>
-        <Link href={localPath(lang, HISTORY_PATH)}>{history.nav}</Link>
-        <Link href={localPath(lang, SNOWFLAKE_PATH)}>{makers.snowflake.heading}</Link>
-        <Link href={localPath(lang, PLANT_PATH)}>{makers.plant.heading}</Link>
-      </nav>
-      <p>{footer.drawn}</p>
-      <p>
-        <a href={MAKER.url}>{MAKER.copyright}</a>, {footer.makers}
-      </p>
+    <footer className={`site-footer ${styles.footer}`}>
+      <div className={styles.about}>
+        <p className={styles.name}>{SITE_NAME}</p>
+        <p>{footer.drawn}</p>
+      </div>
+      {columns.map(([title, links]) => (
+        <nav key={title} aria-label={title}>
+          <h2>{title}</h2>
+          <ul>{links.map(([name, path]) => <li key={path}><Link href={localPath(lang, path)} prefetch={false}>{name}</Link></li>)}</ul>
+        </nav>
+      ))}
+      <ul className={styles.end}>
+        <li>{MAKER.copyright}</li>
+        <li><a href={MAKER.url}>{footer.more}</a></li>
+        {about(["privacy", "terms"]).map(([name, path]) => <li key={path}><Link href={localPath(lang, path)} prefetch={false}>{name}</Link></li>)}
+      </ul>
     </footer>
   );
 }

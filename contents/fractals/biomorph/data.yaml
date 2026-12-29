@@ -1,3 +1,4 @@
+family: julia
 formula: |-
   \begin{aligned} &z_{n+1} = z_n^{\,d} + c \\
   &\lvert \operatorname{Re} z \rvert < 10 \;\text{ or }\; \lvert \operatorname{Im} z \rvert < 10 \end{aligned}

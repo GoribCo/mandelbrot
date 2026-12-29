@@ -1,0 +1,12 @@
+.list { list-style: none; margin: 2.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr)); gap: 2.75rem 2rem; }
+.list li { scroll-margin-top: calc(var(--header) + 1rem); }
+.list a { display: block; color: var(--ink); text-decoration: none; }
+.list :is(img, svg) { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
+.list svg { filter: brightness(var(--chart-light)); }
+.list h2 { margin: 0.85rem 0 0.3rem; font-size: 1.625rem; }
+.list p { max-width: 34rem; color: var(--ink-soft); }
+.list a:hover h2 { text-decoration: underline; text-decoration-thickness: 2px; }
+.legend dl { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1.75rem 2rem; }
+.legend dt { display: grid; gap: 0.6rem; font-size: 1.25rem; font-weight: 700; }
+.legend dt i { height: 2.25rem; border: 1px solid var(--ink); }
+.legend dd { margin: 0.2rem 0 0; }

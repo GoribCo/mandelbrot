@@ -1,0 +1,15 @@
+version: 1 # the version of en.yaml that this translation follows
+title: Fraktal, Poster oder Zoom-Video selbst machen
+description: Zeichne eine Schneeflocke, lass eine Pflanze wachsen, drucke ein Poster, mach ein Zoom-Video oder bette ein Fraktal ein. Kostenlos im Browser.
+imageAlt: Eine Schneeflocke, ein Baum und ein Farn, jeweils aus einer kurzen Regel gewachsen.
+heading: Mach etwas Eigenes
+intro: Zeichne ein eigenes Fraktal, oder nimm eine Ansicht als Bild, Poster oder Video mit.
+poster:
+  title: Ein Poster machen
+  note: Jede Ansicht aus dem Explorer, scharf genug für den Druck in A2. Kleinere Größen passen auf Handy und Desktop.
+video:
+  title: Ein Zoom-Video machen
+  note: Zoome zu einem Ort, der dir gefällt, und speichere den Weg dorthin als Video.
+embed:
+  title: Ein lebendiges Fraktal auf deine Website setzen
+  note: Für ein Blog oder die Schulseite. Such eine Ansicht aus und kopiere ein paar Zeilen Code.

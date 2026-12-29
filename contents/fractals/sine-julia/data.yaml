@@ -1,3 +1,4 @@
+family: julia
 formula: |-
   \begin{aligned} &z_{n+1} = c \sin z_n \\
   &z_0 = \text{pixel} \end{aligned}

@@ -1,0 +1,23 @@
+/* --x and --y say where on the chart the middle of the fractal is, from 0 to 1. The script reads them too. */
+.live { --x: 0.5; --y: 0.5; position: relative; container-type: size; overflow: hidden; background: color-mix(in srgb, #c4e2ea calc(var(--chart-light) * 100%), #000); }
+.picture { position: absolute; inset: 0; }
+.live canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; filter: brightness(var(--chart-light)); opacity: 0; transition: opacity 0.4s; }
+.live canvas[data-drawn="true"] { opacity: 1; }
+/* A finger that moves up or down scrolls the page, and one that moves sideways moves the chart. */
+.live canvas { touch-action: pan-y; }
+.live canvas:active { cursor: grabbing; }
+.live canvas:focus-visible { outline: 3px solid var(--fill); outline-offset: -3px; }
+.zoom { position: absolute; right: 1rem; bottom: 1rem; display: grid; overflow: hidden; border: 1px solid #14313d; border-radius: 4px; background: #fff; }
+.zoom button { width: 2.9rem; height: 2.9rem; padding: 0; border: 0; background: none; color: #14313d; font: 500 1.6rem/1 var(--font-sans); cursor: pointer; touch-action: manipulation; }
+.zoom button + button { border-top: 1px solid #14313d; }
+.zoom button:hover:not(:disabled) { background: #f2d68a; }
+.zoom button:disabled { opacity: 0.45; cursor: default; }
+.zoom button:focus-visible { outline-offset: -4px; }
+/* The words lie on the water, which stays light in the dark theme. The chart can still be dragged between them. */
+.say { position: absolute; left: var(--gutter); bottom: clamp(1.1rem, 3.5cqh, 2.25rem); display: grid; gap: 1rem; justify-items: start; color: #14313d; pointer-events: none; }
+.say > div { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.say a, .say button { pointer-events: auto; }
+/* Other colours and other places are too lively to read on, so there the words get paper of their own. */
+:global([data-colours]:not([data-colours=""])) .say, .live[data-moved="true"] .say { padding: 1rem; margin: -1rem 0 -1rem -1rem; background: var(--paper); color: var(--ink); border-radius: 4px; }
+@media (prefers-reduced-motion: reduce) { .live canvas { transition: none; } }
+@media print { .live canvas, .zoom { display: none; } }

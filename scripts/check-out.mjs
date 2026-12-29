@@ -107,6 +107,12 @@ const offline = Object.values(groups).flat();
 for (const path of offline) if (!resolves(`${base}/${path}`)) problems.push(`sw.js: ${path} does not resolve`);
 /** These are saved when seen. */
 const isPlace = (page) => /(^|\/)fractals\/[^/]+\/(?!__)[^/]+\//.test(page);
+for (const lang of LANGS) {
+  const file = `${lang === "en" ? "" : `${lang}/`}search.json`;
+  if (!groups[lang]?.includes(file)) problems.push(`sw.js does not save ${file}`);
+  for (const { slug, id } of JSON.parse(readFileSync(join("out", file), "utf8")))
+    if (!resolves(`${base}/${lang === "en" ? "" : `${lang}/`}fractals/${slug}/${id ? `${id}/` : ""}`)) problems.push(`${file}: ${slug} ${id} has no page`);
+}
 for (const page of pages) if (!isPlace(page) && !groups[langOf(page)]?.includes(page.replace("index.html", ""))) problems.push(`sw.js does not save ${page}`);
 if (!offline.some((path) => path.endsWith(".js"))) problems.push("sw.js saves no scripts");
 

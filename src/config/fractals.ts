@@ -1,5 +1,9 @@
-import { FRACTALS as DATA, type SLUGS } from "../generated/fractals.ts";
+import { FAMILIES, FRACTALS as DATA, type SLUGS } from "../generated/fractals.ts";
 import type { FractalKind, FractalParams } from "../lib/formulas.ts";
+
+/** Fractals that belong together, from contents/families/. */
+export type FamilyId = (typeof FAMILIES)[number];
+export { FAMILIES };
 
 /** The numbers of the fractals, from contents/fractals/. Their texts come from i18n/index.ts. */
 export interface Place {
@@ -15,6 +19,7 @@ export interface Place {
 
 export interface FractalInfo {
   slug: FractalKind;
+  family: FamilyId;
   /** TeX source, rendered at build time. */
   formula: string;
   /** The part of the plane that zoom 1 must show in full. */

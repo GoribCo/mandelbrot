@@ -1,4 +1,4 @@
-version: 1 # raise it when the meaning of a text here changes; the other languages then show as out of date
+version: 2 # raise it when the meaning of a text here changes; the other languages then show as out of date
 title: Step by step with complex numbers
 summary: "Square, add, repeat: test three complex numbers by hand and decide whether they belong to the Mandelbrot set."
 intro: Start with z = 0. Square z, add the complex number c, and repeat. If z never gets further than 2 from zero, c belongs to the Mandelbrot set. Remember that i² = −1.
@@ -16,4 +16,4 @@ tasks:
     answer: The numbers go back and forth between −1 + i and −i for ever. They never pass 2, so c = i belongs to the set.
   - task: Work out the first row again with c = −i. What does the result tell you about the picture of the set?
     answer: Every number is the mirror image of the one for c = i. So the set looks the same above and below the real axis.
-teacher: "For these values of c, a number that has passed 2 can never come back, so passing it once settles the question. The explorer can draw such paths: turn on “Path of a point” in its settings."
+teacher: "For these values of c, a number that has passed 2 can never come back, so passing it once settles the question. The explorer can draw such paths: under “Go”, open “Follow a point” and turn on “Path of a point”."

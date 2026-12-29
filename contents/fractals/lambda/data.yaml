@@ -1,3 +1,4 @@
+family: mandelbrot
 formula: |-
   \begin{aligned} &z_{n+1} = \lambda\, z_n (1 - z_n) \\
   &z_0 = \tfrac{1}{2} \end{aligned}

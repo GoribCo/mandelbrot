@@ -1,26 +1,29 @@
-.top { display: flex; gap: 1.5rem; }
-.top a { padding: 0.6rem 0; }
-.top a[aria-current] { font-weight: 700; text-decoration: underline; text-decoration-thickness: 3px; text-decoration-color: var(--magenta); }
-.tabs, .sheet { display: none; }
+.top { align-self: stretch; display: flex; }
+.top a { position: relative; display: flex; align-items: center; padding: 0 clamp(0.6rem, 1.1vw, 1rem); color: var(--ink); font-weight: 600; text-decoration: none; white-space: nowrap; }
+.top a:hover { color: var(--magenta); }
+.top a[aria-current]::after { content: ""; position: absolute; z-index: 1; inset: auto 0 calc(-1 * var(--strip)); height: var(--strip); background: var(--fill); }
+.tabs { display: none; }
 .tabs .railOnly { display: none; }
 
 @media (width < 64rem) {
   .top { display: none; }
   .tabs {
+    --edge: 7px;
     position: fixed;
     z-index: 5;
     inset: auto 0 0;
     height: var(--tabs);
-    padding: 6px env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    padding: var(--edge) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
     display: flex;
-    /* The same scaled edge that borders every chart. */
+    /* The same scaled edge that runs under the header of larger screens. */
     background:
       linear-gradient(var(--ink), var(--ink)) 0 0 / 100% 1px no-repeat,
-      linear-gradient(var(--ink), var(--ink)) 0 5px / 100% 1px no-repeat,
-      repeating-linear-gradient(90deg, var(--ink) 0 2.5rem, var(--surface) 2.5rem 5rem) 0 0 / 100% 6px no-repeat,
+      linear-gradient(var(--ink), var(--ink)) 0 calc(var(--edge) - 1px) / 100% 1px no-repeat,
+      repeating-linear-gradient(90deg, var(--ink) 0 10%, var(--surface) 10% 20%) 0 0 / 100% var(--edge) no-repeat,
       var(--paper);
   }
   .tabs a, .tabs button {
+    position: relative;
     flex: 1;
     min-width: 0;
     display: grid;
@@ -31,47 +34,16 @@
     border: 0;
     background: none;
     color: var(--ink);
-    font: 500 0.875rem/1.2 var(--font-sans);
+    font: 600 0.875rem/1.2 var(--font-sans);
     text-decoration: none;
     cursor: pointer;
     touch-action: manipulation;
   }
-  .tabs svg { width: 1.6rem; height: 1.6rem; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; }
-  .tabs [aria-current] { color: var(--magenta); font-weight: 800; }
-  .tabs [aria-current] svg { fill: var(--land); }
+  .tabs svg { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; }
+  .tabs [aria-current] { color: var(--magenta); font-weight: 700; }
+  .tabs [aria-current]::before { content: ""; position: absolute; inset: calc(-1 * var(--edge)) 0 auto; height: var(--edge); background: var(--fill); }
   .tabs :focus-visible { outline-offset: -3px; }
-
-  .sheet:popover-open { display: block; }
-  .sheet {
-    position: fixed;
-    inset: auto 0 var(--tabs);
-    width: auto;
-    max-width: 44rem;
-    max-height: calc(100dvh - var(--tabs) - var(--header));
-    margin: 0 auto;
-    padding: 1.1rem var(--gutter) 1.25rem;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    border: 0;
-    border-radius: 14px 14px 0 0;
-    background: var(--paper);
-    color: var(--ink);
-    transition: translate 0.22s ease-out;
-  }
-  .sheet::backdrop { background: rgb(12 28 37 / 0.6); }
-  .sheet ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.9rem 0.75rem;
-  }
-  .sheet a { display: grid; gap: 0.35rem; color: var(--ink); font-weight: 700; font-size: 1rem; line-height: 1.15; text-decoration: none; }
-  .sheet img { border: 1px solid var(--ink); }
-  @starting-style { .sheet:popover-open { translate: 0 100%; } }
 }
-
 /* Five names in a row, some of them long, on the smallest phones. */
 @media (width < 22.5rem) { .tabs a, .tabs button { font-size: 0.75rem; } }
 
@@ -86,8 +58,8 @@
     background: var(--paper);
     border-right: 1px solid var(--ink);
   }
-  .tabs .railOnly { display: grid; border-radius: 0; }
-  .sheet { inset: auto 0 0 var(--rail); max-height: 100dvh; }
-  .sheet ul { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .tabs a, .tabs button { font-size: 0.8125rem; line-height: 1.1; }
+  .tabs svg { width: 1.3rem; height: 1.3rem; }
+  .tabs [aria-current]::before { inset: 0 auto 0 0; width: 5px; height: auto; }
+  .tabs .railOnly { display: grid; min-height: 0; border-radius: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .sheet { transition: none; } }

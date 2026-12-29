@@ -1,0 +1,6 @@
+version: 1 # the version of en.yaml that this translation follows
+title: Alle {fractals} Fraktale, nach Familien sortiert
+description: "{fractals} Fraktale in sechs Familien, von der Mandelbrot-Menge bis zur Koch-Schneeflocke. Jedes mit Formel, sechs sehenswerten Orten und lebendiger Karte."
+imageAlt: Zwölf Fraktale nebeneinander, jedes als Seekarte gezeichnet.
+intro: "{fractals} Formen in sechs Familien. In jeder warten sechs ausgesuchte Orte auf dich."
+gallery: Alle {count} Orte in der Galerie ansehen
