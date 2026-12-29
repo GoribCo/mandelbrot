@@ -27,6 +27,12 @@ const PLACE_KEYS = ["x", "y", "zoom", "params", "colours"];
 
 const isObject = (value) => typeof value === "object" && value !== null && !Array.isArray(value);
 const folders = (name) => readdirSync(join(CONTENTS, name), { withFileTypes: true }).filter((entry) => entry.isDirectory()).map((entry) => entry.name);
+/** One line of TeX, or a list of lines, as one formula. `\Re` and `\Im` become the words instead of old-style letters. */
+const formulaOf = (formula) => {
+  const lines = [formula].flat();
+  const tex = lines.length > 1 ? String.raw`\begin{aligned} ${lines.map((line) => `&${line}`).join(String.raw` \\[0.4em] `)} \end{aligned}` : String(lines[0]);
+  return tex.replace(/\\(Re|Im)(?![a-zA-Z])/g, String.raw`\operatorname{$1}`);
+};
 /** {gaps}, links and formulas have to be the same in every language. Only the number of fractals may be left out or added. */
 const marks = (text) => (text.replace(/\{fractals(-\d+)?\}/g, "").match(/\{[\w-]+\}|\]\([^)]+\)|\$[^$]+\$/g) ?? []).sort().join(" ");
 
@@ -148,7 +154,10 @@ function build() {
     const data = need(file);
     unknown(file, data, FRACTAL_KEYS);
     if (!families.includes(data.family)) errors.push(`contents/${file}: family: must be one of ${families.join(", ")}`);
-    if (!data.formula) errors.push(`contents/${file}: needs formula:`);
+    const lines = [data.formula].flat();
+    if (!lines.length || !lines.every((line) => typeof line === "string" && line.trim())) {
+      errors.push(`contents/${file}: formula: needs a line of TeX, or a list of lines. One that starts with | or has a colon and a space needs 'quotes' around it`);
+    }
     for (const key of ["x", "y", "width", "height"]) if (typeof data.home?.[key] !== "number") errors.push(`contents/${file}: home: needs a number for ${key}`);
     const places = Object.entries(data.places ?? {}).map(([id, place]) => {
       unknown(file, place, PLACE_KEYS);
@@ -157,7 +166,7 @@ function build() {
       return { id, ...rest, ...(colours && { paletteId: colours }) };
     });
     if (!places.length) errors.push(`contents/${file}: needs places:`);
-    return { slug, ...data, formula: String(data.formula ?? "").replace(/\s+/g, " ").trim(), places };
+    return { slug, ...data, formula: formulaOf(data.formula), places };
   });
   const byLanguage = (names, part) => {
     const all = names.map((name) => [name, texts(`${part}/${name}`)]);

@@ -1,7 +1,7 @@
 family: rules
-formula: |-
-  \begin{aligned} &z_{n+1} = \tfrac{1}{4} ( 2 + 7 z_n - w_n ) \\
-  &w_n = (2 + 5 z_n) \cos \pi z_n \end{aligned}
+formula:
+  - z_{n+1} = \tfrac{1}{4} (2 + 7 z_n - w_n)
+  - w_n = (2 + 5 z_n) \cos(\pi z_n)
 home: { x: 0, y: 0, width: 6, height: 4.4 }
 reach: 12
 places:

@@ -1,7 +1,7 @@
 family: magnets
-formula: |-
-  \begin{aligned} &z_{n+1} = \left( \frac{z_n^2 + c - 1}{2 z_n + c - 2} \right)^{2} \\
-  &z_0 = 0 \end{aligned}
+formula:
+  - z_{n+1} = \left( \frac{z_n^2 + c - 1}{2 z_n + c - 2} \right)^2
+  - z_0 = 0
 home: { x: 1.2, y: 0, width: 5, height: 4.4 }
 places:
   headland: { x: 1.62, y: 1, zoom: 12 }

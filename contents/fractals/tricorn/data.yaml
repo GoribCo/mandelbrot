@@ -1,7 +1,7 @@
 family: mandelbrot
-formula: |-
-  \begin{aligned} &z_{n+1} = \overline{z_n}^{\,2} + c \\
-  &z_0 = 0 \end{aligned}
+formula:
+  - z_{n+1} = (\overline{z_n})^2 + c
+  - z_0 = 0
 home: { x: -0.2, y: 0, width: 3.8, height: 3.3 }
 places:
   west-horn: { x: -1.55, y: 0, zoom: 5 }

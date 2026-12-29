@@ -1,7 +1,7 @@
 family: ships
-formula: |-
-  \begin{aligned} &z_{n+1} = \left( \operatorname{Re} z_n + i\,\lvert \operatorname{Im} z_n \rvert \right)^2 + c \\
-  &z_0 = 0 \end{aligned}
+formula:
+  - z_{n+1} = \bigl( \Re z_n + i\,|\Im z_n| \bigr)^2 + c
+  - z_0 = 0
 home: { x: -0.5, y: -0.1, width: 3.6, height: 3 }
 places:
   torn-coast: { x: -0.55, y: 0.62, zoom: 5.7 }

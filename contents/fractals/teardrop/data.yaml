@@ -1,7 +1,7 @@
 family: mandelbrot
-formula: |-
-  \begin{aligned} &z_{n+1} = z_n^2 + \frac{1}{p} \\
-  &z_0 = 0, \quad p = \text{pixel} \end{aligned}
+formula:
+  - z_{n+1} = z_n^2 + \frac{1}{p}
+  - z_0 = 0, \quad p = \text{pixel}
 home: { x: 1.5, y: 0, width: 6.4, height: 4.4 }
 reach: 8
 places:

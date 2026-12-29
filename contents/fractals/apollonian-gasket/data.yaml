@@ -1,7 +1,7 @@
 family: steps
-formula: |-
-  \begin{aligned} &(k_1 + k_2 + k_3 + k_4)^2 \\
-  &\quad = 2\,(k_1^2 + k_2^2 + k_3^2 + k_4^2) \end{aligned}
+formula:
+  - (k_1 + k_2 + k_3 + k_4)^2
+  - \quad = 2 (k_1^2 + k_2^2 + k_3^2 + k_4^2)
 home: { x: 0, y: 0, width: 2.5, height: 2.3 }
 power: { min: 3, max: 8 }
 levels: { start: 60, perDoubling: 8, max: 400 }

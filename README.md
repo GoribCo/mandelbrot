@@ -42,6 +42,7 @@ contents/fractals/julia/
 | `order.yaml` | In which order fractals, tours and worksheets are shown |
 
 - `{fractals}` is the number of fractals, and `{fractals-2}` two fewer. `[words](/path/)` or `[words](https://…)` is a link, `$…$` is TeX. Other `{gaps}` are filled in by the page. Translations need the same links, formulas and other gaps.
+- `formula:` is a line of TeX, or a list with one line for each line on the page. `\Re` and `\Im` are the real and imaginary part. A line that starts with `|` needs single quotes around it.
 - A text with a colon and a space, or one that starts with `{`, `[` or a quotation mark, needs quotes around it.
 - `en.yaml` starts with `version: 1`. Raise it when the meaning of a text changes. Translations that still have the old number are then named as out of date. Update them and give them the new number. A corrected typo needs no new version.
 - A text or file that is missing in a translation shows in English, with a warning. A mistake, such as a line that `en.yaml` does not have, stops the build and is named with its file.

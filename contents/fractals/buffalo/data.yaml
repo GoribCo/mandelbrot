@@ -1,7 +1,7 @@
 family: ships
-formula: |-
-  \begin{aligned} &z_{n+1} = |\operatorname{Re} z_n^2| + i\,|\operatorname{Im} z_n^2| + \bar{c} \\
-  &z_0 = 0 \end{aligned}
+formula:
+  - z_{n+1} = |\Re z_n^2| + i\,|\Im z_n^2| + \bar{c}
+  - z_0 = 0
 home: { x: -0.4, y: 0.65, width: 3.6, height: 2.9 }
 places:
   calf: { x: -1.765, y: 0.02, zoom: 38 }

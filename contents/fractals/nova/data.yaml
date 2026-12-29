@@ -1,7 +1,7 @@
 family: magnets
-formula: |-
-  \begin{aligned} &z_{k+1} = z_k - \frac{z_k^{\,n} - 1}{n\, z_k^{\,n-1}} + c \\
-  &z_0 = 1 \end{aligned}
+formula:
+  - z_{k+1} = z_k - \frac{z_k^n - 1}{n z_k^{n-1}} + c
+  - z_0 = 1
 home: { x: -0.35, y: 0, width: 2.4, height: 1.8 }
 power: { min: 3, max: 8 }
 places:

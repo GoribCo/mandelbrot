@@ -1,7 +1,7 @@
 family: rules
-formula: |-
-  \begin{aligned} &z_{n+1} = c^{\,z_n} \\
-  &z_0 = 1 \end{aligned}
+formula:
+  - z_{n+1} = c^{z_n}
+  - z_0 = 1
 home: { x: 0, y: 0, width: 9, height: 6.6 }
 reach: 12
 places:

@@ -1,7 +1,7 @@
 family: mandelbrot
-formula: |-
-  \begin{aligned} &z_{n+1} = \lambda\, z_n (1 - z_n) \\
-  &z_0 = \tfrac{1}{2} \end{aligned}
+formula:
+  - z_{n+1} = \lambda z_n (1 - z_n)
+  - z_0 = \tfrac{1}{2}
 home: { x: 1, y: 0, width: 7, height: 4.6 }
 places:
   east-bud: { x: 3.45, y: 0, zoom: 14 }

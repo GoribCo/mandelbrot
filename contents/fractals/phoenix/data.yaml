@@ -1,7 +1,7 @@
 family: julia
-formula: |-
-  \begin{aligned} &z_{n+1} = z_n^2 + c + p\,z_{n-1} \\
-  &z_{-1} = 0 \end{aligned}
+formula:
+  - z_{n+1} = z_n^2 + c + p z_{n-1}
+  - z_{-1} = 0
 home: { x: 0, y: 0, width: 3.2, height: 2.7 }
 places:
   crest: { x: 0.42, y: 0.58, zoom: 12 }

@@ -1,7 +1,7 @@
 family: rules
-formula: |-
-  \begin{aligned} &x_{n+1} = r_n x_n (1 - x_n) \\
-  &\lambda = \lim_{N \to \infty} \frac{1}{N} \sum_{n=1}^{N} \ln \lvert r_n (1 - 2 x_n) \rvert \end{aligned}
+formula:
+  - x_{n+1} = r_n x_n (1 - x_n)
+  - \lambda = \lim_{N \to \infty} \frac{1}{N} \sum_{n=1}^{N} \ln |r_n (1 - 2 x_n)|
 home: { x: 2.8, y: 3.1, width: 2.4, height: 1.8 }
 sequences: [ AB, AAB, AABB, AABAB, BBBBBBAAAAAA ]
 realAxes: true

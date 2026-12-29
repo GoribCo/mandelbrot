@@ -1,7 +1,7 @@
 family: julia
-formula: |-
-  \begin{aligned} &z_{n+1} = z_n^{\,d} + c \\
-  &\lvert \operatorname{Re} z \rvert < 10 \;\text{ or }\; \lvert \operatorname{Im} z \rvert < 10 \end{aligned}
+formula:
+  - z_{n+1} = z_n^d + c
+  - '|\Re z| < 10 \;\text{ or }\; |\Im z| < 10'
 home: { x: 0, y: 0, width: 3.2, height: 2.7 }
 params: { juliaRe: 0.5, juliaIm: 0 }
 power: { min: 3, max: 8 }

@@ -1,7 +1,7 @@
 family: julia
-formula: |-
-  \begin{aligned} &z_{n+1} = z_n^{\,1.5} + c \\
-  &z_0 = \text{pixel} \end{aligned}
+formula:
+  - z_{n+1} = z_n^{1.5} + c
+  - z_0 = \text{pixel}
 home: { x: 0.3, y: 0, width: 2.5, height: 1.75 }
 params: { juliaRe: -0.2, juliaIm: 0 }
 constant: c

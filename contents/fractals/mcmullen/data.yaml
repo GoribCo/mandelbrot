@@ -1,7 +1,7 @@
 family: julia
-formula: |-
-  \begin{aligned} &z_{n+1} = z_n^{\,d} + \frac{\lambda}{z_n^{\,d}} \\
-  &z_0 = \text{pixel} \end{aligned}
+formula:
+  - z_{n+1} = z_n^d + \frac{\lambda}{z_n^d}
+  - z_0 = \text{pixel}
 home: { x: 0, y: 0, width: 2.8, height: 2.4 }
 params: { juliaRe: -0.05, juliaIm: 0 }
 power: { min: 2, max: 8 }

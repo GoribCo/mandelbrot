@@ -1,7 +1,8 @@
 family: magnets
-formula: |-
-  \begin{aligned} &z_{n+1} = \left( \frac{z_n^3 + 3 a z_n + ab}{3 z_n^2 + 3 b z_n + ab + 1} \right)^{2} \\
-  &a = c - 1, \quad b = c - 2, \quad z_0 = 0 \end{aligned}\;
+formula:
+  - z_{n+1} = \left( \frac{z_n^3 + 3a z_n + ab}{3 z_n^2 + 3b z_n + ab + 1} \right)^2
+  - a = c - 1, \quad b = c - 2
+  - z_0 = 0
 home: { x: 1.2, y: 0, width: 5, height: 3.9 }
 places:
   north-pools: { x: 1.95, y: 0.95, zoom: 6.5 }

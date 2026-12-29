@@ -1,7 +1,7 @@
 family: mandelbrot
-formula: |-
-  \begin{aligned} &z_{n+1} = z_n^2 + c_n \\
-  &c_{n+1} = \tfrac{1}{2} c_n + z_{n+1} \end{aligned}
+formula:
+  - z_{n+1} = z_n^2 + c_n
+  - c_{n+1} = \tfrac{1}{2} c_n + z_{n+1}
 home: { x: -0.5, y: 0, width: 4.4, height: 3.4 }
 places:
   hub: { x: 0.03, y: 0, zoom: 9.1 }

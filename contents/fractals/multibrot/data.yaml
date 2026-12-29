@@ -1,7 +1,7 @@
 family: mandelbrot
-formula: |-
-  \begin{aligned} &z_{n+1} = z_n^{\,d} + c \\
-  &z_0 = 0 \end{aligned}
+formula:
+  - z_{n+1} = z_n^d + c
+  - z_0 = 0
 home: { x: 0, y: 0, width: 2.9, height: 2.9 }
 power: { min: 3, max: 8 }
 places:
