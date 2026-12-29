@@ -386,6 +386,17 @@ export const en = {
     ],
     endLink: "See a spot forty million times deeper than the first view",
   },
+  history: {
+    nav: "History",
+    title: "A short history of fractals: people and dates",
+    description: "Who found the fractals, and when: from circles that touch, through Koch, Julia and Mandelbrot, to a question that is still open.",
+    heading: "A short history of fractals",
+    lead: "For a long time these shapes were odd exceptions that few people looked at. Then computers learned to draw.",
+    imageAlt: "Six fractals, from the Apollonian gasket to the Barnsley fern.",
+    sources: "Sources",
+    sourcesNote: "The dates on this page were checked against these pages. Most are in English.",
+    more: "See who found these shapes, and when",
+  },
   notFound: {
     title: "Page not found",
     heading: "This spot is not on the chart",

@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { FRACTALS } from "@/config/fractals";
+import { HISTORY_PATH } from "@/config/history";
 import { PLACES, placePath } from "@/config/places";
 import { SHEETS, sheetPath } from "@/config/sheets";
 import { PLANT_PATH, SNOWFLAKE_PATH, absoluteUrl, shareImageOf } from "@/config/site";
@@ -23,6 +24,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/how-it-works/" },
     { path: SNOWFLAKE_PATH },
     { path: PLANT_PATH },
+    { path: HISTORY_PATH },
     { path: "/classroom/" },
     ...SHEETS.map(({ id }) => ({ path: sheetPath(id) })),
     ...FRACTALS.map(({ slug, places }) => ({

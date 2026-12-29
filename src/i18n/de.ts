@@ -379,6 +379,17 @@ export const de: Ui = {
     ],
     endLink: "Eine Stelle ansehen, die vierzig Millionen Mal tiefer liegt als die erste Ansicht",
   },
+  history: {
+    nav: "Geschichte",
+    title: "Kurze Geschichte der Fraktale: Menschen und Daten",
+    description: "Wer die Fraktale fand und wann: von Kreisen, die sich berühren, über Koch, Julia und Mandelbrot bis zu einer Frage, die noch offen ist.",
+    heading: "Eine kurze Geschichte der Fraktale",
+    lead: "Lange waren diese Formen seltsame Ausnahmen, die kaum jemand ansah. Dann lernten Computer zeichnen.",
+    imageAlt: "Sechs Fraktale, von der Apollonischen Kreispackung bis zum Barnsley-Farn.",
+    sources: "Quellen",
+    sourcesNote: "Die Daten auf dieser Seite wurden mit diesen Seiten abgeglichen. Die meisten sind auf Englisch.",
+    more: "Wer diese Formen fand und wann",
+  },
   notFound: {
     title: "Seite nicht gefunden",
     heading: "Diese Stelle ist nicht auf der Karte",

@@ -5,6 +5,7 @@ import { OrbitFigure } from "@/components/OrbitFigure";
 import { RichText } from "@/components/RichText";
 import { SiteFooter } from "@/components/SiteFooter";
 import { Tex } from "@/components/Tex";
+import { HISTORY_PATH } from "@/config/history";
 import { UI } from "@/i18n";
 import { localPath, type Lang } from "@/i18n/languages";
 import { pageMetadata } from "@/lib/metadata";
@@ -21,7 +22,7 @@ export function howMetadata(lang: Lang): Metadata {
 }
 
 export function HowView({ lang }: { lang: Lang }) {
-  const { how, nav, tex } = UI[lang];
+  const { how, nav, tex, history } = UI[lang];
   const { title, description, subjects } = how;
   const rich = (text: string) => <p key={text}><RichText lang={lang}>{text}</RichText></p>;
   return (
@@ -78,6 +79,7 @@ export function HowView({ lang }: { lang: Lang }) {
               {how.endLink}
             </Link>
           </p>
+          <p><Link href={localPath(lang, HISTORY_PATH)}>{history.more}</Link></p>
         </section>
       </article>
       <SiteFooter lang={lang} />

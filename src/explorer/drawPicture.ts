@@ -7,6 +7,7 @@ import { colourise, findPalette } from "@/lib/palettes";
 import { PAGE_PICTURES, picturePixelSize, type PagePicture } from "@/lib/pictures";
 import { autoIterations } from "@/lib/view";
 import type { WorkerJob, WorkerResult } from "./fractal.worker";
+import { GpuDrawer } from "./GpuDrawer";
 
 /** A picture before it is coloured. Kept, so that the next colours need no new calculation. */
 interface Values {
@@ -22,6 +23,7 @@ interface Job {
   picture: PagePicture;
   result: Values;
   nextRow: number;
+  /** Rows still to come. */
   unfinished: number;
   /** How many places on the page still want it. */
   wanted: number;
@@ -40,6 +42,11 @@ const MAX_KEPT_PIXELS = 12e6;
 const IDLE_MS = 5000;
 
 const kept = new Map<string, Values>();
+/** Every picture goes to the graphics chip first. The ones it refuses go on to the workers. */
+let gpuQueue: Job[] = [];
+let onGpu: Job | null = null;
+const gpu = new GpuDrawer();
+let gpuTimer: ReturnType<typeof setTimeout> | undefined;
 let queue: Job[] = [];
 const running = new Map<number, Job>();
 let workers: Worker[] = [];
@@ -88,6 +95,55 @@ function startWorkers(): void {
   for (const worker of idle.splice(0)) feed(worker);
 }
 
+function feedGpu(): void {
+  if (onGpu) return;
+  clearTimeout(gpuTimer);
+  const job = gpuQueue.shift();
+  if (!job) {
+    gpuTimer = setTimeout(() => gpu.stop(), IDLE_MS);
+    return;
+  }
+  onGpu = job;
+  const byWorkers = () => {
+    onGpu = null;
+    if (job.wanted > 0) {
+      queue.push(job);
+      startWorkers();
+    }
+    feedGpu();
+  };
+  const accepted = gpu.draw(requestFor(job), {
+    onRows(rowStart, values) {
+      job.result.values.set(values, rowStart * job.result.width);
+      job.unfinished -= values.length / job.result.width;
+      if (job.unfinished > 0) return;
+      onGpu = null;
+      finish(job);
+      feedGpu();
+    },
+    onRefused: byWorkers,
+  });
+  if (!accepted) byWorkers();
+}
+
+function finish(job: Job): void {
+  keep(job.picture.name, job.result);
+  job.resolve(job.result);
+}
+
+function requestFor({ picture, result: { width, height } }: Job) {
+  return {
+    kind: picture.kind,
+    params: picture.params,
+    maxIterations: autoIterations(picture.kind, picture.zoom),
+    centerX: picture.x,
+    centerY: picture.y,
+    pixelSize: picturePixelSize(picture, width, height),
+    width,
+    height,
+  };
+}
+
 function feed(worker: Worker): void {
   const job = queue[0];
   if (!job) {
@@ -98,21 +154,14 @@ function feed(worker: Worker): void {
     }
     return;
   }
-  const { picture, result: { width, height } } = job;
+  const { height } = job.result;
   const rowStart = job.nextRow;
   running.set(job.id, job);
   job.nextRow += BAND_ROWS;
   if (job.nextRow >= height) queue.shift();
   const message: WorkerJob = {
     jobId: job.id,
-    kind: picture.kind,
-    params: picture.params,
-    maxIterations: autoIterations(picture.kind, picture.zoom),
-    centerX: picture.x,
-    centerY: picture.y,
-    pixelSize: picturePixelSize(picture, width, height),
-    width,
-    height,
+    ...requestFor(job),
     rowStart,
     rowEnd: Math.min(height, job.nextRow),
   };
@@ -125,10 +174,10 @@ function receive(worker: Worker, { jobId, rowStart, values, roots }: WorkerResul
     const offset = rowStart * job.result.width;
     job.result.values.set(values, offset);
     job.result.roots.set(roots, offset);
-    if (--job.unfinished === 0) {
+    job.unfinished -= values.length / job.result.width;
+    if (job.unfinished === 0) {
       running.delete(jobId);
-      keep(job.picture.name, job.result);
-      job.resolve(job.result);
+      finish(job);
     }
   }
   feed(worker);
@@ -150,11 +199,11 @@ function addJob(picture: PagePicture, width: number, height: number): Job {
       roots: new Uint8Array(width * height),
     },
     nextRow: 0,
-    unfinished: Math.ceil(height / BAND_ROWS),
+    unfinished: height,
     wanted: 0,
     promise, resolve, reject,
   };
-  queue.push(job);
+  gpuQueue.push(job);
   return job;
 }
 
@@ -165,13 +214,15 @@ async function valuesFor(picture: PagePicture, width: number, height: number, si
     return known;
   }
   const same = (job: Job) => job.picture === picture && job.result.width >= width;
-  const job = queue.find(same) ?? [...running.values()].find(same) ?? addJob(picture, width, height);
+  const job = [...gpuQueue, ...(onGpu ? [onGpu] : []), ...queue, ...running.values()].find(same) ?? addJob(picture, width, height);
   job.wanted++;
   signal.addEventListener("abort", () => {
     // Once started it is worth finishing, as its values are kept.
-    if (--job.wanted === 0 && job.nextRow === 0) queue = queue.filter((other) => other !== job);
+    if (--job.wanted > 0 || job.nextRow > 0) return;
+    gpuQueue = gpuQueue.filter((other) => other !== job);
+    queue = queue.filter((other) => other !== job);
   });
-  startWorkers();
+  feedGpu();
   return job.promise;
 }
 

@@ -1,7 +1,9 @@
 import { FRACTALS, fullName } from "@/config/fractals";
+import { HISTORY_PATH, MOMENTS } from "@/config/history";
 import { PLACES, placePath } from "@/config/places";
 import { FRACTAL_QUESTIONS, SITE_QUESTIONS, type Question } from "@/config/questions";
 import { SHEETS, sheetPath } from "@/config/sheets";
+import { HISTORY_TEXTS } from "@/i18n/history";
 import { SHEET_TEXTS } from "@/i18n/sheets";
 import { MAKER, SITE_DESCRIPTION, SITE_NAME, PLANT_PATH, SNOWFLAKE_PATH, absoluteUrl } from "@/config/site";
 import { LANGUAGES, localPath } from "@/i18n/languages";
@@ -30,6 +32,15 @@ export function GET() {
     `- [How it works](${absoluteUrl("/how-it-works/")}): orbits, escape, smooth colouring, Newton's method and the limits of zooming.`,
     `- [Draw your own snowflake](${absoluteUrl(SNOWFLAKE_PATH)}): draw a line and watch it grow into a fractal like the Koch snowflake.`,
     `- [Grow a fractal plant](${absoluteUrl(PLANT_PATH)}): make trees and ferns from one repeated rule.`,
+    "",
+    "## A short history of fractals",
+    "",
+    `Also a [page with pictures and sources](${absoluteUrl(HISTORY_PATH)}).`,
+    "",
+    ...MOMENTS.map(({ id }) => {
+      const [when, title, text] = HISTORY_TEXTS.en[id];
+      return `- **${when}: ${title}.** ${text.replace(/\]\((\/[^)]+)\)/g, (_, path) => `](${absoluteUrl(path)})`)}`;
+    }),
     "",
     "## Classroom",
     "",

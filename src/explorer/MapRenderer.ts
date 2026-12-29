@@ -2,6 +2,7 @@ import { colourise, findPalette, paintFlow, prepareFlow, type Palette } from "@/
 import { toNumber } from "@/lib/fixed";
 import { iterationsFor, pixelSizeFor, placeFor, type ViewState } from "@/lib/view";
 import type { WorkerJob, WorkerResult } from "./fractal.worker";
+import { GpuDrawer } from "./GpuDrawer";
 
 export type RenderStatus = "drawing" | "done" | "failed";
 
@@ -12,10 +13,13 @@ interface Job {
   startedAt: number;
   /** First rows of the bands not yet handed out, next one last. */
   waiting: number[];
+  /** Rows still to come. */
   unfinished: number;
   values: Float32Array<ArrayBuffer>;
   roots: Uint8Array<ArrayBuffer>;
 }
+
+type Rows = Pick<WorkerResult, "rowStart" | "values" | "roots">;
 
 const BAND_ROWS = 16;
 /** While the view keeps moving, a picture gets this long before a newer one replaces it. */
@@ -36,7 +40,8 @@ interface Moving {
 }
 
 /**
- * Draws a view on a canvas with a pool of workers. When the view moves, the old
+ * Draws a view on a canvas, on the graphics chip where that is good enough and with a pool of workers
+ * otherwise. When the view moves, the old
  * picture is shifted into place at once and the new one is drawn over it.
  */
 export class MapRenderer {
@@ -44,6 +49,7 @@ export class MapRenderer {
   private readonly scratch = document.createElement("canvas");
   private readonly workers: Worker[];
   private readonly idle: Worker[];
+  private readonly gpu = new GpuDrawer();
   private view: ViewState | null = null;
   private job: Job | null = null;
   private lastId = 0;
@@ -75,6 +81,7 @@ export class MapRenderer {
     clearTimeout(this.timer);
     cancelAnimationFrame(this.frame);
     for (const worker of this.workers) worker.terminate();
+    this.gpu.stop();
     this.job = null;
   }
 
@@ -233,18 +240,31 @@ export class MapRenderer {
     // Middle rows last in the list, so they are taken first.
     const middle = (height - BAND_ROWS) / 2;
     bands.sort((a, b) => Math.abs(b - middle) - Math.abs(a - middle));
-    this.job = {
+    const job: Job = {
       id: ++this.lastId,
       view: this.view,
       pixelSize: this.pixelSize(this.view),
       startedAt: performance.now(),
-      waiting: bands,
-      unfinished: bands.length,
+      waiting: [],
+      unfinished: height,
       values: new Float32Array(width * height),
       roots: new Uint8Array(width * height),
     };
+    this.job = job;
     this.onStatus("drawing");
-    for (const worker of this.idle.splice(0)) this.feed(worker);
+    const byWorkers = () => {
+      job.waiting = bands;
+      for (const worker of this.idle.splice(0)) this.feed(worker);
+    };
+    const onGpu = this.gpu.draw({ ...this.requestFor(job), width, height }, {
+      onRows: (rowStart, values) => this.take(job, { rowStart, values, roots: new Uint8Array(values.length) }),
+      onRefused: byWorkers,
+    });
+    if (!onGpu) byWorkers();
+  }
+
+  private requestFor({ view, pixelSize }: Job) {
+    return { kind: view.kind, params: view.params, maxIterations: iterationsFor(view), ...placeFor(view), pixelSize };
   }
 
   private feed(worker: Worker): void {
@@ -257,11 +277,7 @@ export class MapRenderer {
     const { width, height } = this.canvas;
     const message: WorkerJob = {
       jobId: job.id,
-      kind: job.view.kind,
-      params: job.view.params,
-      maxIterations: iterationsFor(job.view),
-      ...placeFor(job.view),
-      pixelSize: job.pixelSize,
+      ...this.requestFor(job),
       width,
       height,
       rowStart,
@@ -272,19 +288,22 @@ export class MapRenderer {
 
   private receive(worker: Worker, result: WorkerResult): void {
     const job = this.job;
-    if (job && result.jobId === job.id) {
-      const offset = result.rowStart * this.canvas.width;
-      job.values.set(result.values, offset);
-      job.roots.set(result.roots, offset);
-      job.unfinished--;
-      this.paintBand(job, result);
-      if (job.unfinished === 0) {
-        // Paint once more in one piece, so contours join up between bands.
-        if (job.view === this.view) this.paintAll(job);
-        this.onStatus("done");
-      }
-    }
+    if (job && result.jobId === job.id) this.take(job, result);
     this.feed(worker);
+  }
+
+  private take(job: Job, rows: Rows): void {
+    const { width } = this.canvas;
+    const offset = rows.rowStart * width;
+    job.values.set(rows.values, offset);
+    job.roots.set(rows.roots, offset);
+    job.unfinished -= rows.values.length / width;
+    this.paintBand(job, rows);
+    if (job.unfinished === 0) {
+      // Paint once more in one piece, so contours join up between bands.
+      if (job.view === this.view) this.paintAll(job);
+      this.onStatus("done");
+    }
   }
 
   private colour(job: Job, values: Float32Array, roots: Uint8Array): ImageData {
@@ -295,7 +314,7 @@ export class MapRenderer {
     return image;
   }
 
-  private paintBand(job: Job, { values, roots, rowStart }: WorkerResult): void {
+  private paintBand(job: Job, { values, roots, rowStart }: Rows): void {
     const image = this.colour(job, values, roots);
     if (job.view === this.view) {
       this.context.putImageData(image, 0, rowStart);

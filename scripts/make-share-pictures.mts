@@ -65,6 +65,7 @@ async function mosaic(file: string, names: string[], columns: number): Promise<v
     .composite(tiles).jpeg({ quality: 84 }).toFile(`out/og/${file}`);
 }
 await mosaic("gallery.jpg", PLACES.filter((_, i) => i % 12 === 5).slice(0, 12).map(({ slug, id }) => `${slug}-${id}`), 4);
+await mosaic("history.jpg", ["apollonian-gasket", "newton", "koch-snowflake", "julia-rabbit", "mandelbrot", "barnsley-fern"], 3);
 await mosaic("classroom.jpg", SHEETS.map(({ picture: name }) => name), 3);
 
 /** Drawings side by side, for the pages where people make their own. */
@@ -76,4 +77,4 @@ async function row(file: string, drawings: string[]): Promise<void> {
 await row("snowflakes.jpg", (["koch", "spikes", "blocks"] as const).map((line, i) =>
   snowflakeSvg({ base: (["hexagon", "triangle", "square"] as const)[i], line: LINES[line], inwards: false, steps: 4, colours: ["night", "ember", "chart"][i] }, WIDTH / 3, HEIGHT)));
 await row("plants.jpg", (["tree", "fern", "bush"] as const).map((plant, i) => plantSvg({ ...PLANTS[plant], colours: ["chart", "night", "ember"][i] }, WIDTH / 3, HEIGHT)));
-console.log(`Made ${places.length + SHEETS.length + 4} pictures for shared links. Drew ${missing.length} places; the others were kept from the last build.`);
+console.log(`Made ${places.length + SHEETS.length + 5} pictures for shared links. Drew ${missing.length} places; the others were kept from the last build.`);

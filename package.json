@@ -4,9 +4,9 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build && node scripts/make-share-pictures.mts && node scripts/write-offline-list.mjs",
+    "build": "next build && node --import ./scripts/alias.mjs scripts/make-share-pictures.mts && node scripts/write-offline-list.mjs",
     "lint": "eslint",
-    "images": "node scripts/generate-images.mts",
+    "images": "node --import ./scripts/alias.mjs scripts/generate-images.mts",
     "test": "vitest run",
     "typecheck": "next typegen && tsc --noEmit",
     "preview": "node scripts/serve-out.mjs",

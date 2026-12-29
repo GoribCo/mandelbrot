@@ -3,6 +3,9 @@ import { FRACTALS } from "../config/fractals.ts";
 import { FRACTAL_QUESTIONS } from "../config/questions.ts";
 import { TOURS, TOUR_IDS, tourView } from "../config/tours.ts";
 import { SHEETS } from "../config/sheets.ts";
+import { MOMENTS } from "../config/history.ts";
+import { pictureNamed } from "../lib/pictures.ts";
+import { HISTORY_TEXTS } from "./history.ts";
 import { SHEET_TEXTS } from "./sheets.ts";
 import { FRACTAL_TEXTS, UI, fractalsIn } from "./index.ts";
 import { LANGUAGES, OTHER_LANGS, localPath, splitPath } from "./languages.ts";
@@ -49,11 +52,22 @@ describe.each(OTHER_LANGS)("%s", (lang) => {
     it("is written in its own script", () => {
       const letters = lang === "bn" ? /[\u0980-\u09ff]/ : /[\u0900-\u097f]/;
       const wrong = lang === "bn" ? /[\u0900-\u0963\u0966-\u097f]/ : /[\u0980-\u09ff]/;
-      for (const [path, value] of [...texts(UI[lang]), ...texts(FRACTAL_TEXTS[lang]), ...texts(SHEET_TEXTS[lang])]) {
-        if (![".fractal.placeAlt", ".place.title", ".classroom.sheetTitle"].includes(path)) expect(value, path).toMatch(letters);
+      for (const [path, value] of [...texts(UI[lang]), ...texts(FRACTAL_TEXTS[lang]), ...texts(SHEET_TEXTS[lang]), ...texts(HISTORY_TEXTS[lang])]) {
+        if (![".fractal.placeAlt", ".place.title", ".classroom.sheetTitle"].includes(path) && !/^\.\w+\.0$/.test(path)) expect(value, path).toMatch(letters);
         expect(value, path).not.toMatch(wrong);
       }
     });
+  }
+});
+
+it("tells every moment of the history, with the same links", () => {
+  for (const moment of MOMENTS) {
+    if ("picture" in moment) expect(pictureNamed(moment.picture).name).toBe(moment.picture);
+    for (const { code } of LANGUAGES) {
+      const [when, title, text] = HISTORY_TEXTS[code][moment.id];
+      for (const part of [when, title, text]) expect(part.trim(), `${code} ${moment.id}`).toBeTruthy();
+      expect(gaps(text), `${code} ${moment.id}`).toEqual(gaps(HISTORY_TEXTS.en[moment.id][2]));
+    }
   }
 });
 

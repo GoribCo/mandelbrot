@@ -2,10 +2,10 @@
 import { availableParallelism } from "node:os";
 import { Worker, isMainThread, parentPort } from "node:worker_threads";
 import sharp from "sharp";
-import { findFractal } from "@/config/fractals.ts";
-import { renderRows, type FractalKind, type FractalParams } from "@/lib/formulas.ts";
-import { colourise, findPalette } from "@/lib/palettes.ts";
-import { autoIterations, pixelSizeFor } from "@/lib/view.ts";
+import { findFractal } from "../src/config/fractals.ts";
+import { renderRows, type FractalKind, type FractalParams } from "../src/lib/formulas.ts";
+import { colourise, findPalette } from "../src/lib/palettes.ts";
+import { autoIterations, pixelSizeFor } from "../src/lib/view.ts";
 
 export interface PictureFile {
   /** Its ending says which format it gets. */

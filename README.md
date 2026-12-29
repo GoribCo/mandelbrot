@@ -60,6 +60,14 @@ In the explorer, "Moving colours" shifts the colour cycle of a finished chart wi
 
 Below 64rem (phones, and tablets held upright) the site works like an app: tabs along the bottom, a sheet with the 32 fractals, and an explorer that fills the screen. On a phone held sideways the tabs move to the left edge. From 64rem up there is a normal header, and the explorer's controls sit beside the chart. From 112rem the content is centred and everything is slightly larger.
 
+## Drawing with the graphics chip
+
+The explorer and the pictures on the pages ask the graphics chip first (`src/explorer/GpuDrawer.ts`, `gpu.worker.ts` and `gpu.ts`). `src/lib/gpuFormulas.ts` has the formulas in GLSL. A chip has only about 7 digits, so before each picture it draws 24 × 16 test points, which are compared with `src/lib/formulas.ts`. If fewer than 95% of the clear ones match, or there is no chip, or it does not answer, the usual workers draw the picture. Newton, the shapes built in levels and deep zooms always go to the workers. After changing a formula, change both files. Saved pictures, posters and videos do not use the chip.
+
+## History page
+
+`src/config/history.ts` lists the moments and the sources, and `src/i18n/history.ts` has the words in every language. Check a new fact against a source and add the source to the list.
+
 ## Installing and offline use
 
 An "Install app" button appears in the header where the browser allows it, and explains the Share menu on iPhones and iPads. `src/lib/manifest.ts` describes the app.
