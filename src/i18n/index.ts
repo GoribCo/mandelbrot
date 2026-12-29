@@ -75,11 +75,13 @@ export function fractalIn(lang: Lang, slug: string): LocalFractal | undefined {
 
 /** What the explorer needs in the browser: its own text and the names, in one language. */
 export function explorerText(lang: Lang) {
-  const { controls, palettes, tours } = UI[lang];
+  const { controls, palettes, tours, search } = UI[lang];
   return {
     ...controls,
     palettes,
     tourTexts: tours,
+    search: search.label,
+    families: familiesIn(lang).map(({ name, fractals }) => ({ name, fractals: fractals.map(({ slug }) => slug) })),
     fractals: fractalsIn(lang).map(({ slug, name, full, power, places }) => ({
       slug, name, full, power: power?.label, places: places.map((place) => place.name),
     })) as readonly {

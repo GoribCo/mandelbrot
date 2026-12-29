@@ -3,7 +3,6 @@
 import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { RecolouredImage } from "@/components/Recoloured";
-import { openSearch } from "@/components/Search";
 import { FRACTALS } from "@/config/fractals";
 import { findTour, tourView } from "@/config/tours";
 import { planFlight } from "@/lib/flight";
@@ -18,6 +17,7 @@ import { onPreferenceChange, readPreference } from "@/lib/preferences";
 import { DEFAULT_PALETTE, movedPaletteId, stillPaletteId } from "@/lib/palettes";
 import { Controls, type Panel } from "./Controls";
 import { EmbedDialog } from "./EmbedDialog";
+import { FractalMenu } from "./FractalMenu";
 import { JuliaPreview } from "./JuliaPreview";
 import { MapRenderer, type RenderStatus } from "./MapRenderer";
 import { followSize, keyMove, resetPlace, usePointers, wheelFactor, zoomAround, type Point } from "./moves";
@@ -130,7 +130,7 @@ export function Explorer({ lang, text, numbers }: { lang: Lang; text: ExplorerTe
   }
 
   /** Jumps to a place, or to a whole fractal. */
-  function visit(kind: FractalKind, id: string) {
+  function visit(kind: FractalKind, id = "") {
     const place = FRACTALS.find(({ slug }) => slug === kind)!.places.find((other) => other.id === id);
     const home = homeView(kind, place?.paletteId ?? view.paletteId);
     setTour(null);
@@ -384,10 +384,10 @@ export function Explorer({ lang, text, numbers }: { lang: Lang; text: ExplorerTe
           )}
           <div className={styles.corner}>
             {full ? <button type="button" className={styles.over} onClick={leaveFull}>{text.exitFull}</button> : (
-              <button type="button" className={styles.pick} aria-haspopup="dialog" onClick={() => openSearch(({ slug, id }) => visit(slug as FractalKind, id))}>
+              <FractalMenu text={text} current={view.kind} className={styles.pick} onPick={visit}>
                 <RecolouredImage key={view.kind} name={view.kind} src={IMAGES[view.kind]!.src} own={DEFAULT_PALETTE.id} width={800} height={600} alt="" />
                 <span><b>{current.name}</b>{text.change}</span>
-              </button>
+              </FractalMenu>
             )}
             <p className={styles.toast} role="status">{toast && <b>{toast}</b>}</p>
             {status === "drawing" && <p className={styles.drawing}>{text.drawing}</p>}

@@ -1,4 +1,4 @@
-version: 1
+version: 2
 title: "Help: move, zoom, colour and save"
 description: How to move around a fractal, find a place, change the colours, save a picture, poster or video, and use Fractal Charts offline.
 heading: Help
@@ -10,7 +10,7 @@ sections:
       - A double-click zooms in on that point. With the chart selected, the arrow keys, + and − work too. 0 shows the whole fractal again, and F fills the screen in the explorer.
   - heading: Find a fractal or place
     text:
-      - Press the magnifying glass at the top of any page, or the / key, and type a name. In the explorer, “Change fractal” does the same but stays on the chart.
+      - Press the magnifying glass at the top of any page, or the / key, and type a name. In the explorer, “Change fractal” lists every fractal. The search at the top of that list stays on the chart.
       - To look around without a name, open [all fractals](/fractals/) or the [gallery](/gallery/). “Surprise me” in the explorer picks a place for you.
   - heading: Change the colours
     text:
