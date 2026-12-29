@@ -2,9 +2,9 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, type ReactNode } from "react";
-import { BASE_PATH } from "@/config/site";
-import { LANGUAGES, languageInfo, localPath, splitPath, type Lang } from "@/i18n/languages";
-import type { Ui } from "@/i18n/types";
+import { BASE_PATH } from "@/lib/config/site";
+import { LANGUAGES, languageInfo, localPath, splitPath, type Lang } from "@/lib/i18n/languages";
+import type { Ui } from "@/lib/i18n/types";
 import { DEFAULT_PALETTE, PALETTES, findPalette, isOwnPalette } from "@/lib/palettes";
 import { colourBrowser, readPreference, savePreference, usePreference, type Preference } from "@/lib/preferences";
 import styles from "./SettingsMenu.module.css";

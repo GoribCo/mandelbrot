@@ -1,6 +1,6 @@
 /** The code that puts a chart on another website. No React, no DOM. */
-import { SITE_NAME, absoluteUrl } from "../config/site.ts";
-import { localPath, type Lang } from "../i18n/languages.ts";
+import { SITE_NAME, absoluteUrl } from "./config/site.ts";
+import { localPath, type Lang } from "./i18n/languages.ts";
 import type { ViewState } from "./view.ts";
 import { serialiseView } from "./viewLink.ts";
 

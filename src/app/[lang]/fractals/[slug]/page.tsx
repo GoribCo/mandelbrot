@@ -1,6 +1,6 @@
-import { FRACTALS } from "@/config/fractals";
-import type { Lang } from "@/i18n/languages";
-import { FractalView, fractalMetadata } from "@/views/FractalView";
+import { FRACTALS } from "@/lib/config/fractals";
+import type { Lang } from "@/lib/i18n/languages";
+import { FractalView, fractalMetadata } from "@/components/views/FractalView";
 
 export const dynamicParams = false;
 

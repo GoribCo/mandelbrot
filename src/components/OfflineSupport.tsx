@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { BASE_PATH } from "@/config/site";
+import { BASE_PATH } from "@/lib/config/site";
 
 /** Saves the site for use offline. Off in development, where it would serve old code. */
 export function OfflineSupport() {

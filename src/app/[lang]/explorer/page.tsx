@@ -1,5 +1,5 @@
-import type { Lang } from "@/i18n/languages";
-import { ExplorerView, explorerMetadata } from "@/views/ExplorerView";
+import type { Lang } from "@/lib/i18n/languages";
+import { ExplorerView, explorerMetadata } from "@/components/views/ExplorerView";
 
 type Props = { params: Promise<{ lang: string }> };
 

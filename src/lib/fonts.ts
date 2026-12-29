@@ -1,5 +1,5 @@
 import { Anek_Bangla, Anek_Devanagari, Anek_Latin } from "next/font/google";
-import { languageInfo, type Lang } from "@/i18n/languages";
+import { languageInfo, type Lang } from "@/lib/i18n/languages";
 
 // One family in every script, so that all languages look alike.
 const latin = Anek_Latin({ subsets: ["latin"], variable: "--font-latin" });

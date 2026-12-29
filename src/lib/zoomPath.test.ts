@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { tourView } from "../config/tours.ts";
+import { tourView } from "./config/tours.ts";
 import { fixed, toNumber } from "./fixed.ts";
 import { homeView, pixelSizeFor } from "./view.ts";
 import { ease, planZoom } from "./zoomPath.ts";

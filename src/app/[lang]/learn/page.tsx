@@ -1,5 +1,5 @@
-import type { Lang } from "@/i18n/languages";
-import { LearnView, learnMetadata } from "@/views/LearnView";
+import type { Lang } from "@/lib/i18n/languages";
+import { LearnView, learnMetadata } from "@/components/views/LearnView";
 
 type Props = { params: Promise<{ lang: string }> };
 

@@ -1,5 +1,5 @@
 /** Picks a place to start from, so that a page looks different on every visit. No React, no DOM. */
-import { FRACTALS, type FractalInfo } from "../config/fractals.ts";
+import { FRACTALS, type FractalInfo } from "./config/fractals.ts";
 import { DEEP_FROM, placeView, type ViewState } from "./view.ts";
 
 export interface Spot {

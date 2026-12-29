@@ -1,7 +1,7 @@
 /** The form of a view in addresses. Links that people have shared depend on it. No React, no DOM. */
-import { FRACTALS, findFractal } from "../config/fractals.ts";
-import type { FractalKind, FractalParams } from "../fractals/index.ts";
-import { isProblem, readRule } from "../fractals/ownFormula.ts";
+import { FRACTALS, findFractal } from "./config/fractals.ts";
+import type { FractalKind, FractalParams } from "./fractals/index.ts";
+import { isProblem, readRule } from "./fractals/ownFormula.ts";
 import { formatFixed, parseFixed, type Fixed } from "./fixed.ts";
 import { DEFAULT_PALETTE, findPalette } from "./palettes.ts";
 import { numberSettings } from "./settings.ts";

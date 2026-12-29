@@ -1,5 +1,5 @@
 /**
- * Checks contents/ and turns it into the TypeScript in src/generated/, which the pages and the explorer import.
+ * Checks contents/ and turns it into the TypeScript in src/lib/generated/, which the pages and the explorer import.
  *
  *   node scripts/contents.mjs                    check, then write
  *   node scripts/contents.mjs --watch next dev   the same, run a command, and do it again after every change
@@ -16,7 +16,7 @@ import { parse } from "yaml";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const CONTENTS = join(ROOT, "contents");
-const GENERATED = join(ROOT, "src/generated");
+const GENERATED = join(ROOT, "src/lib/generated");
 const FIRST = "en";
 /** The pages whose texts are in contents/pages/, one folder each. */
 const PAGES = ["home", "fractals", "gallery", "place", "fractal", "explorer", "make", "learn", "how", "classroom", "makers", "history", "help", "faq", "contact", "privacy", "terms", "not-found"];
@@ -264,7 +264,7 @@ function build() {
   return { errors, warnings, summary: `contents/: ${fractals.length} fractals, ${pictures.size - fractals.length} places, ${languages.length} languages` };
 }
 
-/** Puts the files in src/generated/, and takes away what is not among them. */
+/** Puts the files in src/lib/generated/, and takes away what is not among them. */
 function write(files) {
   mkdirSync(GENERATED, { recursive: true });
   for (const name of readdirSync(GENERATED)) if (!(name in files)) rmSync(join(GENERATED, name));

@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState, type ComponentProps, type ReactNode } from "react";
-import { BASE_PATH, shareImageOf } from "@/config/site";
+import { BASE_PATH, shareImageOf } from "@/lib/config/site";
 import { DEFAULT_PALETTE, findPalette } from "@/lib/palettes";
 import { usePreference } from "@/lib/preferences";
 
@@ -51,7 +51,7 @@ export function RecolouredImage({ name, src, own, alt, ...props }: Props) {
     const draw = async (target: Element) => {
       const { signal } = (current = new AbortController());
       try {
-        const { drawPicture } = await import("@/drawing/drawPicture");
+        const { drawPicture } = await import("@/lib/drawing/drawPicture");
         const url = await drawPicture(name, colours, target.clientWidth, signal);
         if (!url) return;
         observer.disconnect();

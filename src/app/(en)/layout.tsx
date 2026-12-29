@@ -1,4 +1,4 @@
-import { SiteLayout, siteMetadata, siteViewport } from "@/views/SiteLayout";
+import { SiteLayout, siteMetadata, siteViewport } from "@/components/views/SiteLayout";
 
 export const metadata = siteMetadata("en");
 export const viewport = siteViewport;

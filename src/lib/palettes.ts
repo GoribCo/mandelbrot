@@ -1,5 +1,5 @@
 /** Turns escape values into pixels. No React, no DOM. */
-import { INSIDE } from "../fractals/tools/escape.ts";
+import { INSIDE } from "./fractals/tools/escape.ts";
 
 type Rgb = readonly [number, number, number];
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import type { Ui } from "@/i18n/types";
+import type { Ui } from "@/lib/i18n/types";
 import styles from "./InstallButton.module.css";
 
 /** Chrome, Edge and Android browsers send this when the site can be installed. */

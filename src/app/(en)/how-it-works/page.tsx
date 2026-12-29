@@ -1,4 +1,4 @@
-import { HowView, howMetadata } from "@/views/HowView";
+import { HowView, howMetadata } from "@/components/views/HowView";
 
 export const metadata = howMetadata("en");
 

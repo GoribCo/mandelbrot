@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { EarlyScript } from "@/components/EarlyScript";
 import { NotFoundText } from "@/components/NotFoundText";
-import { SITE_NAME } from "@/config/site";
-import { UI } from "@/i18n";
-import { LANGUAGES, htmlAttributes, type Lang } from "@/i18n/languages";
+import { SITE_NAME } from "@/lib/config/site";
+import { UI } from "@/lib/i18n";
+import { LANGUAGES, htmlAttributes, type Lang } from "@/lib/i18n/languages";
 import { fontClasses } from "@/lib/fonts";
-import { siteViewport } from "@/views/SiteLayout";
+import { siteViewport } from "@/components/views/SiteLayout";
 
 export const metadata: Metadata = {
   title: `${UI.en.notFound.title} | ${SITE_NAME}`,

@@ -1,5 +1,5 @@
-import type { Lang } from "@/i18n/languages";
-import { HistoryView, historyMetadata } from "@/views/HistoryView";
+import type { Lang } from "@/lib/i18n/languages";
+import { HistoryView, historyMetadata } from "@/components/views/HistoryView";
 
 type Props = { params: Promise<{ lang: string }> };
 

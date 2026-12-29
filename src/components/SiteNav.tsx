@@ -3,9 +3,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
-import { SECTIONS, SECTION_IDS, sectionOf, type Section } from "@/config/pages";
-import { localPath, splitPath, type Lang } from "@/i18n/languages";
-import type { Ui } from "@/i18n/types";
+import { SECTIONS, SECTION_IDS, sectionOf, type Section } from "@/lib/config/pages";
+import { localPath, splitPath, type Lang } from "@/lib/i18n/languages";
+import type { Ui } from "@/lib/i18n/types";
 import { SearchButton } from "./Search";
 import { SettingsButton } from "./SettingsMenu";
 import styles from "./SiteNav.module.css";

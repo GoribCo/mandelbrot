@@ -1,4 +1,4 @@
-# What each stop shows: a whole fractal, one of its places, or a zoom into the deep place in src/config/tours.ts.
+# What each stop shows: a whole fractal, one of its places, or a zoom into the deep place in src/lib/config/tours.ts.
 stops:
   - { fractal: mandelbrot }
   - { fractal: mandelbrot, zoom: 1000000000000 }

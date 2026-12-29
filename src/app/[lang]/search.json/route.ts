@@ -1,4 +1,4 @@
-import { OTHER_LANGS, type Lang } from "@/i18n/languages";
+import { OTHER_LANGS, type Lang } from "@/lib/i18n/languages";
 import { searchResponse } from "@/lib/searchList";
 
 export const dynamic = "force-static";

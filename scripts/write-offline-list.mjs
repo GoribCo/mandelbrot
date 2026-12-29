@@ -7,7 +7,7 @@ import { createHash } from "node:crypto";
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { gzipSync } from "node:zlib";
-import { LANGUAGES } from "../src/generated/site.ts";
+import { LANGUAGES } from "../src/lib/generated/site.ts";
 
 const all = readdirSync("out", { recursive: true }).map(String).map((file) => file.replaceAll("\\", "/"));
 const pages = all.filter((file) => file.endsWith("index.html") && !/^(404|_not-found|embed)\//.test(file));

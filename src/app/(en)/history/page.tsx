@@ -1,4 +1,4 @@
-import { HistoryView, historyMetadata } from "@/views/HistoryView";
+import { HistoryView, historyMetadata } from "@/components/views/HistoryView";
 
 export const metadata = historyMetadata("en");
 

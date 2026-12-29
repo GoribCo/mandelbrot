@@ -1,7 +1,7 @@
-import { HISTORY_PATH } from "@/config/history";
-import { PLANT_PATH, SNOWFLAKE_PATH } from "@/config/site";
-import { UI } from "@/i18n";
-import type { Lang } from "@/i18n/languages";
+import { HISTORY_PATH } from "@/lib/config/history";
+import { PLANT_PATH, SNOWFLAKE_PATH } from "@/lib/config/site";
+import { UI } from "@/lib/i18n";
+import type { Lang } from "@/lib/i18n/languages";
 import { plantSvg, snowflakeSvg } from "@/lib/designSvg";
 import { PLANTS } from "@/lib/plant";
 import { LINES } from "@/lib/snowflake";

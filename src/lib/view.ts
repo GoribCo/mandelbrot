@@ -1,8 +1,8 @@
 /** A view of a chart: which part of which fractal, how deep and in which colours. viewLink.ts has its form in addresses. No React, no DOM. */
-import { FRACTALS, OWN, findFractal, type FractalInfo, type Place } from "../config/fractals.ts";
+import { FRACTALS, OWN, findFractal, type FractalInfo, type Place } from "./config/fractals.ts";
 import type { DeepRequest } from "./deep.ts";
 import { fixed, toNumber, type Fixed } from "./fixed.ts";
-import type { FractalKind, FractalParams } from "../fractals/index.ts";
+import type { FractalKind, FractalParams } from "./fractals/index.ts";
 import { DEFAULT_PALETTE } from "./palettes.ts";
 
 export interface ViewState {

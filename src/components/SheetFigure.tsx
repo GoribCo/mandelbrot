@@ -1,12 +1,12 @@
-import { MAP_POINTS, type Sheet } from "@/config/sheets";
-import { UI, fill, fractalIn } from "@/i18n";
-import type { Lang } from "@/i18n/languages";
+import { MAP_POINTS, type Sheet } from "@/lib/config/sheets";
+import { UI, fill, fractalIn } from "@/lib/i18n";
+import type { Lang } from "@/lib/i18n/languages";
 import { carpetPath, kochPath } from "@/lib/figures";
 import { pictureNamed } from "@/lib/pictures";
 import { pixelSizeFor } from "@/lib/view";
 import { ChartFrame } from "./ChartFrame";
 import { Picture } from "./Picture";
-import styles from "@/views/sheet.module.css";
+import styles from "@/components/views/sheet.module.css";
 
 /** Pictures that a printer must have before the page is scrolled to them. */
 const READY = { loading: "eager" } as const;

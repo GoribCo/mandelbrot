@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { followPoint } from "../fractals/path.ts";
+import { followPoint } from "./fractals/path.ts";
 import { notesFor } from "./pointSound.ts";
 import { homeView } from "./view.ts";
 

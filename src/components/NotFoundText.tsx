@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useSyncExternalStore } from "react";
-import { BASE_PATH, SITE_NAME } from "@/config/site";
-import { languageInfo, localPath, splitPath, type Lang } from "@/i18n/languages";
-import type { Ui } from "@/i18n/types";
+import { BASE_PATH, SITE_NAME } from "@/lib/config/site";
+import { languageInfo, localPath, splitPath, type Lang } from "@/lib/i18n/languages";
+import type { Ui } from "@/lib/i18n/types";
 
 /** The language comes from the address that was asked for, which only the browser knows. */
 export function NotFoundText({ texts }: { texts: Record<Lang, Ui["notFound"]> }) {

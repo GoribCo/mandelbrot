@@ -1,4 +1,4 @@
-import { MakeView, makeMetadata } from "@/views/MakeView";
+import { MakeView, makeMetadata } from "@/components/views/MakeView";
 
 export const metadata = makeMetadata("en");
 

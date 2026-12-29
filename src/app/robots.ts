@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { absoluteUrl } from "@/config/site";
+import { absoluteUrl } from "@/lib/config/site";
 
 export const dynamic = "force-static";
 

@@ -1,4 +1,4 @@
-import { FractalsView, fractalsMetadata } from "@/views/FractalsView";
+import { FractalsView, fractalsMetadata } from "@/components/views/FractalsView";
 
 export const metadata = fractalsMetadata("en");
 

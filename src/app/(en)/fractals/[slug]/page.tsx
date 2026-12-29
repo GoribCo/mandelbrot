@@ -1,5 +1,5 @@
-import { FRACTALS } from "@/config/fractals";
-import { FractalView, fractalMetadata } from "@/views/FractalView";
+import { FRACTALS } from "@/lib/config/fractals";
+import { FractalView, fractalMetadata } from "@/components/views/FractalView";
 
 export const dynamicParams = false;
 

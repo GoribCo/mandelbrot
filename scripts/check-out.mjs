@@ -3,7 +3,7 @@
  * base path, every page has its own metadata, one main heading and valid structured data,
  * the sitemap and llms.txt match the pages, and no KaTeX JavaScript is shipped.
  */
-import { LANGUAGES } from "../src/generated/site.ts";
+import { LANGUAGES } from "../src/lib/generated/site.ts";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 

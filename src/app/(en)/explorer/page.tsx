@@ -1,4 +1,4 @@
-import { ExplorerView, explorerMetadata } from "@/views/ExplorerView";
+import { ExplorerView, explorerMetadata } from "@/components/views/ExplorerView";
 
 export const metadata = explorerMetadata("en");
 

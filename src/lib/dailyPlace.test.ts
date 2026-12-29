@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { FRACTALS } from "../config/fractals.ts";
+import { FRACTALS } from "./config/fractals.ts";
 import { dayNumber, placeForDay } from "./dailyPlace.ts";
 
 it("changes at midnight, by the visitor's own calendar", () => {

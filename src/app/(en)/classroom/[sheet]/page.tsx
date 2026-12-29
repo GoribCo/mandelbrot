@@ -1,5 +1,5 @@
-import { SHEETS } from "@/config/sheets";
-import { SheetView, sheetMetadata } from "@/views/SheetView";
+import { SHEETS } from "@/lib/config/sheets";
+import { SheetView, sheetMetadata } from "@/components/views/SheetView";
 
 export const dynamicParams = false;
 

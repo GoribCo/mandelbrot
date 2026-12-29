@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { FRACTALS } from "../config/fractals.ts";
+import { FRACTALS } from "./config/fractals.ts";
 import { fixed, parseFixed, toNumber } from "./fixed.ts";
 import { DEEP_MAX_ZOOM, MAX_ZOOM, homeView, maxZoomFor, placeFor, shift, pixelSizeFor, zoomAt } from "./view.ts";
 import { explorerHref, parseView, serialiseView } from "./viewLink.ts";

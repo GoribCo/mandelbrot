@@ -1,10 +1,10 @@
 import { readdirSync } from "node:fs";
 import { expect, test } from "vitest";
-import { PLACES } from "../config/places";
+import { PLACES } from "./config/places";
 import { PAGE_PICTURES, picturePixelSize } from "./pictures";
 
 test("whole fractals are files and places are not", () => {
-  const files = readdirSync("src/images/generated").map((file) => file.replace(/\.webp$/, ""));
+  const files = readdirSync("src/lib/images/generated").map((file) => file.replace(/\.webp$/, ""));
   expect(PAGE_PICTURES.filter(({ file }) => file).map(({ name }) => name).sort()).toEqual(files.sort());
   expect(PAGE_PICTURES.filter(({ file }) => !file)).toHaveLength(PLACES.length);
 });

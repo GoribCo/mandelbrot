@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { FRACTALS } from "../config/fractals.ts";
+import { FRACTALS } from "./config/fractals.ts";
 import { randomSpot, spotView } from "./randomPlace.ts";
 import { DEEP_FROM } from "./view.ts";
 import { parseView, serialiseView } from "./viewLink.ts";

@@ -1,4 +1,4 @@
-import { ClassroomView, classroomMetadata } from "@/views/ClassroomView";
+import { ClassroomView, classroomMetadata } from "@/components/views/ClassroomView";
 
 export const metadata = classroomMetadata("en");
 

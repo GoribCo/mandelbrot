@@ -1,4 +1,4 @@
-import { OTHER_LANGS, type Lang } from "@/i18n/languages";
+import { OTHER_LANGS, type Lang } from "@/lib/i18n/languages";
 import { manifestResponse } from "@/lib/manifest";
 
 export const dynamic = "force-static";

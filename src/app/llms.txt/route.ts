@@ -1,13 +1,13 @@
-import { HISTORY_PATH, MOMENTS } from "@/config/history";
-import { INFO, INFO_IDS } from "@/config/info";
-import { PLACES, placePath } from "@/config/places";
-import { SHEETS, sheetPath } from "@/config/sheets";
-import { UI, fractalsIn } from "@/i18n";
-import { momentText } from "@/i18n/history";
-import { sheetText } from "@/i18n/sheets";
-import { MAKER, SITE_NAME, PLANT_PATH, SNOWFLAKE_PATH, absoluteUrl } from "@/config/site";
-import { LANGUAGES, OTHER_LANGS, localPath } from "@/i18n/languages";
-import type { Question } from "@/i18n/types";
+import { HISTORY_PATH, MOMENTS } from "@/lib/config/history";
+import { INFO, INFO_IDS } from "@/lib/config/info";
+import { PLACES, placePath } from "@/lib/config/places";
+import { SHEETS, sheetPath } from "@/lib/config/sheets";
+import { UI, fractalsIn } from "@/lib/i18n";
+import { momentText } from "@/lib/i18n/history";
+import { sheetText } from "@/lib/i18n/sheets";
+import { MAKER, SITE_NAME, PLANT_PATH, SNOWFLAKE_PATH, absoluteUrl } from "@/lib/config/site";
+import { LANGUAGES, OTHER_LANGS, localPath } from "@/lib/i18n/languages";
+import type { Question } from "@/lib/i18n/types";
 
 export const dynamic = "force-static";
 

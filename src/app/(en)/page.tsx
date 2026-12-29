@@ -1,4 +1,4 @@
-import { HomeView, homeMetadata } from "@/views/HomeView";
+import { HomeView, homeMetadata } from "@/components/views/HomeView";
 
 export const metadata = homeMetadata("en");
 

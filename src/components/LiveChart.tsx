@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useState, type ComponentType, type ReactNode } from "react";
-import type { LiveCanvasProps } from "@/chart/LiveCanvas";
-import type { FractalKind } from "@/fractals";
+import type { LiveCanvasProps } from "@/components/chart/LiveCanvas";
+import type { FractalKind } from "@/lib/fractals";
 import type { ViewState } from "@/lib/view";
 import styles from "./LiveChart.module.css";
 
@@ -43,7 +43,7 @@ export function LiveChart({ kind, words, picture, actions, starts, className = "
 
   useEffect(() => {
     let current = true;
-    import("@/chart/LiveCanvas").then(({ LiveCanvas, startView }) => {
+    import("@/components/chart/LiveCanvas").then(({ LiveCanvas, startView }) => {
       if (!current) return;
       if (starts) {
         const { spot, view, query } = startView();

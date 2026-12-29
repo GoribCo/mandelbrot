@@ -1,5 +1,5 @@
 import type { ComponentProps } from "react";
-import { IMAGES } from "@/images";
+import { IMAGES } from "@/lib/images";
 import { DEFAULT_PALETTE } from "@/lib/palettes";
 import { pictureNamed } from "@/lib/pictures";
 import { RecolouredImage } from "./Recoloured";

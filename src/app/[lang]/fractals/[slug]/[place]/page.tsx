@@ -1,6 +1,6 @@
-import { PLACES } from "@/config/places";
-import type { Lang } from "@/i18n/languages";
-import { PlaceView, placeMetadata } from "@/views/PlaceView";
+import { PLACES } from "@/lib/config/places";
+import type { Lang } from "@/lib/i18n/languages";
+import { PlaceView, placeMetadata } from "@/components/views/PlaceView";
 
 export const dynamicParams = false;
 

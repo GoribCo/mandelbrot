@@ -1,12 +1,12 @@
 import type { MetadataRoute } from "next";
-import { FRACTALS } from "@/config/fractals";
-import { HISTORY_PATH } from "@/config/history";
-import { INFO_IDS, INFO } from "@/config/info";
-import { PLACES, placePath } from "@/config/places";
-import { SHEETS, sheetPath } from "@/config/sheets";
-import { PLANT_PATH, SNOWFLAKE_PATH, absoluteUrl, shareImageOf } from "@/config/site";
-import { LANGUAGES, localPath } from "@/i18n/languages";
-import { IMAGES } from "@/images";
+import { FRACTALS } from "@/lib/config/fractals";
+import { HISTORY_PATH } from "@/lib/config/history";
+import { INFO_IDS, INFO } from "@/lib/config/info";
+import { PLACES, placePath } from "@/lib/config/places";
+import { SHEETS, sheetPath } from "@/lib/config/sheets";
+import { PLANT_PATH, SNOWFLAKE_PATH, absoluteUrl, shareImageOf } from "@/lib/config/site";
+import { LANGUAGES, localPath } from "@/lib/i18n/languages";
+import { IMAGES } from "@/lib/images";
 import { pageLanguages } from "@/lib/metadata";
 
 export const dynamic = "force-static";

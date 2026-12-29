@@ -1,4 +1,4 @@
-import { GalleryView, galleryMetadata } from "@/views/GalleryView";
+import { GalleryView, galleryMetadata } from "@/components/views/GalleryView";
 
 export const metadata = galleryMetadata("en");
 

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { localPath, type Lang } from "@/i18n/languages";
+import { localPath, type Lang } from "@/lib/i18n/languages";
 import { Tex } from "./Tex";
 
 /** Text in which [words](/path/) or [words](https://…) is a link and $…$ is TeX. */

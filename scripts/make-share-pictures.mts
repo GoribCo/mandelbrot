@@ -8,10 +8,10 @@ import { createHash } from "node:crypto";
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync } from "node:fs";
 import { availableParallelism } from "node:os";
 import sharp from "sharp";
-import { INFO, INFO_IDS } from "../src/config/info.ts";
-import { SHEETS } from "../src/config/sheets.ts";
-import { PLACES } from "../src/config/places.ts";
-import { shareImageOf } from "../src/config/site.ts";
+import { INFO, INFO_IDS } from "../src/lib/config/info.ts";
+import { SHEETS } from "../src/lib/config/sheets.ts";
+import { PLACES } from "../src/lib/config/places.ts";
+import { shareImageOf } from "../src/lib/config/site.ts";
 import { plantSvg, snowflakeSvg } from "../src/lib/designSvg.ts";
 import { PAGE_PICTURES, picturePixelSize, pictureNamed } from "../src/lib/pictures.ts";
 import { PLANTS } from "../src/lib/plant.ts";
@@ -29,7 +29,7 @@ mkdirSync("out/og/classroom", { recursive: true });
 mkdirSync(CACHE, { recursive: true });
 
 /** Everything besides the place itself that decides how a picture looks. */
-const WAY = [...readdirSync("src/fractals", { recursive: true, encoding: "utf8" }).filter((file) => file.endsWith(".ts") && !file.endsWith(".test.ts")).sort().map((file) => `src/fractals/${file}`),
+const WAY = [...readdirSync("src/lib/fractals", { recursive: true, encoding: "utf8" }).filter((file) => file.endsWith(".ts") && !file.endsWith(".test.ts")).sort().map((file) => `src/lib/fractals/${file}`),
   "src/lib/palettes.ts", "src/lib/view.ts", "scripts/draw.mts"]
   .map((file) => readFileSync(file, "utf8")).join();
 const places = PAGE_PICTURES.filter(({ file }) => !file).map(({ name, ...place }) => {
@@ -51,7 +51,7 @@ const current = new Set(places.map(({ saved }) => saved));
 for (const file of readdirSync(CACHE)) if (!current.has(file)) rmSync(`${CACHE}/${file}`);
 for (const { name, saved } of places) copyFileSync(`${CACHE}/${saved}`, `out/og/${shareImageOf(name)}`);
 
-const picture = (name: string) => pictureNamed(name).file ? `src/images/generated/${name}.webp` : `out/og/${shareImageOf(name)}`;
+const picture = (name: string) => pictureNamed(name).file ? `src/lib/images/generated/${name}.webp` : `out/og/${shareImageOf(name)}`;
 await Promise.all(SHEETS.map(({ id, picture: name }) =>
   sharp(picture(name)).resize(WIDTH, HEIGHT).jpeg({ quality: 84 }).toFile(`out/og/classroom/${id}.jpg`)));
 

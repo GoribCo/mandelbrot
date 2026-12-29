@@ -6,9 +6,9 @@
  */
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import sharp from "sharp";
-import { FRACTALS } from "../src/config/fractals.ts";
-import { HERO } from "../src/config/hero.ts";
-import type { FractalKind } from "../src/fractals/index.ts";
+import { FRACTALS } from "../src/lib/config/fractals.ts";
+import { HERO } from "../src/lib/config/hero.ts";
+import type { FractalKind } from "../src/lib/fractals/index.ts";
 import { PAGE_PICTURES, picturePixelSize } from "../src/lib/pictures.ts";
 import { homeView, infoFor } from "../src/lib/view.ts";
 import { drawFiles, type PictureFile } from "./draw.mts";
@@ -20,7 +20,7 @@ function listPictures(): PictureFile[] {
   for (const picture of PAGE_PICTURES.filter(({ file }) => file)) {
     pictures.push({
       ...picture,
-      file: `src/images/generated/${picture.name}.webp`,
+      file: `src/lib/images/generated/${picture.name}.webp`,
       pixelSize: picturePixelSize(picture, picture.width, picture.height),
     });
   }
@@ -37,10 +37,10 @@ function listPictures(): PictureFile[] {
 /** Static imports, so that Next.js adds the base path and the sizes itself. */
 function writeIndex(pictures: PictureFile[]): void {
   const names = pictures
-    .map(({ file }) => file.match(/^src\/images\/generated\/(.+)\.webp$/)?.[1])
+    .map(({ file }) => file.match(/^src\/lib\/images\/generated\/(.+)\.webp$/)?.[1])
     .filter((name) => name !== undefined);
   writeFileSync(
-    "src/images/index.ts",
+    "src/lib/images/index.ts",
     [
       "// Written by scripts/generate-images.mts. Do not edit.",
       'import type { StaticImageData } from "next/image";',
@@ -96,7 +96,7 @@ async function drawIcons(): Promise<void> {
 
 await drawIcons();
 writeIndex(listPictures());
-mkdirSync("src/images/generated", { recursive: true });
+mkdirSync("src/lib/images/generated", { recursive: true });
 mkdirSync("public/og", { recursive: true });
 const wanted = process.argv.slice(2);
 const pictures = listPictures().filter(

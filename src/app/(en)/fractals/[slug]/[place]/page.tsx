@@ -1,5 +1,5 @@
-import { PLACES } from "@/config/places";
-import { PlaceView, placeMetadata } from "@/views/PlaceView";
+import { PLACES } from "@/lib/config/places";
+import { PlaceView, placeMetadata } from "@/components/views/PlaceView";
 
 export const dynamicParams = false;
 

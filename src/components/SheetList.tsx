@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { SHEETS, sheetPath, type Sheet } from "@/config/sheets";
-import { UI, fill } from "@/i18n";
-import { localPath, type Lang } from "@/i18n/languages";
-import { sheetText } from "@/i18n/sheets";
-import styles from "@/views/sheet.module.css";
+import { SHEETS, sheetPath, type Sheet } from "@/lib/config/sheets";
+import { UI, fill } from "@/lib/i18n";
+import { localPath, type Lang } from "@/lib/i18n/languages";
+import { sheetText } from "@/lib/i18n/sheets";
+import styles from "@/components/views/sheet.module.css";
 import { Picture } from "./Picture";
 
 /** For whom a sheet is, and how long it takes. */

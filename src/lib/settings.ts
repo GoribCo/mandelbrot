@@ -2,8 +2,8 @@
  * What can be changed about a fractal, besides the place and the colours. The sliders of the explorer, its links
  * and the reading of links all go by this list, so a new setting is added here once. No React, no DOM.
  */
-import type { FractalInfo } from "../config/fractals.ts";
-import type { FractalParams } from "../fractals/index.ts";
+import type { FractalInfo } from "./config/fractals.ts";
+import type { FractalParams } from "./fractals/index.ts";
 
 /** The settings that are numbers, and their names in addresses. Links that people have shared depend on these names. */
 const ADDRESSES = { juliaRe: "cr", juliaIm: "ci", phoenixC: "pc", phoenixP: "pp", power: "n" } as const;

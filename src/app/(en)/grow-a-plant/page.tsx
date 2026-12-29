@@ -1,4 +1,4 @@
-import { MakerView, makerMetadata } from "@/views/MakerView";
+import { MakerView, makerMetadata } from "@/components/views/MakerView";
 
 export const metadata = makerMetadata("en", "plant");
 

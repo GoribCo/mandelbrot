@@ -1,5 +1,5 @@
-import { OTHER_LANGS, type Lang } from "@/i18n/languages";
-import { SiteLayout, siteMetadata, siteViewport } from "@/views/SiteLayout";
+import { OTHER_LANGS, type Lang } from "@/lib/i18n/languages";
+import { SiteLayout, siteMetadata, siteViewport } from "@/components/views/SiteLayout";
 
 /** Only the languages listed here exist, so the pages below can trust `params.lang`. */
 export const dynamicParams = false;

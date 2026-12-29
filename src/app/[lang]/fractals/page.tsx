@@ -1,5 +1,5 @@
-import type { Lang } from "@/i18n/languages";
-import { FractalsView, fractalsMetadata } from "@/views/FractalsView";
+import type { Lang } from "@/lib/i18n/languages";
+import { FractalsView, fractalsMetadata } from "@/components/views/FractalsView";
 
 type Props = { params: Promise<{ lang: string }> };
 

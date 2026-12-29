@@ -1,5 +1,5 @@
-import { BASE_PATH } from "@/config/site";
-import { OTHER_LANGS } from "@/i18n/languages";
+import { BASE_PATH } from "@/lib/config/site";
+import { OTHER_LANGS } from "@/lib/i18n/languages";
 
 /**
  * Runs before the page is painted, so that a saved theme or text size never flashes. It also takes

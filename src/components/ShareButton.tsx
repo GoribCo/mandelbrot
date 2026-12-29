@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useSyncExternalStore } from "react";
-import { BASE_PATH } from "@/config/site";
+import { BASE_PATH } from "@/lib/config/site";
 import styles from "./ShareButton.module.css";
 
 export interface ShareWords {

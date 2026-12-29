@@ -1,9 +1,9 @@
 import { Suspense } from "react";
 import { BrowserOnly } from "@/components/BrowserOnly";
-import { absoluteUrl } from "@/config/site";
-import { EmbeddedChart } from "@/chart/EmbeddedChart";
-import { UI, fractalsIn } from "@/i18n";
-import { localPath, type Lang } from "@/i18n/languages";
+import { absoluteUrl } from "@/lib/config/site";
+import { EmbeddedChart } from "@/components/chart/EmbeddedChart";
+import { UI, fractalsIn } from "@/lib/i18n";
+import { localPath, type Lang } from "@/lib/i18n/languages";
 
 export default async function Page({ params }: { params: Promise<{ lang: string }> }) {
   const lang = (await params).lang as Lang;

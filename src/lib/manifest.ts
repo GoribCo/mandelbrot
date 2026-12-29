@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
-import { BASE_PATH, SITE_NAME } from "@/config/site";
-import { UI } from "@/i18n";
-import { localPath, type Lang } from "@/i18n/languages";
+import { BASE_PATH, SITE_NAME } from "@/lib/config/site";
+import { UI } from "@/lib/i18n";
+import { localPath, type Lang } from "@/lib/i18n/languages";
 
 /** Lets phones and computers install the site as an app, which opens in the language it was installed from. */
 export function manifestResponse(lang: Lang): Response {

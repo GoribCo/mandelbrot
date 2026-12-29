@@ -2,9 +2,9 @@
 import { availableParallelism } from "node:os";
 import { Worker, isMainThread, parentPort } from "node:worker_threads";
 import sharp from "sharp";
-import { findFractal } from "../src/config/fractals.ts";
-import { hasRoots, type FractalKind, type FractalParams } from "../src/fractals/index.ts";
-import { renderRows } from "../src/fractals/render.ts";
+import { findFractal } from "../src/lib/config/fractals.ts";
+import { hasRoots, type FractalKind, type FractalParams } from "../src/lib/fractals/index.ts";
+import { renderRows } from "../src/lib/fractals/render.ts";
 import { colourise, findPalette } from "../src/lib/palettes.ts";
 import { autoIterations, pixelSizeFor } from "../src/lib/view.ts";
 

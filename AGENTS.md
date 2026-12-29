@@ -1,12 +1,8 @@
 ## Contents
 
-Everything an editor may change is in `contents/` (see README, "Contents"): no page texts, names or language codes in the code. Each part is a folder with `data.yaml` and one file per language. `scripts/contents.mjs` writes `src/generated/`; never edit that. Every text exists in all languages of `contents/site/data.yaml`. Raise `version:` in `en.yaml` when a meaning changes, and set it in the translations once they follow. `/privacy/` must stay true: change it when the site stores, sends or loads something new. Add a rule to `scripts/contents.mjs` when a new mistake becomes possible.
+Everything an editor may change is in `contents/` (see README, "Contents"): no page texts, names or language codes in the code. Each part is a folder with `data.yaml` and one file per language. `scripts/contents.mjs` writes `src/lib/generated/`; never edit that. Every text exists in all languages of `contents/site/data.yaml`. Raise `version:` in `en.yaml` when a meaning changes, and set it in the translations once they follow. `/privacy/` must stay true: change it when the site stores, sends or loads something new. Add a rule to `scripts/contents.mjs` when a new mistake becomes possible.
 
 <!-- BEGIN:nextjs-agent-rules -->
-
-## Code
-
-`README.md` ("Where things are", "Add a fractal") has the layout. Everything about one fractal's maths is in its file in `src/fractals/rules/`: never test for a fractal by name elsewhere if a line in its `data.yaml` or a part of its rule can say it. `src/fractals/` and what the scripts use of `src/lib/` are also run by plain Node: no React, no enums, imports with `.ts`. Names in addresses (`src/lib/settings.ts`, `src/lib/viewLink.ts`) must keep working, as people have shared them.
 
 ## This is NOT the Next.js you know
 

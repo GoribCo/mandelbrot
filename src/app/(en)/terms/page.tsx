@@ -1,4 +1,4 @@
-import { InfoView, infoMetadata } from "@/views/InfoView";
+import { InfoView, infoMetadata } from "@/components/views/InfoView";
 
 export const metadata = infoMetadata("en", "terms");
 

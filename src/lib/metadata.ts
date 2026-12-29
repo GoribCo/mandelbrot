@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { SITE_NAME, absoluteUrl } from "@/config/site";
-import { LANGUAGES, languageInfo, localPath, type Lang } from "@/i18n/languages";
+import { SITE_NAME, absoluteUrl } from "@/lib/config/site";
+import { LANGUAGES, languageInfo, localPath, type Lang } from "@/lib/i18n/languages";
 
 /** The same page in every language, for search engines. */
 export function pageLanguages(path: string): Record<string, string> {

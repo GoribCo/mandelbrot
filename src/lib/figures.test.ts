@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { SHEETS } from "../config/sheets.ts";
+import { SHEETS } from "./config/sheets.ts";
 import { carpetSquares, kochCorners } from "./figures.ts";
 
 const area = (corners: [number, number][]) =>

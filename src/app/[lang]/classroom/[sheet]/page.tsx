@@ -1,6 +1,6 @@
-import { SHEETS } from "@/config/sheets";
-import type { Lang } from "@/i18n/languages";
-import { SheetView, sheetMetadata } from "@/views/SheetView";
+import { SHEETS } from "@/lib/config/sheets";
+import type { Lang } from "@/lib/i18n/languages";
+import { SheetView, sheetMetadata } from "@/components/views/SheetView";
 
 export const dynamicParams = false;
 

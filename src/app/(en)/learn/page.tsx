@@ -1,4 +1,4 @@
-import { LearnView, learnMetadata } from "@/views/LearnView";
+import { LearnView, learnMetadata } from "@/components/views/LearnView";
 
 export const metadata = learnMetadata("en");
 
