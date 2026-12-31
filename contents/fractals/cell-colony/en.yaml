@@ -1,0 +1,32 @@
+version: 1 # raise it when the meaning of a text here changes; the other languages then show as out of date
+name: Cell colony
+summary: Add a division to the simplest formula, and it fills with cells.
+body:
+  - "Start with z² + c and divide c by z. That one change gives the formula a hole: near zero, dividing makes the result huge, so those points are thrown out and lost."
+  - The large cell in the middle is this hole. Every other cell is a place that lands in it after a few steps, so the cells copy one another down to the smallest size.
+  - The outline has three sides, and so do most cells. Turn z by a third of a circle and the result of each step turns too, so the picture always looks the same three times over.
+note: With c near zero the cells are small and the land is wide. Larger values open it up until nothing holds together.
+places:
+  pinwheel:
+    name: The pinwheel
+    note: Thin arms of cells turn about a single point.
+  strings:
+    name: Strings
+    note: With c = 0.1 + 0.1i, the cells line up like beads in wide land.
+  sieve:
+    name: The sieve
+    note: With c = −0.2 + 0.1i, round cells of all sizes leave only thin walls.
+  clouds:
+    name: Clouds
+    note: With c = 0.25, the colony has come apart into rings.
+  lace:
+    name: Lace
+    note: With c = 0.1 + 0.25i, the walls become a fine lace.
+  sponge:
+    name: The sponge
+    note: With c = −0.05 + 0.3i, the walls fray and the cells grow.
+questions:
+  - question: Why does this fractal have holes?
+    answer: The formula divides by z. Near zero that gives a huge number, so the point escapes. All other holes are places that land near zero after some steps and are thrown out from there.
+  - question: Why does the picture have three sides?
+    answer: Both z² and c/z turn in step when z is turned by a third of a circle. So whether a point escapes does not change, and the picture repeats three times around the centre.

@@ -1,4 +1,4 @@
-version: 1 # the version of en.yaml that this translation follows
+version: 2 # the version of en.yaml that this translation follows
 title: "Wie Fraktale entstehen: Bahn, Flucht und Farbe"
 description: "Wie aus einer kurzen, wiederholten Formel ein Fraktal wird: Bahnen, Flucht, weiche Farben, das Newton-Verfahren und warum der Zoom ein Ende hat."
 imageAlt: Gewundene Rüssel im Elefantental, am Rand der Mandelbrot-Menge.
@@ -25,8 +25,10 @@ newton: Newton ist anders
 newtonText: Beim [Newton-Fraktal](/fractals/newton/) entkommt nichts. Jeder Startpunkt ist eine Vermutung für eine Nullstelle, und die Formel verbessert sie, bis sie nah genug dran ist. Die Farbe zeigt, welche Nullstelle gefunden wurde, und die Helligkeit, wie lange es gedauert hat.
 other: Andere Arten von Land und Wasser
 otherText:
-  - Manche Karten nutzen Land und Wasser auf ihre eigene Art. Bei [Nova](/fractals/nova/) ist Wasser dort, wo die Bahn zur Ruhe kommt, und Land dort, wo sie es nie tut. Bei beiden [Magnet-Fraktalen](/fractals/magnet/) ist Wasser dort, wo sie entkommt oder bei 1 zur Ruhe kommt.
+  - Manche Karten nutzen Land und Wasser auf ihre eigene Art. Bei [Nova](/fractals/nova/) ist Wasser dort, wo die Bahn zur Ruhe kommt, und Land dort, wo sie es nie tut. Bei allen drei [Magnet-Fraktalen](/fractals/magnet/) ist Wasser dort, wo sie entkommt oder bei 1 zur Ruhe kommt.
   - Das [Ljapunow-Fraktal](/fractals/lyapunov/) kommt ganz ohne komplexe Zahlen aus. Es misst, ob kleine Unterschiede verschwinden oder wachsen. Wasser ist Ordnung, Land ist Chaos.
+  - Bei der [Kali-Menge](/fractals/kali/) entkommt nichts, und es gibt kein Land. Die Farbe ist ein Durchschnitt davon, wie weit die Bahn bei jedem Schritt springt. Je weiter du hineinzoomst, desto mehr zählen die späteren Schritte.
+  - "Einige Fraktale hier fragen nicht danach, wie lange eine Bahn braucht. [Pickover-Halme](/fractals/pickover-stalks/) und [Ringfedern](/fractals/ring-plumes/) zeigen, wie nahe sie einem Kreuz oder einem Ring kommt. [Seiden-Mandelbrot](/fractals/silk-mandelbrot/) mittelt ihre Richtungen. [Tschebyschow-Blumen](/fractals/chebyshev-flowers/), [Nova-Julia](/fractals/nova-julia/) und [Newton-Bögen](/fractals/newton-arches/) zählen ihre Sprünge zusammen. Beim [Doppelpendel](/fractals/double-pendulum/) ist die Farbe eine Zeit."
   - Sieben Formen entstehen durch Schneiden, Falten und Füllen, nicht aus Bahnen. Bei der [apollonischen Kreispackung](/fractals/apollonian-gasket/), beim [Sierpinski-Dreieck](/fractals/sierpinski-triangle/), beim [Sierpinski-Teppich](/fractals/sierpinski-carpet/) und bei der [Hexaflake](/fractals/hexaflake/) zeigt die Helligkeit, nach wie vielen Runden ein Kreis oder ein Loch entstand. Rund um die [Drachenkurve](/fractals/dragon-curve/), den [Barnsley-Farn](/fractals/barnsley-fern/) und die [Koch-Schneeflocke](/fractals/koch-snowflake/) zeigt sie, wie nah die Form ist.
 end: Wo der Zoom endet
 endText:

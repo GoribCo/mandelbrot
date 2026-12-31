@@ -1,0 +1,13 @@
+family: magnets
+formula:
+  - z_{n+1} = z_n - \frac{e^{z_n} - 1}{e^{z_n}} = z_n - 1 + e^{-z_n}
+  - z_0 = \text{pixel}
+home: { x: 1, y: 0, width: 13, height: 9.75 }
+reach: 20
+places:
+  arcade: { x: 3.5, y: 3.14, zoom: 6, colours: twilight }
+  rows: { x: 1, y: 0, zoom: 0.35, colours: spectrum }
+  fan: { x: -0.7, y: 2.2, zoom: 14 }
+  comet: { x: -1.5, y: 2.6, zoom: 7, colours: night }
+  rays: { x: -3.4, y: 0, zoom: 5, colours: night }
+  tulips: { x: 5.5, y: 3.14, zoom: 12, colours: ember }

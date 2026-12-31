@@ -1,0 +1,32 @@
+version: 1 # raise it when the meaning of a text here changes; the other languages then show as out of date
+name: Sine of a square
+summary: Square, take the sine, add a constant, and whirling stars appear.
+body:
+  - The sine is a gentle wave along the real axis, but above and below it grows without limit. Squaring z first bends those steep parts round, so that points escape in four directions instead of two.
+  - What stays is a cluster of whirls. With the constant of the first picture there is no land to speak of. The centres of the whirls are the slowest places. There points circle for a long time before they leave.
+  - Long spines point outwards. They follow curves from which the next value lands near one of the axes, and near the axes points stay longest.
+note: Turn the picture by half a circle and it looks the same, because z and −z have the same square.
+places:
+  rosette:
+    name: The rosette
+    note: Small whirls circle a large one, and smaller ones circle those.
+  mainland:
+    name: Mainland
+    note: With c = 0.2 + 0.5i, there is one large piece of land with a jagged coast.
+  wheels:
+    name: Wheels
+    note: With c = −0.5 + 0.5i, two toothed wheels stand side by side.
+  whirls:
+    name: Whirls
+    note: With c = −0.8 + 0.2i, long arms curl through the whole cluster.
+  coral:
+    name: Coral
+    note: With c = 0.4 + 0.4i, the whirls grow into branches.
+  lightning:
+    name: Lightning
+    note: With c = −0.1 + 0.9i, only thin branches are left.
+questions:
+  - question: What formula makes this fractal?
+    answer: Each step squares z, takes the sine of the result and adds a fixed constant c. Every pixel is a different starting z, as in a Julia set.
+  - question: Why do the points escape so fast?
+    answer: Away from the real axis, the sine grows like the exponential function. Once the square has a large imaginary part, the next value is enormous, and the point is gone in a single step.

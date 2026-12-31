@@ -95,7 +95,7 @@ describe("reading a formula", () => {
 
 describe("drawing a formula", () => {
   const own = (rule: string, x: number, y: number, more: Partial<FractalParams> = {}) =>
-    ruleOf("own").value(x, y, 200, { ...homeView("own").params, rule, ...more });
+    ruleOf("own").value(x, y, 200, { ...homeView("own").params, rule, ...more }, 1);
   const points = Array.from({ length: 200 }, (_, i) => [((i * 0.618) % 1) * 4 - 2.2, ((i * 0.377) % 1) * 3 - 1.5]);
 
   // From z = c instead of 0, each of these is one step ahead.

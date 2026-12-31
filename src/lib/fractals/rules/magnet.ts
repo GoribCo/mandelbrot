@@ -10,10 +10,9 @@ export const LOG_MAGNET_EPSILON = Math.log(MAGNET_EPSILON);
 /**
  * Magnet, type 1: z -> ((z² + c - 1) / (2z + c - 2))². Orbits that escape and
  * orbits that settle on 1 both count as water, since those are the two states of the magnet. The rest is inside.
+ * Starts from 0, or from any z for the Julia sets.
  */
-export function magnet(cx: number, cy: number, maxIterations: number): number {
-  let zx = 0;
-  let zy = 0;
+export function magnet(cx: number, cy: number, maxIterations: number, zx = 0, zy = 0): number {
   let savedX = NaN;
   let savedY = NaN;
   let nextSave = 16;
@@ -45,8 +44,8 @@ export function magnet(cx: number, cy: number, maxIterations: number): number {
   return INSIDE;
 }
 
-/** Type 1 and 2 of Magnet. They follow u = z - 1, as they must tell how near z is to 1. */
-export const magnetGpu = (toLow: string, top: string, grows: string) => orbit("vec2 z = vec2(-1.0, 0.0);", `
+/** Type 1 and 2 of Magnet, and its Julia sets. They follow u = z - 1, as they must tell how near z is to 1. */
+export const magnetGpu = (toLow: string, top: string, grows: string, start = "vec2(-1.0, 0.0)") => orbit(`vec2 z = ${start};`, `
     vec2 low = ${toLow};
     if (low == vec2(0.0)) return float(n);
     vec2 w = times(${top}, inverse_(low));
@@ -56,7 +55,7 @@ export const magnetGpu = (toLow: string, top: string, grows: string) => orbit("v
     if (gap < 1e-4) return max(0.0, float(n + 1) - log(log(max(gap, 1e-16)) / log(1e-4)) / log(${grows}));`);
 
 export const magnetRule: FractalRule = {
-  value: magnet,
+  value: (x, y, maxIterations) => magnet(x, y, maxIterations),
   gpu: magnetGpu("2.0 * z + p", "square(z)", "2.0"),
   path: ([cx, cy]) => ({
     start: ZERO, gone: escaped,

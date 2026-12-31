@@ -1,0 +1,12 @@
+family: mandelbrot
+formula:
+  - z_{n+1} = \frac{z_n^3}{1 + (\Re z_n)^2 + i\,(\Im z_n)^2} + c
+  - z_0 = 0
+home: { x: 0, y: 0, width: 3.6, height: 2.7 }
+places:
+  plumed-isle: { x: 0.55, y: 0.95, zoom: 4 }
+  slivers: { x: 1.15, y: 0.85, zoom: 9 }
+  barbs: { x: 0.8, y: 0.35, zoom: 9, colours: ember }
+  west-shore: { x: -0.7, y: 0, zoom: 7, colours: night }
+  quills: { x: 0, y: -0.95, zoom: 7, colours: twilight }
+  eddy: { x: 0.9, y: 0.38, zoom: 30, colours: night }

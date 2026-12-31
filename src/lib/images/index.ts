@@ -25,14 +25,32 @@ import image21 from "./generated/teardrop.webp";
 import image22 from "./generated/cosine-mandelbrot.webp";
 import image23 from "./generated/exponential-julia.webp";
 import image24 from "./generated/glynn.webp";
-import image25 from "./generated/apollonian-gasket.webp";
-import image26 from "./generated/sierpinski-triangle.webp";
-import image27 from "./generated/sierpinski-carpet.webp";
-import image28 from "./generated/hexaflake.webp";
-import image29 from "./generated/dragon-curve.webp";
-import image30 from "./generated/barnsley-fern.webp";
-import image31 from "./generated/koch-snowflake.webp";
-import image32 from "./generated/hero.webp";
+import image25 from "./generated/feather.webp";
+import image26 from "./generated/herman-rings.webp";
+import image27 from "./generated/kali.webp";
+import image28 from "./generated/manowar.webp";
+import image29 from "./generated/kleinian-spirals.webp";
+import image30 from "./generated/pickover-stalks.webp";
+import image31 from "./generated/silk-mandelbrot.webp";
+import image32 from "./generated/newton-blossoms.webp";
+import image33 from "./generated/magnet-julia.webp";
+import image34 from "./generated/double-pendulum.webp";
+import image35 from "./generated/sine-square.webp";
+import image36 from "./generated/exponential-petals.webp";
+import image37 from "./generated/cell-colony.webp";
+import image38 from "./generated/chebyshev-flowers.webp";
+import image39 from "./generated/nova-julia.webp";
+import image40 from "./generated/ring-plumes.webp";
+import image41 from "./generated/newton-arches.webp";
+import image42 from "./generated/coral-reef.webp";
+import image43 from "./generated/apollonian-gasket.webp";
+import image44 from "./generated/sierpinski-triangle.webp";
+import image45 from "./generated/sierpinski-carpet.webp";
+import image46 from "./generated/hexaflake.webp";
+import image47 from "./generated/dragon-curve.webp";
+import image48 from "./generated/barnsley-fern.webp";
+import image49 from "./generated/koch-snowflake.webp";
+import image50 from "./generated/hero.webp";
 
 export const IMAGES: Partial<Record<string, StaticImageData>> = {
   "mandelbrot": image0,
@@ -60,12 +78,30 @@ export const IMAGES: Partial<Record<string, StaticImageData>> = {
   "cosine-mandelbrot": image22,
   "exponential-julia": image23,
   "glynn": image24,
-  "apollonian-gasket": image25,
-  "sierpinski-triangle": image26,
-  "sierpinski-carpet": image27,
-  "hexaflake": image28,
-  "dragon-curve": image29,
-  "barnsley-fern": image30,
-  "koch-snowflake": image31,
-  "hero": image32,
+  "feather": image25,
+  "herman-rings": image26,
+  "kali": image27,
+  "manowar": image28,
+  "kleinian-spirals": image29,
+  "pickover-stalks": image30,
+  "silk-mandelbrot": image31,
+  "newton-blossoms": image32,
+  "magnet-julia": image33,
+  "double-pendulum": image34,
+  "sine-square": image35,
+  "exponential-petals": image36,
+  "cell-colony": image37,
+  "chebyshev-flowers": image38,
+  "nova-julia": image39,
+  "ring-plumes": image40,
+  "newton-arches": image41,
+  "coral-reef": image42,
+  "apollonian-gasket": image43,
+  "sierpinski-triangle": image44,
+  "sierpinski-carpet": image45,
+  "hexaflake": image46,
+  "dragon-curve": image47,
+  "barnsley-fern": image48,
+  "koch-snowflake": image49,
+  "hero": image50,
 };

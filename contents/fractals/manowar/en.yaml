@@ -1,0 +1,33 @@
+version: 1 # raise it when the meaning of a text here changes; the other languages then show as out of date
+name: Manowar
+full: Manowar fractal
+summary: Add the previous value at every step, and the land shrinks to a star.
+body:
+  - "The Mandelbrot set adds c to the square of z. Manowar adds one more thing: the value that z had one step earlier. It starts with both values equal to c."
+  - That small memory pushes almost every point away. What is left is a thin star around zero and a scatter of islands. The fine detail starts close to the star, so zoom in there.
+  - It is known from Fractint, a free fractal program from the days of DOS. The [Phoenix](/fractals/phoenix/) also remembers its last value, but keeps c fixed for the whole picture.
+note: Each step uses the last two values of z.
+places:
+  ribs:
+    name: Ribs
+    note: Thorny ribs stand across the axis, west of the star.
+  curl:
+    name: The curl
+    note: A chain of islets winds round into a spiral.
+  star:
+    name: The star
+    note: Dozens of thin rays of land meet at zero.
+  hooks:
+    name: Two hooks
+    note: Two bent chains of specks hang in open water.
+  diamond-isle:
+    name: The diamond isle
+    note: A small patch of solid land on the axis, between scalloped bays.
+  fans:
+    name: Fans
+    note: Fans open above and below the axis, edged with thorns.
+questions:
+  - question: What is the formula for the Manowar fractal?
+    answer: The Manowar fractal repeats z² plus the previous value of z plus c. Each pixel is a different c, and both the first z and the value before it are set to c.
+  - question: How does Manowar differ from the Mandelbrot set?
+    answer: Both square z and add c. Manowar also adds the value from one step earlier. That extra push sends most points away, so its land is a thin star with small islands instead of one large body.

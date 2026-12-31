@@ -1,0 +1,32 @@
+version: 1 # the version of en.yaml that this translation follows
+name: Sinus eines Quadrats
+summary: Quadrieren, den Sinus nehmen, eine Konstante addieren, und wirbelnde Sterne erscheinen.
+body:
+  - Auf der reellen Achse ist der Sinus eine sanfte Welle, doch darüber und darunter wächst er ohne Grenze. Weil z zuerst quadriert wird, biegen sich diese steilen Teile herum. So fliehen Punkte in vier Richtungen statt in zwei.
+  - Was bleibt, ist ein Haufen von Wirbeln. Mit der Konstante des ersten Bilds gibt es so gut wie kein Land. Die Mitten der Wirbel sind die langsamsten Stellen. Dort kreisen Punkte lange, bevor sie verschwinden.
+  - Lange Stacheln zeigen nach außen. Sie folgen Kurven, von denen der nächste Wert nahe bei einer der Achsen landet, und nahe den Achsen bleiben Punkte am längsten.
+note: Dreht man das Bild um einen halben Kreis, sieht es gleich aus, denn z und −z haben dasselbe Quadrat.
+places:
+  rosette:
+    name: Die Rosette
+    note: Kleine Wirbel umkreisen einen großen, und noch kleinere umkreisen diese.
+  mainland:
+    name: Festland
+    note: Bei c = 0,2 + 0,5i gibt es ein großes Stück Land mit gezackter Küste.
+  wheels:
+    name: Räder
+    note: Bei c = −0,5 + 0,5i stehen zwei gezahnte Räder nebeneinander.
+  whirls:
+    name: Wirbel
+    note: Bei c = −0,8 + 0,2i rollen sich lange Arme durch den ganzen Haufen.
+  coral:
+    name: Koralle
+    note: Bei c = 0,4 + 0,4i wachsen die Wirbel zu Ästen.
+  lightning:
+    name: Blitz
+    note: Bei c = −0,1 + 0,9i bleiben nur dünne Äste übrig.
+questions:
+  - question: Welche Formel erzeugt dieses Fraktal?
+    answer: Jeder Schritt quadriert z, nimmt vom Ergebnis den Sinus und addiert eine feste Konstante c. Jeder Bildpunkt ist ein anderer Startwert z, wie bei einer Julia-Menge.
+  - question: Warum fliehen die Punkte so schnell?
+    answer: Abseits der reellen Achse wächst der Sinus wie die Exponentialfunktion. Sobald das Quadrat einen großen Imaginärteil hat, ist der nächste Wert riesig, und der Punkt ist mit einem einzigen Schritt fort.

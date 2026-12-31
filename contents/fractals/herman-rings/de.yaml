@@ -1,0 +1,32 @@
+version: 1 # the version of en.yaml that this translation follows
+name: Herman-Ringe
+summary: Ringe aus Land, in denen Punkte ewig kreisen und nie zur Ruhe kommen.
+body:
+  - Diese Formel kann einen Punkt auf zwei Arten verlieren. Weit weg von der Mitte wird er für immer fortgetragen, und nahe null versinkt er in der Null. Beides zählt als Wasser. Darum gibt es Wasser außerhalb des Landes und auch in den Löchern.
+  - Dazwischen liegt ein Ring. Seine Punkte laufen immer im Kreis, stets um denselben Teil einer Umdrehung, und kommen nie genau dorthin zurück, wo sie waren. Die kleineren Ringe sind Stellen, die nach ein paar Schritten im großen landen.
+  - Solche Ringe sind nach dem Mathematiker Michael Herman benannt. Sie brauchen einen Bruch in der Formel. Eine Formel nur aus Potenzen von z, wie die einer gewöhnlichen Julia-Menge, kann nie einen haben.
+note: Der Ring braucht ein c im Abstand 1 von null und den richtigen Winkel t. Hier ist t so gewählt, dass sich der Ring um den Goldenen Schnitt dreht.
+places:
+  lagoon:
+    name: Die Lagune
+    note: Das Loch rund um die Null, wo jeder Punkt zur Mitte sinkt.
+  narrows:
+    name: Die Enge
+    note: Krümel aus Land füllen die Lücke, wo sich zwei große Ringe fast berühren.
+  small-rings:
+    name: Kleinere Ringe
+    note: Kopien des Rings, jede mit einer eigenen Lagune.
+  beads:
+    name: Perlen
+    note: Bei c = −1 zerfällt der Ring, und runde Formen reihen sich wie Perlen.
+  claws:
+    name: Krallen
+    note: Bei c = 0,6 + 0,8i greifen gebogene Krallen um die Lagunen.
+  frost:
+    name: Frost
+    note: Bei c = −0,75 − 0,75i, knapp neben dem Kreis, löst sich alles Land in Frost auf.
+questions:
+  - question: Was ist ein Herman-Ring?
+    answer: Ein Herman-Ring ist ein ringförmiges Gebiet, in dem eine wiederholte Formel jeden Punkt immer weiter im Kreis dreht, ohne dass er zur Ruhe kommt. Die Drehung ist nie ein genauer Bruchteil eines vollen Kreises. Deshalb kehrt kein Punkt genau zu seinem Anfang zurück.
+  - question: Kann die Mandelbrot-Formel einen Herman-Ring erzeugen?
+    answer: Nein. Die Formel z² + c enthält keine Division, und Formeln nur aus Potenzen von z können keine Herman-Ringe haben. Die hier gezeigte teilt durch 1 − 4z.

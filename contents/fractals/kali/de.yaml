@@ -1,0 +1,33 @@
+version: 1 # the version of en.yaml that this translation follows
+name: Kali
+full: Kali-Menge
+summary: Falten, umstülpen, verschieben, und ein Teppich aus Mustern füllt die ganze Ebene.
+body:
+  - Jeder Schritt faltet z in ein Viertel der Ebene, stülpt es um, sodass kleine Werte groß werden, und addiert dann c. Große Werte kommen klein zurück, also entkommt nichts für immer.
+  - Ohne Entkommen gibt es nichts zu zählen, deshalb kommt die Farbe von einem Durchschnitt. Bei jedem Schritt misst die Seite, wie weit die Größe von z springt. Ruhige und unruhige Punkte bekommen verschiedene Farben, und Land gibt es gar nicht.
+  - Die Regel ist nach Kali benannt, einem Mitglied der Website Fractal Forums, das sie dort vorstellte. Jedes c ergibt ein anderes Muster. Probiere also die beiden Regler im Explorer aus.
+note: Die senkrechten Striche nehmen Minuszeichen weg. Das ist die Faltung, und durch sie ist jedes Bild links und rechts sowie oben und unten gleich.
+places:
+  lace:
+    name: Spitze
+    note: Feines Netz zwischen großen ruhigen Flächen.
+  web:
+    name: Das Netz
+    note: Bei c = −0,9 − 0,3i kreuzen Fäden ein Netz aus runden Zellen.
+  diamond:
+    name: Die Raute
+    note: Bei c = −0,5 − 0,5i schließt sich eine gezackte Linie zu einer Raute.
+  portholes:
+    name: Bullaugen
+    note: Bei c = −1,1 − 1,1i sitzen glatte Scheiben aller Größen in einem leuchtenden Rahmen.
+  blossoms:
+    name: Blüten
+    note: Bei c = −0,8 − 0,8i werden die ruhigen Flächen zu Reihen von Blumen.
+  lanterns:
+    name: Laternen
+    note: Bei c = −1,2 − 0,5i glühen Gruppen von Lichtern in einem feinen Netz.
+questions:
+  - question: Was ist die Kali-Menge?
+    answer: "Die Kali-Menge wiederholt eine kurze Regel: Nimm beiden Teilen von z das Minuszeichen, teile durch das Quadrat seiner Größe und addiere eine Konstante c. Jeder Pixel ist ein anderer Startwert z. So entsteht ein symmetrisches Muster, das die Ebene füllt."
+  - question: Woher kommen die Farben der Kali-Menge, wenn nichts entkommt?
+    answer: "Die Farbe ist ein Durchschnitt über alle Schritte: wie stark sich die Größe von z von einem Schritt zum nächsten ändert. Am Anfang zählen die frühen Schritte am meisten. Beim Hineinzoomen übernehmen spätere, damit feine Einzelheiten deutlich bleiben. Deshalb ändern sich die Farben einer Stelle unterwegs ein wenig."

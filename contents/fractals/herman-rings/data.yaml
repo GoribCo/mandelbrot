@@ -1,0 +1,16 @@
+family: julia
+formula:
+  - z_{n+1} = c \, \frac{z_n^2 (z_n - 4)}{1 - 4 z_n}
+  - c = e^{2 \pi i t}, \quad t \approx 0.6152
+  - z_0 = \text{pixel}
+home: { x: 2, y: 0, width: 11.5, height: 8.6 }
+# t = 0.61517321588, which turns the ring by the golden ratio.
+params: { juliaRe: -0.749390888, juliaIm: -0.662127855 }
+constant: c
+places:
+  lagoon: { x: 0, y: 0, zoom: 3.8 }
+  narrows: { x: 1.85, y: 0.45, zoom: 9.5 }
+  small-rings: { x: -2.2, y: 1.7, zoom: 5.2, colours: ember }
+  beads: { x: 2, y: 0, zoom: 1.05, params: { juliaRe: -1, juliaIm: 0 } }
+  claws: { x: 2, y: 0, zoom: 1.05, params: { juliaRe: 0.6, juliaIm: 0.8 }, colours: ember }
+  frost: { x: 2, y: 0, zoom: 1.05, params: { juliaRe: -0.75, juliaIm: -0.75 }, colours: night }

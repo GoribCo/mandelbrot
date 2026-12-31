@@ -5,6 +5,8 @@ export interface RenderRequest {
   kind: FractalKind;
   params: FractalParams;
   maxIterations: number;
+  /** How deep the view is, whatever the size of the picture. Only for rules that colour by it. */
+  zoom: number;
   /** Centre of the whole picture. */
   centerX: number;
   centerY: number;
@@ -34,7 +36,7 @@ export interface RenderedRows {
 
 /** Computes a band of rows of a picture. */
 export function renderRows(request: RenderRequest): RenderedRows {
-  const { kind, params, maxIterations, centerX, centerY, pixelSize, width, height } = request;
+  const { kind, params, maxIterations, zoom, centerX, centerY, pixelSize, width, height } = request;
   const rule = ruleOf(kind);
   const rows = request.rowEnd - request.rowStart;
   const values = new Float32Array(width * rows);
@@ -52,7 +54,7 @@ export function renderRows(request: RenderRequest): RenderedRows {
         values[i] = result.value;
         roots[i] = result.root;
       } else {
-        values[i] = rule.value(x, y, maxIterations, params);
+        values[i] = rule.value(x, y, maxIterations, params, zoom);
       }
     }
   }

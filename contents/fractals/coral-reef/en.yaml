@@ -1,0 +1,32 @@
+version: 1 # raise it when the meaning of a text here changes; the other languages then show as out of date
+name: Coral reef
+summary: Multiply by an exponential, and the plane is overgrown with shells and coral.
+body:
+  - Each step multiplies z by c and by e to the power of z. On the right that factor is huge, and points leave. On the left it is nearly zero, and points are drawn in towards the centre.
+  - Smooth bays are points that leave after a few steps, to either side. Between them grow the shells. Each one has a mouth of land, and rows of tiny shells along its rim.
+  - The formula grows so fast that there is no end to the reef. It goes on to the right and left, and above and below, with new shapes everywhere.
+note: A point counts as gone once it is 1000 away from zero, on either side. It counts as land once it is so near zero that it would need a great many steps to get away again.
+places:
+  urchin:
+    name: The urchin
+    note: Around zero, shells stand in a circle like the spines of an urchin.
+  mouth:
+    name: The mouth
+    note: One shell up close, with rows of tiny ones along its rim.
+  shallows:
+    name: The shallows
+    note: Smooth bays run between shells of all sizes.
+  drifts:
+    name: Drifts
+    note: With c = −0.75 − 0.95i, fine branches lie in slanting bands.
+  undergrowth:
+    name: Undergrowth
+    note: With c = 1 + i, the shells grow close together.
+  barnacles:
+    name: Barnacles
+    note: With c = −2 + i, wide shells sit on smooth ground.
+questions:
+  - question: What formula makes the coral reef?
+    answer: Each step replaces z by c times z times e to the power of z. The constant c is fixed for the whole picture, and each pixel is a different starting z.
+  - question: Why is there no edge to this fractal?
+    answer: The exponential function repeats in the vertical direction, and multiplying by z changes it a little each time. So similar shapes come again and again, but never exactly the same ones.

@@ -1,0 +1,33 @@
+version: 1 # the version of en.yaml that this translation follows
+name: Magnet-Julia
+full: Magnet-Julia-Menge
+summary: Eine Formel aus der Physik der Magnete, mit einer Konstante für das ganze Bild.
+body:
+  - Das [Magnet](/fractals/magnet/)-Fraktal ist eine Karte der Konstanten. Jeder Punkt steht dort für ein c. Hier bleibt c gleich, und das Bild zeigt, was mit jedem Startwert z geschieht. So verhalten sich auch die Mandelbrot-Menge und ihre Julia-Mengen zueinander.
+  - Einem Punkt außerhalb des Landes können zwei Dinge geschehen. Er wird für immer fortgetragen, oder er wird zum Wert 1 gezogen. Im Modell eines Magneten stehen sie für die beiden Zustände des Metalls, und beides zählt als Wasser.
+  - Darum hat das Bild zwei Arten runder Becken. Sie passen in jeder Größe ineinander, wie Blasen im Schaum.
+note: Die Formel stammt aus einem vereinfachten Modell dafür, wie ein Metall beim Erhitzen seinen Magnetismus verliert.
+places:
+  shore:
+    name: Das Ufer
+    note: Kleine runde Becken säumen den Rand eines großen.
+  chain:
+    name: Die Kette
+    note: Immer kleinere Becken laufen zwischen zwei Stücken Land hindurch.
+  foam:
+    name: Schaum
+    note: Bei c = 1,2 + 1,3i löst sich das Land auf, und nur Becken bleiben.
+  crystals:
+    name: Kristalle
+    note: Bei c = 1 + 1,5i füllen kleine Sterne den Raum zwischen den Becken.
+  mainland:
+    name: Festland
+    note: Bei c = 0,5 + i liegen zwei Becken in einem festen Stück Land.
+  stardust:
+    name: Sternenstaub
+    note: Bei c = 1,2i zerfällt der letzte Rest Land zu kreisendem Staub.
+questions:
+  - question: Wie unterscheidet sich die Magnet-Julia-Menge vom Magnet-Fraktal?
+    answer: Im Magnet-Fraktal ist jeder Punkt eine andere Konstante c, und z beginnt immer bei 0. In einer Magnet-Julia-Menge steht c fest, und jeder Punkt ist ein anderer Startwert z.
+  - question: Was haben Magnete mit diesem Fraktal zu tun?
+    answer: Die Formel stammt aus einem vereinfachten Modell eines Magneten auf verschiedenen Größenstufen. Punkte, die ins Unendliche gehen, und Punkte, die zur 1 gehen, stehen für die beiden Zustände, magnetisch und nicht magnetisch.

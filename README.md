@@ -1,6 +1,6 @@
 # Fractal Charts
 
-Thirty-two fractals drawn like sea charts, with an explorer that zooms up to a trillion times, and up to 10^100 in the Mandelbrot set and Julia sets.
+Fifty fractals drawn like sea charts, with an explorer that zooms up to a trillion times, and up to 10^100 in the Mandelbrot set and Julia sets.
 In English, Bangla, German and Hindi.
 Built with Next.js as a static export for GitHub Pages.
 
@@ -61,7 +61,7 @@ Languages written from right to left, such as Arabic, would need changes to the 
 ### Add a fractal
 
 1. Copy a file in `src/lib/fractals/rules/` that is like it, and change the formula. One file has everything about a rule:
-   - `value`: the colour of a point, for the workers. This is the one that counts.
+   - `value`: the colour of a point, for the workers. This is the one that counts. Its last argument is the zoom, for rules without an escape, whose detail would fade with depth, as in `kali`.
    - `gpu`: the same for the graphics chip, in GLSL. Without it, the workers do the drawing.
    - `path`: one step of the formula, for following a point. Without it, the explorer does not offer that.
    - `valueAndRoot`: only for rules that colour each point by the root it ends on.
@@ -155,7 +155,7 @@ In the explorer, "Moving colours" shifts the colour cycle of a finished chart wi
 
 ## Screen sizes
 
-Below 64rem (phones, and tablets held upright) the site works like an app: tabs along the bottom, a sheet with the 32 fractals, and an explorer that fills the screen. On a phone held sideways the tabs move to the left edge. From 64rem up there is a normal header, and the explorer's controls sit beside the chart. From 112rem the content is centred and everything is slightly larger.
+Below 64rem (phones, and tablets held upright) the site works like an app: tabs along the bottom, a sheet with the 50 fractals, and an explorer that fills the screen. On a phone held sideways the tabs move to the left edge. From 64rem up there is a normal header, and the explorer's controls sit beside the chart. From 112rem the content is centred and everything is slightly larger.
 
 ## Drawing with the graphics chip
 
@@ -193,7 +193,7 @@ People can mix colours of their own in the explorer. The id of such a set spells
 - **Pictures and posters:** one window saves both. `src/lib/pictureSize.ts` has the sizes, and the limits of a custom size (300 to 8000 pixels a side). `src/lib/drawing/makePicture.ts` draws up to 16 million pixels on a canvas, as a JPEG. For larger ones, such as A3 and A2 at 300 dots an inch, `src/lib/png.ts` writes a PNG strip by strip, as some phones allow no canvas that large.
 - **Save video:** `src/lib/zoomPath.ts` plans the zoom from the whole fractal to the view, `src/lib/drawing/makeVideo.ts` draws a picture for each step and encodes the frames with WebCodecs, and `src/lib/mp4.ts` packs them. Browsers without WebCodecs do not show the button.
 - **3D relief:** `colourise` in `src/lib/palettes.ts` lights each pixel by the direction of its slope. `r=1` in the address turns it on, and pictures and videos follow it.
-- **Own formula:** `src/lib/fractals/ownFormula.ts` reads what people type into a list of steps, and refuses anything it does not know. Nothing typed is run as code. The workers run the steps, and `src/lib/fractals/rules/own.ts` writes a program for the graphics chip from them. It is the kind `own`, which is not one of the 32 fractals and has no folder in `contents/`. Its address is `?f=own&q=z^3+%2B+c/z`, with `cr` and `ci` when c is fixed.
+- **Own formula:** `src/lib/fractals/ownFormula.ts` reads what people type into a list of steps, and refuses anything it does not know. Nothing typed is run as code. The workers run the steps, and `src/lib/fractals/rules/own.ts` writes a program for the graphics chip from them. It is the kind `own`, which is not one of the 50 fractals and has no folder in `contents/`. Its address is `?f=own&q=z^3+%2B+c/z`, with `cr` and `ci` when c is fixed.
 - **Path of a point:** `path` in each file of `src/lib/fractals/rules/` has the rule once more, for one point. Its tests compare every rule with the chart's.
 - **Place of the day:** the home page picks one of all the places by the visitor's date (`src/lib/dailyPlace.ts`). New places join in by themselves.
 - **My places:** kept in the browser's storage under `fractal-charts-places`, with small pictures.

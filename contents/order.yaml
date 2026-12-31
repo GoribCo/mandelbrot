@@ -32,6 +32,24 @@ fractals:
   - cosine-mandelbrot
   - exponential-julia
   - glynn
+  - feather
+  - herman-rings
+  - kali
+  - manowar
+  - kleinian-spirals
+  - pickover-stalks
+  - silk-mandelbrot
+  - newton-blossoms
+  - magnet-julia
+  - double-pendulum
+  - sine-square
+  - exponential-petals
+  - cell-colony
+  - chebyshev-flowers
+  - nova-julia
+  - ring-plumes
+  - newton-arches
+  - coral-reef
   - apollonian-gasket
   - sierpinski-triangle
   - sierpinski-carpet

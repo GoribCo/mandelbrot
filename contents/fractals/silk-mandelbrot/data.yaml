@@ -1,0 +1,12 @@
+family: mandelbrot
+formula:
+  - z_{n+1} = z_n^2 + c, \quad z_0 = 0
+  - \text{colour}\colon \ \text{average of } \tfrac{1}{2} + \tfrac{1}{2} \sin(5 \arg z_n)
+home: { x: -0.7, y: 0, width: 3.2, height: 2.4 }
+places:
+  valley: { x: -0.745, y: 0.11, zoom: 40, colours: ember }
+  island: { x: -1.76, y: 0, zoom: 30, colours: twilight }
+  inlet: { x: 0.28, y: 0.01, zoom: 40, colours: night }
+  castaway: { x: -0.16, y: 1.035, zoom: 20, colours: ember }
+  crown: { x: -0.1, y: 0.9, zoom: 9, colours: spectrum }
+  gap: { x: -1.25, y: 0.1, zoom: 12 }

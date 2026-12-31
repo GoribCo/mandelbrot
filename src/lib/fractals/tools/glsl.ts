@@ -12,6 +12,7 @@ uniform vec2 uSize;
 uniform float uPixel;
 uniform float uRowStart;
 uniform int uLimit;
+uniform float uZoom;
 uniform vec2 uConstant;
 uniform vec2 uPhoenix;
 uniform int uPower;

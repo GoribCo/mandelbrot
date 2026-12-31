@@ -1,0 +1,14 @@
+family: julia
+formula:
+  - z_{n+1} = z_n^2 + c
+  - \text{colour}\colon \ \min_n \, \bigl|\, |z_n| - 0.4 \,\bigr|
+home: { x: 0, y: 0, width: 2.9, height: 2.5 }
+params: { juliaRe: 0.285, juliaIm: 0.013 }
+constant: c
+places:
+  plume: { x: 0.35, y: 0.35, zoom: 5, colours: ember }
+  threads: { x: -0.45, y: 0.33, zoom: 9, colours: night }
+  feathers: { x: 0, y: 0, zoom: 1, params: { juliaRe: -0.74, juliaIm: 0.13 }, colours: twilight }
+  hoops: { x: 0, y: 0, zoom: 1, params: { juliaRe: -0.12, juliaIm: 0.75 }, colours: ember }
+  combs: { x: 0, y: 0, zoom: 1, params: { juliaRe: -0.8, juliaIm: 0.156 }, colours: night }
+  chain: { x: 0, y: 0, zoom: 1, params: { juliaRe: 0, juliaIm: 0.8 }, colours: twilight }

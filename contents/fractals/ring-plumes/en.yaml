@@ -1,0 +1,32 @@
+version: 1 # raise it when the meaning of a text here changes; the other languages then show as out of date
+name: Ring plumes
+summary: A Julia set that remembers how near each point came to a ring.
+body:
+  - The rule is that of an ordinary Julia set, z² + c. A ring lies around zero, unseen. For each point the site notes how near its orbit ever came to this ring.
+  - The lines are the points that hit the ring. Seen backwards through the formula, one plain ring becomes thousands of curved copies. Where they fan out around a slow whirl, they look like plumes.
+  - There is no land. Every point has a nearest moment, whether it escapes or not.
+note: The [Pickover stalks](/fractals/pickover-stalks/) use a cross in the same way. A ring gives rounder shapes. Its radius here is 0.4.
+places:
+  plume:
+    name: The plume
+    note: Curved copies of the ring fan out from a single point.
+  threads:
+    name: Threads
+    note: Copies of the ring cross like threads in a smooth gap.
+  feathers:
+    name: Feathers
+    note: With c = −0.74 + 0.13i, feathered fans surround two eyes.
+  hoops:
+    name: Hoops
+    note: With c = −0.12 + 0.75i, every part of the set holds its own hoop.
+  combs:
+    name: Combs
+    note: With c = −0.8 + 0.156i, spirals open like combs.
+  chain:
+    name: The chain
+    note: With c = 0.8i, loops link into a loose chain.
+questions:
+  - question: What do the lines in this fractal show?
+    answer: They show the starting points whose orbit passes almost exactly over a ring around zero. Each line is the ring itself, bent by running the formula backwards.
+  - question: Is this an ordinary Julia set?
+    answer: The formula is that of an ordinary Julia set. Only the colouring is different. It uses the distance to a ring, which is called an orbit trap, instead of the number of steps until a point escapes.

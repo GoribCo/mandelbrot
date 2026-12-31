@@ -1,0 +1,14 @@
+family: julia
+formula:
+  - z_{n+1} = \sin(z_n^2) + c
+  - z_0 = \text{pixel}
+home: { x: 0, y: 0, width: 3.6, height: 2.7 }
+params: { juliaRe: 0, juliaIm: 0.7 }
+constant: c
+places:
+  rosette: { x: -0.18, y: 0.55, zoom: 6, colours: twilight }
+  mainland: { x: 0, y: 0, zoom: 1, params: { juliaRe: 0.2, juliaIm: 0.5 }, colours: ember }
+  wheels: { x: 0, y: 0, zoom: 1, params: { juliaRe: -0.5, juliaIm: 0.5 }, colours: night }
+  whirls: { x: 0, y: 0, zoom: 0.9, params: { juliaRe: -0.8, juliaIm: 0.2 }, colours: twilight }
+  coral: { x: 0, y: 0, zoom: 1, params: { juliaRe: 0.4, juliaIm: 0.4 }, colours: spectrum }
+  lightning: { x: 0, y: 0, zoom: 1, params: { juliaRe: -0.1, juliaIm: 0.9 }, colours: ember }

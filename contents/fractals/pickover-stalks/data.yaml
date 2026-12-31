@@ -1,0 +1,14 @@
+family: julia
+formula:
+  - z_{n+1} = z_n^2 + c
+  - \text{colour}\colon \ \min_n \, \min(|\Re z_n|, |\Im z_n|)
+home: { x: 0, y: 0, width: 2.8, height: 2.1 }
+params: { juliaRe: -0.39, juliaIm: 0.587 }
+constant: c
+places:
+  arc: { x: 0.35, y: 0.3, zoom: 5, colours: ember }
+  chambers: { x: -0.8, y: 0.45, zoom: 7 }
+  galaxies: { x: 0, y: 0, zoom: 1, params: { juliaRe: -0.7, juliaIm: 0.27 }, colours: night }
+  scales: { x: 0, y: 0, zoom: 1, params: { juliaRe: -0.12, juliaIm: 0.75 }, colours: twilight }
+  shells: { x: 0, y: 0, zoom: 1, params: { juliaRe: 0.285, juliaIm: 0.013 }, colours: ember }
+  crossroads: { x: 0, y: 0, zoom: 1, params: { juliaRe: 0, juliaIm: 0.8 }, colours: night }

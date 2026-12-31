@@ -51,7 +51,7 @@ function compare(x: Fixed, y: Fixed, size: number, steps: number, constant?: { x
 
 describe("turned pictures", () => {
   const [width, height] = [6, 4];
-  const picture = { kind: "mandelbrot" as const, params: { juliaRe: 0, juliaIm: 0, phoenixC: 0, phoenixP: 0, power: 2, sequence: "AB", rule: "z", fixed: false }, maxIterations: 300, centerX: -0.7463, centerY: 0.1102, pixelSize: 0.002, rowStart: 0 };
+  const picture = { kind: "mandelbrot" as const, params: { juliaRe: 0, juliaIm: 0, phoenixC: 0, phoenixP: 0, power: 2, sequence: "AB", rule: "z", fixed: false }, zoom: 1, maxIterations: 300, centerX: -0.7463, centerY: 0.1102, pixelSize: 0.002, rowStart: 0 };
   const exact = { x: fixed(-0.7463), y: fixed(0.1102) };
 
   it.each([["ordinary", undefined], ["exact", exact]])("move every pixel clockwise, the %s way", (_, place) => {

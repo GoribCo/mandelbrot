@@ -1,0 +1,32 @@
+version: 1 # the version of en.yaml that this translation follows
+name: Zellkolonie
+summary: Eine Division in der einfachsten Formel, und sie füllt sich mit Zellen.
+body:
+  - Man nimmt z² + c und teilt c durch z. Diese eine Änderung gibt der Formel ein Loch. Nahe null macht das Teilen das Ergebnis riesig, also werden diese Punkte hinausgeschleudert und sind verloren.
+  - Die große Zelle in der Mitte ist dieses Loch. Jede andere Zelle ist eine Stelle, die nach ein paar Schritten darin landet. Darum gleichen die Zellen einander bis hinab zur kleinsten.
+  - Der Umriss hat drei Seiten, und die meisten Zellen haben sie auch. Dreht man z um einen Drittelkreis, dreht sich das Ergebnis jedes Schritts mit. Darum sieht das Bild immer dreimal gleich aus.
+note: Bei c nahe null sind die Zellen klein, und das Land ist weit. Größere Werte öffnen es, bis nichts mehr zusammenhält.
+places:
+  pinwheel:
+    name: Das Windrad
+    note: Dünne Arme aus Zellen drehen sich um einen einzigen Punkt.
+  strings:
+    name: Schnüre
+    note: Bei c = 0,1 + 0,1i reihen sich die Zellen wie Perlen in weitem Land.
+  sieve:
+    name: Das Sieb
+    note: Bei c = −0,2 + 0,1i lassen runde Zellen aller Größen nur dünne Wände stehen.
+  clouds:
+    name: Wolken
+    note: Bei c = 0,25 ist die Kolonie in Ringe zerfallen.
+  lace:
+    name: Spitze
+    note: Bei c = 0,1 + 0,25i werden die Wände zu feiner Spitze.
+  sponge:
+    name: Der Schwamm
+    note: Bei c = −0,05 + 0,3i fransen die Wände aus, und die Zellen wachsen.
+questions:
+  - question: Warum hat dieses Fraktal Löcher?
+    answer: Die Formel teilt durch z. Nahe null ergibt das eine riesige Zahl, und der Punkt flieht. Alle anderen Löcher sind Stellen, die nach einigen Schritten nahe null landen und von dort hinausgeschleudert werden.
+  - question: Warum hat das Bild drei Seiten?
+    answer: Sowohl z² als auch c/z drehen sich im gleichen Maß, wenn man z um einen Drittelkreis dreht. Ob ein Punkt flieht, ändert sich dadurch nicht, und das Bild wiederholt sich dreimal um die Mitte.

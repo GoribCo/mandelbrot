@@ -32,8 +32,9 @@ export interface FractalRule {
   /**
    * The value of the point (x, y), from which its colour comes: about how many steps it takes to escape or settle,
    * without jumps from point to point. INSIDE for one that never does. This is the measure for `gpu` and `path`.
+   * `zoom` is for fractals without an escape, whose colours would fade with depth.
    */
-  value(x: number, y: number, maxIterations: number, params: FractalParams): number;
+  value(x: number, y: number, maxIterations: number, params: FractalParams, zoom: number): number;
   /** For fractals that colour each point by the root it ends on. Counts them anticlockwise from 0. */
   valueAndRoot?(x: number, y: number, maxIterations: number, params: FractalParams): { value: number; root: number };
   /**

@@ -5,8 +5,10 @@ import { INSIDE } from "./tools/escape.ts";
 import { followPoint, hasPath } from "./path.ts";
 
 const STEPS = 2000;
+/** Every point has a colour in these, whether it leaves or not. */
+const NO_LAND: readonly FractalKind[] = ["pickover-stalks", "ring-plumes"];
 /** Those where settling also counts as water. Their paths end in a loop there. */
-const SETTLING: readonly FractalKind[] = ["newton", "nova", "magnet", "magnet-2"];
+const SETTLING: readonly FractalKind[] = ["newton", "newton-blossoms", "nova", "nova-julia", "chebyshev-flowers", "newton-arches", "magnet", "magnet-julia", "magnet-2", "herman-rings"];
 
 describe.each([...FRACTALS, OWN].filter(({ slug }) => hasPath(slug)).map((fractal) => [fractal.slug, fractal] as const))("%s", (slug, { home, params }) => {
   it("agrees with the chart on which points leave, and when", () => {
@@ -22,11 +24,17 @@ describe.each([...FRACTALS, OWN].filter(({ slug }) => hasPath(slug)).map((fracta
         expect(end).toMatchObject({ type: "loop", points: { length: 1 } });
         continue;
       }
-      const value = ruleOf(slug).value(x, y, STEPS, params);
+      const value = ruleOf(slug).value(x, y, STEPS, params, 1);
       all++;
       if (SETTLING.includes(slug)) {
         if (end.type === "leaves") expect(value).not.toBe(INSIDE);
         agreed++;
+      } else if (NO_LAND.includes(slug)) {
+        expect(value).toBeGreaterThanOrEqual(0);
+        agreed++;
+      } else if (slug === "silk-mandelbrot") {
+        // Its value is a direction, not a number of steps.
+        if ((value === INSIDE) === (end.type !== "leaves")) agreed++;
       } else if (slug === "biomorph") {
         // Its creature is made of points that leave along an axis.
         if (value !== INSIDE) expect(end.type).toBe("leaves");

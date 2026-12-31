@@ -1,0 +1,32 @@
+version: 1 # the version of en.yaml that this translation follows
+name: Pickover-Halme
+summary: Eine Julia-Menge, gezeichnet danach, wie nahe jeder Punkt einer der beiden Achsen kommt.
+body:
+  - Die Regel ist die einer gewöhnlichen Julia-Menge. Anders ist die Frage. Die Website zählt nicht die Schritte bis zur Flucht, sondern merkt sich, wie nahe der Punkt der waagerechten oder der senkrechten Achse je kam.
+  - Punkte, die eine Achse fast berühren, bilden Halme. Sie ziehen in langen Bögen durch das offene Wasser, und im Inneren der Menge werden sie zu den Umrissen runder Kammern. Land gibt es nicht, denn jeder Punkt hat einen Augenblick größter Nähe.
+  - Die Halme sind nach dem Autor und Forscher Clifford Pickover benannt. Er suchte damit nach Formen, die lebendig aussehen.
+note: Man legt eine Form über die Ebene und schaut, welche Bahnen ihr nahe kommen. Das nennt man eine Orbitfalle. Hier ist die Falle ein Kreuz.
+places:
+  arc:
+    name: Der Bogen
+    note: Ein langer Halm schwingt sich zwischen Kammern vieler Größen hindurch.
+  chambers:
+    name: Kammern
+    note: Höhenlinien umringen zwei große Kammern, dazwischen drängen sich kleine.
+  galaxies:
+    name: Galaxien
+    note: Bei c = −0,7 + 0,27i schrumpfen die Kammern zu kreisenden Armen.
+  scales:
+    name: Schuppen
+    note: Bei c = −0,12 + 0,75i ist das Innere mit Schuppen bedeckt.
+  shells:
+    name: Muscheln
+    note: Bei c = 0,285 + 0,013i rollen sich gestreifte Muscheln in einem runden Umriss.
+  crossroads:
+    name: Kreuzungen
+    note: Bei c = 0,8i bleibt kaum Inneres übrig, und die Halme treffen sich in Sternen.
+questions:
+  - question: Was sind Pickover-Halme?
+    answer: Pickover-Halme sind gebogene Linien im Bild einer Julia-Menge oder der Mandelbrot-Menge. Sie zeigen die Punkte, deren Bahn der waagerechten oder senkrechten Achse sehr nahe kommt.
+  - question: Was ist eine Orbitfalle?
+    answer: Eine Orbitfalle ist eine Form, etwa ein Kreuz oder ein Ring, die über der Ebene liegt. Jeder Punkt bekommt seine Farbe danach, wie nahe seine Bahn dieser Form kommt, und nicht danach, wie lange er bis zur Flucht braucht.

@@ -1,0 +1,12 @@
+family: mandelbrot
+formula:
+  - z_{n+1} = z_n^2 + z_{n-1} + c
+  - z_0 = z_{-1} = c
+home: { x: -0.35, y: 0, width: 2.1, height: 1.575 }
+places:
+  ribs: { x: -0.2, y: 0, zoom: 14 }
+  curl: { x: 0.115, y: 0.13, zoom: 26 }
+  star: { x: 0, y: 0, zoom: 70, colours: twilight }
+  hooks: { x: 0.07, y: -0.1, zoom: 70, colours: ember }
+  diamond-isle: { x: -0.077, y: 0, zoom: 140, colours: ember }
+  fans: { x: -0.13, y: 0, zoom: 175, colours: night }

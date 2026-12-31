@@ -1,0 +1,32 @@
+version: 1 # the version of en.yaml that this translation follows
+name: Ringfedern
+summary: Eine Julia-Menge, die sich merkt, wie nahe jeder Punkt einem Ring kam.
+body:
+  - Die Regel ist die einer gewöhnlichen Julia-Menge, z² + c. Rund um die Null liegt unsichtbar ein Ring. Für jeden Punkt merkt sich die Website, wie nahe seine Bahn diesem Ring je kam.
+  - Die Linien zeigen die Punkte, die den Ring treffen. Rückwärts durch die Formel gesehen werden aus einem schlichten Ring Tausende gebogene Kopien. Wo sie sich um einen langsamen Wirbel auffächern, sehen sie wie Federn aus.
+  - Land gibt es nicht. Jeder Punkt hat einen Augenblick größter Nähe, ob er flieht oder nicht.
+note: Die [Pickover-Halme](/fractals/pickover-stalks/) verwenden auf dieselbe Weise ein Kreuz. Ein Ring ergibt rundere Formen. Sein Radius ist hier 0,4.
+places:
+  plume:
+    name: Die Feder
+    note: Gebogene Kopien des Rings fächern sich von einem einzigen Punkt aus auf.
+  threads:
+    name: Fäden
+    note: Kopien des Rings kreuzen sich wie Fäden in einer glatten Lücke.
+  feathers:
+    name: Gefieder
+    note: Bei c = −0,74 + 0,13i umgeben gefiederte Fächer zwei Augen.
+  hoops:
+    name: Reifen
+    note: Bei c = −0,12 + 0,75i hat jeder Teil der Menge seinen eigenen Reifen.
+  combs:
+    name: Kämme
+    note: Bei c = −0,8 + 0,156i öffnen sich Spiralen wie Kämme.
+  chain:
+    name: Die Kette
+    note: Bei c = 0,8i greifen Schlingen zu einer losen Kette ineinander.
+questions:
+  - question: Was zeigen die Linien in diesem Fraktal?
+    answer: Sie zeigen die Startpunkte, deren Bahn fast genau über einen Ring um die Null führt. Jede Linie ist der Ring selbst, verbogen durch die rückwärts laufende Formel.
+  - question: Ist das eine gewöhnliche Julia-Menge?
+    answer: Die Formel ist die einer gewöhnlichen Julia-Menge. Nur die Färbung ist anders. Sie nutzt den Abstand zu einem Ring, eine sogenannte Orbitfalle, statt der Zahl der Schritte bis zur Flucht.

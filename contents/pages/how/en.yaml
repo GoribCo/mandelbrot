@@ -1,4 +1,4 @@
-version: 1 # raise it when the meaning of a text here changes; the other languages then show as out of date
+version: 2 # raise it when the meaning of a text here changes; the other languages then show as out of date
 title: "How fractals work: orbits, escape and colour"
 description: "How repeating a short formula makes a fractal: orbits, escape, smooth colour, Newton's method, and why the zoom has a floor."
 imageAlt: Curling trunks in Elephant Valley, on the edge of the Mandelbrot set.
@@ -25,8 +25,10 @@ newton: Newton is different
 newtonText: The [Newton fractal](/fractals/newton/) has no escape. Every starting point is a guess at a root, and the formula improves the guess until it is close enough. The colour records which root it found, and the shade records how long it took.
 other: Other kinds of land and water
 otherText:
-  - Some charts use land and water in their own way. In [Nova](/fractals/nova/), water is where the orbit settles down and land is where it never does. In both [Magnet](/fractals/magnet/) fractals, water is where it either escapes or settles on 1.
+  - Some charts use land and water in their own way. In [Nova](/fractals/nova/), water is where the orbit settles down and land is where it never does. In all three [Magnet](/fractals/magnet/) fractals, water is where it either escapes or settles on 1.
   - The [Lyapunov fractal](/fractals/lyapunov/) has no complex numbers at all. It measures whether small differences fade or grow. Water is order, and land is chaos.
+  - In the [Kali set](/fractals/kali/), nothing escapes and there is no land. The colour is an average of how far the orbit jumps at each step. The further you zoom in, the more the later steps count.
+  - "Several fractals here ask another question than how long an orbit takes. [Pickover stalks](/fractals/pickover-stalks/) and [Ring plumes](/fractals/ring-plumes/) show how near it comes to a cross or a ring. [Silk Mandelbrot](/fractals/silk-mandelbrot/) averages its directions. [Chebyshev flowers](/fractals/chebyshev-flowers/), [Nova Julia](/fractals/nova-julia/) and [Newton arches](/fractals/newton-arches/) add up its jumps. In the [Double pendulum](/fractals/double-pendulum/), the colour is a time."
   - Seven shapes come from cutting, folding and filling, not from orbits. In the [Apollonian gasket](/fractals/apollonian-gasket/), the [Sierpinski triangle](/fractals/sierpinski-triangle/), the [Sierpinski carpet](/fractals/sierpinski-carpet/) and the [Hexaflake](/fractals/hexaflake/), the shade shows how many rounds passed before a circle or a hole appeared. Around the [Dragon curve](/fractals/dragon-curve/), the [Barnsley fern](/fractals/barnsley-fern/) and the [Koch snowflake](/fractals/koch-snowflake/), it shows how near the shape is.
 end: Where the zoom ends
 endText:

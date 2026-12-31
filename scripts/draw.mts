@@ -32,7 +32,7 @@ async function draw({ kind, params, x, y, zoom, samples = 2, ...picture }: Pictu
     ? picture.pixelSize / samples
     : pixelSizeFor({ kind, zoom }, width, height);
   const { values, roots } = renderRows({
-    kind, params, pixelSize, width, height,
+    kind, params, zoom, pixelSize, width, height,
     // Shapes built in levels stop at the smallest piece that shows. More would only add specks.
     maxIterations: autoIterations(kind, zoom) * (findFractal(kind)?.levels ? 1 : 2),
     centerX: x, centerY: y, rowStart: 0, rowEnd: height,

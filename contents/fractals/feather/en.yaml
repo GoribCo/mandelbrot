@@ -1,0 +1,33 @@
+version: 1 # raise it when the meaning of a text here changes; the other languages then show as out of date
+name: Feather
+full: Feather fractal
+summary: Cube, then divide most of it away, and the sea fills with plumes.
+body:
+  - The formula cubes z, then divides by a number that is almost as large as z squared. That takes back two of the three powers, so points drift away instead of shooting off.
+  - On the way out, neighbours part and meet again many times. Their different step counts draw the long streaks around the land.
+  - The division treats the two parts of z separately, which is not how complex numbers normally work. The picture has no mirror line because of it, but it looks the same after half a turn.
+note: Re and Im are the real and imaginary parts of z.
+places:
+  plumed-isle:
+    name: The plumed isle
+    note: A large island joined to the coast at one point, with plumes on every side.
+  slivers:
+    name: Slivers
+    note: Narrow islands, stretched along the current like leaves in a stream.
+  barbs:
+    name: Barbs
+    note: Combed streaks curl around a small islet off the east coast.
+  west-shore:
+    name: The west shore
+    note: Fine strands stream away from a notch in the land.
+  quills:
+    name: Quills
+    note: Tall plumes stand side by side in a southern bay.
+  eddy:
+    name: The eddy
+    note: Streaks bend round in a tight curve, with thinner ones inside them.
+questions:
+  - question: What is the Feather fractal?
+    answer: The Feather fractal repeats z cubed, divided by 1 plus the square of the real part plus i times the square of the imaginary part, then adds c. It starts at zero, and each pixel is a different c. It is named after the plumes around its land.
+  - question: Why does the Feather fractal have streaks?
+    answer: Points leave this fractal slowly, by a modest factor at each step. Neighbouring points take different routes on the way, so their step counts differ, and the differences line up as long streaks.

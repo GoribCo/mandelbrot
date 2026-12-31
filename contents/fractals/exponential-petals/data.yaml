@@ -1,0 +1,14 @@
+family: julia
+formula:
+  - z_{n+1} = c \, e^{1/z_n^2}
+  - z_0 = \text{pixel}
+home: { x: 0, y: 0, width: 3, height: 2.25 }
+params: { juliaRe: 0.5, juliaIm: 0.4 }
+constant: c
+places:
+  bow: { x: 0, y: 0, zoom: 4, colours: ember }
+  bouquet: { x: 0.75, y: 0.55, zoom: 7 }
+  spray: { x: -0.8, y: 0.1, zoom: 8, colours: twilight }
+  shells: { x: 0, y: 0, zoom: 0.8, params: { juliaRe: 0.3, juliaIm: 0.7 }, colours: night }
+  meadow: { x: 0, y: 0, zoom: 0.8, params: { juliaRe: -0.5, juliaIm: 0.5 }, colours: spectrum }
+  curtain: { x: 0, y: 0, zoom: 0.8, params: { juliaRe: 0, juliaIm: 1 }, colours: ember }

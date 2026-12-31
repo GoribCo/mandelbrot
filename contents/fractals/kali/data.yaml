@@ -1,0 +1,16 @@
+family: rules
+formula:
+  - z_{n+1} = \frac{|\Re z_n| + i\,|\Im z_n|}{|z_n|^2} + c
+  - z_0 = \text{pixel}
+home: { x: 0, y: 0, width: 4, height: 3 }
+params: { juliaRe: -0.6, juliaIm: -1 }
+constant: c
+# An average in which about 20 steps count, further on the deeper the zoom. The limit has to stay ahead of them.
+steps: { start: 60, perDoubling: 4 }
+places:
+  lace: { x: 0.9, y: 0.9, zoom: 5 }
+  web: { x: 0, y: 0, zoom: 1, params: { juliaRe: -0.9, juliaIm: -0.3 } }
+  diamond: { x: 0, y: 0, zoom: 1, params: { juliaRe: -0.5, juliaIm: -0.5 }, colours: ember }
+  portholes: { x: 0, y: 0, zoom: 1, params: { juliaRe: -1.1, juliaIm: -1.1 }, colours: night }
+  blossoms: { x: 0, y: 0, zoom: 1, params: { juliaRe: -0.8, juliaIm: -0.8 }, colours: twilight }
+  lanterns: { x: 0, y: 0, zoom: 1, params: { juliaRe: -1.2, juliaIm: -0.5 }, colours: ember }

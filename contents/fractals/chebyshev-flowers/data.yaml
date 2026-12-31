@@ -1,0 +1,12 @@
+family: magnets
+formula:
+  - z_{n+1} = z_n - \frac{p}{p'} - \frac{p^2 \, p''}{2 \, (p')^3}
+  - p(z) = z^3 - 1
+home: { x: 0, y: 0, width: 3.4, height: 2.55 }
+places:
+  heart: { x: 0, y: 0, zoom: 5, colours: ember }
+  side-flower: { x: -1.05, y: 0, zoom: 7, colours: night }
+  petal-tip: { x: 0.106, y: 0.74, zoom: 7 }
+  tendril: { x: 0.19, y: 0.65, zoom: 45, colours: twilight }
+  garland: { x: -0.6, y: 0.06, zoom: 9, colours: spectrum }
+  three-ways: { x: 0, y: 0, zoom: 0.3, colours: night }

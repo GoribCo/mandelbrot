@@ -278,7 +278,7 @@ export class MapRenderer {
   }
 
   private requestFor({ view, pixelSize }: Job) {
-    return { kind: view.kind, params: view.params, maxIterations: iterationsFor(view), ...placeFor(view), pixelSize };
+    return { kind: view.kind, params: view.params, maxIterations: iterationsFor(view), zoom: view.zoom, ...placeFor(view), pixelSize };
   }
 
   private feed(worker: Worker): void {

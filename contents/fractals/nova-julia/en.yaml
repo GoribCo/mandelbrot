@@ -1,0 +1,34 @@
+version: 1 # raise it when the meaning of a text here changes; the other languages then show as out of date
+name: Nova Julia
+full: Nova Julia set
+summary: Newton's method with a constant push, seen from every starting point.
+body:
+  - "[Nova](/fractals/nova/) is Newton's method that is pushed off course by c at every step. Its chart shows what each c does. Here c is fixed, and each point is a different start."
+  - Most points still settle down, though not quite on a root. The hubs are the places near zero, or places that land there, from which a step leads very far away.
+  - Around each hub stand arms with smaller hubs on them. The number of arms is the power in the equation, less one.
+note: The colour adds up the jumps on the way, so restless points stand out. Land is where a point never settles.
+power: Power
+places:
+  bridge:
+    name: The bridge
+    note: With c = 0.2 + 0.3i and power 3, a chain reaches out from arched land.
+  seahorses:
+    name: Seahorses
+    note: With c = 0.05 + 0.55i and power 3, the arms end in curled tails.
+  fifth-power:
+    name: Fifth power
+    note: With power 5 every hub has four arms.
+  arches:
+    name: Arches
+    note: With c = −0.2 + 0.3i and power 3, arches stand on one another.
+  lamps:
+    name: Lamps
+    note: With c = −0.3 + 0.3i and power 6, five arms surround every lamp.
+  mainland:
+    name: Mainland
+    note: With c = −0.4 and power 3, round land lies in a net of arches.
+questions:
+  - question: How does a Nova Julia set differ from the Nova fractal?
+    answer: In the Nova fractal each point is a different constant c, and every orbit starts from 1. In a Nova Julia set c is fixed and each point is a different start.
+  - question: What do the hubs mean?
+    answer: A hub is a place that Newton's method throws far away, because the slope of the equation is almost zero there. Points around it need many long jumps before they settle.

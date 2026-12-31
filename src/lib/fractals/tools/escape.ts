@@ -18,10 +18,10 @@ export function smooth(step: number, magnitudeSquared: number, power: number): n
   return Math.max(0, step + 1 - Math.log(ratio) / Math.log(power));
 }
 
-/** A whole escape step made continuous, where each step makes the next exponent about e^exponent. */
-export function smoothExponential(step: number, exponent: number, limit: number): number {
+/** A whole escape step made continuous, where each step makes the next exponent about e^(grows · exponent). */
+export function smoothExponential(step: number, exponent: number, limit: number, grows = 1): number {
   const top = Math.log(limit);
-  const part = Math.log(Math.log(exponent) / top) / Math.log(limit / top);
+  const part = Math.log(Math.log(exponent) / top) / Math.log((grows * limit) / top);
   return step + 1 - Math.min(1, part);
 }
 

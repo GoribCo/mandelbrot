@@ -1,0 +1,33 @@
+version: 1 # the version of en.yaml that this translation follows
+name: Manowar
+full: Manowar-Fraktal
+summary: Addiere bei jedem Schritt den vorherigen Wert, und das Land schrumpft zu einem Stern.
+body:
+  - "Die Mandelbrot-Menge addiert c zum Quadrat von z. Manowar addiert noch etwas: den Wert, den z einen Schritt früher hatte. Am Anfang sind beide Werte gleich c."
+  - Dieses kleine Gedächtnis schiebt fast jeden Punkt fort. Übrig bleiben ein dünner Stern rund um die Null und verstreute Inseln. Die feinen Einzelheiten beginnen nahe am Stern, also zoome dort hinein.
+  - Bekannt ist es aus Fractint, einem kostenlosen Fraktalprogramm aus der Zeit von DOS. Auch der [Phönix](/fractals/phoenix/) merkt sich seinen letzten Wert, doch bei ihm gilt ein c für das ganze Bild.
+note: Jeder Schritt nutzt die letzten beiden Werte von z.
+places:
+  ribs:
+    name: Rippen
+    note: Dornige Rippen stehen quer zur Achse, westlich des Sterns.
+  curl:
+    name: Die Locke
+    note: Eine Kette kleiner Inseln windet sich zu einer Spirale.
+  star:
+    name: Der Stern
+    note: Dutzende dünner Strahlen aus Land treffen sich bei null.
+  hooks:
+    name: Zwei Haken
+    note: Zwei gebogene Ketten aus Punkten hängen im offenen Wasser.
+  diamond-isle:
+    name: Die Rauteninsel
+    note: Ein kleines Stück festes Land auf der Achse, zwischen gewellten Buchten.
+  fans:
+    name: Fächer
+    note: Fächer öffnen sich über und unter der Achse, mit Dornen am Rand.
+questions:
+  - question: Wie lautet die Formel für das Manowar-Fraktal?
+    answer: Das Manowar-Fraktal wiederholt z² plus den vorherigen Wert von z plus c. Jeder Pixel ist ein anderes c, und sowohl das erste z als auch der Wert davor sind gleich c.
+  - question: Was unterscheidet Manowar von der Mandelbrot-Menge?
+    answer: Beide quadrieren z und addieren c. Manowar addiert auch den Wert vom Schritt davor. Dieser zusätzliche Schub treibt die meisten Punkte fort. Sein Land ist deshalb ein dünner Stern mit kleinen Inseln statt einer großen Fläche.

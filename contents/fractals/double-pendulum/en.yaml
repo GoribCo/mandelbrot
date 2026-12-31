@@ -1,0 +1,32 @@
+version: 1 # raise it when the meaning of a text here changes; the other languages then show as out of date
+name: Double pendulum
+summary: One pendulum hangs from another. How long until one of them goes over the top?
+body:
+  - "Every point is an experiment. Its position gives two angles: across for the upper rod, and up for the lower one. The site lets go of the pendulum from there and watches until either rod swings over the top."
+  - The colour shows how long that took. Land is where it does not happen in the time given. In the smooth middle it never can, because a pendulum let go from there has too little energy.
+  - Near the edge of the land the smallest change in the start gives a completely different swing. That is chaos, and it draws the thin curling bands.
+note: Both rods are 1 metre long, with their weight spread evenly. The picture repeats after every full turn, in both directions.
+places:
+  wing:
+    name: The wing
+    note: Bands fold over one another on the way to the calm outer part.
+  flames:
+    name: Flames
+    note: Tongues of early and late flips lick past each other.
+  upright:
+    name: Upright
+    note: The view centres on an upper rod that starts straight up, where the slightest push decides.
+  rim:
+    name: The rim
+    note: Where safe starts end, streaks of quick flips begin.
+  marble:
+    name: Marble
+    note: Bands stretched and folded so often that they look like marble.
+  river:
+    name: The river
+    note: A narrow stream of late flips between two wide calm areas.
+questions:
+  - question: Why is a double pendulum chaotic?
+    answer: Each rod pushes and pulls the other all the time, so a tiny difference at the start grows with every swing. After a few seconds two nearly equal starts can lead to completely different motions.
+  - question: What does the empty shape in the middle mean?
+    answer: There both rods start so low that the pendulum has too little energy to lift even the lower rod over the top. However long you wait, neither rod can flip.

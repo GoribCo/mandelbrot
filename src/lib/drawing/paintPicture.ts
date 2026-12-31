@@ -66,6 +66,7 @@ export class Painter {
           kind: view.kind,
           params: view.params,
           maxIterations: iterationsFor(view),
+          zoom: view.zoom,
           ...placeFor(view),
           pixelSize, width, height, rowStart,
           rowEnd: Math.min(height, rowStart + stripRows),

@@ -1,0 +1,15 @@
+family: magnets
+formula:
+  - z_{k+1} = z_k - \frac{z_k^n - 1}{n z_k^{n-1}} + c
+  - z_0 = \text{pixel}
+home: { x: 0.6, y: 0, width: 4, height: 3 }
+params: { juliaRe: -0.45, juliaIm: 0.1, power: 4 }
+power: { min: 3, max: 8 }
+constant: c
+places:
+  bridge: { x: 0, y: 0, zoom: 0.8, params: { juliaRe: 0.2, juliaIm: 0.3, power: 3 }, colours: twilight }
+  seahorses: { x: 0, y: -0.4, zoom: 0.9, params: { juliaRe: 0.05, juliaIm: 0.55, power: 3 }, colours: spectrum }
+  fifth-power: { x: 0.3, y: 0, zoom: 0.9, params: { juliaRe: -0.45, juliaIm: 0.1, power: 5 }, colours: night }
+  arches: { x: 0, y: 0, zoom: 0.9, params: { juliaRe: -0.2, juliaIm: 0.3, power: 3 }, colours: ember }
+  lamps: { x: 0.3, y: 0, zoom: 0.9, params: { juliaRe: -0.3, juliaIm: 0.3, power: 6 }, colours: twilight }
+  mainland: { x: 0.5, y: 0, zoom: 0.9, params: { juliaRe: -0.4, juliaIm: 0, power: 3 }, colours: ember }

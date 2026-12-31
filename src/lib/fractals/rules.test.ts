@@ -5,33 +5,52 @@ import { fern } from "./rules/barnsley-fern.ts";
 import { biomorph } from "./rules/biomorph.ts";
 import { buffalo } from "./rules/buffalo.ts";
 import { burningShip } from "./rules/burning-ship.ts";
+import { cellColony } from "./rules/cell-colony.ts";
 import { celtic } from "./rules/celtic.ts";
+import { chebyshevFlowers } from "./rules/chebyshev-flowers.ts";
 import { collatz } from "./rules/collatz.ts";
+import { coralReef } from "./rules/coral-reef.ts";
 import { cosineMandelbrot } from "./rules/cosine-mandelbrot.ts";
+import { doublePendulum } from "./rules/double-pendulum.ts";
 import { dragon } from "./rules/dragon-curve.ts";
 import { exponentialJulia } from "./rules/exponential-julia.ts";
+import { exponentialPetals } from "./rules/exponential-petals.ts";
+import { feather } from "./rules/feather.ts";
 import { glynn } from "./rules/glynn.ts";
+import { hermanRings } from "./rules/herman-rings.ts";
 import { flake } from "./rules/hexaflake.ts";
+import { kali } from "./rules/kali.ts";
+import { kleinianSpirals } from "./rules/kleinian-spirals.ts";
 import { koch } from "./rules/koch-snowflake.ts";
 import { lambda } from "./rules/lambda.ts";
 import { lyapunov, lyapunovExponent } from "./rules/lyapunov.ts";
 import { magnet2 } from "./rules/magnet-2.ts";
+import { magnetJulia } from "./rules/magnet-julia.ts";
 import { magnet } from "./rules/magnet.ts";
 import { mandelbrot, orbit, quadratic } from "./rules/mandelbrot.ts";
+import { manowar } from "./rules/manowar.ts";
 import { mcmullen } from "./rules/mcmullen.ts";
 import { multibrot } from "./rules/multibrot.ts";
+import { newtonArches } from "./rules/newton-arches.ts";
+import { newtonBlossoms } from "./rules/newton-blossoms.ts";
 import { newton } from "./rules/newton.ts";
+import { novaJulia } from "./rules/nova-julia.ts";
 import { nova } from "./rules/nova.ts";
 import { perpendicularShip } from "./rules/perpendicular-ship.ts";
 import { phoenix } from "./rules/phoenix.ts";
+import { pickoverStalks } from "./rules/pickover-stalks.ts";
 import { powerTower } from "./rules/power-tower.ts";
+import { ringPlumes } from "./rules/ring-plumes.ts";
 import { carpet } from "./rules/sierpinski-carpet.ts";
 import { triangle } from "./rules/sierpinski-triangle.ts";
+import { silkMandelbrot } from "./rules/silk-mandelbrot.ts";
 import { sineJulia } from "./rules/sine-julia.ts";
+import { sineSquare } from "./rules/sine-square.ts";
 import { spider } from "./rules/spider.ts";
 import { teardrop } from "./rules/teardrop.ts";
 import { tricorn } from "./rules/tricorn.ts";
 import { INSIDE } from "./tools/escape.ts";
+import { autoIterations } from "../view.ts";
 
 const params = { juliaRe: -0.8, juliaIm: 0.156, phoenixC: 0.5667, phoenixP: -0.5, power: 3, sequence: "AB", rule: "z", fixed: false };
 
@@ -298,6 +317,188 @@ describe("biomorph and mcmullen", () => {
   });
 });
 
+describe("feather, manowar, herman rings and kali", () => {
+  it("gives the feather half-turn symmetry, but no mirror line", () => {
+    expect(feather(0.9, 0.38, 500)).toBeCloseTo(feather(-0.9, -0.38, 500), 6);
+    expect(feather(1.3, 0.9, 500)).not.toBeCloseTo(feather(1.3, -0.9, 500), 1);
+    expect(feather(0, 0, 500)).toBe(INSIDE);
+  });
+  it("adds the step before last for manowar, starting from c twice", () => {
+    // From 6 and 6: 36 + 6 + 6 = 48, then 2304 + 6 + 6 = 2316, which escapes.
+    expect(manowar(6, 0, 1)).toBe(INSIDE);
+    expect(manowar(6, 0, 2)).toBeCloseTo(2 - Math.log2(Math.log(2316) / Math.log(256)), 9);
+    expect(manowar(-0.4, 0.3, 500)).toBe(manowar(-0.4, -0.3, 500));
+  });
+  it("keeps the ring of a herman ring as land, with water inside and outside", () => {
+    const [cx, cy] = [-0.749390888, -0.662127855];
+    for (let k = 0; k < 24; k++) expect(hermanRings(Math.cos(k * 0.26), Math.sin(k * 0.26), cx, cy, 5000)).toBe(INSIDE);
+    for (const [x, y] of [[0, 0], [0.1, 0.1], [4, 0], [12, 3], [0.25, 0]]) expect(hermanRings(x, y, cx, cy, 500)).toBeGreaterThanOrEqual(0);
+  });
+  it("treats zero and infinity alike in herman rings", () => {
+    // Turning the plane inside out about the unit circle changes nothing.
+    const [x, y] = [2.9, 2.4];
+    const m = x * x + y * y;
+    expect(hermanRings(x / m, y / m, 0.6, 0.8, 500)).toBeCloseTo(hermanRings(x, y, 0.6, 0.8, 500), 4);
+  });
+  it("folds kali into four equal quarters", () => {
+    for (const [x, y] of [[-0.7, 0.4], [0.7, -0.4], [-0.7, -0.4]]) expect(kali(x, y, -0.6, -1, 60)).toBe(kali(0.7, 0.4, -0.6, -1, 60));
+  });
+  it("gives every point of kali a colour, which more steps hardly change", () => {
+    for (let x = 0; x < 2; x += 0.093) for (let y = 0; y < 1.5; y += 0.087) {
+      const value = kali(x, y, -0.6, -1, 60);
+      expect(value).toBeGreaterThanOrEqual(0);
+      expect(Math.abs(kali(x, y, -0.6, -1, 1000) - value)).toBeLessThan(0.3);
+    }
+  });
+  it("keeps the detail of kali clear at every depth, apart from calm patches", () => {
+    const at = [[0.9, 0.9], [0.31, 0.77], [1.13, 0.42], [0.52, 1.21], [1.4, 1.1], [0.2, 0.3], [0.71, 0.13]];
+    for (const zoom of [1, 1e2, 1e4, 1e6, 1e9, 1e12]) {
+      const steps = autoIterations("kali", zoom);
+      const spreads = at.map(([x, y]) => {
+        const values = Array.from({ length: 400 }, (_, i) =>
+          kali(x + ((i % 20) / 20 - 0.5) * 4 / zoom, y + (Math.floor(i / 20) / 20 - 0.5) * 3 / zoom, -0.6, -1, steps, zoom)).sort((a, b) => a - b);
+        return values[380] - values[20];
+      }).sort((a, b) => a - b);
+      expect(spreads[3]).toBeGreaterThan(5);
+    }
+  });
+});
+
+describe("rules coloured by nearness, direction or jumps", () => {
+  /** How far the middle nine tenths of the values in a small view are apart, seen as colours are. */
+  const spread = (value: (x: number, y: number) => number, x: number, y: number, size: number) => {
+    const values = Array.from({ length: 400 }, (_, i) => value(x + ((i % 20) / 20 - 0.5) * size, y + (Math.floor(i / 20) / 20 - 0.5) * size))
+      .filter((v) => v !== INSIDE).map(Math.sqrt).sort((a, b) => a - b);
+    return values[Math.floor(values.length * 0.95)] - values[Math.floor(values.length * 0.05)];
+  };
+
+  it("grows without end towards the trap", () => {
+    // From 0.3 + 0.2i with c = 0 the first step is 0.05 + 0.12i, which is nearest the vertical axis for good.
+    const [x, y] = [0.3, 0.2];
+    expect(pickoverStalks(x, y, 0, 0, 1)).toBeCloseTo((1.05 * Math.log(1 + 1 / 0.05)) ** 2, 9);
+    expect(ringPlumes(x, y, 0, 0, 1)).toBeCloseTo((1.05 * Math.log(1 + 1 / 0.27)) ** 2, 9);
+    expect(ringPlumes(Math.sqrt(0.4), 0, 0, 0, 1)).toBeGreaterThan(500);
+  });
+  it("keeps the detail of a trap clear at every depth", () => {
+    // The point 1 - a, where z² + c = z, is on the edge of every such set. Turning about it gives the same picture at each size.
+    const fixedPoint = (cx: number, cy: number) => {
+      const [dx, dy] = [1 - 4 * cx, -4 * cy];
+      const size = Math.hypot(dx, dy);
+      const re = Math.sqrt((size + dx) / 2);
+      return [(1 + re) / 2, (Math.sign(dy) * Math.sqrt((size - dx) / 2)) / 2];
+    };
+    for (const zoom of [1e2, 1e4, 1e6, 1e8, 1e10]) {
+      const steps = autoIterations("pickover-stalks", zoom);
+      const [ax, ay] = fixedPoint(-0.39, 0.587);
+      expect(spread((x, y) => pickoverStalks(x, y, -0.39, 0.587, steps, zoom), ax, ay, 3 / zoom)).toBeGreaterThan(1.5);
+      const [bx, by] = fixedPoint(0.285, 0.013);
+      expect(spread((x, y) => ringPlumes(x, y, 0.285, 0.013, steps, zoom), bx, by, 3 / zoom)).toBeGreaterThan(1.5);
+    }
+  });
+  it("gives silk the land of the Mandelbrot set, and water without bands", () => {
+    for (let x = -2; x < 0.6; x += 0.093) for (let y = -1.2; y < 1.2; y += 0.087)
+      expect(silkMandelbrot(x, y, 600) === INSIDE).toBe(mandelbrot(x, y, 600) === INSIDE);
+    let last = silkMandelbrot(0.5, 0.6, 500);
+    for (let x = 0.5; x < 2; x += 0.0005) {
+      const value = silkMandelbrot(x, 0.6, 500);
+      expect(Math.abs(value - last)).toBeLessThan(1);
+      last = value;
+    }
+  });
+  it("adds nothing on a root, and more for every jump", () => {
+    expect(chebyshevFlowers(1, 0, 100)).toBe(0);
+    expect(chebyshevFlowers(-0.5, Math.sqrt(3) / 2, 100)).toBeCloseTo(0, 9);
+    expect(chebyshevFlowers(0.05, 0.02, 200)).toBeGreaterThan(chebyshevFlowers(1.2, 0.1, 200));
+    expect(newtonArches(0, 0, 100)).toBe(0);
+    expect(novaJulia(1, 0, 0, 0, 4, 100)).toBe(0);
+  });
+  it("turns chebyshev's flowers by a third without a change, and moves the arches by 2 pi", () => {
+    const [x, y, turn] = [0.7, 0.45, (2 * Math.PI) / 3];
+    expect(chebyshevFlowers(x * Math.cos(turn) - y * Math.sin(turn), x * Math.sin(turn) + y * Math.cos(turn), 300)).toBeCloseTo(chebyshevFlowers(x, y, 300), 6);
+    expect(newtonArches(2, 1 + 2 * Math.PI, 300)).toBeCloseTo(newtonArches(2, 1, 300), 6);
+  });
+  it("counts long walks in newton's arches without a jump", () => {
+    for (const x of [40, 41, 55, 300]) expect(newtonArches(x + 1e-6, 1, 300)).toBeCloseTo(newtonArches(x - 1e-6, 1, 300), 3);
+  });
+  it("settles nova julia only where a step leaves z in place", () => {
+    const stays = novaJulia(0.9, 0.3, 0.1, 0.1, 3, 500);
+    expect(stays).toBeGreaterThan(0);
+    // The push is what Newton's method takes back there.
+    let [x, y] = [0.9, 0.3];
+    const step = () => {
+      const [sx, sy] = [x * x - y * y, 2 * x * y];
+      const m = sx * sx + sy * sy;
+      return [(2 * x + sx / m) / 3 + 0.1, (2 * y - sy / m) / 3 + 0.1];
+    };
+    for (let n = 0; n < 300; n++) [x, y] = step();
+    expect(step()[0]).toBeCloseTo(x, 9);
+    expect(step()[1]).toBeCloseTo(y, 9);
+  });
+});
+
+describe("newton blossoms, magnet julia, cell colony, petals, sine square and coral", () => {
+  it("finds the nearest of the eight roots, at 1 and 2 by turns", () => {
+    for (let root = 0; root < 8; root++) {
+      const [far, angle] = [root % 2 ? 2 : 1, (root * Math.PI) / 4];
+      const [x, y] = [far * Math.cos(angle), far * Math.sin(angle)];
+      const [x4, y4] = [x ** 4 - 6 * x * x * y * y + y ** 4, 4 * x * y * (x * x - y * y)];
+      expect(x4 * x4 - y4 * y4 + 15 * x4 - 16).toBeCloseTo(0, 9);
+      expect(newtonBlossoms(1.02 * x, 1.02 * y, 80).root).toBe(root);
+      expect(newtonBlossoms(1.02 * x, 1.02 * y, 80).value).toBeLessThan(6);
+    }
+    expect(newtonBlossoms(0, 0, 80).value).toBe(INSIDE);
+  });
+  it("starts magnet julia where magnet has got to after a step", () => {
+    const [cx, cy] = [1.6, 0.8];
+    // From 0 the first value is ((c - 1) / (c - 2))².
+    const m = (cx - 2) ** 2 + cy * cy;
+    const [qx, qy] = [((cx - 1) * (cx - 2) + cy * cy) / m, (cy * (cx - 2) - (cx - 1) * cy) / m];
+    expect(magnetJulia(qx * qx - qy * qy, 2 * qx * qy, cx, cy, 500) === INSIDE).toBe(magnet(cx, cy, 501) === INSIDE);
+    expect(magnetJulia(1, 0, cx, cy, 500)).toBeGreaterThanOrEqual(0);
+  });
+  it("gives the cell colony threefold symmetry, and throws zero out", () => {
+    const [x, y, turn] = [0.8, 0.21, (2 * Math.PI) / 3];
+    expect(cellColony(x * Math.cos(turn) - y * Math.sin(turn), x * Math.sin(turn) + y * Math.cos(turn), 0.25, 0, 300)).toBeCloseTo(cellColony(x, y, 0.25, 0, 300), 5);
+    expect(cellColony(0, 0, 0.17, 0.1, 300)).toBe(0);
+  });
+  it("throws points beside zero out of the petals, and not those above it", () => {
+    expect(exponentialPetals(0.1, 0, 0.5, 0.4, 300)).toBeLessThan(1);
+    expect(exponentialPetals(0, 0.1, 0.5, 0.4, 300)).not.toBeLessThan(1);
+    expect(exponentialPetals(0.7, 0.3, 0.5, 0.4, 300)).toBe(exponentialPetals(-0.7, -0.3, 0.5, 0.4, 300));
+  });
+  it("draws the sine of a square the same after half a turn", () => {
+    expect(sineSquare(1.1, 0.6, 0, 0.7, 300)).toBe(sineSquare(-1.1, -0.6, 0, 0.7, 300));
+    expect(sineSquare(0.2, 0.1, 0, 0, 300)).toBe(INSIDE);
+  });
+  it("draws coral back to zero for a small constant, and loses it to the right", () => {
+    expect(coralReef(-1, 0.3, 0.5, 0, 500)).toBe(INSIDE);
+    expect(coralReef(8, 0, 0.5, 0, 500)).toBeLessThan(1);
+  });
+});
+
+describe("double pendulum and kleinian spirals", () => {
+  it("never flips a pendulum with too little energy, and flips one from near the top", () => {
+    expect(doublePendulum(0.5, 0.5, 5000)).toBe(INSIDE);
+    expect(doublePendulum(3, 2.5, 5000)).toBeGreaterThan(0);
+  });
+  it("mirrors the pendulum, and repeats it after a full turn", () => {
+    expect(doublePendulum(-2.4, -1.7, 500)).toBeCloseTo(doublePendulum(2.4, 1.7, 500), 9);
+    expect(doublePendulum(2.4 + 2 * Math.PI, 1.7, 500)).toBeCloseTo(doublePendulum(2.4, 1.7, 500), 6);
+  });
+  it("starts the lower rod with the speed-up that gravity gives", () => {
+    // With the upper rod straight down and the lower one just off it, no flip can come. Straight up, neither rod is pushed.
+    expect(doublePendulum(0, 1.9, 2000)).toBe(INSIDE);
+    expect(doublePendulum(Math.PI, 0, 50)).toBe(INSIDE);
+  });
+  it("shifts the kleinian strip by 2, and turns it by half", () => {
+    const [a, b] = [1.9586, 0.0113];
+    for (const [x, y] of [[0.02, 0.05], [0.3, 1.2], [-0.4, 0.7], [0.1, 1.9]]) {
+      expect(kleinianSpirals(x + 2, y, a, b, 500)).toBeCloseTo(kleinianSpirals(x, y, a, b, 500), 3);
+      expect(kleinianSpirals(-b - x, a - y, a, b, 500)).toBeCloseTo(kleinianSpirals(x, y, a, b, 500), 3);
+    }
+  });
+});
+
 describe("shapes built in levels", () => {
   /** How many rounds passed before the circle or hole at a point. The shade has three rings in each. */
   const round = (value: number) => Math.floor(value / 3);
@@ -426,7 +627,7 @@ describe("triangle, flake, dragon and fern", () => {
 
 describe("renderRows", () => {
   const picture = {
-    kind: "mandelbrot" as const, params, maxIterations: 100,
+    kind: "mandelbrot" as const, params, maxIterations: 100, zoom: 1,
     centerX: -0.65, centerY: 0.1, pixelSize: 0.05, width: 60, height: 41,
   };
   it("gives the same pixels in bands as in one go", () => {

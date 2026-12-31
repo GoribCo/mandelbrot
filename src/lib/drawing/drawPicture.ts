@@ -139,6 +139,7 @@ function requestFor({ picture, result: { width, height } }: Job) {
     kind: picture.kind,
     params: picture.params,
     maxIterations: autoIterations(picture.kind, picture.zoom),
+    zoom: picture.zoom,
     centerX: picture.x,
     centerY: picture.y,
     pixelSize: picturePixelSize(picture, width, height),

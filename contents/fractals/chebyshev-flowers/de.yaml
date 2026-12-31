@@ -1,0 +1,32 @@
+version: 1 # the version of en.yaml that this translation follows
+name: Tschebyschow-Blumen
+summary: Ein schnellerer Weg zu Nullstellen, der seine Grenzen zu Blumenketten knüpft.
+body:
+  - Das Newton-Verfahren folgt der Steigung einer Gleichung zu einer Nullstelle. Das Tschebyschow-Verfahren achtet auch darauf, wie sich die Steigung ändert. Nahe einer Nullstelle bringt jeder Schritt etwa dreimal so viele richtige Stellen statt doppelt so viele.
+  - Weit weg von einer Nullstelle macht der zusätzliche Teil Ärger. Rund um die Null schleudert er Werte in viele Richtungen hinaus, und jede Blume ist eine Stelle, von der Punkte so weggeschleudert werden.
+  - Die Farbe zählt zusammen, wie weit ein Punkt unterwegs gesprungen ist. Ruhige Punkte tragen fast nichts bei, unruhige viel. Darum liegen die drei Nullstellen in glatten Becken, und die Blumen heben sich dazwischen ab.
+note: Die Gleichung ist $z^3 = 1$, wie beim [Newton-Fraktal](/fractals/newton/) mit drei Nullstellen. Das Verfahren ist nach dem Mathematiker Pafnuti Tschebyschow benannt.
+places:
+  heart:
+    name: Das Herz
+    note: Perlenschnüre laufen von allen Seiten auf die Null zu.
+  side-flower:
+    name: Die Seitenblume
+    note: Eine kleinere Blume am linken Arm, mit einem geschlossenen Blütenblatt.
+  petal-tip:
+    name: Blattspitze
+    note: Zwei Blumen nahe am Ende eines Blütenblatts der großen.
+  tendril:
+    name: Die Ranke
+    note: Eine Kette rollt sich zwischen zwei ruhigen Becken davon.
+  garland:
+    name: Die Girlande
+    note: Eine Reihe von Blumen hängt zwischen zwei größeren.
+  three-ways:
+    name: Drei Wege
+    note: Von weiter außen teilen drei Ketten die Ebene unter den drei Nullstellen auf.
+questions:
+  - question: Was ist das Tschebyschow-Verfahren?
+    answer: Es findet die Nullstellen einer Gleichung, indem es einen geratenen Wert verbessert, wie das Newton-Verfahren. Dabei nutzt es auch die zweite Ableitung, also die Änderung der Steigung, und braucht darum nahe einer Nullstelle weniger Schritte.
+  - question: Was zeigt die Farbe in diesem Fraktal?
+    answer: Sie zeigt, wie unruhig ein Punkt auf dem Weg zu einer Nullstelle ist. Jeder weite Sprung erhöht den Wert um fast 1, ein kurzer Schritt um so gut wie nichts.

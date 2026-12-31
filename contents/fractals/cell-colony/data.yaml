@@ -1,0 +1,14 @@
+family: julia
+formula:
+  - z_{n+1} = z_n^2 + \frac{c}{z_n}
+  - z_0 = \text{pixel}
+home: { x: 0, y: 0, width: 2.8, height: 2.4 }
+params: { juliaRe: 0.17, juliaIm: 0.1 }
+constant: c
+places:
+  pinwheel: { x: 0.1, y: -0.55, zoom: 6 }
+  strings: { x: 0, y: 0, zoom: 1, params: { juliaRe: 0.1, juliaIm: 0.1 }, colours: night }
+  sieve: { x: 0, y: 0, zoom: 1, params: { juliaRe: -0.2, juliaIm: 0.1 }, colours: twilight }
+  clouds: { x: 0, y: 0, zoom: 1, params: { juliaRe: 0.25, juliaIm: 0 }, colours: night }
+  lace: { x: 0, y: 0, zoom: 1, params: { juliaRe: 0.1, juliaIm: 0.25 }, colours: spectrum }
+  sponge: { x: 0, y: 0, zoom: 1, params: { juliaRe: -0.05, juliaIm: 0.3 }, colours: ember }

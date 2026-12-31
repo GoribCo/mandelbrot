@@ -1,0 +1,32 @@
+version: 1 # raise it when the meaning of a text here changes; the other languages then show as out of date
+name: Pickover stalks
+summary: A Julia set drawn by how near each point comes to one of the two axes.
+body:
+  - The rule is that of an ordinary Julia set. What differs is the question. Instead of counting steps until a point escapes, the site notes how near the point ever came to the horizontal or the vertical axis.
+  - Points that almost touch an axis form stalks. They cross the open water in long curves, and inside the set they become the outlines of round chambers. There is no land, because every point has a nearest moment.
+  - The stalks are named after the writer and researcher Clifford Pickover, who used them to find shapes that look alive.
+note: Laying a shape across the plane and watching which orbits come near it is called an orbit trap. Here the trap is a cross.
+places:
+  arc:
+    name: The arc
+    note: A long stalk sweeps between chambers of many sizes.
+  chambers:
+    name: Chambers
+    note: Contour lines ring two large chambers, with small ones packed between them.
+  galaxies:
+    name: Galaxies
+    note: With c = −0.7 + 0.27i, the chambers shrink into spinning arms.
+  scales:
+    name: Scales
+    note: With c = −0.12 + 0.75i, the inside is covered in scales.
+  shells:
+    name: Shells
+    note: With c = 0.285 + 0.013i, striped shells curl inside a round outline.
+  crossroads:
+    name: Crossroads
+    note: With c = 0.8i, hardly any inside is left, and the stalks meet in stars.
+questions:
+  - question: What are Pickover stalks?
+    answer: Pickover stalks are curved lines in a picture of a Julia set or the Mandelbrot set. They mark the points whose orbit comes very close to the horizontal or vertical axis.
+  - question: What is an orbit trap?
+    answer: An orbit trap is a shape, such as a cross or a ring, laid over the plane. Each point is coloured by how near its orbit comes to that shape, instead of by how long it takes to escape.

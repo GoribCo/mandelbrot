@@ -1,0 +1,32 @@
+version: 1 # raise it when the meaning of a text here changes; the other languages then show as out of date
+name: Kleinian spirals
+summary: Two simple moves, repeated in every order, leave a chain of discs that winds into spirals.
+body:
+  - Most fractals here repeat one formula. This one has two moves. One slides the plane sideways, and the other turns it inside out and shifts it. Do them in any order, as often as you like, and points gather on a thin, endlessly winding edge. Mathematicians call it a limit set.
+  - The discs are what the edge leaves free. The shade shows how many steps it takes to bring a disc back to the outside. Land is where that never happens, because the point ends up swapping between two spots.
+  - Groups of moves like this are named after the mathematician Felix Klein. The book Indra's Pearls (2002) made their pictures well known, and this chart uses a fast way of drawing them by Jos Leys.
+note: The numbers a and b set the second move. Small changes tighten the spirals, loosen them or break the chain.
+places:
+  left-spiral:
+    name: The left spiral
+    note: Discs line up and shrink towards the centre of the turn, without end.
+  right-spiral:
+    name: The right spiral
+    note: The other spiral, close up. Each gap between two discs holds more discs.
+  arrow:
+    name: The arrow
+    note: Towards the side the discs run out into a point.
+  crowd:
+    name: The crowd
+    note: With a = 1.88 and b = 0.05, the spirals fill with smaller spirals.
+  big-discs:
+    name: Big discs
+    note: With a = 1.8 and b = 0.1, large discs push together and stars form between them.
+  rosettes:
+    name: Rosettes
+    note: With a = 1.73 and b = 0.06, the discs turn into frames around small rosettes.
+questions:
+  - question: What is a Kleinian group?
+    answer: A Kleinian group is a collection of moves of the plane, such as shifting and turning inside out, that can be repeated and combined in any order. The points where all these combinations pile up form its limit set, which is often a fractal.
+  - question: Why are the shapes in this fractal round?
+    answer: Both moves turn circles into circles, or into straight lines. So every disc that the pattern starts with stays a disc, however often it is moved, and only its size and place change.

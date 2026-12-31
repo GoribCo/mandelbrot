@@ -13,7 +13,7 @@ const GOOD_ENOUGH = 0.95;
 const CORNERS = `#version 300 es
 void main() { gl_Position = vec4(vec2(gl_VertexID == 1 ? 3 : -1, gl_VertexID == 2 ? 3 : -1), 0, 1); }`;
 
-const UNIFORMS = ["uCentre", "uSize", "uPixel", "uRowStart", "uLimit", "uConstant", "uPhoenix", "uPower", "uSequence", "uLetters"] as const;
+const UNIFORMS = ["uCentre", "uSize", "uPixel", "uRowStart", "uLimit", "uZoom", "uConstant", "uPhoenix", "uPower", "uSequence", "uLetters"] as const;
 interface Program {
   program: WebGLProgram;
   at: Record<(typeof UNIFORMS)[number], WebGLUniformLocation | null>;
@@ -51,7 +51,7 @@ export class Gpu {
   }
 
   /** At most MOST_ROWS rows. */
-  rows({ kind, params, maxIterations, centerX, centerY, pixelSize, width, height, rowStart, rowEnd }: RenderRequest): Float32Array<ArrayBuffer> {
+  rows({ kind, params, maxIterations, zoom, centerX, centerY, pixelSize, width, height, rowStart, rowEnd }: RenderRequest): Float32Array<ArrayBuffer> {
     const { gl } = this;
     const { program, at } = this.program(kind, params);
     if (width > this.width) {
@@ -65,6 +65,7 @@ export class Gpu {
     gl.uniform1f(at.uPixel, pixelSize);
     gl.uniform1f(at.uRowStart, rowStart);
     gl.uniform1i(at.uLimit, maxIterations);
+    gl.uniform1f(at.uZoom, zoom);
     gl.uniform2f(at.uConstant, params.juliaRe, params.juliaIm);
     gl.uniform2f(at.uPhoenix, params.phoenixC, params.phoenixP);
     gl.uniform1i(at.uPower, params.power);

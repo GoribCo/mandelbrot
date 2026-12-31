@@ -1,0 +1,32 @@
+version: 1 # raise it when the meaning of a text here changes; the other languages then show as out of date
+name: Herman rings
+summary: Rings of land where points circle for ever and never settle.
+body:
+  - This formula has two ways to lose a point. Far from the centre it is carried off for good, and near zero it sinks to zero. Both count as water, so there is water outside the land and also in the holes.
+  - Between them lies a ring. Its points go round and round, always by the same share of a turn, and never come back to exactly where they were. The smaller rings are places that land in the big one after a few steps.
+  - Such rings are named after the mathematician Michael Herman. They need a fraction in the formula. A formula made only of powers of z, like that of an ordinary Julia set, can never have one.
+note: The ring needs a c at distance 1 from zero, and the right angle t. Here t is chosen so that the ring turns by the golden ratio.
+places:
+  lagoon:
+    name: The lagoon
+    note: The hole around zero, where every point sinks to the centre.
+  narrows:
+    name: The narrows
+    note: Crumbs of land fill the gap where two large rings almost touch.
+  small-rings:
+    name: Smaller rings
+    note: Copies of the ring, each with a lagoon of its own.
+  beads:
+    name: Beads
+    note: With c = −1, the ring breaks up and round shapes line up like beads.
+  claws:
+    name: Claws
+    note: With c = 0.6 + 0.8i, hooked claws reach around the lagoons.
+  frost:
+    name: Frost
+    note: With c = −0.75 − 0.75i, just off the circle, all the land dissolves into frost.
+questions:
+  - question: What is a Herman ring?
+    answer: A Herman ring is a ring-shaped region in which a repeated formula turns every point round and round without ever settling. The turn is never an exact fraction of a full circle, so no point returns to its exact start.
+  - question: Can the Mandelbrot formula make a Herman ring?
+    answer: No. The formula z² + c has no division, and formulas made only of powers of z cannot have Herman rings. The one shown here divides by 1 − 4z.

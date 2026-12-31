@@ -1,0 +1,32 @@
+version: 1 # the version of en.yaml that this translation follows
+name: Doppelpendel
+summary: Ein Pendel hängt an einem anderen. Wie lange dauert es, bis eines sich überschlägt?
+body:
+  - Jeder Punkt ist ein Versuch. Seine Lage gibt zwei Winkel an, waagerecht den des oberen Stabs und senkrecht den des unteren. Die Website lässt das Pendel dort los und schaut zu, bis einer der Stäbe sich überschlägt.
+  - Die Farbe zeigt, wie lange das gedauert hat. Land ist, wo es in der gegebenen Zeit nicht geschieht. In der glatten Mitte kann es nie geschehen, weil ein dort losgelassenes Pendel zu wenig Energie hat.
+  - Nahe am Rand des Landes führt die kleinste Änderung am Anfang zu einer ganz anderen Bewegung. Das ist Chaos, und es zeichnet die dünnen, gerollten Bänder.
+note: Beide Stäbe sind 1 Meter lang, und ihr Gewicht ist gleichmäßig verteilt. Das Bild wiederholt sich nach jeder vollen Umdrehung, in beiden Richtungen.
+places:
+  wing:
+    name: Der Flügel
+    note: Bänder falten sich übereinander, auf dem Weg zum ruhigen Außenteil.
+  flames:
+    name: Flammen
+    note: Zungen aus frühen und späten Überschlägen züngeln aneinander vorbei.
+  upright:
+    name: Aufrecht
+    note: In der Mitte steht der obere Stab am Anfang senkrecht nach oben, wo der kleinste Stoß entscheidet.
+  rim:
+    name: Der Rand
+    note: Wo die sicheren Anfänge enden, beginnen Streifen schneller Überschläge.
+  marble:
+    name: Marmor
+    note: So oft gedehnte und gefaltete Bänder, dass sie wie Marmor aussehen.
+  river:
+    name: Der Fluss
+    note: Ein schmaler Strom später Überschläge zwischen zwei weiten, ruhigen Flächen.
+questions:
+  - question: Warum ist ein Doppelpendel chaotisch?
+    answer: Jeder Stab stößt und zieht den anderen die ganze Zeit. Darum wächst ein winziger Unterschied am Anfang mit jeder Schwingung. Nach wenigen Sekunden können zwei fast gleiche Anfänge zu völlig verschiedenen Bewegungen führen.
+  - question: Was bedeutet die leere Form in der Mitte?
+    answer: Dort beginnen beide Stäbe so tief, dass die Energie des Pendels nicht einmal reicht, um den unteren Stab über den höchsten Punkt zu heben. So lange man auch wartet, keiner der Stäbe kann sich überschlagen.

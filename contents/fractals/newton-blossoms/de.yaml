@@ -1,0 +1,32 @@
+version: 1 # the version of en.yaml that this translation follows
+name: Newton-Blüten
+summary: Acht Nullstellen in zwei Abständen, und eine Blüte überall, wo sich ihre Grenzen treffen.
+body:
+  - Das Newton-Verfahren findet die Nullstellen einer Gleichung, indem es rät und den Wert verbessert. Beim [Newton-Fraktal](/fractals/newton/) liegen sie alle auf einem Kreis. Diese Gleichung hat acht, und sie stehen abwechselnd im Abstand 1 und 2 von der Mitte.
+  - Jede Farbe steht für eine Nullstelle. Wo ein Wert in die Nähe einer flachen Stelle der Gleichung gerät, wird der nächste weit weggeschleudert und kann bei jeder der acht enden. Rund um jede solche Stelle öffnen sich Blütenblätter in allen acht Farben.
+  - Die Blüten wiederholen sich entlang der Grenzen in jeder Größe. Wie in jedem Newton-Fraktal hat eine Grenze nie nur zwei Seiten. Wo zwei Farben sich treffen, treffen sich alle acht.
+note: Die Gleichung ist $(z^4 - 1)(z^4 + 16) = 0$, ausmultipliziert. Die erste Klammer ergibt die vier nahen Nullstellen, die zweite die vier fernen.
+places:
+  centre:
+    name: Die Mitte
+    note: Bei null ist die Gleichung flach, und dünne Strahlen in jeder Farbe treffen sich.
+  blossom:
+    name: Eine Blüte
+    note: Die Blütenblätter gehören zu allen acht Nullstellen.
+  shore:
+    name: Das ferne Ufer
+    note: Eine Reihe von Blüten am Rand eines weiten, ruhigen Gebiets.
+  star:
+    name: Der Stern
+    note: Von weiter außen kommen acht breite Felder in einem Stern zusammen.
+  garden:
+    name: Der Garten
+    note: Große und kleine Blüten drängen sich nahe einer der fernen Nullstellen.
+  stem:
+    name: Der Stängel
+    note: Ein Blütenblatt endet in einer Kette kleinerer Blüten.
+questions:
+  - question: Wie viele Nullstellen hat diese Gleichung?
+    answer: Sie hat acht. Vier davon liegen im Abstand 1 von der Mitte auf den Achsen. Die anderen vier liegen im Abstand 2 auf den Diagonalen.
+  - question: Warum entstehen in diesem Fraktal Blüten?
+    answer: Rund um einen Punkt, an dem die Gleichung flach ist, schleudert das Newton-Verfahren die Werte in alle Richtungen weit hinaus. Jede Richtung führt zu einer anderen Nullstelle. Darum stehen die Farben um den Punkt wie Blütenblätter.

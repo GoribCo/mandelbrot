@@ -1,0 +1,15 @@
+family: julia
+formula:
+  - z_{n+1} = c \, z_n \, e^{z_n}
+  - z_0 = \text{pixel}
+home: { x: -1.5, y: 0, width: 6, height: 4.5 }
+params: { juliaRe: 0.6, juliaIm: 1.1 }
+constant: c
+reach: 12
+places:
+  urchin: { x: 0, y: 0, zoom: 4, colours: ember }
+  mouth: { x: -3.5, y: -0.94, zoom: 9, colours: night }
+  shallows: { x: -2.6, y: 0.6, zoom: 5 }
+  drifts: { x: -1.5, y: 0, zoom: 0.8, params: { juliaRe: -0.75, juliaIm: -0.95 }, colours: ember }
+  undergrowth: { x: -1.5, y: 0, zoom: 0.8, params: { juliaRe: 1, juliaIm: 1 }, colours: night }
+  barnacles: { x: -1.5, y: 0, zoom: 0.8, params: { juliaRe: -2, juliaIm: 1 }, colours: spectrum }

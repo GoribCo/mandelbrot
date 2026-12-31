@@ -1,0 +1,32 @@
+version: 1 # raise it when the meaning of a text here changes; the other languages then show as out of date
+name: Exponential petals
+summary: A formula that cannot make up its mind at zero, and flowers grow around it.
+body:
+  - The formula divides by the square of z before it takes the exponential. Close to zero that goes wild. Come from the left or right and the result is enormous. Come from above or below and it is almost nothing.
+  - The petals are the points that are thrown far out. The first pair of petals touches zero itself. All the others are places that land in this pair after one step, two steps or more.
+  - So each fan of petals is a bent copy of the middle, and it has smaller fans around it.
+note: A point like zero here is called an essential singularity. As near to it as you like, the formula takes almost every value there is.
+places:
+  bow:
+    name: The bow
+    note: The first two petals meet at zero, with fans above and below.
+  bouquet:
+    name: The bouquet
+    note: A fan opens over large petals.
+  spray:
+    name: Spray
+    note: Petals of every size on a winding branch.
+  shells:
+    name: Shells
+    note: With c = 0.3 + 0.7i, the fans spread out like shells.
+  meadow:
+    name: The meadow
+    note: With c = −0.5 + 0.5i, there is no land, and flowers cover everything.
+  curtain:
+    name: The curtain
+    note: With c = i, left and right mirror each other like a curtain.
+questions:
+  - question: What is an essential singularity?
+    answer: It is a point near which a formula has no order at all. In every tiny circle around it, the formula takes almost every possible value, and it does so again and again. In this fractal the point is zero.
+  - question: Why does this fractal look like petals?
+    answer: A point is thrown far out if the real part of 1/z² is large. The points where that holds form two round petals that touch at zero. All other petals are places that later land in these two.

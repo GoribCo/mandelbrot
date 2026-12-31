@@ -1,0 +1,15 @@
+family: magnets
+formula:
+  - z_{n+1} = \left( \frac{z_n^2 + c - 1}{2 z_n + c - 2} \right)^2
+  - z_0 = \text{pixel}
+home: { x: 0.5, y: 0, width: 9, height: 6.75 }
+params: { juliaRe: 1.6, juliaIm: 0.8 }
+constant: c
+reach: 8
+places:
+  shore: { x: -1, y: 0.4, zoom: 5 }
+  chain: { x: 2, y: -1, zoom: 6, colours: twilight }
+  foam: { x: 0.5, y: 0, zoom: 1, params: { juliaRe: 1.2, juliaIm: 1.3 }, colours: ember }
+  crystals: { x: 0.5, y: 0, zoom: 0.8, params: { juliaRe: 1, juliaIm: 1.5 }, colours: twilight }
+  mainland: { x: 0.5, y: 0, zoom: 0.8, params: { juliaRe: 0.5, juliaIm: 1 }, colours: spectrum }
+  stardust: { x: 0.5, y: 0, zoom: 0.8, params: { juliaRe: 0, juliaIm: 1.2 }, colours: night }

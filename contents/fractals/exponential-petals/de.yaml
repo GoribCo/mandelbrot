@@ -1,0 +1,32 @@
+version: 1 # the version of en.yaml that this translation follows
+name: Exponentielle Blütenblätter
+summary: Eine Formel, die sich bei null nicht entscheiden kann, und ringsum wachsen Blüten.
+body:
+  - Die Formel teilt durch das Quadrat von z, bevor sie die Exponentialfunktion anwendet. Nahe null gerät das außer Rand und Band. Kommt man von links oder rechts, ist das Ergebnis riesig. Kommt man von oben oder unten, ist es fast nichts.
+  - Die Blütenblätter sind die Punkte, die weit hinausgeschleudert werden. Das erste Paar berührt die Null selbst. Alle anderen sind Stellen, die nach einem, zwei oder mehr Schritten in diesem Paar landen.
+  - So ist jeder Fächer aus Blütenblättern eine verbogene Kopie der Mitte, und um ihn herum stehen kleinere Fächer.
+note: Ein Punkt wie die Null hier heißt wesentliche Singularität. Beliebig nahe daran nimmt die Formel fast jeden Wert an, den es gibt.
+places:
+  bow:
+    name: Die Schleife
+    note: Die ersten zwei Blütenblätter treffen sich bei null, mit Fächern darüber und darunter.
+  bouquet:
+    name: Der Strauß
+    note: Über großen Blütenblättern öffnet sich ein Fächer.
+  spray:
+    name: Der Zweig
+    note: Blütenblätter jeder Größe an einem gewundenen Zweig.
+  shells:
+    name: Muscheln
+    note: Bei c = 0,3 + 0,7i breiten sich die Fächer wie Muscheln aus.
+  meadow:
+    name: Die Wiese
+    note: Bei c = −0,5 + 0,5i gibt es kein Land, und Blüten bedecken alles.
+  curtain:
+    name: Der Vorhang
+    note: Bei c = i spiegeln sich links und rechts wie bei einem Vorhang.
+questions:
+  - question: Was ist eine wesentliche Singularität?
+    answer: Das ist ein Punkt, in dessen Nähe eine Formel keinerlei Ordnung hat. In jedem noch so kleinen Kreis um ihn nimmt sie fast jeden möglichen Wert an, und das immer wieder. In diesem Fraktal ist es die Null.
+  - question: Warum sieht dieses Fraktal wie Blütenblätter aus?
+    answer: Ein Punkt wird weit hinausgeschleudert, wenn der Realteil von 1/z² groß ist. Die Punkte, für die das gilt, bilden zwei runde Blütenblätter, die sich bei null berühren. Alle anderen sind Stellen, die später in diesen beiden landen.

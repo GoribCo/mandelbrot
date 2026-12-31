@@ -1,0 +1,32 @@
+version: 1 # raise it when the meaning of a text here changes; the other languages then show as out of date
+name: Newton blossoms
+summary: Eight roots at two distances, and a flower wherever their borders meet.
+body:
+  - Newton's method finds the roots of an equation by guessing and improving the guess. The [Newton fractal](/fractals/newton/) has its roots on one circle. This equation has eight, and they stand in turn at 1 and at 2 from the centre.
+  - Each colour stands for one root. Where a guess lands near a flat spot of the equation, the next one is thrown far away, and it may end at any of the eight. Around every such spot, petals of all eight colours open.
+  - "The flowers repeat along the borders at every size. As in every Newton fractal, a border never has just two sides: where two colours meet, all eight do."
+note: The equation is $(z^4 - 1)(z^4 + 16) = 0$ multiplied out. The first bracket gives the four near roots, the second the four far ones.
+places:
+  centre:
+    name: The centre
+    note: At zero the equation is flat, and thin rays of every colour meet.
+  blossom:
+    name: A blossom
+    note: The petals belong to all eight roots.
+  shore:
+    name: The far shore
+    note: A row of flowers along the edge of one wide, calm region.
+  star:
+    name: The star
+    note: From further out, eight broad fields come together in a star.
+  garden:
+    name: The garden
+    note: Large and small flowers crowd together near one of the far roots.
+  stem:
+    name: The stem
+    note: One petal ends in a chain of smaller flowers.
+questions:
+  - question: How many roots does this equation have?
+    answer: It has eight. Four of them lie at distance 1 from the centre, on the axes. The other four lie at distance 2, on the diagonals.
+  - question: Why do flowers appear in this fractal?
+    answer: Around a point where the equation is flat, Newton's method throws guesses far out in every direction. Each direction leads to another root, so the colours stand around the point like petals.

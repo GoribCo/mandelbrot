@@ -1,0 +1,17 @@
+family: rules
+formula:
+  - S(z) = z + 2
+  - T(z) = \frac{1}{z} + i\,(a + bi)
+home: { x: 0, y: 0.98, width: 1.95, height: 1.46 }
+params: { phoenixC: 1.9586, phoenixP: 0.0113 }
+# Outside these the drawing method no longer fits. Below zero, b only mirrors the picture.
+sliders:
+  phoenixC: { label: constant, name: a, min: 1.7, max: 2, step: 0.0001 }
+  phoenixP: { label: constant, name: b, min: 0, max: 0.2, step: 0.0001 }
+places:
+  left-spiral: { x: -0.21, y: 0.98, zoom: 4 }
+  right-spiral: { x: 0.22, y: 0.96, zoom: 9, colours: ember }
+  arrow: { x: 0.75, y: 0.98, zoom: 6 }
+  crowd: { x: 0, y: 0.94, zoom: 0.75, params: { phoenixC: 1.88, phoenixP: 0.05 }, colours: spectrum }
+  big-discs: { x: 0, y: 0.9, zoom: 0.7, params: { phoenixC: 1.8, phoenixP: 0.1 }, colours: ember }
+  rosettes: { x: 0, y: 0.87, zoom: 0.7, params: { phoenixC: 1.73, phoenixP: 0.06 }, colours: night }

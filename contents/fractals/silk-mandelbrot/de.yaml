@@ -1,0 +1,32 @@
+version: 1 # the version of en.yaml that this translation follows
+name: Seiden-Mandelbrot
+summary: Noch einmal die Mandelbrot-Menge, mit Wasser, das wie Seide fließt.
+body:
+  - Das Land ist genau das der Mandelbrot-Menge. Nur das Wasser wird anders gefärbt. Die übliche Karte zählt Schritte, das ergibt Ringe um die Küste. Diese hier achtet auf Richtungen, das ergibt Fäden, die auf die Küste zulaufen.
+  - Bei jedem Schritt merkt sich die Website, in welcher Richtung z von der Null aus liegt, und macht aus dem Winkel eine Welle zwischen 0 und 1. Die Farbe ist ein Mittelwert dieser Welle über die ganze Bahn. Die letzten Schritte zählen am meisten, damit die Fäden beim Hineinzoomen klar bleiben.
+  - Benachbarte Punkte nehmen ähnliche Wege. Darum ändert sich der Mittelwert entlang eines Fadens langsam und quer dazu schnell. Daher sieht das Bild aus wie gefalteter Stoff.
+note: Die 5 in der Formel ist die Zahl der Wellen in einer vollen Umdrehung. Mehr Wellen ergäben feinere Fäden.
+places:
+  valley:
+    name: Seidental
+    note: Fäden laufen zwischen den beiden größten Teilen des Landes hinab.
+  island:
+    name: Die Insel
+    note: Eine winzige Kopie der ganzen Menge, in Falten gehüllt.
+  inlet:
+    name: Die Bucht
+    note: Die Kerbe an der Ostseite, in zwei Hälften gekämmt.
+  castaway:
+    name: Die Gestrandete
+    note: Eine kleine Insel zwischen weiten Falten vor der Nordküste.
+  crown:
+    name: Die Krone
+    note: Im Norden fächern sich Fäden über dem Land auf.
+  gap:
+    name: Die Lücke
+    note: Wo zwei runde Teile des Landes sich berühren, biegen sich die Fäden in die Ecke.
+questions:
+  - question: Ist das eine andere Menge als die Mandelbrot-Menge?
+    answer: Nein. Formel und Land sind gleich. Nur die Farbe des Wassers entsteht anders, nämlich aus den Richtungen der Bahn statt aus der Zahl der Schritte.
+  - question: Wie funktioniert die seidige Färbung eines Fraktals?
+    answer: Bei jedem Schritt liefert eine Welle im Winkel von z eine Zahl zwischen 0 und 1, und die Farbe ist ein Mittelwert dieser Zahlen über die Bahn. Der letzte Schritt kommt nach und nach dazu, damit keine Streifen entstehen.

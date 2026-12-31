@@ -1,0 +1,32 @@
+version: 1 # the version of en.yaml that this translation follows
+name: Korallenriff
+summary: Mit einer Exponentialfunktion malgenommen, überwuchern Muscheln und Korallen die Ebene.
+body:
+  - Jeder Schritt nimmt z mit c und mit e hoch z mal. Rechts ist dieser Faktor riesig, und die Punkte verschwinden. Links ist er fast null, und die Punkte werden zur Mitte gezogen.
+  - Glatte Buchten sind Punkte, die nach wenigen Schritten zu einer der Seiten hin verschwinden. Dazwischen wachsen die Muscheln. Jede hat eine Öffnung aus Land, und an ihrem Rand sitzen Reihen winziger Muscheln.
+  - Die Formel wächst so schnell, dass das Riff kein Ende hat. Es geht nach rechts und links, nach oben und unten weiter, mit immer neuen Formen.
+note: Ein Punkt gilt als verschwunden, sobald er 1000 von der Null entfernt ist, auf beiden Seiten. Er gilt als Land, sobald er der Null so nahe ist, dass er sehr viele Schritte bräuchte, um wieder fortzukommen.
+places:
+  urchin:
+    name: Der Seeigel
+    note: Rund um die Null stehen Muscheln im Kreis wie die Stacheln eines Seeigels.
+  mouth:
+    name: Die Öffnung
+    note: Eine Muschel aus der Nähe, mit Reihen winziger am Rand.
+  shallows:
+    name: Das Flachwasser
+    note: Glatte Buchten ziehen sich zwischen Muscheln aller Größen hindurch.
+  drifts:
+    name: Verwehungen
+    note: Bei c = −0,75 − 0,95i liegen feine Äste in schrägen Bändern.
+  undergrowth:
+    name: Dickicht
+    note: Bei c = 1 + i wachsen die Muscheln dicht an dicht.
+  barnacles:
+    name: Seepocken
+    note: Bei c = −2 + i sitzen breite Muscheln auf glattem Grund.
+questions:
+  - question: Welche Formel erzeugt das Korallenriff?
+    answer: Jeder Schritt ersetzt z durch c mal z mal e hoch z. Die Konstante c steht für das ganze Bild fest, und jeder Bildpunkt ist ein anderer Startwert z.
+  - question: Warum hat dieses Fraktal keinen Rand?
+    answer: Die Exponentialfunktion wiederholt sich in senkrechter Richtung, und das Malnehmen mit z ändert sie jedes Mal ein wenig. Darum kommen ähnliche Formen immer wieder, aber nie genau dieselben.

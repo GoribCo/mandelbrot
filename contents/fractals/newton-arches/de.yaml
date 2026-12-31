@@ -1,0 +1,32 @@
+version: 1 # the version of en.yaml that this translation follows
+name: Newton-Bögen
+summary: Eine Gleichung mit unendlich vielen Lösungen, und Spitzenbögen dazwischen.
+body:
+  - Die Gleichung eᶻ = 1 hat eine Lösung bei null und alle 2π darüber und darunter eine weitere, ohne Ende. Das Newton-Verfahren startet an jedem Punkt und findet eine davon.
+  - Rechts ist es einfach. Jeder Schritt geht um 1 nach links, bis die Lösung nahe ist. Links kann der Schritt riesig sein, und eine winzige Änderung am Anfang entscheidet, wohin er führt. Dazwischen wachsen die Bögen.
+  - Das Muster wiederholt sich von Lösung zu Lösung, darum geht die Karte nach oben und unten endlos weiter. Die Farbe zählt zusammen, wie weit ein Punkt unterwegs gesprungen ist.
+note: Die gesprenkelten Flächen links sind kein Fehler. Dort kann ein Schritt so weit gehen, dass benachbarte Punkte bei weit entfernten Lösungen enden.
+places:
+  arcade:
+    name: Die Arkade
+    note: Reihen von Bögen stehen gespiegelt zu beiden Seiten einer Mittellinie.
+  rows:
+    name: Endlose Reihen
+    note: Von weiter außen wiederholt sich derselbe Streifen für jede Lösung.
+  fan:
+    name: Der Fächer
+    note: Perlenschnüre breiten sich neben einem glatten Becken aus.
+  comet:
+    name: Der Komet
+    note: Ein gesprenkelter Kopf mit einem Schweif aus feinen Linien.
+  rays:
+    name: Strahlen
+    note: Am linken Rand breiten sich die Strahlen gleichmäßig aus.
+  tulips:
+    name: Tulpen
+    note: Geschlossene Knospen stehen zwischen gebogenen Blättern.
+questions:
+  - question: Warum hat diese Gleichung unendlich viele Lösungen?
+    answer: Die Exponentialfunktion wiederholt sich, wenn man um 2πi nach oben geht. Weil e⁰ gleich 1 ist, ist sie auch bei 2πi, 4πi und so weiter gleich 1, und ebenso unterhalb der Null.
+  - question: Wie entstehen die Bögen?
+    answer: Sie liegen dort, wo das Newton-Verfahren von einem Streifen in einen anderen springt. Jeder Bogen ist eine verbogene Kopie der Grenze zwischen zwei Lösungen.

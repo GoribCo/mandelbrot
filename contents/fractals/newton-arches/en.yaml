@@ -1,0 +1,32 @@
+version: 1 # raise it when the meaning of a text here changes; the other languages then show as out of date
+name: Newton arches
+summary: An equation with endlessly many roots, and lace arches between them.
+body:
+  - The equation eᶻ = 1 has a root at zero, and another every 2π above and below it, without end. Newton's method runs from every point and finds one of them.
+  - On the right it is simple. Each step goes 1 to the left until the root is near. On the left the step can be enormous, and a tiny change in the start decides where it leads. The arches grow in between.
+  - The pattern repeats from root to root, so the chart goes on for ever up and down. The colour adds up how far a point jumped on the way.
+note: The speckled areas on the left are no mistake. There one step can go so far that neighbouring points end at roots far apart.
+places:
+  arcade:
+    name: The arcade
+    note: Rows of arches stand mirrored about a middle line.
+  rows:
+    name: Endless rows
+    note: From further out, the same strip repeats for each root.
+  fan:
+    name: The fan
+    note: Beaded rays spread out next to a smooth pool.
+  comet:
+    name: The comet
+    note: A speckled head with a tail of fine lines.
+  rays:
+    name: Rays
+    note: On the left edge the rays spread out evenly.
+  tulips:
+    name: Tulips
+    note: Closed buds stand between bent leaves.
+questions:
+  - question: Why does this equation have endlessly many roots?
+    answer: The exponential function repeats when you go up by 2πi. Since e⁰ is 1, it is also 1 at 2πi, 4πi and so on, and in the same way below zero.
+  - question: What makes the arches?
+    answer: They lie where Newton's method jumps from one strip to another. Each arch is a bent copy of the border between two roots.

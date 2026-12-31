@@ -1,0 +1,33 @@
+version: 1 # raise it when the meaning of a text here changes; the other languages then show as out of date
+name: Magnet Julia
+full: Magnet Julia set
+summary: A formula from the physics of magnets, with one constant for the whole picture.
+body:
+  - The [Magnet](/fractals/magnet/) fractal is a map of constants. Each point there stands for one c. Here c stays the same, and the picture shows what happens to every starting value z. It is the same relation as between the Mandelbrot set and its Julia sets.
+  - Two things can happen to a point outside the land. It may be carried off for good, or it may be drawn to the value 1. In the model of a magnet these stand for the two states of the metal, and both count as water.
+  - That is why the picture has two kinds of round pool. They fit into one another at every scale, like bubbles in foam.
+note: The formula comes from a simplified model of how a metal loses its magnetism when it is heated.
+places:
+  shore:
+    name: The shore
+    note: Small round pools line the edge of a large one.
+  chain:
+    name: The chain
+    note: Pools of falling size run between two pieces of land.
+  foam:
+    name: Foam
+    note: With c = 1.2 + 1.3i, the land dissolves and only pools are left.
+  crystals:
+    name: Crystals
+    note: With c = 1 + 1.5i, small stars fill the space between the pools.
+  mainland:
+    name: Mainland
+    note: With c = 0.5 + i, one solid piece of land has two pools inside.
+  stardust:
+    name: Stardust
+    note: With c = 1.2i, the last of the land falls apart into spinning dust.
+questions:
+  - question: How does the Magnet Julia set differ from the Magnet fractal?
+    answer: In the Magnet fractal each point is a different constant c, and z always starts at 0. In a Magnet Julia set c is fixed and each point is a different starting z.
+  - question: What do magnets have to do with this fractal?
+    answer: The formula comes from a simplified model of a magnet at different scales. Points that go to infinity and points that go to 1 stand for the two states, magnetic and not magnetic.

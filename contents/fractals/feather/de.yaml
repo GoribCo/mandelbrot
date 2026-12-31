@@ -1,0 +1,33 @@
+version: 1 # the version of en.yaml that this translation follows
+name: Feder
+full: Feder-Fraktal
+summary: Hoch drei nehmen, das meiste wieder wegteilen, und das Meer füllt sich mit Federn.
+body:
+  - Die Formel nimmt z hoch drei und teilt dann durch eine Zahl, die fast so groß ist wie z im Quadrat. Das nimmt zwei der drei Potenzen zurück. Punkte treiben deshalb davon, statt davonzuschießen.
+  - Auf dem Weg nach außen trennen sich Nachbarn und treffen sich wieder, viele Male. Ihre unterschiedlichen Schrittzahlen zeichnen die langen Streifen rund um das Land.
+  - Beim Teilen werden die beiden Teile von z getrennt behandelt, anders als beim üblichen Rechnen mit komplexen Zahlen. Deshalb hat das Bild keine Spiegelachse, sieht aber nach einer halben Drehung wieder gleich aus.
+note: Re und Im sind der Realteil und der Imaginärteil von z.
+places:
+  plumed-isle:
+    name: Die gefiederte Insel
+    note: Eine große Insel, an einem Punkt mit der Küste verbunden, mit Federn auf allen Seiten.
+  slivers:
+    name: Splitter
+    note: Schmale Inseln, in die Strömung gestreckt wie Blätter in einem Bach.
+  barbs:
+    name: Federäste
+    note: Gekämmte Streifen winden sich um eine kleine Insel vor der Ostküste.
+  west-shore:
+    name: Das Westufer
+    note: Feine Strähnen strömen von einer Kerbe im Land weg.
+  quills:
+    name: Federkiele
+    note: Hohe Federn stehen nebeneinander in einer südlichen Bucht.
+  eddy:
+    name: Der Strudel
+    note: Streifen biegen sich in einer engen Kurve, mit dünneren darin.
+questions:
+  - question: Was ist das Feder-Fraktal?
+    answer: Das Feder-Fraktal wiederholt z hoch drei, geteilt durch 1 plus das Quadrat des Realteils plus i mal das Quadrat des Imaginärteils, und addiert dann c. Es beginnt bei null, und jeder Pixel ist ein anderes c. Benannt ist es nach den Federn rund um sein Land.
+  - question: Warum hat das Feder-Fraktal Streifen?
+    answer: Punkte verlassen dieses Fraktal langsam, bei jedem Schritt um einen mäßigen Faktor. Benachbarte Punkte nehmen dabei verschiedene Wege. Ihre Schrittzahlen unterscheiden sich, und die Unterschiede reihen sich zu langen Streifen.

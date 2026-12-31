@@ -1,0 +1,32 @@
+version: 1 # raise it when the meaning of a text here changes; the other languages then show as out of date
+name: Chebyshev flowers
+summary: A faster way to find roots, which ties its borders into chains of flowers.
+body:
+  - Newton's method follows the slope of an equation to a root. Chebyshev's method also looks at how the slope bends. Near a root, each step gives about three times as many correct digits, instead of twice as many.
+  - Far from a root, the extra term makes trouble. Around zero it throws guesses out in many directions, and each flower is a spot from which points are thrown like that.
+  - The colour adds up how far a point jumped on its way. Calm points add almost nothing, and restless ones a lot. So the three roots lie in smooth pools, and the flowers glow between them.
+note: The equation is $z^3 = 1$, as in the [Newton fractal](/fractals/newton/) with three roots. The method is named after the mathematician Pafnuty Chebyshev.
+places:
+  heart:
+    name: The heart
+    note: Beaded rays run in to zero from every side.
+  side-flower:
+    name: The side flower
+    note: A smaller flower on the left arm, with one closed petal.
+  petal-tip:
+    name: Petal tip
+    note: Two flowers near the end of a petal of the big one.
+  tendril:
+    name: The tendril
+    note: A chain curls away between two calm pools.
+  garland:
+    name: The garland
+    note: A row of flowers hangs between two larger ones.
+  three-ways:
+    name: Three ways
+    note: From further out, three chains divide the plane between the three roots.
+questions:
+  - question: What is Chebyshev's method?
+    answer: It is a way to find the roots of an equation by improving a guess, like Newton's method. It also uses the second derivative, which tells how the slope changes, and so it needs fewer steps near a root.
+  - question: What does the colour show in this fractal?
+    answer: It shows how restless a point is on the way to a root. Each long jump adds almost 1 to the value, and a short step adds next to nothing.

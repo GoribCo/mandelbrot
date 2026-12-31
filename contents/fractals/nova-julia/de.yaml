@@ -1,0 +1,34 @@
+version: 1 # the version of en.yaml that this translation follows
+name: Nova-Julia
+full: Nova-Julia-Menge
+summary: Das Newton-Verfahren mit einem festen Stoß, von jedem Startpunkt aus gesehen.
+body:
+  - "[Nova](/fractals/nova/) ist das Newton-Verfahren, das bei jedem Schritt um c vom Kurs abgebracht wird. Seine Karte zeigt, was jedes c bewirkt. Hier steht c fest, und jeder Punkt ist ein anderer Anfang."
+  - Die meisten Punkte kommen immer noch zur Ruhe, wenn auch nicht ganz auf einer Nullstelle. Die Knoten sind Stellen nahe null oder solche, die dort landen. Von ihnen führt ein Schritt sehr weit weg.
+  - Um jeden Knoten stehen Arme mit kleineren Knoten. Die Zahl der Arme ist die Potenz in der Gleichung, minus eins.
+note: Die Farbe zählt die Sprünge unterwegs zusammen, darum fallen unruhige Punkte auf. Land ist, wo ein Punkt nie zur Ruhe kommt.
+power: Potenz
+places:
+  bridge:
+    name: Die Brücke
+    note: Bei c = 0,2 + 0,3i und Potenz 3 reicht eine Kette aus dem gewölbten Land hinaus.
+  seahorses:
+    name: Seepferdchen
+    note: Bei c = 0,05 + 0,55i und Potenz 3 enden die Arme in gerollten Schwänzen.
+  fifth-power:
+    name: Fünfte Potenz
+    note: Bei Potenz 5 hat jeder Knoten vier Arme.
+  arches:
+    name: Bögen
+    note: Bei c = −0,2 + 0,3i und Potenz 3 stehen Bögen aufeinander.
+  lamps:
+    name: Lampen
+    note: Bei c = −0,3 + 0,3i und Potenz 6 umgeben fünf Arme jede Lampe.
+  mainland:
+    name: Festland
+    note: Bei c = −0,4 und Potenz 3 liegt rundes Land in einem Netz aus Bögen.
+questions:
+  - question: Wie unterscheidet sich eine Nova-Julia-Menge vom Nova-Fraktal?
+    answer: Im Nova-Fraktal ist jeder Punkt eine andere Konstante c, und jede Bahn beginnt bei 1. In einer Nova-Julia-Menge steht c fest, und jeder Punkt ist ein anderer Anfang.
+  - question: Was bedeuten die Knoten?
+    answer: Ein Knoten ist eine Stelle, die das Newton-Verfahren weit wegschleudert, weil die Steigung der Gleichung dort fast null ist. Die Punkte ringsum brauchen viele weite Sprünge, bis sie zur Ruhe kommen.

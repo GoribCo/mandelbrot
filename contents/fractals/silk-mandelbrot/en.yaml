@@ -1,0 +1,32 @@
+version: 1 # raise it when the meaning of a text here changes; the other languages then show as out of date
+name: Silk Mandelbrot
+summary: The Mandelbrot set again, with water that flows like silk.
+body:
+  - The land is exactly that of the Mandelbrot set. Only the water is coloured in a new way. The usual chart counts steps, which gives rings around the coast. This one looks at directions, which gives threads that run towards it.
+  - At every step the site notes which way z lies from zero and turns that angle into a wave between 0 and 1. The colour is an average of the wave over the whole orbit. The last steps count most, so that the threads stay clear when you zoom in.
+  - Neighbouring points take similar turns, so the average changes gently along a thread and quickly across it. That is where the look of folded cloth comes from.
+note: The 5 in the formula is the number of waves in one full turn. More waves would give finer threads.
+places:
+  valley:
+    name: Silk valley
+    note: Threads run down between the two largest parts of the land.
+  island:
+    name: The island
+    note: A tiny copy of the whole set, wrapped in folds.
+  inlet:
+    name: The inlet
+    note: The cleft on the east side, combed into two halves.
+  castaway:
+    name: The castaway
+    note: A small island among wide folds, off the north coast.
+  crown:
+    name: The crown
+    note: Threads fan out above the land in the north.
+  gap:
+    name: The gap
+    note: Where two round parts of the land touch, the threads bend into the corner.
+questions:
+  - question: Is this a different set from the Mandelbrot set?
+    answer: No. The formula and the land are the same. Only the colour of the water is worked out differently, from the directions of the orbit instead of the number of steps.
+  - question: How does smooth silk colouring of a fractal work?
+    answer: At each step a wave in the angle of z gives a number between 0 and 1, and the colour is an average of these numbers over the orbit. The last step is blended in little by little, so no bands show.

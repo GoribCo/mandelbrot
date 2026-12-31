@@ -1,0 +1,16 @@
+family: rules
+formula:
+  - \theta_1(0) = x, \quad \theta_2(0) = y
+  - \text{colour}\colon \ \text{first time } t \text{ with } |\theta_1(t)| > \pi \text{ or } |\theta_2(t)| > \pi
+home: { x: 0, y: 0, width: 8.4, height: 6.3 }
+# Each step is a 0.035 s move of the pendulum. Neighbours part ways fast, so depth needs few more.
+steps: { start: 500, perDoubling: 15 }
+realAxes: true
+reach: 12
+places:
+  wing: { x: 1.7, y: 2.2, zoom: 5, colours: ember }
+  flames: { x: -1.8, y: -2.2, zoom: 9, colours: twilight }
+  upright: { x: 3.14, y: 0, zoom: 1, colours: ember }
+  rim: { x: -0.79, y: -2.36, zoom: 8 }
+  marble: { x: 0.9, y: 2.3, zoom: 7, colours: spectrum }
+  river: { x: 2.6, y: 0, zoom: 4, colours: night }

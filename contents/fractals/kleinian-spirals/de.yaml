@@ -1,0 +1,32 @@
+version: 1 # the version of en.yaml that this translation follows
+name: Kleinsche Spiralen
+summary: Zwei einfache Bewegungen in jeder Reihenfolge hinterlassen eine Kette von Scheiben, die sich zu Spiralen windet.
+body:
+  - Die meisten Fraktale hier wiederholen eine Formel. Dieses hat zwei Bewegungen. Die eine schiebt die Ebene zur Seite, die andere stülpt sie um und verschiebt sie. Führt man sie in beliebiger Reihenfolge immer wieder aus, sammeln sich die Punkte an einem dünnen, endlos gewundenen Rand. In der Mathematik heißt er Limesmenge.
+  - Die Scheiben sind das, was der Rand frei lässt. Die Tönung zeigt, nach wie vielen Schritten eine Scheibe wieder außen ankommt. Land ist, wo das nie geschieht, weil der Punkt am Ende zwischen zwei Stellen hin und her springt.
+  - Solche Gruppen von Bewegungen sind nach dem Mathematiker Felix Klein benannt. Das Buch Indra's Pearls (2002) hat ihre Bilder bekannt gemacht. Diese Karte nutzt ein schnelles Zeichenverfahren von Jos Leys.
+note: Die Zahlen a und b legen die zweite Bewegung fest. Kleine Änderungen ziehen die Spiralen enger, lockern sie oder zerreißen die Kette.
+places:
+  left-spiral:
+    name: Die linke Spirale
+    note: Scheiben reihen sich auf und schrumpfen zur Mitte der Drehung hin, ohne Ende.
+  right-spiral:
+    name: Die rechte Spirale
+    note: Die andere Spirale aus der Nähe. In jeder Lücke zwischen zwei Scheiben liegen weitere.
+  arrow:
+    name: Der Pfeil
+    note: Zur Seite hin laufen die Scheiben in eine Spitze aus.
+  crowd:
+    name: Das Gedränge
+    note: Bei a = 1,88 und b = 0,05 füllen sich die Spiralen mit kleineren Spiralen.
+  big-discs:
+    name: Große Scheiben
+    note: Bei a = 1,8 und b = 0,1 drängen sich große Scheiben, und dazwischen entstehen Sterne.
+  rosettes:
+    name: Rosetten
+    note: Bei a = 1,73 und b = 0,06 werden die Scheiben zu Rahmen um kleine Rosetten.
+questions:
+  - question: Was ist eine Kleinsche Gruppe?
+    answer: Eine Kleinsche Gruppe ist eine Sammlung von Bewegungen der Ebene, etwa Verschieben und Umstülpen, die man beliebig oft und in jeder Reihenfolge verbinden kann. Die Punkte, an denen sich alle diese Verbindungen häufen, bilden ihre Limesmenge, und die ist oft ein Fraktal.
+  - question: Warum sind die Formen in diesem Fraktal rund?
+    answer: Beide Bewegungen machen aus Kreisen wieder Kreise oder gerade Linien. Darum bleibt jede Scheibe des Musters eine Scheibe, so oft man sie auch bewegt. Nur Größe und Ort ändern sich.

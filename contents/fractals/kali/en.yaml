@@ -1,0 +1,33 @@
+version: 1 # raise it when the meaning of a text here changes; the other languages then show as out of date
+name: Kali
+full: Kali set
+summary: Fold, turn inside out, shift, and a carpet of patterns fills the whole plane.
+body:
+  - Each step folds z into one quarter of the plane, turns it inside out so that small values become large, and then adds c. Large values come back small, so nothing gets away for good.
+  - With no escape to count, the colour comes from an average instead. At each step the site measures how far the size of z jumps. Calm points and restless ones get different colours, and there is no land at all.
+  - The rule is named after Kali, a member of the Fractal Forums website who shared it there. Every c gives a different pattern, so try the two sliders in the explorer.
+note: The bars take away minus signs. That is the fold, and it makes every picture the same left to right and top to bottom.
+places:
+  lace:
+    name: Lace
+    note: Fine mesh between large calm patches.
+  web:
+    name: The web
+    note: With c = −0.9 − 0.3i, threads cross a net of round cells.
+  diamond:
+    name: The diamond
+    note: With c = −0.5 − 0.5i, a jagged line closes into a diamond.
+  portholes:
+    name: Portholes
+    note: With c = −1.1 − 1.1i, smooth discs of every size sit in a glowing frame.
+  blossoms:
+    name: Blossoms
+    note: With c = −0.8 − 0.8i, the calm patches turn into rows of flowers.
+  lanterns:
+    name: Lanterns
+    note: With c = −1.2 − 0.5i, clusters of lights glow in a fine net.
+questions:
+  - question: What is the Kali set?
+    answer: "The Kali set repeats a short rule: remove the minus signs from both parts of z, divide by the square of its size, and add a constant c. Each pixel is a different starting z. The result is a symmetric pattern that fills the plane."
+  - question: How is the Kali set coloured if nothing escapes?
+    answer: The colour is an average over all steps of how much the size of z changes from one step to the next. At first the early steps count most. As you zoom in, later steps take over, so that fine detail stays clear. That is why the colours of a spot shift a little on the way in.
