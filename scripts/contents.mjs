@@ -13,18 +13,35 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, watch, writeF
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse } from "yaml";
+import { isProblem, readRule } from "../src/lib/fractals/ownFormula.ts";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const CONTENTS = join(ROOT, "contents");
 const GENERATED = join(ROOT, "src/lib/generated");
+/** Where the fractals with code of their own are listed. */
+const RULES = join(ROOT, "src/lib/fractals/index.ts");
 const FIRST = "en";
 /** The pages whose texts are in contents/pages/, one folder each. */
 const PAGES = ["home", "fractals", "gallery", "place", "fractal", "explorer", "make", "learn", "how", "classroom", "makers", "history", "help", "faq", "contact", "privacy", "terms", "not-found"];
 /** What contents/site/data.yaml may say about a language. */
 const LANGUAGE_KEYS = ["name", "short", "og", "script", "numbers", "decimal", "hyphens"];
-const FRACTAL_KEYS = ["family", "formula", "home", "params", "power", "constant", "constantReach", "sliders", "steps", "levels", "reach", "sequences", "realAxes", "places"];
+const FRACTAL_KEYS = ["family", "formula", "rule", "home", "params", "power", "constant", "constantReach", "sliders", "steps", "levels", "reach", "sequences", "realAxes", "places"];
 const SLIDERS = ["phoenixC", "phoenixP"];
 const SLIDER_KEYS = ["label", "name", "min", "max", "step"];
+/** Lines that a formula in `rule:` has no use for. */
+const NOT_WITH_RULE = ["power", "sliders", "sequences", "levels", "realAxes"];
+/** The numbers of c in `params:`, for a `rule:` with a `constant:`. */
+const CONSTANT_PARAMS = ["juliaRe", "juliaIm"];
+const RULE_PROBLEMS = {
+  empty: () => "is empty",
+  long: () => "is too long",
+  bracket: () => "has a bracket without its partner",
+  noZ: () => "has no z in it, so there is nothing to repeat",
+  noValue: () => "has a part without a value, such as 1/0",
+  unknown: (part) => `has "${part}", which is not known`,
+  call: (part) => `needs brackets after ${part}, as in ${part}(z)`,
+  missing: (part) => `has nothing after "${part}"`,
+};
 const PLACE_KEYS = ["x", "y", "zoom", "params", "colours"];
 
 const isObject = (value) => typeof value === "object" && value !== null && !Array.isArray(value);
@@ -154,6 +171,40 @@ function build() {
     for (const key of Object.keys(own ?? {})) if (!wanted.includes(key)) errors.push(`${where} has ${key}, which is not in data.yaml`);
   };
 
+  /** The fractals that have a line in RULES. Read as text, as a new one must count while `pnpm dev` runs. */
+  const coded = Array.from(readFileSync(RULES, "utf8").split("export const RULES = {")[1]?.split("\n}")[0].matchAll(/^ {2}"?([a-z0-9-]+)"?: \w+,$/gm) ?? [], ([, slug]) => slug);
+
+  /** What `rule:` adds to `params:`. With a `constant:`, c is the same for the whole picture, otherwise it is the point. */
+  function readFormula(file, slug, { rule, constant, params, places, ...data }) {
+    const wrong = (text) => errors.push(`contents/${file}: ${text}`);
+    if (rule === undefined) {
+      if (!coded.includes(slug) || slug === "own") wrong("needs rule: with a formula such as z^2 + c, or a rule in src/lib/fractals/ (see README, \"Add a fractal\")");
+      for (const [where, own] of [["params:", params], ...Object.entries(places ?? {}).map(([id, place]) => [id, place?.params])]) {
+        for (const key of ["rule", "fixed"]) if (key in (own ?? {})) wrong(`${where} cannot have ${key}. Use rule: in a line of its own`);
+      }
+      return undefined;
+    }
+    if (coded.includes(slug)) wrong(`rule: is of no use, as src/lib/fractals/index.ts has a rule for ${slug}. Remove one of them, or rename the folder`);
+    for (const key of NOT_WITH_RULE) if (key in data) wrong(`${key}: does not work together with rule:`);
+    const allowed = constant ? CONSTANT_PARAMS : [];
+    for (const [where, own] of [["params:", params], ...Object.entries(places ?? {}).map(([id, place]) => [id, place?.params])]) {
+      for (const [key, value] of Object.entries(own ?? {})) {
+        if (!allowed.includes(key)) wrong(`${where} ${key} does not work together with rule:${CONSTANT_PARAMS.includes(key) ? " unless there is a constant: with the letter of c" : ""}`);
+        else if (typeof value !== "number") wrong(`${where} needs a number for ${key}`);
+      }
+    }
+    if (constant) needNumbers(`contents/${file}: params:`, params, CONSTANT_PARAMS);
+    if (typeof rule !== "string") {
+      wrong("rule: needs a formula such as z^2 + c. One that starts with | or [ needs 'quotes' around it");
+      return undefined;
+    }
+    const program = readRule(rule);
+    if (isProblem(program)) wrong(`rule: ${rule} ${RULE_PROBLEMS[program.type](program.part)}`);
+    // c is in slot 1.
+    else if (constant && program.result !== 1 && !program.steps.some(({ a, b }) => a === 1 || b === 1)) wrong(`constant: ${constant} changes nothing, as there is no c in rule: ${rule}`);
+    return { ...params, rule, fixed: Boolean(constant) };
+  }
+
   const families = sorted("families");
   /** The numbers of a fractal, checked. A new line in a data.yaml needs its name in FRACTAL_KEYS, and its check here. */
   function readFractal(slug) {
@@ -181,7 +232,10 @@ function build() {
       return { id, ...rest, ...(colours && { paletteId: colours }) };
     });
     if (!places.length) errors.push(`contents/${file}: needs places:`);
-    return { slug, ...data, formula: formulaOf(data.formula), places };
+    const rest = { ...data };
+    delete rest.rule;
+    const params = readFormula(file, slug, data);
+    return { slug, ...rest, ...(params && { params }), formula: formulaOf(data.formula), places };
   }
   const fractals = sorted("fractals").map(readFractal);
   const byLanguage = (names, part) => {
@@ -198,6 +252,7 @@ function build() {
     sameKeys(`${where} places:`, english.places, places.map(({ id }) => id));
     if (Boolean(power) !== Boolean(english.power)) errors.push(`${where} power: must be there if data.yaml has it, and only then`);
   }
+  for (const { slug } of fractals) if (!existsSync(join(ROOT, `src/lib/images/generated/${slug}.webp`))) warnings.push(`contents/fractals/${slug}/ has no picture yet. Draw it with: pnpm images ${slug}`);
   const pictures = new Set(fractals.flatMap(({ slug, places }) => [slug, ...places.map(({ id }) => `${slug}-${id}`)]));
   const needPicture = (file, picture) => {
     if (picture && !pictures.has(picture)) errors.push(`contents/${file}: there is no picture "${picture}". Use a fractal, or fractal-place`);
@@ -245,6 +300,7 @@ function build() {
   const files = {
     "site.ts": `${note}export const SITE = ${json({ name: site.name, origin: site.origin, maker: site.maker })};\nexport const LANGUAGES = ${json(languages)} as const;\n`,
     "fractals.ts": `${note}export const FRACTALS = ${json(fractals)};\nexport const SLUGS = ${json(fractals.map(({ slug }) => slug))} as const;\nexport const FAMILIES = ${json(families)} as const;\n`,
+    "rules.ts": `${note}/** The fractals whose formula is the \`rule:\` in their data.yaml. */\nexport const RULE_SLUGS = ${json(fractals.filter(({ params }) => params?.rule).map(({ slug }) => slug))} as const;\n`,
     "tours.ts": `${note}export const TOURS = ${json(Object.fromEntries(tours))} as const;\n`,
     "worksheets.ts": `${note}export const WORKSHEETS = ${json(worksheets)} as const;\n`,
     "history.ts": `${note}export const MOMENTS = ${json(Object.entries(moments).map(([id, moment]) => ({ id, ...moment })))} as const;\nexport const SOURCES = ${json(sources)};\n`,

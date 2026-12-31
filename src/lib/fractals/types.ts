@@ -12,9 +12,9 @@ export interface FractalParams {
   power: number;
   /** The order in which a Lyapunov fractal applies its two growth rates, in letters A and B. */
   sequence: string;
-  /** What "own" repeats, as it was typed. */
+  /** What "own" repeats, as it was typed, or a fractal with a `rule:` in its data.yaml. */
   rule: string;
-  /** For "own": c is the constant above for the whole picture, as in a Julia set. Otherwise it is the point, as in the Mandelbrot set. */
+  /** For those: c is the constant above for the whole picture, as in a Julia set. Otherwise it is the point, as in the Mandelbrot set. */
   fixed: boolean;
 }
 

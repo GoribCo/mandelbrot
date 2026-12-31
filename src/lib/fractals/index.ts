@@ -1,7 +1,9 @@
 /**
  * Every fractal that can be drawn. The names are those of the folders in contents/fractals/, which have their
- * texts and numbers. To add one: a file in rules/, two lines here, and a folder there.
+ * texts and numbers. One with a `rule:` there needs nothing here. For any other: a file in rules/, two lines here, and
+ * a folder there.
  */
+import type { RULE_SLUGS } from "../generated/rules.ts";
 import { gasketRule } from "./rules/apollonian-gasket.ts";
 import { fernRule } from "./rules/barnsley-fern.ts";
 import { biomorphRule } from "./rules/biomorph.ts";
@@ -110,9 +112,13 @@ export const RULES = {
   own: ownRule,
 } satisfies Record<string, FractalRule>;
 
-export type FractalKind = keyof typeof RULES;
+/** Also those whose formula is the `rule:` in their data.yaml. */
+export type FractalKind = keyof typeof RULES | (typeof RULE_SLUGS)[number];
 export type { FractalParams, FractalRule, PointRule } from "./types.ts";
 
-export const ruleOf = (kind: FractalKind): FractalRule => RULES[kind];
+/** scripts/contents.mjs makes sure that a fractal without a line above has a `rule:`. */
+export const ruleOf = (kind: FractalKind): FractalRule => (RULES as Partial<Record<FractalKind, FractalRule>>)[kind] ?? ownRule;
+/** Whether it repeats `params.rule`, which somebody typed here or in contents/. */
+export const isTyped = (kind: FractalKind) => ruleOf(kind) === ownRule;
 /** Whether each point gets the colour of the root it ends on, as in Newton's method. */
 export const hasRoots = (kind: FractalKind) => ruleOf(kind).valueAndRoot !== undefined;

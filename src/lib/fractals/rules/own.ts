@@ -1,4 +1,4 @@
-/** A formula that somebody typed in the explorer. It has no folder in contents/. */
+/** A formula that somebody typed: in the explorer, or as the `rule:` of a fractal in contents/. */
 import { programOf, runRule, type Op } from "../ownFormula.ts";
 import { BAILOUT_SQUARED, INSIDE, LOG_BAILOUT, between, repeatCheck, smooth } from "../tools/escape.ts";
 import { orbit } from "../tools/glsl.ts";

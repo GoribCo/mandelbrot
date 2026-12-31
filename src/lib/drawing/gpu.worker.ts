@@ -1,3 +1,4 @@
+import { isTyped } from "../fractals";
 import { Gpu, MOST_ROWS, type Picture } from "./gpu";
 
 export interface GpuJob {
@@ -44,7 +45,7 @@ scope.onmessage = async ({ data: { id, picture } }) => {
     suits = gpu.suits(picture);
   } catch (error) {
     // A chip may choke on a long formula of somebody, and still be fine for all others.
-    if (picture.kind !== "own") throw error;
+    if (!isTyped(picture.kind)) throw error;
   }
   if (!suits) return scope.postMessage({ id, refused: true });
   for (let rowStart = 0; rowStart < picture.height;) {

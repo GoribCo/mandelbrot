@@ -174,7 +174,7 @@ export function Explorer({ lang, text, numbers }: {
             {screen.full ? <button type="button" className={styles.over} onClick={screen.leave}>{text.exitFull}</button> : (
               <FractalMenu text={text} current={view.kind} className={styles.pick} onPick={visit}>
                 {view.kind === "own" ? <i aria-hidden="true">f(z)</i>
-                  : <RecolouredImage key={view.kind} name={view.kind} src={IMAGES[view.kind]!.src} own={DEFAULT_PALETTE.id} width={800} height={600} alt="" />}
+                  : <RecolouredImage key={view.kind} name={view.kind} src={IMAGES[view.kind]?.src} own={DEFAULT_PALETTE.id} width={800} height={600} alt="" />}
                 <span><b>{current.name}</b>{text.change}</span>
               </FractalMenu>
             )}

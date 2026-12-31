@@ -60,6 +60,35 @@ Languages written from right to left, such as Arabic, would need changes to the 
 
 ### Add a fractal
 
+**With a formula alone.** Most fractals repeat one formula, and need nothing outside `contents/`:
+
+1. Copy `contents/fractals/cell-colony/` under a new name, and change the files. Its name goes in the address.
+2. Add a line `rule:` with the formula to its `data.yaml`, and change `formula:`, which is the same in TeX for the page:
+
+   ```yaml
+   rule: z^2 + c/z
+   formula:
+     - z_{n+1} = z_n^2 + \frac{c}{z_n}
+     - z_0 = \text{pixel}
+   constant: c
+   params: { juliaRe: 0.17, juliaIm: 0.1 }
+   ```
+
+3. Give it a place in `contents/order.yaml`, or it comes last.
+4. Run `pnpm images <name>`, which draws its pictures, and `pnpm test`.
+
+A rule is written as in the explorer's own formula: `z`, `c`, `i`, `e`, `pi`, numbers, `+ - * / ^`, brackets, `|z|`, and `sin cos tan sinh cosh tanh exp log ln sqrt abs conj re im`. One that starts with `|` needs single quotes around it.
+
+- With `constant:`, c is the same for the whole picture, as in a Julia set. `params:` has its value, places can have their own, and the explorer has sliders for it. The rule says `c`, whatever letter `constant:` shows.
+- Without `constant:`, c is the point, as in the Mandelbrot set.
+- Every orbit starts from the point itself, never from 0. In a formula such as z² + c that only skips the first step.
+- The colour is how soon a point escapes. Where the formula does not make large numbers larger, as in Newton's method, it is also how soon the point settles.
+- `power:`, `sliders:`, `sequences:`, `levels:` and `realAxes:` do not work with it.
+
+`pnpm contents` says what is wrong with a rule.
+
+**With code.** Anything else, such as colours by root, orbit traps, two formulas in turn, or shapes built in levels:
+
 1. Copy a file in `src/lib/fractals/rules/` that is like it, and change the formula. One file has everything about a rule:
    - `value`: the colour of a point, for the workers. This is the one that counts. Its last argument is the zoom, for rules without an escape, whose detail would fade with depth, as in `kali`.
    - `gpu`: the same for the graphics chip, in GLSL. Without it, the workers do the drawing.
@@ -77,6 +106,7 @@ These lines of `data.yaml` decide what can be changed in the explorer:
 | --- | --- |
 | `power: { min: 2, max: 8 }` | A slider for whole numbers. Its name is `power:` in the texts. |
 | `constant: c` | Two sliders for a complex constant with that letter, up to `constantReach:` |
+| `rule: z^2 + c/z` | What is drawn, for a fractal without code (see above) |
 | `sliders:` | Sliders for other numbers of the formula, as in `phoenix` |
 | `sequences:` | A list of orders to choose from, as in `lyapunov` |
 | `steps: { start: 250, perDoubling: 90 }` | The step limit at zoom 1, and how many more for each doubling. These are the usual numbers. |

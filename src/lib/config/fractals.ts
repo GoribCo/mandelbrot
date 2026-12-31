@@ -59,7 +59,7 @@ const BASE_PARAMS: FractalParams = {
 };
 
 type Slug = (typeof SLUGS)[number];
-/** An error here names a folder in contents/fractals/ that has no rule in fractals/index.ts, or a rule without a folder. */
+/** An error here names a folder in contents/fractals/ that has neither a `rule:` nor a line in fractals/index.ts, or a rule without a folder. */
 type Unmatched = Exclude<Slug, FractalKind> | Exclude<FractalKind, Slug | "own">;
 const unmatched: [Unmatched] extends [never] ? true : Unmatched = true;
 void unmatched;

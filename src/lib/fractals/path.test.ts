@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { FRACTALS, OWN } from "../config/fractals.ts";
-import { ruleOf, type FractalKind } from "./index.ts";
+import { isTyped, ruleOf, type FractalKind } from "./index.ts";
+import { programOf } from "./ownFormula.ts";
 import { INSIDE } from "./tools/escape.ts";
 import { followPoint, hasPath } from "./path.ts";
 
@@ -11,6 +12,8 @@ const NO_LAND: readonly FractalKind[] = ["pickover-stalks", "ring-plumes"];
 const SETTLING: readonly FractalKind[] = ["newton", "newton-blossoms", "nova", "nova-julia", "chebyshev-flowers", "newton-arches", "magnet", "magnet-julia", "magnet-2", "herman-rings"];
 
 describe.each([...FRACTALS, OWN].filter(({ slug }) => hasPath(slug)).map((fractal) => [fractal.slug, fractal] as const))("%s", (slug, { home, params }) => {
+  // A formula from contents/ that does not grow is drawn by how soon it settles.
+  const settles = SETTLING.includes(slug) || (isTyped(slug) && !(programOf(params.rule).degree > 1));
   it("agrees with the chart on which points leave, and when", () => {
     let left = 0;
     let agreed = 0;
@@ -26,7 +29,7 @@ describe.each([...FRACTALS, OWN].filter(({ slug }) => hasPath(slug)).map((fracta
       }
       const value = ruleOf(slug).value(x, y, STEPS, params, 1);
       all++;
-      if (SETTLING.includes(slug)) {
+      if (settles) {
         if (end.type === "leaves") expect(value).not.toBe(INSIDE);
         agreed++;
       } else if (NO_LAND.includes(slug)) {
@@ -47,7 +50,7 @@ describe.each([...FRACTALS, OWN].filter(({ slug }) => hasPath(slug)).map((fracta
     }
     // Chaotic points may part ways through rounding.
     if (all) expect(agreed / all).toBeGreaterThan(0.97);
-    if (!SETTLING.includes(slug)) expect(left).toBeGreaterThan(0);
+    if (!settles) expect(left).toBeGreaterThan(0);
   });
 });
 
